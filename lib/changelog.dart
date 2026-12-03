@@ -1,7 +1,7 @@
 import 'l10n.dart';
 
 /// Versione mostrata in home. Tenerla allineata a `version:` in pubspec.yaml.
-const appVersion = '1.0.1';
+const appVersion = '1.0.2';
 
 class Release {
   final String version;
@@ -12,6 +12,10 @@ class Release {
 
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
 final changelog = <Release>[
+  Release('1.0.2', '3 dicembre 2026', [
+    tr('Copia automatica configurabile: cartella, periodicità e numero di copie.'),
+    tr('Il link per le donazioni punta al profilo PayPal corretto.'),
+  ]),
   Release('1.0.1', '3 dicembre 2026', [
     tr('Le pagine degli allegati PDF entrano nel libretto.'),
   ]),

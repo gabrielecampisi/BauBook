@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -63,6 +64,13 @@ class AppStore extends ChangeNotifier {
   static const _aiBaseUrlKey = 'ai_custom_base_url';
   static const _lastBackupKey = 'last_backup';
   static const _autoBackupKey = 'last_auto_backup';
+  static const _autoBackupEnabledKey = 'auto_backup_enabled';
+  static const _autoBackupDirKey = 'auto_backup_dir';
+  static const _autoBackupDaysKey = 'auto_backup_days';
+  static const _autoBackupKeepKey = 'auto_backup_keep';
+
+  /// Canale nativo (Android) che scrive in una cartella scelta dall'utente.
+  static const _safChannel = MethodChannel('it.baubook.app/saf');
   List<Dog> dogs = [];
 
   /// Chiavi API per provider (salvate nello storage cifrato).
@@ -70,6 +78,20 @@ class AppStore extends ChangeNotifier {
   AiProvider provider = AiProvider.gemini;
   DateTime? lastBackup;
   DateTime? lastAutoBackup;
+
+  /// Copia automatica attiva in background.
+  bool autoBackupEnabled = true;
+
+  /// Cartella delle copie automatiche: `content://` (Android) o `file://`.
+  /// Vuota = cartella privata dell'app.
+  String autoBackupDir = '';
+
+  /// Giorni tra due copie automatiche.
+  int autoBackupDays = 1;
+
+  /// Quante copie automatiche conservare.
+  int autoBackupKeep = 7;
+
   late SharedPreferences _prefs;
   static const _secure = FlutterSecureStorage();
 
@@ -188,6 +210,10 @@ class AppStore extends ChangeNotifier {
     }
     lastBackup = DateTime.tryParse(_prefs.getString(_lastBackupKey) ?? '');
     lastAutoBackup = DateTime.tryParse(_prefs.getString(_autoBackupKey) ?? '');
+    autoBackupEnabled = _prefs.getBool(_autoBackupEnabledKey) ?? true;
+    autoBackupDir = _prefs.getString(_autoBackupDirKey) ?? '';
+    autoBackupDays = _prefs.getInt(_autoBackupDaysKey) ?? 1;
+    autoBackupKeep = _prefs.getInt(_autoBackupKeepKey) ?? 7;
     for (final d in dogs) {
       for (final e in d.entries) {
         await _schedule(d, e);
@@ -197,34 +223,118 @@ class AppStore extends ChangeNotifier {
     unawaited(autoBackupIfDue());
   }
 
-  /// Copia automatica del libretto in una cartella privata dell'app, al
-  /// massimo una al giorno e con le ultime 7 conservate.
-  Future<void> autoBackupIfDue({bool force = false}) async {
-    if (kIsWeb || dogs.isEmpty) return;
+  /// Cartella privata dell'app per le copie automatiche.
+  Future<Directory> _privateAutoDir() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final auto = Directory(p.join(dir.path, 'baubook_auto'));
+    if (!await auto.exists()) await auto.create(recursive: true);
+    return auto;
+  }
+
+  /// Cartella in cui finiscono le copie automatiche, in forma leggibile.
+  String get autoBackupDirLabel {
+    final dir = autoBackupDir;
+    if (dir.isEmpty) return tr("Cartella privata dell'app");
+    if (dir.startsWith('content://') || dir.startsWith('file://')) {
+      try {
+        final segments = Uri.parse(dir).pathSegments;
+        var name = segments.isEmpty ? '' : Uri.decodeComponent(segments.last);
+        name = name.replaceFirst('primary:', '').replaceFirst(RegExp(r'^/+'), '');
+        if (name.isNotEmpty) return name;
+      } catch (_) {}
+    }
+    return tr('Cartella scelta');
+  }
+
+  /// "Ogni settimana · 7 copie".
+  String get autoBackupSummary {
+    final days = autoBackupDays;
+    final every = switch (days) {
+      1 => tr('Ogni giorno'),
+      7 => tr('Ogni settimana'),
+      14 => tr('Ogni 2 settimane'),
+      30 => tr('Ogni mese'),
+      _ => trp('Ogni {n} giorni', {'n': '$days'}),
+    };
+    return '$every · ${trp('{n} copie', {'n': '$autoBackupKeep'})}';
+  }
+
+  /// Salva le preferenze della copia automatica.
+  Future<void> setAutoBackup({bool? enabled, String? dir, int? days, int? keep}) async {
+    if (enabled != null) {
+      autoBackupEnabled = enabled;
+      await _prefs.setBool(_autoBackupEnabledKey, enabled);
+    }
+    if (dir != null) {
+      autoBackupDir = dir;
+      await _prefs.setString(_autoBackupDirKey, dir);
+    }
+    if (days != null) {
+      autoBackupDays = days;
+      await _prefs.setInt(_autoBackupDaysKey, days);
+    }
+    if (keep != null) {
+      autoBackupKeep = keep;
+      await _prefs.setInt(_autoBackupKeepKey, keep);
+    }
+    notifyListeners();
+  }
+
+  /// Copia automatica del libretto nella cartella scelta, ogni
+  /// [autoBackupDays] giorni e con le ultime [autoBackupKeep] conservate.
+  /// Restituisce true se la copia è stata scritta.
+  Future<bool> autoBackupIfDue({bool force = false}) async {
+    if (kIsWeb || dogs.isEmpty) return false;
+    if (!force && !autoBackupEnabled) return false;
+    final every = autoBackupDays < 1 ? 1 : autoBackupDays;
     final last = lastAutoBackup;
-    if (!force && last != null && DateTime.now().difference(last) < const Duration(days: 1)) return;
+    if (!force && last != null && DateTime.now().difference(last) < Duration(days: every)) {
+      return false;
+    }
     try {
       final bytes = await createBackupBytes();
-      final dir = await getApplicationDocumentsDirectory();
-      final auto = Directory(p.join(dir.path, 'baubook_auto'));
-      if (!await auto.exists()) await auto.create(recursive: true);
       final n = DateTime.now();
       String two(int v) => v.toString().padLeft(2, '0');
       final name =
           'baubook_auto_${n.year}${two(n.month)}${two(n.day)}_${two(n.hour)}${two(n.minute)}.json';
-      await File(p.join(auto.path, name)).writeAsBytes(bytes, flush: true);
+      if (autoBackupDir.startsWith('content://')) {
+        await _safChannel.invokeMethod<void>('write', {
+          'treeUri': autoBackupDir,
+          'name': name,
+          'bytes': bytes,
+          'keep': autoBackupKeep,
+        });
+      } else {
+        final Directory target;
+        if (autoBackupDir.isEmpty) {
+          target = await _privateAutoDir();
+        } else if (autoBackupDir.startsWith('file://')) {
+          target = Directory(Uri.parse(autoBackupDir).toFilePath());
+          if (!await target.exists()) await target.create(recursive: true);
+        } else {
+          target = Directory(autoBackupDir);
+          if (!await target.exists()) await target.create(recursive: true);
+        }
+        await File(p.join(target.path, name)).writeAsBytes(bytes, flush: true);
+        await _pruneAutoBackups(target);
+      }
       lastAutoBackup = n;
       await _prefs.setString(_autoBackupKey, n.toIso8601String());
-      await _pruneAutoBackups(auto);
       notifyListeners();
-    } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> _pruneAutoBackups(Directory dir) async {
     try {
-      final files = (await dir.list().toList()).whereType<File>().toList()
+      final files = (await dir.list().toList())
+          .whereType<File>()
+          .where((f) => p.basename(f.path).startsWith('baubook_auto_'))
+          .toList()
         ..sort((a, b) => b.path.compareTo(a.path));
-      for (final f in files.skip(7)) {
+      for (final f in files.skip(autoBackupKeep < 1 ? 1 : autoBackupKeep)) {
         await f.delete();
       }
     } catch (_) {}

@@ -21,7 +21,7 @@ Future<void> showMoreSheet(BuildContext context) => showModalBottomSheet<void>(
 
 /// Donazione PayPal: apre il browser esterno.
 Future<void> openDonation(BuildContext context) async {
-  final uri = Uri.parse('https://www.paypal.me/gabrielecampisi');
+  final uri = Uri.parse('https://www.paypal.me/gabrielecampisi74');
   final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
   if (!ok && context.mounted) {
     ScaffoldMessenger.of(context)

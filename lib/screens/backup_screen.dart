@@ -6,7 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../store.dart';
 import '../theme.dart';
-import '../utils.dart';
+import 'auto_backup_screen.dart';
 import '../l10n.dart';
 
 class BackupScreen extends StatefulWidget {
@@ -234,14 +234,11 @@ class _BackupScreenState extends State<BackupScreen> {
           if (!kIsWeb)
             _card(
                 Icons.settings_backup_restore,
-                'Copia automatica',
-                context.watch<AppStore>().lastAutoBackup == null
-                    ? 'Al massimo una al giorno, tenuta nelle ultime 7. Tocca per farla ora'
-                    : 'Ultima: ${fmtDate(context.watch<AppStore>().lastAutoBackup!)} · una al giorno, ultime 7 conservate',
-                () async {
-                  await context.read<AppStore>().autoBackupIfDue(force: true);
-                  if (mounted) _msg(tr('Copia automatica creata'));
-                },
+                tr('Copia automatica'),
+                '${context.watch<AppStore>().autoBackupSummary} · '
+                    '${context.watch<AppStore>().autoBackupDirLabel}',
+                () => Navigator.push(
+                    context, MaterialPageRoute(builder: (_) => const AutoBackupScreen())),
                 color: Pal.green),
           const SizedBox(height: 6),
           SurfaceCard(
