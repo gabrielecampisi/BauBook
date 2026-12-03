@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -10,7 +12,6 @@ import 'dog_detail_screen.dart';
 import 'dog_form_screen.dart';
 import 'more_sheet.dart';
 import '../l10n.dart';
-import '../screenshot_mode.dart';
 
 class DogListScreen extends StatelessWidget {
   const DogListScreen({super.key});
@@ -347,7 +348,7 @@ class DogAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final side = radius * 2;
-    final file = animalPhoto(dog.photoPath);
+    final file = dog.photoPath != null && File(dog.photoPath!).existsSync() ? File(dog.photoPath!) : null;
     return Container(
       width: side,
       height: side,

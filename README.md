@@ -19,7 +19,7 @@ restano sul dispositivo.
 
 | Inserimento di una terapia | Peso | Analisi |
 | --- | --- | --- |
-| ![Nuova terapia: farmaco, posologia, periodo e promemoria giornaliero](docs/screenshots/05-terapia.png) | ![Peso: valore attuale e storico, con la modifica a portata di tocco](docs/screenshots/06-peso.png) | ![Nuova analisi: scansiona, importa dalla galleria, allega un PDF o solo note](docs/screenshots/07-analisi.png) |
+| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/05-terapia.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/06-peso.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/07-analisi.png) |
 
 ## Cosa fa
 

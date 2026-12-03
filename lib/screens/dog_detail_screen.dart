@@ -501,7 +501,7 @@ class _HeaderAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const side = 64.0;
-    final file = animalPhoto(dog.photoPath);
+    final file = dog.photoPath != null && File(dog.photoPath!).existsSync() ? File(dog.photoPath!) : null;
     return GestureDetector(
       onTap: onTap,
       child: Stack(clipBehavior: Clip.none, children: [
