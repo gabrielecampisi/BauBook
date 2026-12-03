@@ -113,6 +113,16 @@ const extraTranslations = <String, Map<String, String>>{
         'The current data will be replaced with the data in the file.',
     '{n} · {t}': '{n} · {t}',
     'Condividi ({n})': 'Share ({n})',
+    'Altro': 'More',
+    'Condividi app': 'Share app',
+    'Inquadra il codice con un altro telefono per scaricare BauBook.':
+        'Scan the code with another phone to download BauBook.',
+    'Condividi link': 'Share link',
+    'Apri pagina': 'Open page',
+    'Impossibile aprire il link': 'Could not open the link',
+    'BauBook, il libretto sanitario per il tuo cane':
+        'BauBook, the health record for your dog',
+    'Versioni e cambiamenti di BauBook': 'BauBook versions and changes',
   },
   'fr': {
     'Specie e razza': 'Espèce et race',
@@ -226,6 +236,16 @@ const extraTranslations = <String, Map<String, String>>{
         'Les données actuelles seront remplacées par celles du fichier.',
     '{n} · {t}': '{n} · {t}',
     'Condividi ({n})': 'Partager ({n})',
+    'Altro': 'Plus',
+    'Condividi app': "Partager l'app",
+    'Inquadra il codice con un altro telefono per scaricare BauBook.':
+        'Scannez le code avec un autre téléphone pour télécharger BauBook.',
+    'Condividi link': 'Partager le lien',
+    'Apri pagina': 'Ouvrir la page',
+    'Impossibile aprire il link': "Impossible d'ouvrir le lien",
+    'BauBook, il libretto sanitario per il tuo cane':
+        'BauBook, le carnet de santé de votre chien',
+    'Versioni e cambiamenti di BauBook': 'Versions et changements de BauBook',
   },
   'es': {
     'Specie e razza': 'Especie y raza',
@@ -340,6 +360,16 @@ const extraTranslations = <String, Map<String, String>>{
         'Los datos actuales se sustituirán por los del archivo.',
     '{n} · {t}': '{n} · {t}',
     'Condividi ({n})': 'Compartir ({n})',
+    'Altro': 'Más',
+    'Condividi app': 'Compartir app',
+    'Inquadra il codice con un altro telefono per scaricare BauBook.':
+        'Escanea el código con otro teléfono para descargar BauBook.',
+    'Condividi link': 'Compartir enlace',
+    'Apri pagina': 'Abrir página',
+    'Impossibile aprire il link': 'No se pudo abrir el enlace',
+    'BauBook, il libretto sanitario per il tuo cane':
+        'BauBook, el libro sanitario de tu perro',
+    'Versioni e cambiamenti di BauBook': 'Versiones y cambios de BauBook',
   },
   'de': {
     'Specie e razza': 'Art und Rasse',
@@ -454,5 +484,15 @@ const extraTranslations = <String, Map<String, String>>{
         'Die aktuellen Daten werden durch die der Datei ersetzt.',
     '{n} · {t}': '{n} · {t}',
     'Condividi ({n})': 'Teilen ({n})',
+    'Altro': 'Mehr',
+    'Condividi app': 'App teilen',
+    'Inquadra il codice con un altro telefono per scaricare BauBook.':
+        'Scanne den Code mit einem anderen Telefon, um BauBook herunterzuladen.',
+    'Condividi link': 'Link teilen',
+    'Apri pagina': 'Seite öffnen',
+    'Impossibile aprire il link': 'Link konnte nicht geöffnet werden',
+    'BauBook, il libretto sanitario per il tuo cane':
+        'BauBook, das Gesundheitsheft für deinen Hund',
+    'Versioni e cambiamenti di BauBook': 'BauBook-Versionen und Änderungen',
   },
 };

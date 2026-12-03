@@ -2,9 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../changelog.dart';
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -12,6 +10,7 @@ import 'assistant_screen.dart';
 import 'backup_screen.dart';
 import 'dog_detail_screen.dart';
 import 'dog_form_screen.dart';
+import 'more_sheet.dart';
 import '../l10n.dart';
 
 class DogListScreen extends StatelessWidget {
@@ -124,43 +123,6 @@ class DogListScreen extends StatelessWidget {
                   ),
                 ]),
               ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-              child: SurfaceCard(
-                padding: const EdgeInsets.all(14),
-                onTap: () => _openDonation(context),
-                child: Row(children: [
-                  const IconBadge(Icons.favorite, Pal.pink, size: 38),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(tr('Fai una donazione'),
-                          style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w700, color: Pal.navy)),
-                      const SizedBox(height: 2),
-                      Text(
-                          tr("Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi."),
-                          style: TextStyle(fontSize: 12, height: 1.35, color: Colors.grey.shade700)),
-                    ]),
-                  ),
-                  const Icon(Icons.chevron_right, color: Pal.pink),
-                ]),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-              child: Center(
-                child: TextButton(
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    minimumSize: const Size(0, 30),
-                  ),
-                  onPressed: () => _showChangelog(context),
-                  child: Text('v$appVersion · ${tr('Novità')}',
-                      style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600)),
-                ),
-              ),
-            ),
             const SizedBox(height: 96),
           ],
         ),
@@ -244,6 +206,18 @@ class _Header extends StatelessWidget {
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
                 ),
               ),
+              const SizedBox(width: 8),
+              Material(
+                color: Colors.white.withValues(alpha: .14),
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: IconButton(
+                  tooltip: tr('Altro'),
+                  color: Colors.white,
+                  icon: const Icon(Icons.more_horiz, size: 22),
+                  onPressed: () => showMoreSheet(context),
+                ),
+              ),
             ]),
             const SizedBox(height: 26),
             Text(_greeting,
@@ -270,61 +244,6 @@ class _Header extends StatelessWidget {
         ),
       ]),
     );
-  }
-}
-
-/// Popup con la cronologia delle versioni.
-Future<void> _showChangelog(BuildContext context) => showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Row(children: [
-          const Icon(Icons.new_releases_outlined, size: 20, color: Pal.blue),
-          const SizedBox(width: 8),
-          Text(tr('Novità')),
-        ]),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              for (final r in changelog) ...[
-                Row(children: [
-                  Text('v${r.version}',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pal.navy)),
-                  const Spacer(),
-                  Text(r.date, style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600)),
-                ]),
-                const SizedBox(height: 6),
-                for (final line in r.changes)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 5),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('•  ', style: TextStyle(fontSize: 12.5, color: Pal.blue)),
-                      Expanded(
-                        child: Text(line,
-                            style: TextStyle(fontSize: 12.5, height: 1.35, color: Colors.grey.shade800)),
-                      ),
-                    ]),
-                  ),
-                const SizedBox(height: 14),
-              ],
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Chiudi'))),
-        ],
-      ),
-    );
-
-/// Donazione PayPal: apre il browser esterno.
-Future<void> _openDonation(BuildContext context) async {
-  final uri = Uri.parse(
-      'https://www.paypal.me/gabrielecampisi');
-  final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Impossibile aprire PayPal')));
   }
 }
 
