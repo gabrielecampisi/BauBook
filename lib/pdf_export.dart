@@ -99,6 +99,24 @@ pw.ImageProvider? _image(String? path) {
   }
 }
 
+final _pdfRe = RegExp(r'\.pdf$', caseSensitive: false);
+
+/// Pagine di un allegato PDF, rasterizzate in immagini per essere incluse nel libretto.
+Future<List<pw.MemoryImage>> _pdfPages(String? path) async {
+  if (kIsWeb || path == null || !_pdfRe.hasMatch(path)) return const [];
+  try {
+    final f = File(path);
+    if (!f.existsSync()) return const [];
+    final pages = <pw.MemoryImage>[];
+    await for (final raster in Printing.raster(f.readAsBytesSync(), dpi: 150)) {
+      pages.add(pw.MemoryImage(await raster.toPng()));
+    }
+    return pages;
+  } catch (_) {
+    return const [];
+  }
+}
+
 pw.Widget _weightChart(List<Entry> items) {
   final pts = items.reversed.toList();
   final step = (pts.length / 6).ceil();
@@ -357,6 +375,7 @@ Future<void> exportDogPdf(Dog dog) async {
 
   for (final e in analyses) {
     final img = _image(e.path);
+    final pdfPages = img == null ? await _pdfPages(e.path) : const <pw.MemoryImage>[];
     doc.addPage(pw.Page(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
@@ -374,10 +393,32 @@ Future<void> exportDogPdf(Dog dog) async {
         pw.SizedBox(height: 10),
         if (img != null)
           pw.Expanded(child: pw.Center(child: pw.Image(img, fit: pw.BoxFit.contain)))
-        else if (e.path != null)
+        else if (pdfPages.isEmpty && e.path != null)
           pw.Text('Allegato: ${e.path!.split(RegExp(r'[\\/]')).last}', style: const pw.TextStyle(fontSize: 10)),
       ]),
     ));
+    // Allegato PDF: le sue pagine entrano nel libretto, una per pagina.
+    for (var i = 0; i < pdfPages.length; i++) {
+      doc.addPage(pw.Page(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
+        build: (_) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
+            pw.Text(tr(tr('Libretto sanitario personale')),
+                style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: _ink)),
+            pw.Text(trp('Allegato {n} di {t}', {'n': '${i + 1}', 't': '${pdfPages.length}'}),
+                style: const pw.TextStyle(fontSize: 8, color: _gray)),
+          ]),
+          pw.SizedBox(height: 5),
+          pw.Text(
+            'Nome dell\'animale: ${dog.name}  ·  ${[fmtDate(e.date), if (e.title.isEmpty) 'Analisi' else e.title].join('  -  ')}',
+            style: const pw.TextStyle(fontSize: 9, color: _gray),
+          ),
+          pw.SizedBox(height: 8),
+          pw.Expanded(child: pw.Center(child: pw.Image(pdfPages[i], fit: pw.BoxFit.contain))),
+        ]),
+      ));
+    }
   }
 
   final bytes = await doc.save();

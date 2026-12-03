@@ -4,6 +4,9 @@ const extraTranslations = <String, Map<String, String>>{
   'en': {
     'Specie e razza': 'Species and breed',
     'Nato il {d}': 'Born on {d}',
+    'Allegato {n} di {t}': 'Attachment {n} of {t}',
+    'Le pagine degli allegati PDF entrano nel libretto.':
+        'Pages of attached PDFs are now included in the booklet.',
     'Veterinario': 'Vet',
     'Tatuaggio': 'Tattoo',
     'Mantello': 'Coat',
@@ -128,6 +131,9 @@ const extraTranslations = <String, Map<String, String>>{
   'fr': {
     'Specie e razza': 'Espèce et race',
     'Nato il {d}': 'Né le {d}',
+    'Allegato {n} di {t}': 'Pièce jointe {n} sur {t}',
+    'Le pagine degli allegati PDF entrano nel libretto.':
+        'Les pages des PDF joints sont désormais intégrées au carnet.',
     'Veterinario': 'Vétérinaire',
     'Tatuaggio': 'Tatouage',
     'Mantello': 'Pelage',
@@ -252,6 +258,9 @@ const extraTranslations = <String, Map<String, String>>{
   'es': {
     'Specie e razza': 'Especie y raza',
     'Nato il {d}': 'Nacido el {d}',
+    'Allegato {n} di {t}': 'Adjunto {n} de {t}',
+    'Le pagine degli allegati PDF entrano nel libretto.':
+        'Las páginas de los PDF adjuntos ya se incluyen en el carné.',
     'Veterinario': 'Veterinario',
     'Tatuaggio': 'Tatuaje',
     'Mantello': 'Pelaje',
@@ -377,6 +386,9 @@ const extraTranslations = <String, Map<String, String>>{
   'de': {
     'Specie e razza': 'Art und Rasse',
     'Nato il {d}': 'Geboren am {d}',
+    'Allegato {n} di {t}': 'Anhang {n} von {t}',
+    'Le pagine degli allegati PDF entrano nel libretto.':
+        'Seiten angehängter PDFs werden jetzt in das Heft aufgenommen.',
     'Veterinario': 'Tierarzt',
     'Tatuaggio': 'Tätowierung',
     'Mantello': 'Fell',
