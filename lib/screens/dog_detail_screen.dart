@@ -701,7 +701,7 @@ class _HealthPage extends StatelessWidget {
                     value: context.read<AppStore>(),
                     child: Scaffold(
                       appBar: AppBar(
-                        title: Text('${dog.name} · ${t.label}'),
+                        title: Text(trp('{n} · {t}', {'n': dog.name, 't': t.label})),
                         bottom: const PreferredSize(preferredSize: Size.fromHeight(3), child: AccentLine()),
                       ),
                       body: Consumer<AppStore>(builder: (_, s, _) {
@@ -762,7 +762,7 @@ class _EntryListState extends State<EntryList> {
               heroTag: '${dog.id}share',
               onPressed: _sel.isEmpty ? null : _share,
               icon: const Icon(Icons.ios_share),
-              label: Text('Condividi (${_sel.length})'),
+              label: Text(trp('Condividi ({n})', {'n': '${_sel.length}'})),
             )
           : type == EntryType.analysis
               ? _AnalysisFab(dog: dog)
@@ -873,10 +873,12 @@ class _TherapyTracker extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            Text('$done/$total giorni', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+            Text(trp('{n}/{m} giorni', {'n': '$done', 'm': '$total'}),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
           ]),
         ] else
-          Text('$done giorni somministrati', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+          Text(trp('{days} giorni somministrati', {'days': '$done'}),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
         if (active)
           CheckboxListTile(
             dense: true,
@@ -967,11 +969,17 @@ class _EntryCard extends StatelessWidget {
               Text(_title,
                   style: const TextStyle(
                       color: Pal.ink, fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: -.1)),
-              if (e.kind.isNotEmpty) Text('Tipo: ${e.kind}', style: const TextStyle(fontSize: 13)),
-              if (e.dosage.isNotEmpty) Text('Posologia: ${e.dosage}', style: const TextStyle(fontSize: 13)),
+              if (e.kind.isNotEmpty)
+                Text(trp('Tipo: {v}', {'v': e.kind}), style: const TextStyle(fontSize: 13)),
+              if (e.dosage.isNotEmpty)
+                Text(trp('Posologia: {v}', {'v': e.dosage}),
+                    style: const TextStyle(fontSize: 13)),
               if (e.nextDate != null && !e.isAppointment)
-                Text('Prossima: ${fmtDate(e.nextDate!)}', style: const TextStyle(fontSize: 13)),
-              if (e.cost != null) Text('Costo: ${fmtEuro(e.cost!)}', style: const TextStyle(fontSize: 13)),
+                Text(trp('Prossima: {d}', {'d': fmtDate(e.nextDate!)}),
+                    style: const TextStyle(fontSize: 13)),
+              if (e.cost != null)
+                Text(trp('Costo: {v}', {'v': fmtEuro(e.cost!)}),
+                    style: const TextStyle(fontSize: 13)),
               if (e.notes.isNotEmpty) Text(e.notes, style: const TextStyle(fontSize: 13)),
             ]),
           ),
@@ -1332,7 +1340,7 @@ class _EntrySheetState extends State<EntrySheet> {
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${widget.entry == null ? 'Nuovo' : 'Modifica'}: ${t.singular}',
+          Text('${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           if (t == EntryType.parasite && widget.entry == null && multi)

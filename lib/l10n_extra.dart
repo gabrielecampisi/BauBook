@@ -105,6 +105,14 @@ const extraTranslations = <String, Map<String, String>>{
     '{n}: terapia': '{n}: treatment',
     '{t} — da somministrare oggi': '{t} — to be given today',
     '{n}: {t}': '{n}: {t}',
+    '"{v}" è già nell\'elenco': '"{v}" is already in the list',
+    'Elenco vuoto: torno ai modelli predefiniti': 'Empty list: back to the default models',
+    'Modelli predefiniti ripristinati': 'Default models restored',
+    'Registrati su {u}': 'Sign up at {u}',
+    'I dati attuali dell\'app saranno sostituiti con quelli del file.':
+        'The current data will be replaced with the data in the file.',
+    '{n} · {t}': '{n} · {t}',
+    'Condividi ({n})': 'Share ({n})',
   },
   'fr': {
     'Specie e razza': 'Espèce et race',
@@ -210,6 +218,14 @@ const extraTranslations = <String, Map<String, String>>{
     '{n}: terapia': '{n} : traitement',
     '{t} — da somministrare oggi': '{t} — à administrer aujourd’hui',
     '{n}: {t}': '{n} : {t}',
+    '"{v}" è già nell\'elenco': '« {v} » est déjà dans la liste',
+    'Elenco vuoto: torno ai modelli predefiniti': 'Liste vide : retour aux modèles par défaut',
+    'Modelli predefiniti ripristinati': 'Modèles par défaut rétablis',
+    'Registrati su {u}': "Inscrivez-vous sur {u}",
+    'I dati attuali dell\'app saranno sostituiti con quelli del file.':
+        'Les données actuelles seront remplacées par celles du fichier.',
+    '{n} · {t}': '{n} · {t}',
+    'Condividi ({n})': 'Partager ({n})',
   },
   'es': {
     'Specie e razza': 'Especie y raza',
@@ -316,6 +332,14 @@ const extraTranslations = <String, Map<String, String>>{
     '{n}: terapia': '{n}: tratamiento',
     '{t} — da somministrare oggi': '{t} — a administrar hoy',
     '{n}: {t}': '{n}: {t}',
+    '"{v}" è già nell\'elenco': '«{v}» ya está en la lista',
+    'Elenco vuoto: torno ai modelli predefiniti': 'Lista vacía: vuelvo a los modelos predeterminados',
+    'Modelli predefiniti ripristinati': 'Modelos predeterminados restaurados',
+    'Registrati su {u}': 'Regístrate en {u}',
+    'I dati attuali dell\'app saranno sostituiti con quelli del file.':
+        'Los datos actuales se sustituirán por los del archivo.',
+    '{n} · {t}': '{n} · {t}',
+    'Condividi ({n})': 'Compartir ({n})',
   },
   'de': {
     'Specie e razza': 'Art und Rasse',
@@ -422,5 +446,13 @@ const extraTranslations = <String, Map<String, String>>{
     '{n}: terapia': '{n}: Behandlung',
     '{t} — da somministrare oggi': '{t} — heute zu verabreichen',
     '{n}: {t}': '{n}: {t}',
+    '"{v}" è già nell\'elenco': '„{v}“ ist bereits in der Liste',
+    'Elenco vuoto: torno ai modelli predefiniti': 'Leere Liste: zurück zu den Standardmodellen',
+    'Modelli predefiniti ripristinati': 'Standardmodelle wiederhergestellt',
+    'Registrati su {u}': 'Registriere dich auf {u}',
+    'I dati attuali dell\'app saranno sostituiti con quelli del file.':
+        'Die aktuellen Daten werden durch die der Datei ersetzt.',
+    '{n} · {t}': '{n} · {t}',
+    'Condividi ({n})': 'Teilen ({n})',
   },
 };

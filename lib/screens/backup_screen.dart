@@ -134,7 +134,7 @@ class _BackupScreenState extends State<BackupScreen> {
       context: context,
       builder: (_) => AlertDialog(
         title: Text(tr('Ripristinare il backup?')),
-        content: const Text('I dati attuali dell\'app saranno sostituiti con quelli del file.'),
+        content: Text(tr('I dati attuali dell\'app saranno sostituiti con quelli del file.')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Annulla'))),
           TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Ripristina'))),

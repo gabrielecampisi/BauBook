@@ -211,7 +211,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
               child: TextButton.icon(
                 style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 32)),
                 icon: const Icon(Icons.open_in_new, size: 16),
-                label: Text('Registrati su ${prov.keyUrl}'),
+                label: Text(trp('Registrati su {u}', {'u': prov.keyUrl})),
                 onPressed: () => launchUrl(Uri.parse('https://${prov.keyUrl}'), mode: LaunchMode.externalApplication),
               ),
             ),

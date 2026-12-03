@@ -41,7 +41,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     final v = name.trim();
     if (v.isEmpty) return;
     if (list.contains(v)) {
-      _msg('"$v" è già nell\'elenco');
+      _msg(trp('"{v}" è già nell\'elenco', {'v': v}));
       return;
     }
     list.add(v);
@@ -83,14 +83,14 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     final list = List<String>.from(store.modelsFor(_prov))..remove(m);
     await store.setAiModels(_prov, list);
     if (list.isEmpty && mounted) {
-      _msg('Elenco vuoto: torno ai modelli predefiniti');
+      _msg(tr('Elenco vuoto: torno ai modelli predefiniti'));
     }
   }
 
   Future<void> _reset() async {
     final store = context.read<AppStore>();
     await store.setAiModels(_prov, const []);
-    if (mounted) _msg('Modelli predefiniti ripristinati');
+    if (mounted) _msg(tr('Modelli predefiniti ripristinati'));
   }
 
   void _msg(String t) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
