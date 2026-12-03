@@ -33,6 +33,11 @@ restano sul dispositivo.
 | --- | --- | --- |
 | ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/05-terapia.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/06-peso.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/07-analisi.png) |
 
+**L'assistente AI in azione.** Una domanda in italiano e la risposta costruita sui dati veri del
+cane, con le date dei richiami:
+
+![L'assistente AI risponde sulle prossime scadenze del cane](docs/screenshots/08-assistente.png)
+
 > **📄 Il libretto in PDF, pronto per il veterinario**
 >
 > Dalla scheda del cane, **Esporta libretto PDF** compone in pochi secondi un documento impaginato:
