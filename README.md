@@ -1,97 +1,187 @@
-# BauBook — libretto sanitario per cani
+# BauBook 🐾
 
-App Flutter (Android, con build web disponibile) per tenere il libretto sanitario del proprio cane:
-vaccinazioni, antiparassitari, sverminazioni, terapie, pesi, analisi con allegati, visite e interventi,
-con scadenze, promemoria, PDF e assistente AI. Italiano, inglese, francese, spagnolo e tedesco.
+**Il libretto sanitario del tuo cane, sul telefono.** Vaccini, terapie, scadenze, analisi, promemoria
+e un assistente AI che conosce lo storico del cane. Offline, senza account, senza server: i dati
+restano sul dispositivo.
 
-I dati restano sul dispositivo: nessun account, nessun server. Le chiavi API dei provider AI sono
-salvate nello storage cifrato del telefono e finiscono nel backup cifrate.
+[![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Piattaforma](https://img.shields.io/badge/piattaforma-Android-3DDC84?logo=android&logoColor=white)](#installare-lapk)
+[![Release](https://img.shields.io/github/v/release/gabrielecampisi/BauBook?label=ultima%20versione)](https://github.com/gabrielecampisi/BauBook/releases/latest)
+[![Lingue](https://img.shields.io/badge/lingue-IT%20%C2%B7%20EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20DE-0E9AA7)](#cinque-lingue)
 
-## Funzioni
+## Qualche schermata
 
-- **Anagrafica e storico** — dati del cane (razza, microchip, nascita, mantello, allergie, patologie,
-  veterinario, proprietario) e voci divise per tipo.
-- **Scadenze** — richiamo della prossima dose con promemoria locali (oggi, domani, 7 giorni prima per
-  le visite programmate). Le pillole in home mostrano solo ciò che è scaduto o scade entro 10 giorni.
-- **Ricorrenze** — vaccino 12 mesi, sverminazione 3 mesi, antiparassitario 1/3/6 mesi secondo il
-  formato; con "Somministrato" il richiamo successivo si riprogramma da solo.
-- **Terapie** — periodo di somministrazione, promemoria giornaliero, dose calcolata dal peso
-  (mg/kg e mg/ml) e progresso giorno per giorno.
-- **Analisi e allegati** — foto o PDF collegati alla voce, con editor per ruotare e ritagliare.
-- **PDF e QR** — libretto completo in PDF condivisibile e QR di riconoscimento con i contatti di
-  emergenza.
-- **Spese** — totale per anno delle voci con costo.
-- **Assistente AI** — legge lo storico, risponde a domande ("quando è stata l'ultima vaccinazione di
-  Remì?"), propone nuove voci e modifiche da confermare. Provider: Gemini, Groq, OpenRouter, Z.ai,
-  NVIDIA NIM, TokenHarbor o qualsiasi endpoint compatibile OpenAI; per ogni provider l'elenco dei
-  modelli è modificabile e, se un modello esaurisce la quota, si passa al successivo.
-- **Backup** — file JSON con foto e allegati, cifrabile con password (AES-256-GCM, PBKDF2), copia
-  automatica giornaliera delle ultime 7 nella cartella privata dell'app, ripristino che recupera anche
-  chiavi API e modelli AI.
-- **Cinque lingue** — italiano, inglese, francese, spagnolo e tedesco, scelte dalla lingua del
-  telefono; per le altre lingue si usa l'inglese.
+| Home | Scheda del cane |
+| --- | --- |
+| ![Home: i cani, le scadenze e le azioni rapide](docs/screenshots/01-home.png) | ![Scheda di un cane: anagrafica, contatti e strumenti](docs/screenshots/02-scheda.png) |
+| **Salute**, con le voci divise per tipo | Pannello **Altro**, con il QR per condividere l'app |
+| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/03-salute.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/04-altro.png) |
 
-## Requisiti
+## Cosa fa
 
-- Flutter 3.50+ / Dart 3.x
-- Android SDK per la build APK
+BauBook tiene un libretto per ogni cane: anagrafica completa, tutte le voci sanitarie in ordine di
+data, la prossima scadenza calcolata da sola, promemoria sul telefono che arrivano anche a giorni di
+distanza, un PDF pronto da mandare al veterinario e un assistente AI che legge lo storico per
+rispondere alle domande.
 
-## Build
+### Libretto del cane
 
-```bash
-flutter pub get
-flutter run                       # debug su dispositivo/emulatore
-flutter build apk --release --no-tree-shake-icons
-```
+- **Otto tipi di voce**: vaccinazioni, antiparassitari, sverminazione, peso, analisi, terapie, visite
+  e farmaci, sterilizzazione e interventi.
+- **Anagrafica**: razza, microchip, data di nascita, sesso, mantello, gruppo sanguigno, allergie,
+  patologie, note, foto del cane.
+- **Contatti**: proprietario e veterinario con telefono, pronti da condividere in caso di emergenza.
+- **Storico in ordine**: ogni voce con data, dettagli, costo, note e allegati.
 
-`--no-tree-shake-icons` è necessario con le versioni recenti di Flutter/AGP usate qui: senza,
-l'APK di release può perdere le icone.
+### Scadenze che si calcolano da sole
 
-Lo script `build_and_install.bat` (Windows) compila la release e la installa con
-`adb install -r`, mantenendo i dati dell'app.
+Quando registri una voce, il richiamo successivo viene proposto in base al tipo:
 
-### Firma
+| Voce | Richiamo predefinito |
+| --- | --- |
+| Vaccinazione | 12 mesi |
+| Sverminazione | 3 mesi |
+| Antiparassitario — pasticca | 3 mesi |
+| Antiparassitario — collare o iniezione | 6 mesi |
+| Antiparassitario — altro | 1 mese |
 
-La release si firma con il keystore indicato in `android/key.properties`
-(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), letti in
-`android/app/build.gradle.kts`; senza quel file la build usa la chiave di debug.
-Keystore e `key.properties` non sono nel repository: vanno conservati a parte,
-perché senza la stessa chiave non si possono pubblicare aggiornamenti
-installabili sopra la versione precedente.
+- In home restano solo le cose che contano: le scadenze **già passate** e quelle **entro 7 giorni**.
+- Con "Somministrato" la voce si sposta avanti di un periodo e il promemoria si riprogramma.
+- **Promemoria locali** il giorno stesso, il giorno prima e (per le visite programmate) una settimana
+  prima: funzionano senza connessione.
+- **Aggiungi al calendario**: ogni scadenza si esporta come evento `.ics` da condividere con Google
+  Calendar, Outlook o l'app di sistema.
+
+### Terapie con la dose calcolata
+
+- Periodo di somministrazione (dal/al) con **promemoria giornaliero** e avanzamento giorno per giorno.
+- **Dose dal peso**: inserisci peso, mg/kg e concentrazione (mg/ml) e BauBook calcola millilitri e
+  milligrammi, riportandoli nella posologia della voce.
+
+### Analisi, foto e referti
+
+- Allega **foto o PDF** a qualsiasi voce (lastina, emocromo, referto).
+- Editor integrato per **ruotare e ritagliare** le immagini prima di salvarle.
+- Apertura dei PDF con l'app di sistema.
+
+### PDF e QR
+
+- **Libretto PDF** completo, con anagrafica, contatti e tutte le voci: impaginato per essere letto o
+  stampato, condivisibile con un tocco.
+- **QR di emergenza**: un codice con nome, microchip, gruppo sanguigno, allergie e i telefoni di
+  proprietario e veterinario, da stampare e attaccare alla medaglietta o al trasportino.
+- Ogni QR si può condividere come immagine PNG pronta da stampare.
+
+### Spese
+
+- Ogni voce può avere un costo: BauBook somma l'anno in corso, così sai quanto spendi davvero in
+  veterinario.
+
+### Assistente AI
+
+L'assistente conosce lo storico di tutti i cani e risponde in linguaggio naturale ("quando è stata
+l'ultima vaccinazione di Remì?", "cosa devo dare a Maggie questa settimana?").
+
+- **Sei provider pronti** — Gemini, Groq, OpenRouter, Z.ai (GLM), NVIDIA NIM, TokenHarbor — più
+  qualsiasi endpoint compatibile OpenAI indicato a mano.
+- **Fallback automatico**: se un modello esaurisce la quota o risponde con errore, si passa al
+  successivo dell'elenco.
+- **Elenco modelli modificabile** per ogni provider, dalla schermata dei modelli AI.
+- **Modifiche proposte, mai silenziose**: quando l'assistente propone una nuova voce o una modifica,
+  la mostri e la confermi tu prima che venga salvata.
+- La chiave API è tua, resta nel telefono e non passa da nessun server nostro.
+
+### Backup e ripristino
+
+- **File JSON** con cani, voci, foto e allegati: si salva dove vuoi e si ripristina su un altro
+  telefono.
+- **Cifratura con password**: AES-256-GCM con chiave derivata da PBKDF2-HMAC-SHA256 (120.000
+  iterazioni). Senza la password il file non è leggibile.
+- **Copia automatica** giornaliera delle ultime 7 nella cartella privata dell'app.
+- Il ripristino recupera anche **chiavi API e modelli AI**, cifrati con un segreto applicativo.
+
+### Cinque lingue
+
+Italiano, inglese, francese, spagnolo e tedesco, scelti automaticamente dalla lingua del telefono;
+per tutte le altre lingue l'app usa l'inglese. Sono tradotti anche i PDF, le notifiche e il changelog.
 
 ## Installare l'APK
 
-Nelle [Release](https://github.com/gabrielecampisi/BauBook/releases) c'è l'APK
-firmato: `arm64-v8a` per quasi tutti i telefoni, `armeabi-v7a` per quelli a 32
-bit, `x86_64` per emulatori e Chromebook, `universal` per ogni dispositivo.
-Va installato abilitando l'installazione da origini sconosciute: l'app non è
-sul Play Store. Gli aggiornamenti si installano sopra la versione precedente
-senza perdere i dati.
+L'app non è sul Play Store: si scarica dalle
+[Release](https://github.com/gabrielecampisi/BauBook/releases/latest).
 
-## Struttura
+| File | Quando usarlo | Peso |
+| --- | --- | --- |
+| `BauBook-x.y.z-arm64-v8a.apk` | quasi tutti i telefoni Android recenti | ~30 MB |
+| `BauBook-x.y.z-armeabi-v7a.apk` | telefoni più vecchi a 32 bit | ~27 MB |
+| `BauBook-x.y.z-x86_64.apk` | emulatori e Chromebook | ~32 MB |
+| `BauBook-x.y.z-universal.apk` | funziona su qualsiasi dispositivo | ~81 MB |
+
+Va abilitata l'installazione da origini sconosciute. Gli aggiornamenti si installano sopra la
+versione precedente senza perdere i dati.
+
+## Build da sorgente
+
+Serve Flutter 3.50+ e l'Android SDK.
+
+```bash
+flutter pub get
+flutter run                                                      # debug su dispositivo
+flutter build apk --release --no-tree-shake-icons                # APK universale
+flutter build apk --release --split-per-abi --no-tree-shake-icons # un APK per architettura
+```
+
+`--no-tree-shake-icons` è necessario con le versioni di Flutter/AGP usate qui: senza, l'APK di
+release può perdere le icone.
+
+In alternativa `build_and_install.bat` (Windows) compila e installa con `adb install -r`, mantenendo
+i dati dell'app.
+
+### Firma
+
+La release si firma con il keystore indicato in `android/key.properties` (`storeFile`,
+`storePassword`, `keyAlias`, `keyPassword`), letti da `android/app/build.gradle.kts`; senza quel file
+la build torna alla chiave di debug. Keystore e `key.properties` **non sono nel repository**: vanno
+conservati a parte, perché senza la stessa chiave non si possono pubblicare aggiornamenti
+installabili sopra la versione precedente.
+
+## Struttura del progetto
 
 ```
 lib/
-  main.dart              avvio, lingua, tema
-  store.dart             stato, persistenza, backup/ripristino, notifiche
-  models.dart            Dog, Entry, tipi di voce
-  gemini_service.dart    assistente AI, provider e fallback dei modelli
-  ai_backup.dart         cifratura (chiavi nel backup, backup con password)
-  l10n.dart, l10n_extra.dart  traduzioni
-  changelog.dart         versione e note di rilascio
-  pdf_export.dart        libretto PDF
-  notifications.dart     promemoria locali
-  screens/               home, scheda cane, form, assistente, backup, QR, spese, modelli AI
+  main.dart                 avvio, lingua, tema
+  store.dart                stato, persistenza, backup/ripristino, notifiche
+  models.dart               Dog, Entry, tipi di voce
+  utils.dart                date localizzate, ricorrenze, ICS
+  gemini_service.dart       assistente AI, provider e fallback dei modelli
+  ai_backup.dart            cifratura: backup con password, chiavi API
+  l10n.dart                 traduzioni statiche it/en/fr/es/de
+  l10n_extra.dart           traduzioni di testi dinamici, PDF, notifiche
+  notifications.dart        promemoria locali
+  pdf_export.dart           libretto PDF
+  changelog.dart            versione e note di rilascio
+  screens/
+    dog_list_screen.dart    home: cani, scadenze, azioni rapide
+    dog_detail_screen.dart  scheda del cane, storico, terapie, allegati
+    dog_form_screen.dart    anagrafica
+    assistant_screen.dart   assistente AI e conferma delle proposte
+    ai_models_screen.dart   modelli per provider
+    backup_screen.dart      backup e ripristino
+    expenses_screen.dart    spese per anno
+    qr_screen.dart          QR di emergenza
+    more_sheet.dart         pannello utilità, QR per condividere l'app
 ```
 
 ## Privacy
 
-- Nessun dato inviato a server propri: l'app funziona offline, tranne le chiamate al provider AI
-  scelto quando usi l'assistente.
-- Chiavi API in `flutter_secure_storage`; nel backup sono cifrate (le chiavi con un segreto
-  applicativo, l'intero file se scegli una password).
-- Il backup contiene dati personali e foto: trattalo come tale.
+- **Niente account, niente cloud**: i dati stanno nello storage dell'app; l'unica connessione è
+  quella al provider AI scelto, e solo quando usi l'assistente.
+- Le **chiavi API** stanno in `flutter_secure_storage` e viaggiano cifrate anche nel backup.
+- Il backup contiene dati personali e foto del cane: trattalo come un documento personale.
+- Nessuna analytics, nessun tracciamento, nessuna pubblicità.
 
 ## Sostieni il progetto
 
-Se l'app ti è utile puoi offrirmi un caffè: [paypal.me/gabrielecampisi](https://www.paypal.me/gabrielecampisi).
+Se BauBook ti è utile puoi offrirmi un caffè:
+[paypal.me/gabrielecampisi](https://www.paypal.me/gabrielecampisi) — oppure lascia una stella a
+questo repository. 🐾
