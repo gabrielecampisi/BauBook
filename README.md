@@ -221,7 +221,7 @@ lib/
 ## Sostieni il progetto
 
 Se BauBook ti è utile puoi offrirmi un caffè:
-[paypal.me/gabrielecampisi](https://www.paypal.me/gabrielecampisi) — oppure lascia una stella a
+[paypal.me/gabrielecampisi74](https://www.paypal.me/gabrielecampisi74) — oppure lascia una stella a
 questo repository. 🐾
 
 ## Licenza
