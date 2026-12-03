@@ -8,6 +8,7 @@ restano sul dispositivo.
 [![Piattaforma](https://img.shields.io/badge/piattaforma-Android-3DDC84?logo=android&logoColor=white)](#installare-lapk)
 [![Release](https://img.shields.io/github/v/release/gabrielecampisi/BauBook?label=ultima%20versione)](https://github.com/gabrielecampisi/BauBook/releases/latest)
 [![Lingue](https://img.shields.io/badge/lingue-IT%20%C2%B7%20EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20DE-0E9AA7)](#cinque-lingue)
+[![Licenza](https://img.shields.io/badge/licenza-GPL--3.0-2C6E49)](LICENSE)
 
 ## I problemi di tutti i giorni
 
@@ -214,3 +215,11 @@ lib/
 Se BauBook ti è utile puoi offrirmi un caffè:
 [paypal.me/gabrielecampisi](https://www.paypal.me/gabrielecampisi) — oppure lascia una stella a
 questo repository. 🐾
+
+## Licenza
+
+BauBook è rilasciato sotto **GNU General Public License v3.0**: puoi usarlo, studiarlo, modificarlo e
+condividerlo liberamente. Se distribuisci una versione modificata, deve restare sotto GPL-3.0 e con il
+codice sorgente disponibile.
+
+Copyright © 2026 Gabriele Campisi — testo completo della licenza in [LICENSE](LICENSE).
