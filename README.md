@@ -165,6 +165,14 @@ Nelle impostazioni dell'app conviene mettere come filtro APK
 `BauBook-.*-(arm64-v8a|armeabi-v7a|x86_64)\.apk`, così non resta incerto tra l'APK universale e
 quello della tua architettura.
 
+## Privacy
+
+- **Niente account, niente cloud**: i dati stanno nello storage dell'app; l'unica connessione è
+  quella al provider AI scelto, e solo quando usi l'assistente.
+- Le **chiavi API** stanno in `flutter_secure_storage` e viaggiano cifrate anche nel backup.
+- Il backup contiene dati personali e foto del cane: trattalo come un documento personale.
+- Nessuna analytics, nessun tracciamento, nessuna pubblicità.
+- 
 ## Build da sorgente
 
 Serve Flutter 3.50+ e l'Android SDK.
@@ -181,14 +189,6 @@ release può perdere le icone.
 
 In alternativa `build_and_install.bat` (Windows) compila e installa con `adb install -r`, mantenendo
 i dati dell'app.
-
-### Firma
-
-La release si firma con il keystore indicato in `android/key.properties` (`storeFile`,
-`storePassword`, `keyAlias`, `keyPassword`), letti da `android/app/build.gradle.kts`; senza quel file
-la build torna alla chiave di debug. Keystore e `key.properties` **non sono nel repository**: vanno
-conservati a parte, perché senza la stessa chiave non si possono pubblicare aggiornamenti
-installabili sopra la versione precedente.
 
 ## Struttura del progetto
 
@@ -217,13 +217,6 @@ lib/
     more_sheet.dart         pannello utilità, QR per condividere l'app
 ```
 
-## Privacy
-
-- **Niente account, niente cloud**: i dati stanno nello storage dell'app; l'unica connessione è
-  quella al provider AI scelto, e solo quando usi l'assistente.
-- Le **chiavi API** stanno in `flutter_secure_storage` e viaggiano cifrate anche nel backup.
-- Il backup contiene dati personali e foto del cane: trattalo come un documento personale.
-- Nessuna analytics, nessun tracciamento, nessuna pubblicità.
 
 ## Sostieni il progetto
 
