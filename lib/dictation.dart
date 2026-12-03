@@ -65,7 +65,7 @@ class _MicButtonState extends State<MicButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-        tooltip: _listening ? 'Ferma dettatura' : 'Detta',
+        tooltip: _listening ? tr('Ferma dettatura') : tr('Detta'),
         icon: Icon(_listening ? Icons.stop_circle : Icons.mic_none, color: _listening ? Colors.red : Pal.cyan),
         onPressed: _toggle,
       );

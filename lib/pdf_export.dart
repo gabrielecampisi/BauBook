@@ -72,7 +72,7 @@ pw.Widget _table(List<String> headers, List<List<String>> rows, {Map<int, pw.Tab
       width: double.infinity,
       padding: const pw.EdgeInsets.all(8),
       decoration: pw.BoxDecoration(border: pw.Border.all(color: _line, width: .5)),
-      child: pw.Text(tr('Nessun dato registrato'), style: pw.TextStyle(fontSize: 9, color: _gray)),
+      child: pw.Text(tr(tr('Nessun dato registrato')), style: pw.TextStyle(fontSize: 9, color: _gray)),
     );
   }
   return pw.TableHelper.fromTextArray(
@@ -159,7 +159,7 @@ Future<void> exportDogPdf(Dog dog) async {
         t.endDate == null ? '' : fmtDate(t.endDate!),
         t.notes,
       ];
-  const therapyHeaders = ['Farmaco', 'Posologia', 'Dal', 'Al', 'Note'];
+  final therapyHeaders = [tr('Farmaco'), tr('Posologia'), 'Dal', 'Al', 'Note'];
   const therapyWidths = <int, pw.TableColumnWidth>{
     0: pw.FlexColumnWidth(2.2),
     1: pw.FlexColumnWidth(2.2),
@@ -183,7 +183,7 @@ Future<void> exportDogPdf(Dog dog) async {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(tr('Libretto sanitario personale'),
+                pw.Text(tr(tr('Libretto sanitario personale')),
                     style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold, color: _ink)),
                 page,
               ]),
@@ -198,7 +198,7 @@ Future<void> exportDogPdf(Dog dog) async {
         padding: const pw.EdgeInsets.only(bottom: 4),
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
           pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-            pw.Text(tr('Libretto sanitario personale'),
+            pw.Text(tr(tr('Libretto sanitario personale')),
                 style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: _ink)),
             page,
           ]),
@@ -212,10 +212,10 @@ Future<void> exportDogPdf(Dog dog) async {
       pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
         pw.Expanded(
           child: pw.Column(children: [
-            _pair('Nome dell\'animale', dog.name, 'Specie e razza', 'Cane${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}'),
+            _pair('Nome dell\'animale', dog.name, tr('Specie e razza'), 'Cane${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}'),
             _pair('Sesso, sterilizzato sì/no', sex, 'Data di nascita', '${fmtDate(dog.birthDate)} (${dog.age})'),
             _pair('Mantello e segni particolari', coat, 'Numero di microchip', dog.microchip),
-            _pair('Proprietario', dog.ownerName, 'Telefono del proprietario', dog.ownerPhone),
+            _pair(tr('Proprietario'), dog.ownerName, 'Telefono del proprietario', dog.ownerPhone),
           ]),
         ),
         pw.SizedBox(width: 16),
@@ -253,11 +253,11 @@ Future<void> exportDogPdf(Dog dog) async {
       pw.Row(children: [
         pw.Expanded(flex: 3, child: _field('Veterinario di fiducia e clinica', dog.vetName)),
         pw.SizedBox(width: 22),
-        pw.Expanded(flex: 2, child: _field('Telefono', dog.vetPhone)),
+        pw.Expanded(flex: 2, child: _field(tr('Telefono'), dog.vetPhone)),
       ]),
       _h('Vaccinazioni'),
       _table(
-        ['Data', 'Vaccino', 'Prossimo richiamo', 'Note'],
+        [tr('Data'), 'Vaccino', tr('Prossimo richiamo'), 'Note'],
         [
           for (final e in dog.of(EntryType.vaccine))
             [fmtDate(e.date), e.title, e.nextDate == null ? '' : fmtDate(e.nextDate!), e.notes],
@@ -271,7 +271,7 @@ Future<void> exportDogPdf(Dog dog) async {
       ),
       _h('Antiparassitari'),
       _table(
-        ['Data', 'Prodotto', 'Tipo', 'Prossima scadenza', 'Note'],
+        [tr('Data'), tr('Prodotto'), tr('Tipo'), tr('Prossima scadenza'), 'Note'],
         [
           for (final e in dog.of(EntryType.parasite))
             [fmtDate(e.date), e.title, e.kind, e.nextDate == null ? '' : fmtDate(e.nextDate!), e.notes],
@@ -286,7 +286,7 @@ Future<void> exportDogPdf(Dog dog) async {
       ),
       _h('Sverminazione'),
       _table(
-        ['Data', 'Tipo', 'Prossimo richiamo', 'Note'],
+        [tr('Data'), tr('Tipo'), tr('Prossimo richiamo'), 'Note'],
         [
           for (final e in dog.of(EntryType.deworming))
             [fmtDate(e.date), e.title, e.nextDate == null ? '' : fmtDate(e.nextDate!), e.notes],
@@ -300,7 +300,7 @@ Future<void> exportDogPdf(Dog dog) async {
       ),
       _h('Sterilizzazione e interventi'),
       _table(
-        ['Data', 'Tipologia', 'Note'],
+        [tr('Data'), tr('Tipologia'), 'Note'],
         [
           for (final e in dog.of(EntryType.surgery)) [fmtDate(e.date), e.title, e.notes],
         ],
@@ -308,7 +308,7 @@ Future<void> exportDogPdf(Dog dog) async {
       ),
       _h('Visite veterinarie'),
       _table(
-        ['Data', 'Motivo della visita', 'Cosa è stato prescritto o consigliato'],
+        [tr('Data'), tr('Motivo della visita'), tr('Cosa è stato prescritto o consigliato')],
         [
           for (final e in dog.of(EntryType.visit))
             [
@@ -321,10 +321,10 @@ Future<void> exportDogPdf(Dog dog) async {
         ],
         widths: const {0: pw.FlexColumnWidth(1.4), 1: pw.FlexColumnWidth(2.6), 2: pw.FlexColumnWidth(4)},
       ),
-      _h('Peso'),
+      _h(tr('Peso')),
       if (weights.length >= 2) ...[_weightChart(weights), pw.SizedBox(height: 8)],
       _table(
-        ['Data', 'Peso (kg)', 'Variazione', 'Note'],
+        [tr('Data'), tr('Peso (kg)'), 'Variazione', 'Note'],
         [
           for (var i = 0; i < weights.length; i++)
             [
@@ -345,10 +345,10 @@ Future<void> exportDogPdf(Dog dog) async {
       ),
       _h('Esami e documenti'),
       _table(
-        ['Data', 'Esame o documento', 'Dove si trova'],
+        [tr('Data'), tr('Esame o documento'), tr('Dove si trova')],
         [
           for (final e in analyses)
-            [fmtDate(e.date), e.title.isEmpty ? 'Analisi' : e.title, e.path == null ? '' : 'Allegato, pagina dedicata'],
+            [fmtDate(e.date), e.title.isEmpty ? 'Analisi' : e.title, e.path == null ? '' : tr('Allegato, pagina dedicata')],
         ],
         widths: const {0: pw.FlexColumnWidth(1.4), 1: pw.FlexColumnWidth(3.4), 2: pw.FlexColumnWidth(2.4)},
       ),
@@ -361,11 +361,11 @@ Future<void> exportDogPdf(Dog dog) async {
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
       build: (_) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-        pw.Text(tr('Libretto sanitario personale'),
+        pw.Text(tr(tr('Libretto sanitario personale')),
             style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: _ink)),
         pw.SizedBox(height: 5),
         pw.Text('Nome dell\'animale: ${dog.name}', style: const pw.TextStyle(fontSize: 9, color: _gray)),
-        _h('Esame o documento'),
+        _h(tr('Esame o documento')),
         pw.Text(
           [fmtDate(e.date), if (e.title.isEmpty) 'Analisi' else e.title].join('  -  '),
           style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: _ink),

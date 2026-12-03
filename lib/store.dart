@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_backup.dart';
 import 'gemini_service.dart' show AiProvider, GeminiService;
+import 'l10n.dart';
 import 'models.dart';
 import 'utils.dart';
 import 'notifications.dart';
@@ -32,15 +33,19 @@ class RestoreResult {
       {this.skippedEntries = 0, this.skippedFiles = 0, this.restoredKeys = 0});
 
   String get message {
-    final b = StringBuffer('Ripristino completato: $dogs ${dogs == 1 ? 'cane' : 'cani'}');
+    final b = StringBuffer(
+        '${tr('Ripristino completato')}: $dogs ${dogs == 1 ? tr('cane') : tr('cani')}');
     if (skippedEntries > 0) {
-      b.write(', $skippedEntries ${skippedEntries == 1 ? 'voce non leggibile saltata' : 'voci non leggibili saltate'}');
+      b.write(', $skippedEntries '
+          '${skippedEntries == 1 ? tr('voce non leggibile saltata') : tr('voci non leggibili saltate')}');
     }
     if (skippedFiles > 0) {
-      b.write(', $skippedFiles ${skippedFiles == 1 ? 'allegato non disponibile' : 'allegati non disponibili'}');
+      b.write(', $skippedFiles '
+          '${skippedFiles == 1 ? tr('allegato non disponibile') : tr('allegati non disponibili')}');
     }
     if (restoredKeys > 0) {
-      b.write(', $restoredKeys ${restoredKeys == 1 ? 'chiave API' : 'chiavi API'} ripristinate');
+      b.write(', $restoredKeys ${restoredKeys == 1 ? tr('chiave API') : tr('chiavi API')} '
+          '${tr('ripristinate')}');
     }
     return '$b.';
   }
@@ -48,7 +53,7 @@ class RestoreResult {
 
 /// Il backup è protetto da password: il ripristino deve chiederla.
 class BackupPasswordRequired extends BackupException {
-  BackupPasswordRequired() : super('Il backup è protetto da password.');
+  BackupPasswordRequired() : super(tr('Il backup è protetto da password.'));
 }
 
 class AppStore extends ChangeNotifier {
@@ -323,16 +328,16 @@ class AppStore extends ChangeNotifier {
       if (password == null || password.isEmpty) throw BackupPasswordRequired();
       final clear = await BackupCrypto.decrypt(password, data);
       if (clear == null) {
-        throw BackupException('Password errata o file danneggiato.');
+        throw BackupException(tr('Password errata o file danneggiato.'));
       }
       if (clear['app'] != 'baubook' && clear['app'] != 'libretto_digitale') {
-        throw BackupException('Questo file non è un backup di BauBook.');
+        throw BackupException(tr('Questo file non è un backup di BauBook.'));
       }
       data = clear;
     }
     final rawDogs = data['dogs'];
     if (rawDogs is! List || rawDogs.isEmpty) {
-      throw BackupException('Il backup non contiene nessun cane da ripristinare.');
+      throw BackupException(tr('Il backup non contiene nessun cane da ripristinare.'));
     }
 
     var declaredEntries = 0;
@@ -346,7 +351,7 @@ class AppStore extends ChangeNotifier {
       } catch (_) {}
     }
     if (restored.isEmpty) {
-      throw BackupException('Il backup non contiene cani leggibili: file danneggiato o troppo vecchio.');
+      throw BackupException(tr('Il backup non contiene cani leggibili: file danneggiato o troppo vecchio.'));
     }
     final skippedEntries =
         declaredEntries - restored.fold<int>(0, (s, d) => s + d.entries.length);
@@ -452,12 +457,12 @@ class AppStore extends ChangeNotifier {
 
   /// Decodifica e valida il file, con messaggi che dicono cosa non va.
   Map<String, dynamic> _decodeBackup(Uint8List bytes) {
-    if (bytes.isEmpty) throw BackupException('Il file è vuoto.');
+    if (bytes.isEmpty) throw BackupException(tr('Il file è vuoto.'));
     String text;
     try {
       text = utf8.decode(bytes);
     } catch (_) {
-      throw BackupException('Il file non è leggibile: non sembra un backup di BauBook.');
+      throw BackupException(tr('Il file non è leggibile: non sembra un backup di BauBook.'));
     }
     dynamic data;
     try {
@@ -467,7 +472,7 @@ class AppStore extends ChangeNotifier {
           'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.');
     }
     if (data is! Map || (data['app'] != 'baubook' && data['app'] != 'libretto_digitale')) {
-      throw BackupException('Questo file non è un backup di BauBook.');
+      throw BackupException(tr('Questo file non è un backup di BauBook.'));
     }
     return Map<String, dynamic>.from(data);
   }
@@ -591,8 +596,10 @@ class AppStore extends ChangeNotifier {
     if (e.type == EntryType.therapy) {
       await Notifications.scheduleDaily(
         e.id,
-        '${dog.name}: terapia',
-        '${e.title}${e.dosage.isEmpty ? '' : ' · ${e.dosage}'} — da somministrare oggi',
+        trp('{n}: terapia', {'n': dog.name}),
+        trp('{t} — da somministrare oggi', {
+          't': '${e.title}${e.dosage.isEmpty ? '' : ' · ${e.dosage}'}',
+        }),
         e.date,
         e.endDate,
       );
@@ -601,7 +608,7 @@ class AppStore extends ChangeNotifier {
     if (e.nextDate != null) {
       await Notifications.schedule(
         e.id,
-        '${dog.name}: ${e.type.singular}',
+        trp('{n}: {t}', {'n': dog.name, 't': e.type.singular}),
         e.title.isEmpty ? e.type.singular : e.title,
         e.nextDate!,
         appointment: e.isAppointment,

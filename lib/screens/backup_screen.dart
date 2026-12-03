@@ -78,7 +78,7 @@ class _BackupScreenState extends State<BackupScreen> {
       ));
       if (r.status != ShareResultStatus.dismissed) await store.markBackup();
     } catch (e) {
-      if (mounted) _msg('Backup non riuscito: ${_clean(e)}');
+      if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -102,7 +102,7 @@ class _BackupScreenState extends State<BackupScreen> {
         if (mounted) _msg(kIsWeb ? 'Backup scaricato' : 'Backup salvato sul dispositivo');
       }
     } catch (e) {
-      if (mounted) _msg('Backup non riuscito: ${_clean(e)}');
+      if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -119,12 +119,14 @@ class _BackupScreenState extends State<BackupScreen> {
     try {
       bytes = await file.readAsBytes();
     } catch (e) {
-      if (mounted) _msg('Impossibile leggere il file selezionato: ${_clean(e)}');
+      if (mounted) {
+        _msg(trp('Impossibile leggere il file selezionato: {e}', {'e': _clean(e)}));
+      }
       return;
     }
     if (!mounted) return;
     if (bytes.isEmpty) {
-      _msg('Il file selezionato è vuoto.');
+      _msg(tr('Il file selezionato è vuoto.'));
       return;
     }
 
@@ -157,7 +159,7 @@ class _BackupScreenState extends State<BackupScreen> {
       }
       if (mounted) _msg(r.message);
     } catch (e) {
-      if (mounted) _msg('Ripristino non riuscito: ${_clean(e)}');
+      if (mounted) _msg(trp('Ripristino non riuscito: {e}', {'e': _clean(e)}));
     }
     if (mounted) setState(() => _busy = false);
   }

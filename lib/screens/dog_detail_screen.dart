@@ -990,7 +990,7 @@ class _EntryCard extends StatelessWidget {
                 final next = await context.read<AppStore>().advanceEntry(dog, e);
                 if (!context.mounted || next == null) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Prossima dose: ${fmtDate(next)}')));
+                    SnackBar(content: Text(trp('Prossima dose: {d}', {'d': fmtDate(next)}))));
               },
             ))),
           if (e.nextDate != null)

@@ -84,10 +84,13 @@ class _QrScreenState extends State<QrScreen> {
       ));
       if (!mounted) return;
       if (r.status == ShareResultStatus.unavailable) {
-        _msg('Condivisione non disponibile: usa "Salva"');
+        _msg(tr('Condivisione non disponibile: usa "Salva"'));
       }
     } catch (e) {
-      if (mounted) _msg('Esportazione non riuscita: ${e.toString().replaceFirst('Exception: ', '')}');
+      if (mounted) {
+        _msg(trp('Esportazione non riuscita: {e}',
+            {'e': e.toString().replaceFirst('Exception: ', '')}));
+      }
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -100,12 +103,15 @@ class _QrScreenState extends State<QrScreen> {
         fileName: _fileName,
         bytes: bytes,
         mimeType: 'image/png',
-        dialogTitle: 'Salva il QR',
+        dialogTitle: tr('Salva il QR'),
       );
       if (!mounted) return;
-      if (uri != null) _msg(kIsWeb ? 'QR scaricato' : 'QR salvato');
+      if (uri != null) _msg(kIsWeb ? tr('QR scaricato') : tr('QR salvato'));
     } catch (e) {
-      if (mounted) _msg('Salvataggio non riuscito: ${e.toString().replaceFirst('Exception: ', '')}');
+      if (mounted) {
+        _msg(trp('Salvataggio non riuscito: {e}',
+            {'e': e.toString().replaceFirst('Exception: ', '')}));
+      }
     }
     if (mounted) setState(() => _busy = false);
   }

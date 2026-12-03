@@ -1,5 +1,7 @@
 import 'dart:ui' show PlatformDispatcher;
 
+import 'l10n_extra.dart';
+
 /// Traduzioni leggere senza file ARB: la chiave è il testo italiano scritto
 /// nel codice, così si traduce solo ciò che si vuole tradurre e il resto
 /// continua a funzionare.
@@ -19,12 +21,23 @@ class L10n {
 
   static String t(String it) {
     if (code == 'it') return it;
-    return _byLang[code]?[it] ?? _byLang['en']?[it] ?? it;
+    return _byLang[code]?[it] ??
+        _byLang['en']?[it] ??
+        extraTranslations[code]?[it] ??
+        extraTranslations['en']?[it] ??
+        it;
   }
 }
 
 /// Traduzione: `tr('Salva')`.
 String tr(String it) => L10n.t(it);
+
+/// Traduzione con segnaposto: `trp('Prossima: {d}', {'d': '12/03/2027'})`.
+String trp(String template, Map<String, String> args) {
+  var out = L10n.t(template);
+  args.forEach((k, v) => out = out.replaceAll('{$k}', v));
+  return out;
+}
 
 const _en = <String, String>{
   'Aggiungi': 'Add',

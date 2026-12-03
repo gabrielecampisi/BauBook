@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'l10n.dart';
+
 class Notifications {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
@@ -30,11 +32,23 @@ class Notifications {
 
   static Future<void> schedule(String id, String title, String body, DateTime day,
       {bool appointment = false}) async {
-    await _one(id, title, appointment ? '$body: oggi' : '$body in scadenza oggi', day);
-    await _one('${id}_pre', title, appointment ? '$body: domani' : '$body scade domani',
+    await _one(
+        id,
+        title,
+        appointment
+            ? trp('{b}: oggi', {'b': body})
+            : trp('{b} in scadenza oggi', {'b': body}),
+        day);
+    await _one(
+        '${id}_pre',
+        title,
+        appointment
+            ? trp('{b}: domani', {'b': body})
+            : trp('{b} scade domani', {'b': body}),
         day.subtract(const Duration(days: 1)));
     if (appointment) {
-      await _one('${id}_wk', title, '$body: tra 7 giorni', day.subtract(const Duration(days: 7)));
+      await _one('${id}_wk', title, trp('{b}: tra 7 giorni', {'b': body}),
+          day.subtract(const Duration(days: 7)));
     }
   }
 
@@ -48,10 +62,10 @@ class Notifications {
         title: title,
         body: body,
         scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails('reminders', 'Promemoria',
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails('reminders', tr('Promemoria'),
               importance: Importance.high, priority: Priority.high),
-          iOS: DarwinNotificationDetails(),
+          iOS: const DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       );

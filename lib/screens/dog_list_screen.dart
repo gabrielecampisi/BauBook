@@ -320,7 +320,7 @@ Future<void> _showChangelog(BuildContext context) => showDialog(
 /// Donazione PayPal: apre il browser esterno.
 Future<void> _openDonation(BuildContext context) async {
   final uri = Uri.parse(
-      'https://www.paypal.com/donate/?business=gabriele.campisi%40gmail.com&currency_code=EUR&item_name=BauBook');
+      'https://www.paypal.me/gabrielecampisi');
   final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
   if (!ok && context.mounted) {
     ScaffoldMessenger.of(context)
