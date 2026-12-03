@@ -1,0 +1,393 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:open_filex/open_filex.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
+
+import 'models.dart';
+import 'screens/qr_screen.dart' show emergencyText;
+import 'utils.dart';
+import 'l10n.dart';
+
+const _accent = PdfColor.fromInt(0xFF5B50D6);
+const _head = PdfColor.fromInt(0xFFECECF9);
+const _line = PdfColor.fromInt(0xFFC9C7DC);
+const _ink = PdfColor.fromInt(0xFF1E1B2E);
+const _gray = PdfColor.fromInt(0xFF5A5870);
+
+pw.Widget _h(String t) => pw.Padding(
+      padding: const pw.EdgeInsets.only(top: 16, bottom: 7),
+      child: pw.Row(children: [
+        pw.Container(width: 3.5, height: 14, color: _accent),
+        pw.SizedBox(width: 7),
+        pw.Text(t, style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: _ink)),
+      ]),
+    );
+
+pw.Widget _field(String label, String value) => pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Text(label, style: const pw.TextStyle(fontSize: 7.5, color: _gray)),
+        pw.Container(
+          width: double.infinity,
+          height: 22,
+          alignment: pw.Alignment.bottomLeft,
+          padding: const pw.EdgeInsets.only(bottom: 3),
+          decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: _line))),
+          child: pw.Text(value, style: const pw.TextStyle(fontSize: 10, color: _ink)),
+        ),
+      ],
+    );
+
+pw.Widget _pair(String l1, String v1, String l2, String v2) => pw.Padding(
+      padding: const pw.EdgeInsets.only(bottom: 6),
+      child: pw.Row(children: [
+        pw.Expanded(child: _field(l1, v1)),
+        pw.SizedBox(width: 22),
+        pw.Expanded(child: _field(l2, v2)),
+      ]),
+    );
+
+pw.Widget _box(String label, String value) => pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Text(label, style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold, color: _ink)),
+        pw.SizedBox(height: 4),
+        pw.Container(
+          width: double.infinity,
+          constraints: const pw.BoxConstraints(minHeight: 70),
+          padding: const pw.EdgeInsets.all(7),
+          decoration: pw.BoxDecoration(border: pw.Border.all(color: _line, width: .7)),
+          child: pw.Text(value, style: const pw.TextStyle(fontSize: 10, color: _ink)),
+        ),
+      ],
+    );
+
+pw.Widget _table(List<String> headers, List<List<String>> rows, {Map<int, pw.TableColumnWidth>? widths}) {
+  if (rows.isEmpty) {
+    return pw.Container(
+      width: double.infinity,
+      padding: const pw.EdgeInsets.all(8),
+      decoration: pw.BoxDecoration(border: pw.Border.all(color: _line, width: .5)),
+      child: pw.Text(tr('Nessun dato registrato'), style: pw.TextStyle(fontSize: 9, color: _gray)),
+    );
+  }
+  return pw.TableHelper.fromTextArray(
+    headers: headers,
+    data: rows,
+    columnWidths: widths,
+    border: pw.TableBorder.all(color: _line, width: .5),
+    headerDecoration: const pw.BoxDecoration(color: _head),
+    headerStyle: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold, color: _ink),
+    cellStyle: const pw.TextStyle(fontSize: 9, color: _ink),
+    cellPadding: const pw.EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+    cellAlignment: pw.Alignment.centerLeft,
+    headerAlignment: pw.Alignment.centerLeft,
+  );
+}
+
+pw.ImageProvider? _image(String? path) {
+  if (path == null || !RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(path)) return null;
+  try {
+    final f = File(path);
+    return f.existsSync() ? pw.MemoryImage(f.readAsBytesSync()) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+pw.Widget _weightChart(List<Entry> items) {
+  final pts = items.reversed.toList();
+  final step = (pts.length / 6).ceil();
+  final labels = [
+    for (var i = 0; i < pts.length; i++) (i % step == 0 || i == pts.length - 1) ? fmtDate(pts[i].date) : ''
+  ];
+  final ys = pts.map((e) => e.value ?? 0);
+  final minY = ys.reduce((a, b) => a < b ? a : b).floorToDouble();
+  final maxY = ys.reduce((a, b) => a > b ? a : b).ceilToDouble() + 1;
+  final mid = (minY + maxY) / 2;
+  return pw.SizedBox(
+    height: 150,
+    child: pw.Chart(
+      grid: pw.CartesianGrid(
+        xAxis: pw.FixedAxis.fromStrings(labels,
+            marginStart: 20, marginEnd: 20, textStyle: const pw.TextStyle(fontSize: 8)),
+        yAxis: pw.FixedAxis([minY, mid, maxY],
+            format: (v) => '${v.toStringAsFixed(1)} kg', textStyle: const pw.TextStyle(fontSize: 8)),
+      ),
+      datasets: [
+        pw.LineDataSet(
+          drawSurface: false,
+          isCurved: false,
+          color: _accent,
+          pointColor: _accent,
+          drawPoints: true,
+          data: [for (var i = 0; i < pts.length; i++) pw.PointChartValue(i.toDouble(), pts[i].value ?? 0)],
+        ),
+      ],
+    ),
+  );
+}
+
+/// Genera il libretto sanitario in PDF (layout "Libretto sanitario personale") e lo apre.
+Future<void> exportDogPdf(Dog dog) async {
+  final doc = pw.Document();
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final photo = _image(dog.photoPath);
+
+  final sex = [
+    if (dog.sex.isNotEmpty) dog.sex,
+    if (dog.sex.isNotEmpty || dog.neutered)
+      dog.neutered ? (dog.sex == 'Femmina' ? 'sterilizzata' : 'sterilizzato') : 'non sterilizzato',
+  ].join(', ');
+  final coat = [dog.coat, if (dog.tattoo.isNotEmpty) 'tatuaggio ${dog.tattoo}'].where((s) => s.isNotEmpty).join(', ');
+  final conditions = [
+    if (dog.conditions.isNotEmpty) dog.conditions,
+    if (dog.bloodType.isNotEmpty) 'Gruppo sanguigno: ${dog.bloodType}',
+  ].join('\n');
+
+  final therapies = dog.of(EntryType.therapy);
+  bool ongoing(Entry t) => t.endDate == null || !t.endDate!.isBefore(today);
+  List<String> therapyRow(Entry t) => [
+        t.title,
+        t.dosage,
+        fmtDate(t.date),
+        t.endDate == null ? '' : fmtDate(t.endDate!),
+        t.notes,
+      ];
+  const therapyHeaders = ['Farmaco', 'Posologia', 'Dal', 'Al', 'Note'];
+  const therapyWidths = <int, pw.TableColumnWidth>{
+    0: pw.FlexColumnWidth(2.2),
+    1: pw.FlexColumnWidth(2.2),
+    2: pw.FlexColumnWidth(1.2),
+    3: pw.FlexColumnWidth(1.2),
+    4: pw.FlexColumnWidth(2.6),
+  };
+
+  final weights = dog.of(EntryType.weight);
+  final analyses = dog.of(EntryType.analysis);
+
+  doc.addPage(pw.MultiPage(
+    pageFormat: PdfPageFormat.a4,
+    margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
+    header: (ctx) {
+      final page = pw.Text('Pagina ${ctx.pageNumber} di ${ctx.pagesCount}',
+          style: const pw.TextStyle(fontSize: 8, color: _gray));
+      if (ctx.pageNumber == 1) {
+        return pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text(tr('Libretto sanitario personale'),
+                    style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold, color: _ink)),
+                page,
+              ]),
+          pw.SizedBox(height: 4),
+          pw.Text('La salute di ${dog.name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.',
+              style: const pw.TextStyle(fontSize: 10, color: _gray)),
+          pw.SizedBox(height: 6),
+          pw.Container(width: 34, height: 3, color: _accent),
+        ]);
+      }
+      return pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 4),
+        child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
+            pw.Text(tr('Libretto sanitario personale'),
+                style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: _ink)),
+            page,
+          ]),
+          pw.SizedBox(height: 5),
+          pw.Text('Nome dell\'animale: ${dog.name}', style: const pw.TextStyle(fontSize: 9, color: _gray)),
+        ]),
+      );
+    },
+    build: (_) => [
+      _h('Animale e proprietario'),
+      pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+        pw.Expanded(
+          child: pw.Column(children: [
+            _pair('Nome dell\'animale', dog.name, 'Specie e razza', 'Cane${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}'),
+            _pair('Sesso, sterilizzato sì/no', sex, 'Data di nascita', '${fmtDate(dog.birthDate)} (${dog.age})'),
+            _pair('Mantello e segni particolari', coat, 'Numero di microchip', dog.microchip),
+            _pair('Proprietario', dog.ownerName, 'Telefono del proprietario', dog.ownerPhone),
+          ]),
+        ),
+        pw.SizedBox(width: 16),
+        pw.Column(children: [
+          if (photo != null) ...[
+            pw.ClipRect(
+              child: pw.Container(
+                width: 84,
+                height: 84,
+                decoration: pw.BoxDecoration(border: pw.Border.all(color: _line, width: .7)),
+                child: pw.Image(photo, fit: pw.BoxFit.cover),
+              ),
+            ),
+            pw.SizedBox(height: 8),
+          ],
+          pw.BarcodeWidget(barcode: pw.Barcode.qrCode(), data: emergencyText(dog), width: 84, height: 84),
+          pw.SizedBox(height: 3),
+          pw.Text(tr('QR di riconoscimento'), style: pw.TextStyle(fontSize: 6.5, color: _gray)),
+        ]),
+      ]),
+      _h('Allergie e malattie croniche'),
+      pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+        pw.Expanded(child: _box('Allergie: alimenti, farmaci, altro', dog.allergies)),
+        pw.SizedBox(width: 22),
+        pw.Expanded(child: _box('Malattie croniche ed esigenze particolari', conditions)),
+      ]),
+      _h('Farmaci in corso'),
+      _table(therapyHeaders, [for (final t in therapies.where(ongoing)) therapyRow(t)], widths: therapyWidths),
+      if (therapies.any((t) => !ongoing(t))) ...[
+        _h('Terapie concluse'),
+        _table(therapyHeaders, [for (final t in therapies.where((t) => !ongoing(t))) therapyRow(t)],
+            widths: therapyWidths),
+      ],
+      _h('Veterinari e contatti'),
+      pw.Row(children: [
+        pw.Expanded(flex: 3, child: _field('Veterinario di fiducia e clinica', dog.vetName)),
+        pw.SizedBox(width: 22),
+        pw.Expanded(flex: 2, child: _field('Telefono', dog.vetPhone)),
+      ]),
+      _h('Vaccinazioni'),
+      _table(
+        ['Data', 'Vaccino', 'Prossimo richiamo', 'Note'],
+        [
+          for (final e in dog.of(EntryType.vaccine))
+            [fmtDate(e.date), e.title, e.nextDate == null ? '' : fmtDate(e.nextDate!), e.notes],
+        ],
+        widths: const {
+          0: pw.FlexColumnWidth(1.2),
+          1: pw.FlexColumnWidth(2.4),
+          2: pw.FlexColumnWidth(1.5),
+          3: pw.FlexColumnWidth(3),
+        },
+      ),
+      _h('Antiparassitari'),
+      _table(
+        ['Data', 'Prodotto', 'Tipo', 'Prossima scadenza', 'Note'],
+        [
+          for (final e in dog.of(EntryType.parasite))
+            [fmtDate(e.date), e.title, e.kind, e.nextDate == null ? '' : fmtDate(e.nextDate!), e.notes],
+        ],
+        widths: const {
+          0: pw.FlexColumnWidth(1.2),
+          1: pw.FlexColumnWidth(2.2),
+          2: pw.FlexColumnWidth(1.3),
+          3: pw.FlexColumnWidth(1.5),
+          4: pw.FlexColumnWidth(2.6),
+        },
+      ),
+      _h('Sverminazione'),
+      _table(
+        ['Data', 'Tipo', 'Prossimo richiamo', 'Note'],
+        [
+          for (final e in dog.of(EntryType.deworming))
+            [fmtDate(e.date), e.title, e.nextDate == null ? '' : fmtDate(e.nextDate!), e.notes],
+        ],
+        widths: const {
+          0: pw.FlexColumnWidth(1.2),
+          1: pw.FlexColumnWidth(2.4),
+          2: pw.FlexColumnWidth(1.5),
+          3: pw.FlexColumnWidth(3),
+        },
+      ),
+      _h('Sterilizzazione e interventi'),
+      _table(
+        ['Data', 'Tipologia', 'Note'],
+        [
+          for (final e in dog.of(EntryType.surgery)) [fmtDate(e.date), e.title, e.notes],
+        ],
+        widths: const {0: pw.FlexColumnWidth(1.2), 1: pw.FlexColumnWidth(2.4), 2: pw.FlexColumnWidth(4)},
+      ),
+      _h('Visite veterinarie'),
+      _table(
+        ['Data', 'Motivo della visita', 'Cosa è stato prescritto o consigliato'],
+        [
+          for (final e in dog.of(EntryType.visit))
+            [
+              '${fmtDate(e.date)}${e.isAppointment && !e.date.isBefore(today) ? '\n(programmata)' : ''}',
+              e.title,
+              [if (e.nextDate != null && !e.isAppointment) 'Prossima: ${fmtDate(e.nextDate!)}', e.notes]
+                  .where((s) => s.isNotEmpty)
+                  .join('\n'),
+            ],
+        ],
+        widths: const {0: pw.FlexColumnWidth(1.4), 1: pw.FlexColumnWidth(2.6), 2: pw.FlexColumnWidth(4)},
+      ),
+      _h('Peso'),
+      if (weights.length >= 2) ...[_weightChart(weights), pw.SizedBox(height: 8)],
+      _table(
+        ['Data', 'Peso (kg)', 'Variazione', 'Note'],
+        [
+          for (var i = 0; i < weights.length; i++)
+            [
+              fmtDate(weights[i].date),
+              '${weights[i].value}',
+              i + 1 < weights.length
+                  ? '${((weights[i].value ?? 0) - (weights[i + 1].value ?? 0)).toStringAsFixed(1)} kg'
+                  : '',
+              weights[i].notes,
+            ],
+        ],
+        widths: const {
+          0: pw.FlexColumnWidth(1.4),
+          1: pw.FlexColumnWidth(1.2),
+          2: pw.FlexColumnWidth(1.2),
+          3: pw.FlexColumnWidth(3.5),
+        },
+      ),
+      _h('Esami e documenti'),
+      _table(
+        ['Data', 'Esame o documento', 'Dove si trova'],
+        [
+          for (final e in analyses)
+            [fmtDate(e.date), e.title.isEmpty ? 'Analisi' : e.title, e.path == null ? '' : 'Allegato, pagina dedicata'],
+        ],
+        widths: const {0: pw.FlexColumnWidth(1.4), 1: pw.FlexColumnWidth(3.4), 2: pw.FlexColumnWidth(2.4)},
+      ),
+    ],
+  ));
+
+  for (final e in analyses) {
+    final img = _image(e.path);
+    doc.addPage(pw.Page(
+      pageFormat: PdfPageFormat.a4,
+      margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
+      build: (_) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+        pw.Text(tr('Libretto sanitario personale'),
+            style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: _ink)),
+        pw.SizedBox(height: 5),
+        pw.Text('Nome dell\'animale: ${dog.name}', style: const pw.TextStyle(fontSize: 9, color: _gray)),
+        _h('Esame o documento'),
+        pw.Text(
+          [fmtDate(e.date), if (e.title.isEmpty) 'Analisi' else e.title].join('  -  '),
+          style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: _ink),
+        ),
+        if (e.notes.isNotEmpty) pw.Padding(padding: const pw.EdgeInsets.only(top: 4), child: pw.Text(e.notes)),
+        pw.SizedBox(height: 10),
+        if (img != null)
+          pw.Expanded(child: pw.Center(child: pw.Image(img, fit: pw.BoxFit.contain)))
+        else if (e.path != null)
+          pw.Text('Allegato: ${e.path!.split(RegExp(r'[\\/]')).last}', style: const pw.TextStyle(fontSize: 10)),
+      ]),
+    ));
+  }
+
+  final bytes = await doc.save();
+  final name = 'baubook_${dog.name}.pdf';
+  if (kIsWeb) {
+    await Printing.sharePdf(bytes: bytes, filename: name);
+    return;
+  }
+  final file = File('${(await getTemporaryDirectory()).path}${Platform.pathSeparator}$name');
+  await file.writeAsBytes(bytes, flush: true);
+  final r = await OpenFilex.open(file.path, type: 'application/pdf');
+  if (r.type != ResultType.done) await Printing.sharePdf(bytes: bytes, filename: name);
+}

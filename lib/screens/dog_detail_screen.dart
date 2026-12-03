@@ -1,0 +1,1544 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:add_2_calendar/add_2_calendar.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+// table_calendar importa ancora il vecchio package:flutter/material.dart (copia
+// separata di Material): i suoi InkWell cercano quel Material, non quello di
+// material_ui, quindi serve un ponte attorno al calendario.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy show Material, MaterialType;
+import 'package:share_plus/share_plus.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:image_picker/image_picker.dart';
+import 'image_editor_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:table_calendar/table_calendar.dart';
+import 'package:open_filex/open_filex.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../models.dart';
+import '../pdf_export.dart';
+import '../store.dart';
+import '../theme.dart';
+import '../utils.dart';
+import 'assistant_screen.dart';
+import 'dog_form_screen.dart';
+import 'expenses_screen.dart';
+import 'qr_screen.dart';
+import '../dictation.dart';
+import '../l10n.dart';
+
+/// Stile compatto per i pulsanti azione delle schede (Calendario/Modifica/Elimina).
+ButtonStyle _entryActionStyle([Color? color]) => TextButton.styleFrom(
+      foregroundColor: color,
+      padding: const EdgeInsets.symmetric(horizontal: 9),
+      minimumSize: const Size(0, 40),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+    );
+
+/// Apre il calendario di sistema (Android/iOS) sull'evento da confermare.
+/// Su web/desktop condivide invece un file .ics. Restituisce false se annullato.
+Future<bool> addToSystemCalendar(String dogName, Entry e) async {
+  final day = e.nextDate!;
+  final what = e.title.isEmpty ? e.type.singular : e.title;
+  if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+    final start = DateTime(day.year, day.month, day.day, 9);
+    try {
+      return await Add2Calendar.addEvent2Cal(Event(
+        title: '$dogName: $what',
+        description: e.notes.isEmpty ? null : e.notes,
+        startDate: start,
+        endDate: start.add(const Duration(hours: 1)),
+        allDay: false,
+        iosParams: const IOSParams(reminder: Duration(days: 1)),
+      ));
+    } catch (_) {
+      // Plugin non disponibile (o nessuna app calendario): lo segnala chi chiama.
+      return false;
+    }
+  }
+  await SharePlus.instance.share(ShareParams(files: [
+    XFile.fromData(utf8.encode(icsForEntry(dogName, what, day)),
+        mimeType: 'text/calendar', name: 'scadenza.ics'),
+  ], fileNameOverrides: ['scadenza.ics']));
+  return true;
+}
+
+IconData typeIcon(EntryType t) => switch (t) {
+      EntryType.vaccine => Icons.vaccines_outlined,
+      EntryType.parasite => Icons.bug_report_outlined,
+      EntryType.deworming => Icons.pest_control_outlined,
+      EntryType.weight => Icons.monitor_weight_outlined,
+      EntryType.analysis => Icons.science_outlined,
+      EntryType.therapy => Icons.medication_outlined,
+      EntryType.visit => Icons.medical_services_outlined,
+      EntryType.surgery => Icons.healing_outlined,
+    };
+
+class DogDetailScreen extends StatefulWidget {
+  final String dogId;
+  const DogDetailScreen({super.key, required this.dogId});
+  @override
+  State<DogDetailScreen> createState() => _DogDetailScreenState();
+}
+
+class _DogDetailScreenState extends State<DogDetailScreen> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final store = context.watch<AppStore>();
+    final dog = store.dogs.where((d) => d.id == widget.dogId).firstOrNull;
+    if (dog == null) return const Scaffold();
+    final titles = [dog.name, 'Salute', 'Peso', 'Analisi'];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(titles[_tab]),
+        bottom: const PreferredSize(preferredSize: Size.fromHeight(3), child: AccentLine()),
+        actions: [
+          IconButton(
+            tooltip: tr('Esporta libretto PDF'),
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: () => exportDogPdf(dog),
+          ),
+          PopupMenuButton<String>(
+            onSelected: (v) async {
+              if (v == 'edit') {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => DogFormScreen(dog: dog)));
+              } else if (v == 'delete') {
+                final ok = await confirmDelete(context, 'Eliminare ${dog.name} e tutti i suoi dati?');
+                if (ok && context.mounted) {
+                  await store.deleteDog(dog);
+                  if (context.mounted) Navigator.pop(context);
+                }
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'edit', child: Text(tr('Modifica cane'))),
+              PopupMenuItem(value: 'delete', child: Text(tr('Elimina cane'))),
+            ],
+          ),
+        ],
+      ),
+      body: IndexedStack(index: _tab, children: [
+        _Summary(dog: dog),
+        _HealthPage(dog: dog),
+        EntryList(dog: dog, type: EntryType.weight),
+        EntryList(dog: dog, type: EntryType.analysis),
+      ]),
+      bottomNavigationBar: Container(
+        color: Theme.of(context).colorScheme.surface,
+        child: SafeArea(
+          child: Row(children: [
+            Expanded(child: _nav()),
+            const Padding(padding: EdgeInsets.only(right: 12), child: AssistantButton()),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _nav() => NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        indicatorColor: Pal.tint,
+        labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
+              fontSize: 12,
+              fontWeight: s.contains(WidgetState.selected) ? FontWeight.bold : FontWeight.normal,
+              color: s.contains(WidgetState.selected) ? Pal.blue : Colors.grey.shade700,
+            )),
+        destinations: [
+          NavigationDestination(
+              icon: Icon(Icons.pets_outlined),
+              selectedIcon: Icon(Icons.pets, color: Pal.blue),
+              label: tr('Riepilogo')),
+          NavigationDestination(
+              icon: Icon(Icons.health_and_safety_outlined),
+              selectedIcon: Icon(Icons.health_and_safety, color: Pal.blue),
+              label: tr('Salute')),
+          NavigationDestination(
+              icon: Icon(Icons.monitor_weight_outlined),
+              selectedIcon: Icon(Icons.monitor_weight, color: Pal.blue),
+              label: tr('Peso')),
+          NavigationDestination(
+              icon: Icon(Icons.science_outlined), selectedIcon: Icon(Icons.science, color: Pal.blue), label: tr('Analisi')),
+        ],
+      );
+}
+
+Future<bool> confirmDelete(BuildContext context, String msg) async {
+  final r = await showDialog<bool>(
+    context: context,
+    builder: (_) => AlertDialog(
+      title: Text(tr('Conferma eliminazione')),
+      content: Text(msg),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Annulla'))),
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(tr('Elimina'), style: TextStyle(color: Pal.red)),
+        ),
+      ],
+    ),
+  );
+  return r ?? false;
+}
+
+// ---------------------------------------------------------------- Riepilogo
+
+List<String> _healthRows(Dog d) => [
+      if (d.sex.isNotEmpty) 'Sesso: ${d.sex}${d.neutered ? ' (sterilizzato)' : ''}',
+      if (d.coat.isNotEmpty) 'Mantello: ${d.coat}',
+      if (d.tattoo.isNotEmpty) 'Tatuaggio: ${d.tattoo}',
+      if (d.bloodType.isNotEmpty) 'Gruppo sanguigno: ${d.bloodType}',
+      if (d.allergies.isNotEmpty) 'Allergie: ${d.allergies}',
+      if (d.conditions.isNotEmpty) 'Patologie: ${d.conditions}',
+      if (d.chipDate != null) 'Microchip applicato il ${fmtDate(d.chipDate!)}',
+      if (d.registryDate != null) 'Iscrizione anagrafe: ${fmtDate(d.registryDate!)}',
+    ];
+
+bool _hasHealth(Dog d) => _healthRows(d).isNotEmpty;
+
+class _Summary extends StatefulWidget {
+  final Dog dog;
+  const _Summary({required this.dog});
+  @override
+  State<_Summary> createState() => _SummaryState();
+}
+
+class _SummaryState extends State<_Summary> {
+  DateTime _focused = DateTime.now();
+  DateTime? _selected;
+
+  List<({Entry e, String label})> _eventsOn(DateTime day) {
+    bool same(DateTime? a) => a != null && a.year == day.year && a.month == day.month && a.day == day.day;
+    final out = <({Entry e, String label})>[];
+    for (final e in widget.dog.entries) {
+      if (e.isAppointment) {
+        if (same(e.date)) out.add((e: e, label: day.isBefore(DateTime.now()) ? 'Eseguito' : 'Visita programmata'));
+        continue;
+      }
+      if (same(e.date)) out.add((e: e, label: e.type == EntryType.therapy ? 'Inizio terapia' : 'Eseguito'));
+      if (same(e.nextDate)) out.add((e: e, label: 'Scadenza'));
+      if (same(e.endDate)) out.add((e: e, label: 'Fine terapia'));
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dog = widget.dog;
+    final lastWeight = dog.latest(EntryType.weight);
+    final lastPar = dog.latest(EntryType.parasite);
+    final upcoming = dog.upcoming;
+    final today = DateTime.now();
+    final active = dog
+        .of(EntryType.therapy)
+        .where((t) => !t.date.isAfter(today) && (t.endDate == null || !t.endDate!.isBefore(DateTime(today.year, today.month, today.day))))
+        .toList();
+    final sel = _selected == null ? <({Entry e, String label})>[] : _eventsOn(_selected!);
+    final white = TextStyle(color: Colors.white.withValues(alpha: .75), fontSize: 13.5);
+    const whiteBold =
+        TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w700, height: 1.4);
+
+    Widget row(String label, String value) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Text.rich(TextSpan(children: [
+            TextSpan(text: '$label: ', style: white),
+            TextSpan(text: value, style: whiteBold),
+          ])),
+        );
+
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(gradient: Pal.gradient),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(dog.name,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -.4,
+                          height: 1.15)),
+                  const SizedBox(height: 3),
+                  Text(dog.breed.isEmpty ? 'Razza non indicata' : dog.breed, style: white),
+                ]),
+              ),
+              const SizedBox(width: 12),
+              _HeaderAvatar(
+                dog: dog,
+                onTap: () =>
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => DogFormScreen(dog: dog))),
+              ),
+            ]),
+            const Divider(color: Colors.white54, height: 26),
+                row('Nato il', '${fmtDate(dog.birthDate)} (${dog.age})'),
+                row('Microchip', dog.microchip.isEmpty ? '—' : dog.microchip),
+                row('Ultimo peso',
+                    lastWeight == null ? '—' : '${lastWeight.value} kg · ${fmtDate(lastWeight.date)}'),
+                row('Ultimo antiparassitario',
+                    lastPar == null ? '—' : '${lastPar.title.isEmpty ? 'Somministrato' : lastPar.title} · ${fmtDate(lastPar.date)}'),
+                const Divider(color: Colors.white54, height: 24),
+                row('Veterinario', dog.vetName.isEmpty ? '—' : dog.vetName),
+                if (dog.vetPhone.isNotEmpty) ...[
+                  row('Telefono', dog.vetPhone),
+                  const SizedBox(height: 6),
+                  Row(children: [
+                    _VetAction(
+                      icon: Icons.call_outlined,
+                      label: 'Chiama',
+                      onTap: () => launchUrl(Uri(scheme: 'tel', path: dog.vetPhone)),
+                    ),
+                    const SizedBox(width: 10),
+                    _VetAction(
+                      icon: Icons.chat_outlined,
+                      label: 'WhatsApp',
+                      onTap: () async {
+                        final uri = whatsappUri(dog.vetPhone);
+                        if (uri == null) {
+                          ScaffoldMessenger.of(context)
+                              .showSnackBar(SnackBar(content: Text(tr('Numero non valido per WhatsApp'))));
+                          return;
+                        }
+                        await launchUrl(uri, mode: LaunchMode.externalApplication);
+                      },
+                    ),
+                  ]),
+                ],
+          ]),
+        ),
+        if (_hasHealth(dog))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: SurfaceCard(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  const IconBadge(Icons.health_and_safety_outlined, Pal.cyan, size: 34),
+                  const SizedBox(width: 10),
+                  Text(tr('Scheda sanitaria'),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 15)),
+                ]),
+                for (final r in _healthRows(dog))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: 6, right: 9),
+                        width: 5,
+                        height: 5,
+                        decoration: const BoxDecoration(color: Pal.blue, shape: BoxShape.circle),
+                      ),
+                      Expanded(
+                        child: Text(r,
+                            style: TextStyle(fontSize: 13, height: 1.45, color: Colors.grey.shade800)),
+                      ),
+                    ]),
+                  ),
+              ]),
+            ),
+          ),
+        const SectionHeader('Strumenti', subtitle: 'Documenti, codice di emergenza e spese'),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _LinkCard(
+                icon: Icons.picture_as_pdf_outlined,
+                title: tr('Esporta libretto PDF'),
+                subtitle: 'Genera e condividi il libretto completo.',
+                onTap: () => exportDogPdf(dog)),
+            _LinkCard(
+                icon: Icons.qr_code_2_outlined,
+                title: 'QR di emergenza',
+                subtitle: 'Dati essenziali del cane in un codice.',
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QrScreen(dog: dog)))),
+            _LinkCard(
+                icon: Icons.payments_outlined,
+                title: tr('Spese'),
+                subtitle: 'Totali per anno e dettaglio.',
+                onTap: () =>
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => ExpensesScreen(dog: dog)))),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(tr('Prossime attività'),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+            const SizedBox(height: 2),
+            Text(tr('Scadenze di vaccini e antiparassitari'),
+                style: TextStyle(fontSize: 12.5, color: Theme.of(context).hintColor)),
+            const SizedBox(height: 12),
+            if (upcoming.isEmpty)
+              SurfaceCard(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                child: Row(children: [
+                  const IconBadge(Icons.event_available_outlined, Pal.green, size: 34),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(tr('Nessuna scadenza in programma'),
+                        style: TextStyle(fontSize: 13, color: Theme.of(context).hintColor)),
+                  ),
+                ]),
+              )
+            else
+              ...upcoming.take(5).map((e) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: ServiceCard(
+                      color: Pal.of(e.type.name),
+                      icon: typeIcon(e.type),
+                      title: e.title.isEmpty ? e.type.singular : e.title,
+                      subtitle: '${e.type.singular} · ${fmtDate(e.nextDate!)}',
+                      trailing: _DaysChip(e.nextDate!),
+                    ),
+                  )),
+            if (active.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              Text(tr('Terapie in corso'),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+              const SizedBox(height: 12),
+              ...active.map((t) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: ServiceCard(
+                      color: Pal.of('therapy'),
+                      icon: typeIcon(EntryType.therapy),
+                      title: t.title,
+                      subtitle:
+                          '${t.dosage.isEmpty ? '' : '${t.dosage} · '}fino al ${t.endDate == null ? '—' : fmtDate(t.endDate!)}',
+                    ),
+                  )),
+            ],
+          ]),
+        ),
+        NavyBand(
+          title: tr('Calendario'),
+          subtitle: 'Tocca un giorno per vedere i dettagli',
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(children: [
+                legacy.Material(
+                  type: legacy.MaterialType.transparency,
+                  child: TableCalendar<Object>(
+                  locale: 'it_IT',
+                  firstDay: DateTime(2000),
+                  lastDay: DateTime(2100),
+                  focusedDay: _focused,
+                  startingDayOfWeek: StartingDayOfWeek.monday,
+                  headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
+                  selectedDayPredicate: (d) => _selected != null && isSameDay(d, _selected),
+                  onDaySelected: (s, f) => setState(() {
+                    _selected = s;
+                    _focused = f;
+                  }),
+                  onPageChanged: (f) => _focused = f,
+                  eventLoader: (d) => _eventsOn(d),
+                  calendarStyle: const CalendarStyle(
+                    todayDecoration: BoxDecoration(color: Pal.blueLight, shape: BoxShape.circle),
+                    selectedDecoration: BoxDecoration(color: Pal.navy, shape: BoxShape.circle),
+                  ),
+                  calendarBuilders: CalendarBuilders(markerBuilder: (_, day, events) {
+                    if (events.isEmpty) return null;
+                    return Positioned(
+                      bottom: 4,
+                      child: Row(
+                        children: events
+                            .cast<({Entry e, String label})>()
+                            .take(3)
+                            .map((ev) => Container(
+                                  width: 6,
+                                  height: 6,
+                                  margin: const EdgeInsets.symmetric(horizontal: 1),
+                                  decoration: BoxDecoration(shape: BoxShape.circle, color: Pal.of(ev.e.type.name)),
+                                ))
+                            .toList(),
+                      ),
+                    );
+                  }),
+                )),
+                for (final ev in sel)
+                  ListTile(
+                    dense: true,
+                    leading: TypeIcon(ev.e.type),
+                    title: Text(ev.e.title.isEmpty ? ev.e.type.singular : ev.e.title),
+                    subtitle: Text(ev.label),
+                  ),
+              ]),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Foto del cane nell'header: riempie tutto il riquadro (angoli arrotondati),
+/// con la matita per modificare i dati.
+class _HeaderAvatar extends StatelessWidget {
+  final Dog dog;
+  final VoidCallback onTap;
+  const _HeaderAvatar({required this.dog, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    const side = 64.0;
+    final file = dog.photoPath != null && File(dog.photoPath!).existsSync() ? File(dog.photoPath!) : null;
+    return GestureDetector(
+      onTap: onTap,
+      child: Stack(clipBehavior: Clip.none, children: [
+        Container(
+          width: side,
+          height: side,
+          padding: const EdgeInsets.all(2.5),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: cardShadow,
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Container(
+              color: Pal.tint,
+              child: file == null
+                  ? const Center(child: Icon(Icons.pets, color: Pal.blue, size: 30))
+                  : Image.file(file, fit: BoxFit.cover, width: side, height: side),
+            ),
+          ),
+        ),
+        Positioned(
+          right: -5,
+          bottom: -5,
+          child: Container(
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white,
+              boxShadow: cardShadow,
+            ),
+            child: const Icon(Icons.edit_outlined, color: Pal.blue, size: 15),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _VetAction extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  const _VetAction({required this.icon, required this.label, required this.onTap});
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white, width: 1.5),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        ),
+        onPressed: onTap,
+        icon: Icon(icon, size: 18),
+        label: Text(label),
+      );
+}
+
+class _LinkCard extends StatelessWidget {
+  final String title, subtitle;
+  final IconData icon;
+  final VoidCallback onTap;
+  const _LinkCard({required this.icon, required this.title, required this.subtitle, required this.onTap});
+  @override
+  Widget build(BuildContext context) => SurfaceCard(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(13),
+        onTap: onTap,
+        child: Row(children: [
+          IconBadge(icon, Pal.blue, size: 38),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title,
+                  style: const TextStyle(color: Pal.ink, fontWeight: FontWeight.w700, fontSize: 14)),
+              const SizedBox(height: 2),
+              Text(subtitle,
+                  style: TextStyle(fontSize: 12, height: 1.35, color: Colors.grey.shade700)),
+            ]),
+          ),
+          Icon(Icons.chevron_right, color: Pal.blue.withValues(alpha: .6)),
+        ]),
+      );
+}
+
+class TypeIcon extends StatelessWidget {
+  final EntryType type;
+  const TypeIcon(this.type, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final c = Pal.of(type.name);
+    return CircleAvatar(
+      backgroundColor: c.withValues(alpha: .12),
+      child: Icon(typeIcon(type), color: c, size: 22),
+    );
+  }
+}
+
+/// Card con bordo sinistro colorato, come le card dei servizi in TernaPlace.
+class ServiceCard extends StatelessWidget {
+  final Color color;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  const ServiceCard({
+    super.key,
+    required this.color,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.trailing,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SurfaceCard(
+      accent: color,
+      padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+      onTap: onTap,
+      child: Row(children: [
+        IconBadge(icon, color, size: 40),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title,
+                style: const TextStyle(color: Pal.ink, fontWeight: FontWeight.w700, fontSize: 15)),
+            const SizedBox(height: 3),
+            Text(subtitle, style: TextStyle(color: Colors.grey.shade700, fontSize: 12.5, height: 1.35)),
+          ]),
+        ),
+        trailing ??
+            (onTap != null ? Icon(Icons.chevron_right, color: Pal.blue.withValues(alpha: .6)) : const SizedBox()),
+      ]),
+    );
+  }
+}
+
+class _DaysChip extends StatelessWidget {
+  final DateTime date;
+  const _DaysChip(this.date);
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final days = DateTime(date.year, date.month, date.day).difference(DateTime(now.year, now.month, now.day)).inDays;
+    final color = days <= 14 ? Pal.orange : Pal.green;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+      decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(999)),
+      child: Text(days == 0 ? 'Oggi' : 'Tra $days g',
+          style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 11.5)),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Salute
+
+class _HealthPage extends StatelessWidget {
+  final Dog dog;
+  const _HealthPage({required this.dog});
+
+  @override
+  Widget build(BuildContext context) {
+    final types = [
+      EntryType.vaccine,
+      EntryType.parasite,
+      EntryType.deworming,
+      EntryType.therapy,
+      EntryType.visit,
+      EntryType.surgery,
+    ];
+    final desc = {
+      EntryType.vaccine: 'Date di vaccinazione e richiami',
+      EntryType.parasite: 'Ultimo antiparassitario e prossime scadenze',
+      EntryType.deworming: 'Tipo, data e prossimo richiamo',
+      EntryType.therapy: 'Terapie con farmaco, periodo e posologia',
+      EntryType.visit: 'Visite veterinarie e farmaci',
+      EntryType.surgery: 'Sterilizzazione e interventi chirurgici',
+    };
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(tr('Salute'),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+        const SizedBox(height: 2),
+        Text(tr('Gestisci le cure e i controlli del tuo cane'),
+            style: TextStyle(fontSize: 12.5, color: Theme.of(context).hintColor)),
+        const SizedBox(height: 16),
+        for (final t in types)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ServiceCard(
+              color: Pal.of(t.name),
+              icon: typeIcon(t),
+              title: '${t.label} (${dog.of(t).length})',
+              subtitle: desc[t]!,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ChangeNotifierProvider.value(
+                    value: context.read<AppStore>(),
+                    child: Scaffold(
+                      appBar: AppBar(
+                        title: Text('${dog.name} · ${t.label}'),
+                        bottom: const PreferredSize(preferredSize: Size.fromHeight(3), child: AccentLine()),
+                      ),
+                      body: Consumer<AppStore>(builder: (_, s, _) {
+                        final d = s.dogs.firstWhere((x) => x.id == dog.id);
+                        return EntryList(dog: d, type: t);
+                      }),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Liste
+
+class EntryList extends StatefulWidget {
+  final Dog dog;
+  final EntryType type;
+  const EntryList({super.key, required this.dog, required this.type});
+
+  @override
+  State<EntryList> createState() => _EntryListState();
+}
+
+class _EntryListState extends State<EntryList> {
+  bool _selecting = false;
+  final _sel = <String>{};
+
+  Dog get dog => widget.dog;
+  EntryType get type => widget.type;
+
+  List<Entry> get _withFile =>
+      dog.of(type).where((e) => e.path != null && File(e.path!).existsSync()).toList();
+
+  void _exit() => setState(() {
+        _selecting = false;
+        _sel.clear();
+      });
+
+  Future<void> _share() async {
+    final files = [for (final e in _withFile) if (_sel.contains(e.id)) XFile(e.path!)];
+    if (files.isEmpty) return;
+    await SharePlus.instance.share(ShareParams(files: files, subject: 'Analisi di ${dog.name}'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = dog.of(type);
+    final selectable = type == EntryType.analysis && _withFile.isNotEmpty;
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      floatingActionButton: _selecting
+          ? FloatingActionButton.extended(
+              heroTag: '${dog.id}share',
+              onPressed: _sel.isEmpty ? null : _share,
+              icon: const Icon(Icons.ios_share),
+              label: Text('Condividi (${_sel.length})'),
+            )
+          : type == EntryType.analysis
+              ? _AnalysisFab(dog: dog)
+              : FloatingActionButton(
+                  heroTag: '${dog.id}${type.name}',
+                  onPressed: () => showEntrySheet(context, dog, type),
+                  child: const Icon(Icons.add),
+                ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+        children: [
+          Row(children: [
+            Expanded(
+              child: Text(type.label,
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+            ),
+            if (selectable && !_selecting)
+              TextButton.icon(
+                onPressed: () => setState(() => _selecting = true),
+                icon: const Icon(Icons.checklist),
+                label: Text(tr('Seleziona')),
+              ),
+            if (_selecting) ...[
+              TextButton(
+                onPressed: () => setState(() {
+                  if (_sel.length == _withFile.length) {
+                    _sel.clear();
+                  } else {
+                    _sel.addAll(_withFile.map((e) => e.id));
+                  }
+                }),
+                child: Text(_sel.length == _withFile.length ? 'Nessuno' : 'Tutti'),
+              ),
+              TextButton(onPressed: _exit, child: Text(tr('Fine'))),
+            ],
+          ]),
+          const SizedBox(height: 12),
+          if (type == EntryType.weight && items.length >= 2) _WeightChart(items: items),
+          if (items.isEmpty)
+            EmptyState(
+              icon: typeIcon(type),
+              title: 'Nessun elemento',
+              message: 'Tocca + per aggiungere la prima voce in ${type.label.toLowerCase()}.',
+            ),
+          for (final e in items)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: _selecting
+                  ? Row(children: [
+                      if (_withFile.any((x) => x.id == e.id))
+                        Checkbox(
+                          value: _sel.contains(e.id),
+                          onChanged: (v) => setState(() => v == true ? _sel.add(e.id) : _sel.remove(e.id)),
+                        )
+                      else
+                        const SizedBox(width: 48),
+                      Expanded(child: _EntryCard(dog: dog, entry: e)),
+                    ])
+                  : Dismissible(
+                      key: ValueKey(e.id),
+                      direction: DismissDirection.endToStart,
+                      confirmDismiss: (_) => confirmDelete(context, 'Eliminare questo elemento?'),
+                      onDismissed: (_) => context.read<AppStore>().deleteEntry(dog, e),
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.only(right: 20),
+                        decoration: BoxDecoration(color: Pal.red, borderRadius: BorderRadius.circular(8)),
+                        child: const Icon(Icons.delete, color: Colors.white),
+                      ),
+                      child: _EntryCard(dog: dog, entry: e),
+                    ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TherapyTracker extends StatelessWidget {
+  final Dog dog;
+  final Entry entry;
+  const _TherapyTracker({required this.dog, required this.entry});
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final start = DateTime(entry.date.year, entry.date.month, entry.date.day);
+    final started = !start.isAfter(today);
+    final ended = entry.endDate != null && DateTime(entry.endDate!.year, entry.endDate!.month, entry.endDate!.day).isBefore(today);
+    final total = entry.totalDays;
+    final done = entry.doneDays.length;
+    final active = started && !ended;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, 8, 8, 0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (total != null && total > 0) ...[
+          Row(children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: (done / total).clamp(0, 1).toDouble(),
+                  minHeight: 6,
+                  backgroundColor: Pal.tint,
+                  color: Pal.green,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text('$done/$total giorni', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+          ]),
+        ] else
+          Text('$done giorni somministrati', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+        if (active)
+          CheckboxListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: Text(tr('Somministrata oggi')),
+            value: entry.doneOn(today),
+            onChanged: (v) => context.read<AppStore>().setDone(dog, entry, today, v ?? false),
+          ),
+      ]),
+    );
+  }
+}
+
+class _EntryCard extends StatelessWidget {
+  final Dog dog;
+  final Entry entry;
+  const _EntryCard({required this.dog, required this.entry});
+
+  String get _title {
+    final e = entry;
+    if (e.type == EntryType.weight) return '${e.value} kg';
+    return e.title.isEmpty ? e.type.singular : e.title;
+  }
+
+  String get _dates {
+    final e = entry;
+    if (e.type == EntryType.therapy) {
+      return 'Dal ${fmtDate(e.date)}${e.endDate == null ? '' : ' al ${fmtDate(e.endDate!)}'}';
+    }
+    return fmtDate(e.date);
+  }
+
+  void _openAttachment(BuildContext context) {
+    final p = entry.path!;
+    final isImg = RegExp(r'\.(jpe?g|png|gif|webp|heic)$', caseSensitive: false).hasMatch(p);
+    if (isImg && File(p).existsSync()) {
+      showDialog(
+        context: context,
+        builder: (ctx) => Dialog(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Flexible(child: InteractiveViewer(child: Image.file(File(p)))),
+            if (isImagePath(p))
+              TextButton.icon(
+                icon: const Icon(Icons.crop_rotate),
+                label: Text(tr('Modifica (ruota / ritaglia)')),
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  await editImage(context, p);
+                },
+              ),
+          ]),
+        ),
+      );
+    } else {
+      OpenFilex.open(p);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final e = entry;
+    final color = Pal.of(e.type.name);
+    return SurfaceCard(
+      accent: color,
+      padding: const EdgeInsets.fromLTRB(14, 13, 8, 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          NavyBadge(e.type.singular),
+          const Spacer(),
+          if (e.path != null) const Padding(padding: EdgeInsets.only(right: 8), child: Icon(Icons.attach_file, size: 18)),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(_dates, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        InkWell(
+          onTap: e.path != null ? () => _openAttachment(context) : null,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Pal.tint.withValues(alpha: .7),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(_title,
+                  style: const TextStyle(
+                      color: Pal.ink, fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: -.1)),
+              if (e.kind.isNotEmpty) Text('Tipo: ${e.kind}', style: const TextStyle(fontSize: 13)),
+              if (e.dosage.isNotEmpty) Text('Posologia: ${e.dosage}', style: const TextStyle(fontSize: 13)),
+              if (e.nextDate != null && !e.isAppointment)
+                Text('Prossima: ${fmtDate(e.nextDate!)}', style: const TextStyle(fontSize: 13)),
+              if (e.cost != null) Text('Costo: ${fmtEuro(e.cost!)}', style: const TextStyle(fontSize: 13)),
+              if (e.notes.isNotEmpty) Text(e.notes, style: const TextStyle(fontSize: 13)),
+            ]),
+          ),
+        ),
+        if (e.type == EntryType.therapy) _TherapyTracker(dog: dog, entry: e),
+        // Wrap: se lo spazio non basta i pulsanti vanno a capo invece di uscire dal bordo.
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+          if (entryRepeatMonths(e) != null)
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: TextButton.icon(
+              style: _entryActionStyle(Pal.green),
+              icon: const Icon(Icons.check_circle_outline, size: 18),
+              label: Text(tr('Somministrato')),
+              onPressed: () async {
+                final next = await context.read<AppStore>().advanceEntry(dog, e);
+                if (!context.mounted || next == null) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Prossima dose: ${fmtDate(next)}')));
+              },
+            ))),
+          if (e.nextDate != null)
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: TextButton.icon(
+              style: _entryActionStyle(),
+              icon: const Icon(Icons.event_available_outlined, size: 18),
+              label: Text(tr('Calendario')),
+              onPressed: () async {
+                final ok = await addToSystemCalendar(dog.name, e);
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(tr('Evento non aggiunto al calendario'))));
+                }
+              },
+            ))),
+          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: TextButton.icon(
+            style: _entryActionStyle(),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: Text(tr('Modifica')),
+            onPressed: () => showEntrySheet(context, dog, e.type, entry: e),
+          ))),
+          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: TextButton.icon(
+            style: _entryActionStyle(Pal.red),
+            icon: const Icon(Icons.delete_outline, size: 18),
+            label: Text(tr('Elimina')),
+            onPressed: () async {
+              if (await confirmDelete(context, 'Eliminare questo elemento?') && context.mounted) {
+                context.read<AppStore>().deleteEntry(dog, e);
+              }
+            },
+          ))),
+        ]),
+      ]),
+    );
+  }
+}
+
+class _AnalysisFab extends StatelessWidget {
+  final Dog dog;
+  const _AnalysisFab({required this.dog});
+
+  Future<void> _add(BuildContext context, String source) async {
+    final store = context.read<AppStore>();
+    var paths = <String>[];
+    if (source == 'camera') {
+      final x = await ImagePicker().pickImage(source: ImageSource.camera);
+      if (x != null) paths = [x.path];
+    } else if (source == 'gallery') {
+      paths = (await ImagePicker().pickMultiImage()).map((x) => x.path).toList();
+    } else if (source == 'file') {
+      final files = await FilePicker.pickFiles(
+          type: FileType.custom, allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png']);
+      paths = files.map((f) => f.path).whereType<String>().toList();
+    }
+    if (paths.isEmpty || !context.mounted) return;
+    final saved = [for (final p in paths) await store.persistFile(p)];
+    if (!context.mounted) return;
+    showEntrySheet(context, dog, EntryType.analysis, attachment: saved.first, extraAttachments: saved.skip(1).toList());
+  }
+
+  /// Menu delle sorgenti: un FAB normale (solo "+") che apre un foglio con le opzioni.
+  Future<void> _choose(BuildContext context) async {
+    final v = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.document_scanner_outlined),
+            title: Text(tr('Scansiona con fotocamera')),
+            onTap: () => Navigator.pop(ctx, 'camera'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.photo_outlined),
+            title: Text(tr('Immagine dalla galleria')),
+            onTap: () => Navigator.pop(ctx, 'gallery'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.attach_file),
+            title: Text(tr('Allega PDF / file')),
+            onTap: () => Navigator.pop(ctx, 'file'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.edit_note),
+            title: Text(tr('Solo note')),
+            onTap: () => Navigator.pop(ctx, 'manual'),
+          ),
+        ]),
+      ),
+    );
+    if (v == null || !context.mounted) return;
+    if (v == 'manual') {
+      showEntrySheet(context, dog, EntryType.analysis);
+    } else {
+      await _add(context, v);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FloatingActionButton(
+        heroTag: '${dog.id}analysis',
+        onPressed: () => _choose(context),
+        child: const Icon(Icons.add),
+      );
+}
+
+// ---------------------------------------------------------------- Grafico peso
+
+class _WeightChart extends StatelessWidget {
+  final List<Entry> items;
+  const _WeightChart({required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    final pts = items.reversed.toList();
+    final spots = [for (final e in pts) FlSpot(e.date.millisecondsSinceEpoch.toDouble(), e.value ?? 0)];
+    final minY = spots.map((s) => s.y).reduce((a, b) => a < b ? a : b);
+    final maxY = spots.map((s) => s.y).reduce((a, b) => a > b ? a : b);
+    final pad = ((maxY - minY) * .2).clamp(.5, double.infinity);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 20, 20, 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 12, bottom: 12),
+            child: Text(tr('Andamento del peso (kg)'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          ),
+          SizedBox(
+            height: 200,
+            child: LineChart(LineChartData(
+              minY: minY - pad,
+              maxY: maxY + pad,
+              gridData: const FlGridData(drawVerticalLine: false),
+              borderData: FlBorderData(show: false),
+              titlesData: FlTitlesData(
+                topTitles: const AxisTitles(),
+                rightTitles: const AxisTitles(),
+                leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    reservedSize: 28,
+                    interval: spots.last.x == spots.first.x ? 1 : (spots.last.x - spots.first.x) / 3,
+                    getTitlesWidget: (v, meta) {
+                      final d = DateTime.fromMillisecondsSinceEpoch(v.toInt());
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text('${d.day}/${d.month}/${d.year % 100}', style: const TextStyle(fontSize: 10)),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              lineBarsData: [
+                LineChartBarData(
+                  spots: spots,
+                  isCurved: true,
+                  barWidth: 3,
+                  color: Pal.blue,
+                  dotData: const FlDotData(show: true),
+                  belowBarData: BarAreaData(show: true, color: Pal.blue.withValues(alpha: .12)),
+                ),
+              ],
+            )),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Form inserimento
+
+Future<void> showEntrySheet(BuildContext context, Dog? dog, EntryType type,
+    {Entry? entry, String? attachment, List<String> extraAttachments = const [], bool forAll = false}) {
+  return showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => ChangeNotifierProvider.value(
+      value: context.read<AppStore>(),
+      child: EntrySheet(
+          dog: dog,
+          type: type,
+          entry: entry,
+          attachment: attachment,
+          extraAttachments: extraAttachments,
+          forAll: forAll),
+    ),
+  );
+}
+
+class EntrySheet extends StatefulWidget {
+  final Dog? dog;
+  final EntryType type;
+  final Entry? entry;
+  final String? attachment;
+  final List<String> extraAttachments;
+  final bool forAll;
+  const EntrySheet(
+      {super.key,
+      this.dog,
+      required this.type,
+      this.entry,
+      this.attachment,
+      this.extraAttachments = const [],
+      this.forAll = false});
+  @override
+  State<EntrySheet> createState() => _EntrySheetState();
+}
+
+class _EntrySheetState extends State<EntrySheet> {
+  late final _title = TextEditingController(text: widget.entry?.title);
+  late final _notes = TextEditingController(text: widget.entry?.notes);
+  late final _dosage = TextEditingController(text: widget.entry?.dosage);
+  final _mgKg = TextEditingController();
+  final _mgMl = TextEditingController();
+  late final _cost = TextEditingController(text: widget.entry?.cost?.toStringAsFixed(2).replaceAll('.', ','));
+  late final _value = TextEditingController(text: widget.entry?.value?.toString().replaceAll('.', ','));
+  late String _kind = widget.entry?.kind ?? '';
+  int? _repeat;
+  late DateTime _date = widget.entry?.date ?? DateTime.now();
+  late DateTime? _end = widget.entry?.endDate;
+  late bool _all = widget.forAll;
+  late DateTime? _next = (widget.entry?.isAppointment ?? false)
+      ? null
+      : widget.entry?.nextDate ??
+          switch (widget.type) {
+            EntryType.vaccine => addOneYear(DateTime.now()),
+            EntryType.deworming => addMonths(DateTime.now(), 3),
+            _ => null,
+          };
+
+  bool get _future {
+    final n = DateTime.now();
+    return !_date.isBefore(DateTime(n.year, n.month, n.day));
+  }
+
+  bool get _appointment => widget.type == EntryType.visit && _future;
+
+  bool get _hasNext =>
+      widget.type == EntryType.vaccine ||
+      widget.type == EntryType.parasite ||
+      widget.type == EntryType.deworming ||
+      widget.type == EntryType.visit;
+
+  /// Peso più recente del cane, base per il calcolo della dose.
+  double? get _dogWeight {
+    final list = (widget.dog?.entries ?? const <Entry>[])
+        .where((e) => e.type == EntryType.weight && e.value != null && e.value! > 0)
+        .toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    return list.isEmpty ? null : list.first.value;
+  }
+
+  /// Posologia calcolata da mg/kg e dal peso; se c'è la concentrazione, in ml.
+  String _dosePreview() {
+    final w = _dogWeight;
+    final perKg = double.tryParse(_mgKg.text.replaceAll(',', '.'));
+    final conc = double.tryParse(_mgMl.text.replaceAll(',', '.'));
+    if (w == null || perKg == null || perKg <= 0) return '';
+    final mg = perKg * w;
+    final mgTxt = mg >= 10 ? mg.toStringAsFixed(0) : mg.toStringAsFixed(1).replaceAll('.', ',');
+    if (conc != null && conc > 0) {
+      final ml = mg / conc;
+      final mlTxt = ml >= 10 ? ml.toStringAsFixed(0) : ml.toStringAsFixed(1).replaceAll('.', ',');
+      return '$mgTxt mg ($mlTxt ml)';
+    }
+    return '$mgTxt mg';
+  }
+
+  String get _titleLabel => switch (widget.type) {
+        EntryType.vaccine => 'Vaccino',
+        EntryType.parasite => 'Prodotto antiparassitario',
+        EntryType.deworming => 'Tipo di sverminazione (es. Vermifugo)',
+        EntryType.analysis => 'Tipo di analisi',
+        EntryType.therapy => 'Farmaco',
+        EntryType.surgery => 'Tipologia (es. Sterilizzazione)',
+        _ => 'Motivo / farmaco',
+      };
+
+  Future<void> _save() async {
+    double? v;
+    if (widget.type == EntryType.weight) {
+      v = double.tryParse(_value.text.replaceAll(',', '.'));
+      if (v == null || v <= 0) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Inserisci un peso valido'))));
+        return;
+      }
+    }
+    if (widget.type == EntryType.therapy && _dosage.text.trim().isEmpty) {
+      final calc = _dosePreview();
+      if (calc.isNotEmpty) _dosage.text = '${calc.replaceAll('.', ',')} (${_mgKg.text.replaceAll(',', '.')} mg/kg)';
+    }
+    if (widget.type == EntryType.therapy) {
+      if (_title.text.trim().isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Inserisci il farmaco'))));
+        return;
+      }
+      if (_end != null && _end!.isBefore(_date)) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(tr('La data di fine precede quella di inizio'))));
+        return;
+      }
+    }
+    final store = context.read<AppStore>();
+    final e = widget.entry ??
+        Entry(id: store.newId(), type: widget.type, date: _date, path: widget.attachment);
+    e
+      ..date = _date
+      ..title = _title.text.trim()
+      ..value = v
+      ..nextDate = _appointment ? _date : (_hasNext ? _next : null)
+      ..endDate = widget.type == EntryType.therapy ? _end : null
+      ..dosage = widget.type == EntryType.therapy ? _dosage.text.trim() : ''
+      ..kind = widget.type == EntryType.parasite ? _kind : ''
+      ..cost = widget.type == EntryType.weight ? null :       double.tryParse(_cost.text.replaceAll(',', '.'))
+      ..notes = _notes.text.trim();
+    if (_all && widget.entry == null) {
+      await store.saveEntryForAll(e);
+    } else {
+      await store.saveEntry(widget.dog!, e);
+      for (final extra in widget.extraAttachments) {
+        final c = Entry(id: store.newId(), type: e.type, date: e.date, path: extra)
+          ..title = e.title
+          ..notes = e.notes
+          ..cost = null;
+        await store.saveEntry(widget.dog!, c);
+      }
+    }
+    if (mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.type;
+    final multi = context.watch<AppStore>().dogs.length > 1;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
+      child: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text('${widget.entry == null ? 'Nuovo' : 'Modifica'}: ${t.singular}',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 16),
+          if (t == EntryType.parasite && widget.entry == null && multi)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(tr('Applica a tutti i cani')),
+              value: _all,
+              onChanged: widget.forAll ? null : (v) => setState(() => _all = v),
+            ),
+          if (t == EntryType.parasite) ...[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(tr('Tipo'), style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+            ),
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(spacing: 8, runSpacing: 0, children: [
+                for (final k in parasiteKinds)
+                  ChoiceChip(
+                    label: Text(k, style: const TextStyle(color: Pal.navy)),
+                    selected: _kind == k,
+                    onSelected: (s) => setState(() {
+                      _kind = s ? k : '';
+                      if (s && widget.entry == null) {
+                        _repeat = defaultRepeatMonths(k);
+                        _next = addMonths(_date, _repeat!);
+                      }
+                    }),
+                  ),
+              ]),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (t == EntryType.weight)
+            TextField(
+              controller: _value,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: tr('Peso (kg)')),
+            )
+          else
+            TextField(
+              controller: _title,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: _titleLabel, suffixIcon: MicButton(controller: _title)),
+            ),
+          if (t == EntryType.surgery) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(spacing: 8, children: [
+                for (final k in const ['Sterilizzazione', 'Castrazione'])
+                  ActionChip(
+                    label: Text(k, style: const TextStyle(color: Pal.navy)),
+                    onPressed: () => setState(() => _title.text = k),
+                  ),
+              ]),
+            ),
+          ],
+          if (t == EntryType.therapy) ...[
+            const SizedBox(height: 12),
+            TextField(
+              controller: _dosage,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: tr('Posologia (es. 1 compressa ogni 12 ore)'), suffixIcon: MicButton(controller: _dosage)),
+            ),
+            const SizedBox(height: 12),
+            Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: _mgKg,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(labelText: tr('mg per kg')),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: TextField(
+                  controller: _mgMl,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(labelText: tr('mg per ml')),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Row(children: [
+              const Icon(Icons.calculate_outlined, size: 18, color: Pal.blue),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _dogWeight == null
+                      ? 'Serve un peso del cane per calcolare la dose.'
+                      : _dosePreview().isEmpty
+                          ? 'Peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg: inserisci mg/kg.'
+                          : 'Dose: ${_dosePreview()} · peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg',
+                  style: TextStyle(fontSize: 12.5, height: 1.35, color: Colors.grey.shade700),
+                ),
+              ),
+              if (_dosePreview().isNotEmpty)
+                TextButton(
+                  onPressed: () => setState(() =>
+                      _dosage.text = '${_dosePreview()} (${_mgKg.text.replaceAll(',', '.')} mg/kg)'),
+                  child: Text(tr('Usa')),
+                ),
+            ]),
+          ],
+          const SizedBox(height: 12),
+          DateField(
+            label: t == EntryType.therapy ? 'Dal' : 'Data',
+            value: _date,
+            lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
+            onChanged: (d) => setState(() {
+              _date = d;
+              if (t == EntryType.vaccine) _next = addOneYear(d);
+              if (_repeat != null) _next = addMonths(d, _repeat!);
+            }),
+          ),
+          if (t == EntryType.therapy) ...[
+            const SizedBox(height: 12),
+            DateField(
+              label: tr('Al (opzionale)'),
+              value: _end,
+              onChanged: (d) => setState(() => _end = d),
+              onClear: () => setState(() => _end = null),
+            ),
+          ],
+          if (_appointment) ...[
+            const SizedBox(height: 12),
+            Row(children: [
+              const Icon(Icons.event_available_outlined, color: Pal.cyan),
+              const SizedBox(width: 8),
+              Expanded(
+                  child: Text(tr('Visita programmata: sarà nel calendario con promemoria 7 giorni prima.'),
+                      style: TextStyle(fontSize: 12, color: Colors.grey.shade700))),
+            ]),
+          ] else if (_hasNext) ...[
+            const SizedBox(height: 12),
+            DateField(
+              label: t == EntryType.vaccine
+                  ? 'Prossima vaccinazione'
+                  : t == EntryType.deworming
+                      ? 'Richiamo (opzionale)'
+                      : 'Prossima scadenza (opzionale)',
+              value: _next,
+              onChanged: (d) => setState(() {
+                _next = d;
+                _repeat = null;
+              }),
+              onClear: () => setState(() {
+                _next = null;
+                _repeat = null;
+              }),
+            ),
+            if (t == EntryType.parasite || t == EntryType.deworming) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(tr('Ripeti tra'), style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+                  for (final m in const [1, 3, 6, 12])
+                    ChoiceChip(
+                      label: Text(m == 12 ? '1 anno' : '$m ${m == 1 ? 'mese' : 'mesi'}',
+                          style: const TextStyle(color: Pal.navy)),
+                      selected: _repeat == m,
+                      onSelected: (s) => setState(() {
+                        _repeat = s ? m : null;
+                        if (s) _next = addMonths(_date, m);
+                      }),
+                    ),
+                ]),
+              ),
+            ],
+          ],
+          if (t != EntryType.weight) ...[
+            const SizedBox(height: 12),
+            TextField(
+              controller: _cost,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: tr('Costo in € (opzionale)'), prefixIcon: Icon(Icons.euro)),
+            ),
+          ],
+          const SizedBox(height: 12),
+          TextField(
+            controller: _notes,
+            maxLines: 2,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(labelText: tr('Note'), suffixIcon: MicButton(controller: _notes)),
+          ),
+          if (isImagePath(widget.entry?.path ?? widget.attachment) &&
+              File((widget.entry?.path ?? widget.attachment)!).existsSync()) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.crop_rotate),
+                label: Text(tr('Modifica immagine (ruota / ritaglia)')),
+                onPressed: () => editImage(context, (widget.entry?.path ?? widget.attachment)!),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+          SizedBox(width: double.infinity, child: FilledButton(onPressed: _save, child: Text(tr('Salva')))),
+        ]),
+      ),
+    );
+  }
+}

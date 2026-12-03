@@ -1,0 +1,123 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
+
+import 'l10n.dart';
+import 'models.dart';
+
+String _intlLocale(String code) => switch (code) {
+      'it' => 'it_IT',
+      'fr' => 'fr_FR',
+      'es' => 'es_ES',
+      'de' => 'de_DE',
+      _ => 'en_US',
+    };
+
+final _fmtCache = <String, DateFormat>{};
+final dateFmt = DateFormat('d MMM yyyy', 'it_IT');
+
+/// Data nel formato della lingua attiva (es. "3 dic 2026" / "3 Dec 2026").
+String fmtDate(DateTime d) =>
+    (_fmtCache[L10n.code] ??= DateFormat('d MMM yyyy', _intlLocale(L10n.code))).format(d);
+
+String fmtEuro(double v) => '€ ${v.toStringAsFixed(2).replaceAll('.', ',')}';
+
+const parasiteKinds = ['Spot-On', 'Collare', 'Pasticca', 'Spray', 'Shampoo', 'Iniezione', 'Altro'];
+
+/// Link wa.me dal numero; senza prefisso internazionale assume l'Italia (+39).
+Uri? whatsappUri(String phone) {
+  var digits = phone.replaceAll(RegExp(r'[^\d+]'), '');
+  if (digits.startsWith('+')) {
+    digits = digits.substring(1);
+  } else if (digits.startsWith('00')) {
+    digits = digits.substring(2);
+  } else if (digits.isNotEmpty) {
+    digits = '39$digits';
+  }
+  return digits.length < 8 ? null : Uri.parse('https://wa.me/$digits');
+}
+
+DateTime addMonths(DateTime d, int months) {
+  final total = d.year * 12 + (d.month - 1) + months;
+  final y = total ~/ 12, m = total % 12 + 1;
+  final last = DateTime(y, m + 1, 0).day;
+  return DateTime(y, m, d.day > last ? last : d.day);
+}
+
+/// Intervallo di ripetizione di una voce ricorrente, in mesi.
+int? entryRepeatMonths(Entry e) => switch (e.type) {
+      EntryType.vaccine => 12,
+      EntryType.deworming => 3,
+      EntryType.parasite => defaultRepeatMonths(e.kind),
+      _ => null,
+    };
+
+/// Intervallo di ripetizione tipico per tipo di antiparassitario (mesi).
+int defaultRepeatMonths(String kind) => switch (kind) {
+      'Collare' => 6,
+      'Iniezione' => 6,
+      'Pasticca' => 3,
+      _ => 1,
+    };
+
+String icsForEntry(String dogName, String what, DateTime day) {
+  String two(int n) => n.toString().padLeft(2, '0');
+  String ymd(DateTime d) => '${d.year}${two(d.month)}${two(d.day)}';
+  final end = day.add(const Duration(days: 1));
+  return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BauBook//IT\r\n'
+      'BEGIN:VEVENT\r\nUID:${day.microsecondsSinceEpoch}-${what.hashCode}@baubook\r\n'
+      'DTSTAMP:${ymd(DateTime.now())}T000000Z\r\nDTSTART;VALUE=DATE:${ymd(day)}\r\nDTEND;VALUE=DATE:${ymd(end)}\r\n'
+      'SUMMARY:$dogName: $what\r\n'
+      'BEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:$dogName: $what\r\nEND:VALARM\r\n'
+      'END:VEVENT\r\nEND:VCALENDAR\r\n';
+}
+
+DateTime addOneYear(DateTime d) {
+  // 29 febbraio -> 28 febbraio dell'anno successivo
+  final isLeapDay = d.month == 2 && d.day == 29;
+  return DateTime(d.year + 1, d.month, isLeapDay ? 28 : d.day);
+}
+
+class DateField extends StatelessWidget {
+  final String label;
+  final DateTime? value;
+  final ValueChanged<DateTime> onChanged;
+  final DateTime? firstDate;
+  final DateTime? lastDate;
+  final VoidCallback? onClear;
+
+  const DateField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.firstDate,
+    this.lastDate,
+    this.onClear,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () async {
+        final d = await showDatePicker(
+          context: context,
+          initialDate: value ?? DateTime.now(),
+          firstDate: firstDate ?? DateTime(1990),
+          lastDate: lastDate ?? DateTime(2100),
+        );
+        if (d != null) onChanged(d);
+      },
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          prefixIcon: const Icon(Icons.calendar_today_outlined),
+          suffixIcon: onClear != null && value != null
+              ? IconButton(icon: const Icon(Icons.clear), onPressed: onClear)
+              : null,
+        ),
+        child: Text(value == null ? 'Seleziona' : fmtDate(value!)),
+      ),
+    );
+  }
+}

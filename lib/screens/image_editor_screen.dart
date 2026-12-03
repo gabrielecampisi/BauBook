@@ -1,0 +1,158 @@
+import 'dart:io';
+
+import 'package:crop_your_image/crop_your_image.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:image/image.dart' as img;
+
+import '../theme.dart';
+import '../l10n.dart';
+
+bool isImagePath(String? p) =>
+    p != null && RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(p);
+
+Uint8List _rotate(({Uint8List bytes, int angle}) a) {
+  final src = img.decodeImage(a.bytes)!;
+  return Uint8List.fromList(img.encodePng(img.copyRotate(src, angle: a.angle)));
+}
+
+Uint8List _encode(({Uint8List bytes, bool png}) a) {
+  final src = img.decodeImage(a.bytes)!;
+  return Uint8List.fromList(a.png ? img.encodePng(src) : img.encodeJpg(src, quality: 92));
+}
+
+/// Apre l'editor (ruota e ritaglia) e sovrascrive il file. Restituisce true se salvato.
+/// Con [square] il riquadro è quadrato e fisso: si sposta/ingrandisce la foto al suo interno.
+Future<bool> editImage(BuildContext context, String path, {bool square = false}) async {
+  final r = await Navigator.of(context)
+      .push<bool>(MaterialPageRoute(builder: (_) => ImageEditorScreen(path: path, square: square)));
+  return r ?? false;
+}
+
+class ImageEditorScreen extends StatefulWidget {
+  final String path;
+
+  /// Ritaglio quadrato fisso con foto spostabile e zoomabile (foto del cane).
+  final bool square;
+  const ImageEditorScreen({super.key, required this.path, this.square = false});
+  @override
+  State<ImageEditorScreen> createState() => _ImageEditorScreenState();
+}
+
+class _ImageEditorScreenState extends State<ImageEditorScreen> {
+  final _ctrl = CropController();
+  Uint8List? _bytes;
+  int _version = 0;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    File(widget.path).readAsBytes().then((b) {
+      if (mounted) setState(() => _bytes = b);
+    });
+  }
+
+  Future<void> _rotateBy(int angle) async {
+    if (_bytes == null || _busy) return;
+    setState(() => _busy = true);
+    final out = await compute(_rotate, (bytes: _bytes!, angle: angle));
+    if (!mounted) return;
+    setState(() {
+      _bytes = out;
+      _version++;
+      _busy = false;
+    });
+  }
+
+  Future<void> _onCropped(CropResult result) async {
+    switch (result) {
+      case CropSuccess(:final croppedImage):
+        final png = widget.path.toLowerCase().endsWith('.png');
+        final data = await compute(_encode, (bytes: croppedImage, png: png));
+        await File(widget.path).writeAsBytes(data);
+        await FileImage(File(widget.path)).evict();
+        PaintingBinding.instance.imageCache.clear();
+        if (mounted) Navigator.pop(context, true);
+      case CropFailure():
+        if (mounted) {
+          setState(() => _busy = false);
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('Impossibile salvare l\'immagine')));
+        }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine'),
+        bottom: const PreferredSize(preferredSize: Size.fromHeight(3), child: AccentLine()),
+      ),
+      body: _bytes == null
+          ? const Center(child: CircularProgressIndicator())
+          : Column(children: [
+              Expanded(
+                child: Column(children: [
+                  if (widget.square)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                      child: Text(
+                        'Trascina la foto per spostarla, pizzica per ingrandire.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12.5, color: Colors.grey.shade700),
+                      ),
+                    ),
+                  Expanded(
+                    child: Crop(
+                      key: ValueKey(_version),
+                      image: _bytes!,
+                      controller: _ctrl,
+                      aspectRatio: widget.square ? 1 : null,
+                      interactive: widget.square,
+                      fixCropRect: widget.square,
+                      initialRectBuilder: InitialRectBuilder.withSizeAndRatio(
+                          size: 1, aspectRatio: widget.square ? 1 : null),
+                      onCropped: _onCropped,
+                    ),
+                  ),
+                ]),
+              ),
+              SafeArea(
+                top: false,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardTheme.color,
+                    border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
+                  ),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    IconButton.outlined(
+                      tooltip: tr('Ruota a sinistra'),
+                      icon: const Icon(Icons.rotate_left),
+                      onPressed: _busy ? null : () => _rotateBy(-90),
+                    ),
+                    IconButton.outlined(
+                      tooltip: tr('Ruota a destra'),
+                      icon: const Icon(Icons.rotate_right),
+                      onPressed: _busy ? null : () => _rotateBy(90),
+                    ),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(minimumSize: const Size(0, 46)),
+                      icon: const Icon(Icons.check, size: 20),
+                      label: Text(tr('Salva')),
+                      onPressed: _busy
+                          ? null
+                          : () {
+                              setState(() => _busy = true);
+                              _ctrl.crop();
+                            },
+                    ),
+                  ]),
+                ),
+              ),
+            ]),
+    );
+  }
+}
