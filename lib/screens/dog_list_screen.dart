@@ -199,19 +199,6 @@ class _Header extends StatelessWidget {
                 shape: const CircleBorder(),
                 clipBehavior: Clip.antiAlias,
                 child: IconButton(
-                  tooltip: tr('Backup e ripristino'),
-                  color: Colors.white,
-                  icon: const Icon(Icons.cloud_sync_outlined, size: 21),
-                  onPressed: () =>
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Material(
-                color: Colors.white.withValues(alpha: .14),
-                shape: const CircleBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: IconButton(
                   tooltip: tr('Altro'),
                   color: Colors.white,
                   icon: const Icon(Icons.more_horiz, size: 22),

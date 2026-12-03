@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../changelog.dart';
 import '../l10n.dart';
 import '../theme.dart';
+import 'backup_screen.dart';
 
 /// Pagina di download: la Release lascia scegliere la variante adatta al telefono.
 const appDownloadUrl = 'https://github.com/gabrielecampisi/BauBook/releases/latest';
@@ -175,6 +176,30 @@ class _MoreSheet extends StatelessWidget {
                     ),
                   ),
                 ]),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            SurfaceCard(
+              padding: const EdgeInsets.all(14),
+              onTap: () {
+                final nav = Navigator.of(context);
+                Navigator.pop(context);
+                nav.push(MaterialPageRoute(builder: (_) => const BackupScreen()));
+              },
+              child: Row(children: [
+                const IconBadge(Icons.cloud_sync_outlined, Pal.cyan, size: 38),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(tr('Backup e ripristino'),
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700, color: Pal.navy)),
+                    const SizedBox(height: 2),
+                    Text(tr('Salva o ripristina dati e foto.'),
+                        style: TextStyle(fontSize: 12, height: 1.35, color: Colors.grey.shade700)),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: Pal.cyan),
               ]),
             ),
             const SizedBox(height: 12),

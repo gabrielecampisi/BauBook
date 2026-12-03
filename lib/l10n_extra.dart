@@ -123,6 +123,7 @@ const extraTranslations = <String, Map<String, String>>{
     'BauBook, il libretto sanitario per il tuo cane':
         'BauBook, the health record for your dog',
     'Versioni e cambiamenti di BauBook': 'BauBook versions and changes',
+    'Salva o ripristina dati e foto.': 'Save or restore data and photos.',
   },
   'fr': {
     'Specie e razza': 'Espèce et race',
@@ -246,6 +247,7 @@ const extraTranslations = <String, Map<String, String>>{
     'BauBook, il libretto sanitario per il tuo cane':
         'BauBook, le carnet de santé de votre chien',
     'Versioni e cambiamenti di BauBook': 'Versions et changements de BauBook',
+    'Salva o ripristina dati e foto.': 'Enregistrer ou restaurer données et photos.',
   },
   'es': {
     'Specie e razza': 'Especie y raza',
@@ -370,6 +372,7 @@ const extraTranslations = <String, Map<String, String>>{
     'BauBook, il libretto sanitario per il tuo cane':
         'BauBook, el libro sanitario de tu perro',
     'Versioni e cambiamenti di BauBook': 'Versiones y cambios de BauBook',
+    'Salva o ripristina dati e foto.': 'Guardar o restaurar datos y fotos.',
   },
   'de': {
     'Specie e razza': 'Art und Rasse',
@@ -494,5 +497,6 @@ const extraTranslations = <String, Map<String, String>>{
     'BauBook, il libretto sanitario per il tuo cane':
         'BauBook, das Gesundheitsheft für deinen Hund',
     'Versioni e cambiamenti di BauBook': 'BauBook-Versionen und Änderungen',
+    'Salva o ripristina dati e foto.': 'Daten und Fotos sichern oder wiederherstellen.',
   },
 };
