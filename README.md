@@ -127,7 +127,7 @@ l'ultima vaccinazione di Remì?", "cosa devo dare a Maggie questa settimana?").
 - **Cifratura con password**: AES-256-GCM con chiave derivata da PBKDF2-HMAC-SHA256 (120.000
   iterazioni). Senza la password il file non è leggibile.
 - **Copia automatica** giornaliera delle ultime 7 nella cartella privata dell'app.
-- Il ripristino recupera anche **chiavi API e modelli AI**, cifrati con un segreto applicativo.
+- Il ripristino recupera anche **chiavi API e modelli AI**, cifrati con un secret applicativo.
 
 ### Cinque lingue
 
