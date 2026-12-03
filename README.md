@@ -50,6 +50,24 @@ l'APK di release può perdere le icone.
 Lo script `build_and_install.bat` (Windows) compila la release e la installa con
 `adb install -r`, mantenendo i dati dell'app.
 
+### Firma
+
+La release si firma con il keystore indicato in `android/key.properties`
+(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), letti in
+`android/app/build.gradle.kts`; senza quel file la build usa la chiave di debug.
+Keystore e `key.properties` non sono nel repository: vanno conservati a parte,
+perché senza la stessa chiave non si possono pubblicare aggiornamenti
+installabili sopra la versione precedente.
+
+## Installare l'APK
+
+Nelle [Release](https://github.com/gabrielecampisi/BauBook/releases) c'è l'APK
+firmato: `arm64-v8a` per quasi tutti i telefoni, `armeabi-v7a` per quelli a 32
+bit, `x86_64` per emulatori e Chromebook, `universal` per ogni dispositivo.
+Va installato abilitando l'installazione da origini sconosciute: l'app non è
+sul Play Store. Gli aggiornamenti si installano sopra la versione precedente
+senza perdere i dati.
+
 ## Struttura
 
 ```
