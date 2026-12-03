@@ -17,6 +17,10 @@ restano sul dispositivo.
 | **Salute**, con le voci divise per tipo | Pannello **Altro**, con il QR per condividere l'app |
 | ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/03-salute.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/04-altro.png) |
 
+| Inserimento di una terapia | Peso | Analisi |
+| --- | --- | --- |
+| ![Nuova terapia: farmaco, posologia, periodo e promemoria giornaliero](docs/screenshots/05-terapia.png) | ![Peso: valore attuale e storico, con la modifica a portata di tocco](docs/screenshots/06-peso.png) | ![Nuova analisi: scansiona, importa dalla galleria, allega un PDF o solo note](docs/screenshots/07-analisi.png) |
+
 ## Cosa fa
 
 BauBook tiene un libretto per ogni cane: anagrafica completa, tutte le voci sanitarie in ordine di
