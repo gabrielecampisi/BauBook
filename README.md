@@ -21,6 +21,14 @@ restano sul dispositivo.
 | --- | --- | --- |
 | ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/05-terapia.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/06-peso.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/07-analisi.png) |
 
+> **📄 Il libretto in PDF, pronto per il veterinario**
+>
+> Dalla scheda del cane, **Esporta libretto PDF** compone in pochi secondi un documento impaginato:
+> anagrafica e contatti in testa, poi tutte le voci in ordine di data con posologie, note, referti e
+> prossime scadenze. Il PDF si condivide con un tocco dal menu di sistema — WhatsApp, email, Drive,
+> la chat dello studio — oppure si stampa: al veterinario arriva un documento leggibile e completo,
+> non una sfilza di foto. La generazione avviene sul telefono, senza connessione.
+
 ## Cosa fa
 
 BauBook tiene un libretto per ogni cane: anagrafica completa, tutte le voci sanitarie in ordine di
