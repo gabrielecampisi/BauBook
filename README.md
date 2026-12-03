@@ -9,6 +9,18 @@ restano sul dispositivo.
 [![Release](https://img.shields.io/github/v/release/gabrielecampisi/BauBook?label=ultima%20versione)](https://github.com/gabrielecampisi/BauBook/releases/latest)
 [![Lingue](https://img.shields.io/badge/lingue-IT%20%C2%B7%20EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20DE-0E9AA7)](#cinque-lingue)
 
+## I problemi di tutti i giorni
+
+- **Dimenticare un richiamo o un antiparassitario.** Il richiamo successivo lo propone BauBook, in
+  base al tipo di voce, e il telefono ti avvisa il giorno stesso, il giorno prima e una settimana
+  prima della visita. Con un tocco su "Somministrato" la scadenza si sposta avanti da sola.
+- **Dover mostrare lo storico al veterinario, e farlo in fretta.** In ambulatorio non serve
+  ricostruire a memoria: si apre la scheda, si tocca **Esporta libretto PDF** e il documento con
+  anagrafica, vaccini, terapie e referti è pronto da mandare o stampare.
+- **Un'emergenza per strada.** Ogni cane ha un **QR** con nome, microchip, gruppo sanguigno,
+  allergie e i telefoni di proprietario e veterinario: si stampa e si attacca al collare o al
+  trasportino, e chi lo trova ha subito quello che serve, anche senza il tuo telefono.
+
 ## Qualche schermata
 
 | Home | Scheda del cane |
