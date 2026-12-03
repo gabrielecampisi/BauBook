@@ -150,6 +150,21 @@ L'app non è sul Play Store: si scarica dalle
 Va abilitata l'installazione da origini sconosciute. Gli aggiornamenti si installano sopra la
 versione precedente senza perdere i dati.
 
+### Aggiornamenti con Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) prende gli APK direttamente dalle Release e avvisa
+quando ne esce una nuova: si installa una volta e non si torna più a scaricare il file a mano.
+
+[![Aggiungi a Obtainium](https://img.shields.io/badge/Aggiungi%20a-Obtainium-1B5E20?logo=fdroid&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/gabrielecampisi/BauBook)
+
+Il pulsante va toccato dal telefono: apre Obtainium con il repository già compilato, basta confermare.
+Se l'app non è installata la pagina propone di scaricarla. In alternativa, dentro Obtainium:
+**Aggiungi app** → `https://github.com/gabrielecampisi/BauBook`.
+
+Nelle impostazioni dell'app conviene mettere come filtro APK
+`BauBook-.*-(arm64-v8a|armeabi-v7a|x86_64)\.apk`, così non resta incerto tra l'APK universale e
+quello della tua architettura.
+
 ## Build da sorgente
 
 Serve Flutter 3.50+ e l'Android SDK.
