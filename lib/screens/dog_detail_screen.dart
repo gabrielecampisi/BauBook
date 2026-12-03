@@ -20,6 +20,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models.dart';
+import '../screenshot_mode.dart';
 import '../pdf_export.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -79,6 +80,10 @@ IconData typeIcon(EntryType t) => switch (t) {
       EntryType.visit => Icons.medical_services_outlined,
       EntryType.surgery => Icons.healing_outlined,
     };
+
+/// Maschera un dato personale quando la build è fatta per gli screenshot.
+String _mask(String v) =>
+    maskSensitive ? '•' * v.length.clamp(4, 20).toInt() : v;
 
 class DogDetailScreen extends StatefulWidget {
   final String dogId;
@@ -287,15 +292,16 @@ class _SummaryState extends State<_Summary> {
             ]),
             const Divider(color: Colors.white54, height: 26),
                 row('Nato il', '${fmtDate(dog.birthDate)} (${dog.age})'),
-                row('Microchip', dog.microchip.isEmpty ? '—' : dog.microchip),
+                row('Microchip',
+                    dog.microchip.isEmpty ? '—' : _mask(dog.microchip)),
                 row('Ultimo peso',
                     lastWeight == null ? '—' : '${lastWeight.value} kg · ${fmtDate(lastWeight.date)}'),
                 row('Ultimo antiparassitario',
                     lastPar == null ? '—' : '${lastPar.title.isEmpty ? 'Somministrato' : lastPar.title} · ${fmtDate(lastPar.date)}'),
                 const Divider(color: Colors.white54, height: 24),
-                row('Veterinario', dog.vetName.isEmpty ? '—' : dog.vetName),
+                row('Veterinario', dog.vetName.isEmpty ? '—' : _mask(dog.vetName)),
                 if (dog.vetPhone.isNotEmpty) ...[
-                  row('Telefono', dog.vetPhone),
+                  row('Telefono', _mask(dog.vetPhone)),
                   const SizedBox(height: 6),
                   Row(children: [
                     _VetAction(
