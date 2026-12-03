@@ -1,7 +1,7 @@
 import 'l10n.dart';
 
 /// Versione mostrata in home. Tenerla allineata a `version:` in pubspec.yaml.
-const appVersion = '1.0.0';
+const appVersion = '1.0.1';
 
 class Release {
   final String version;
@@ -12,6 +12,9 @@ class Release {
 
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
 final changelog = <Release>[
+  Release('1.0.1', '3 dicembre 2026', [
+    tr('Le pagine degli allegati PDF entrano nel libretto.'),
+  ]),
   Release('1.0.0', '3 dicembre 2026', [
     tr('Interfaccia in italiano, inglese, francese, spagnolo e tedesco.'),
     tr('Assistente AI con provider multipli e cambio automatico del modello.'),
