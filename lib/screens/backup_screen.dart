@@ -210,8 +210,8 @@ class _BackupScreenState extends State<BackupScreen> {
               const SizedBox(height: 6),
               Text(
                 kIsWeb
-                    ? 'Nel browser il backup scarica un file con cani, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'
-                    : 'Il backup include cani, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.',
+                    ? 'Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'
+                    : 'Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: .82), fontSize: 12.5, height: 1.45),
               ),

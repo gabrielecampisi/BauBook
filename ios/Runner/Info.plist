@@ -17,7 +17,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>La fotocamera serve per scansionare il microchip e le analisi.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Serve per scegliere la foto del cane e allegare analisi.</string>
+	<string>Serve per scegliere la foto del cane o del gatto e allegare analisi.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Il microfono serve per dettare note, posologie e descrizioni.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

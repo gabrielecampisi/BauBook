@@ -55,8 +55,6 @@ class _BarcodeScanPageState extends State<BarcodeScanPage> {
       );
 }
 
-const bloodTypes = ['DEA 1 positivo', 'DEA 1 negativo', 'Non noto'];
-
 class DogFormScreen extends StatefulWidget {
   final Dog? dog;
   const DogFormScreen({super.key, this.dog});
@@ -69,23 +67,43 @@ class _DogFormScreenState extends State<DogFormScreen> {
   late final _name = TextEditingController(text: widget.dog?.name);
   late final _breed = TextEditingController(text: widget.dog?.breed);
   late final _chip = TextEditingController(text: widget.dog?.microchip);
+  late AnimalType _type = widget.dog?.type ?? AnimalType.dog;
+
+  /// Ultimo animale della stessa specie: proprietario e veterinario si ereditano
+  /// dal libretto più recente di cane o di gatto.
   Dog? get _prev {
     final s = context.read<AppStore>().dogs;
-    return s.isEmpty ? null : s.last;
+    final same = s.where((d) => d.type == _type).toList();
+    final pool = same.isNotEmpty ? same : s;
+    return pool.isEmpty ? null : pool.last;
   }
 
-  String _pre(String? own, String Function(Dog) f) =>
-      own ?? (widget.dog == null ? (_prev == null ? '' : f(_prev!)) : '');
+  String _pre(String? own, String Function(Dog) f, String field) {
+    if (own != null) return own;
+    if (widget.dog != null) return '';
+    if (_prev != null) return f(_prev!);
+    final store = context.read<AppStore>();
+    switch (field) {
+      case 'ownerName': return store.defaultOwnerName;
+      case 'ownerPhone': return store.defaultOwnerPhone;
+      case 'vetName': return store.defaultVetName;
+      case 'vetPhone': return store.defaultVetPhone;
+      case 'vetMobile': return store.defaultVetMobile;
+    }
+    return '';
+  }
 
-  late final _vet = TextEditingController(text: _pre(widget.dog?.vetName, (d) => d.vetName));
-  late final _vetPhone = TextEditingController(text: _pre(widget.dog?.vetPhone, (d) => d.vetPhone));
+  late final _vet = TextEditingController(text: _pre(widget.dog?.vetName, (d) => d.vetName, 'vetName'));
+  late final _vetPhone = TextEditingController(text: _pre(widget.dog?.vetPhone, (d) => d.vetPhone, 'vetPhone'));
+  late final _vetMobile = TextEditingController(text: _pre(widget.dog?.vetMobile, (d) => d.vetMobile, 'vetMobile'));
+  late final _owner = TextEditingController(text: _pre(widget.dog?.ownerName, (d) => d.ownerName, 'ownerName'));
+  late final _ownerPhone = TextEditingController(text: _pre(widget.dog?.ownerPhone, (d) => d.ownerPhone, 'ownerPhone'));
   late DateTime? _birth = widget.dog?.birthDate;
   late final _coat = TextEditingController(text: widget.dog?.coat);
   late final _tattoo = TextEditingController(text: widget.dog?.tattoo);
   late final _allergies = TextEditingController(text: widget.dog?.allergies);
   late final _conditions = TextEditingController(text: widget.dog?.conditions);
-  late final _owner = TextEditingController(text: _pre(widget.dog?.ownerName, (d) => d.ownerName));
-  late final _ownerPhone = TextEditingController(text: _pre(widget.dog?.ownerPhone, (d) => d.ownerPhone));
+
   late String _sex = widget.dog?.sex ?? '';
   late bool _neutered = widget.dog?.neutered ?? false;
   late String _blood = widget.dog?.bloodType ?? '';
@@ -133,6 +151,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
     final dog = widget.dog ??
         Dog(id: store.newId(), name: '', breed: '', microchip: '', birthDate: _birth!);
     dog
+      ..type = _type
       ..name = _name.text.trim()
       ..breed = _breed.text.trim()
       ..microchip = _chip.text.trim()
@@ -140,6 +159,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
       ..photoPath = _photo
       ..vetName = _vet.text.trim()
       ..vetPhone = _vetPhone.text.trim()
+      ..vetMobile = _vetMobile.text.trim()
       ..sex = _sex
       ..neutered = _neutered
       ..coat = _coat.text.trim()
@@ -160,7 +180,9 @@ class _DogFormScreenState extends State<DogFormScreen> {
     final editing = widget.dog != null;
     return Scaffold(
       appBar: AppBar(
-        title: Text(editing ? 'Modifica cane' : 'Nuovo cane'),
+        title: Text(editing
+            ? trp('Modifica {a}', {'a': _type.one})
+            : trp('Nuovo {a}', {'a': _type.one})),
         bottom: const PreferredSize(preferredSize: Size.fromHeight(3), child: AccentLine()),
       ),
       bottomNavigationBar: SafeArea(
@@ -173,7 +195,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
           child: FilledButton.icon(
             onPressed: _save,
             icon: Icon(editing ? Icons.check : Icons.add, size: 20),
-            label: Text(editing ? 'Salva modifiche' : 'Aggiungi cane'),
+            label: Text(editing ? 'Salva modifiche' : trp('Aggiungi {a}', {'a': _type.one})),
           ),
         ),
       ),
@@ -191,8 +213,27 @@ class _DogFormScreenState extends State<DogFormScreen> {
             ),
             const SizedBox(height: 20),
             FormSection('Anagrafica',
-                subtitle: 'Nome, razza, microchip e date ufficiali',
+                subtitle: 'Tipo di animale, nome, razza, microchip e date ufficiali',
                 children: [
+                  SegmentedButton<AnimalType>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                          value: AnimalType.dog,
+                          label: Text(tr('Cane')),
+                          icon: Image.asset('assets/paw_dog.png', width: 20, height: 20)),
+                      ButtonSegment(
+                          value: AnimalType.cat,
+                          label: Text(tr('Gatto')),
+                          icon: Image.asset('assets/paw_cat.png', width: 20, height: 20)),
+                    ],
+                    selected: {_type},
+                    onSelectionChanged: (s) => setState(() {
+                      _type = s.first;
+                      // Un gruppo sanguigno da cane non vale per un gatto.
+                      if (!bloodTypesFor(_type).contains(_blood)) _blood = '';
+                    }),
+                  ),
                   TextFormField(
                     controller: _name,
                     textCapitalization: TextCapitalization.words,
@@ -226,7 +267,9 @@ class _DogFormScreenState extends State<DogFormScreen> {
                     onClear: () => setState(() => _chipDate = null),
                   ),
                   DateField(
-                    label: 'Iscrizione anagrafe canina (opzionale)',
+                    label: _type == AnimalType.cat
+                        ? tr('Iscrizione anagrafe felina (opzionale)')
+                        : 'Iscrizione anagrafe canina (opzionale)',
                     value: _registryDate,
                     lastDate: DateTime.now(),
                     onChanged: (d) => setState(() => _registryDate = d),
@@ -276,12 +319,14 @@ class _DogFormScreenState extends State<DogFormScreen> {
                         prefixIcon: const Icon(Icons.edit_outlined)),
                   ),
                   DropdownButtonFormField<String>(
+                    key: ValueKey('blood_${_type.name}'),
                     initialValue: _blood.isEmpty ? null : _blood,
                     decoration: InputDecoration(
                         labelText: tr('Gruppo sanguigno'),
                         prefixIcon: const Icon(Icons.bloodtype_outlined)),
                     items: [
-                      for (final b in bloodTypes) DropdownMenuItem(value: b, child: Text(b)),
+                      for (final b in bloodTypesFor(_type))
+                        DropdownMenuItem(value: b, child: Text(b)),
                     ],
                     onChanged: (v) => setState(() => _blood = v ?? ''),
                   ),
@@ -328,8 +373,15 @@ class _DogFormScreenState extends State<DogFormScreen> {
                 controller: _vetPhone,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                    labelText: tr('Telefono veterinario'),
+                    labelText: tr('Telefono veterinario (fisso)'),
                     prefixIcon: const Icon(Icons.phone_outlined)),
+              ),
+              TextFormField(
+                controller: _vetMobile,
+                keyboardType: TextInputType.phone,
+                decoration: InputDecoration(
+                    labelText: tr('Telefono veterinario (mobile/WhatsApp)'),
+                    prefixIcon: const Icon(Icons.phone_android_outlined)),
               ),
             ]),
           ],
@@ -425,7 +477,7 @@ class _PhotoPicker extends StatelessWidget {
               ),
           ]),
           const SizedBox(height: 10),
-          Text(name.isEmpty ? 'Aggiungi la foto del cane' : name,
+          Text(name.isEmpty ? tr('Aggiungi la foto') : name,
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pal.muted)),
           if (photo == null)
             Text(tr('Tocca per scegliere dalla galleria'),

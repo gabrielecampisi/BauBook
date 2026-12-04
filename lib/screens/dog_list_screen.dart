@@ -10,6 +10,7 @@ import 'assistant_screen.dart';
 import 'backup_screen.dart';
 import 'dog_detail_screen.dart';
 import 'dog_form_screen.dart';
+import 'wizard_screen.dart';
 import 'more_sheet.dart';
 import '../l10n.dart';
 
@@ -19,6 +20,9 @@ class DogListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
+    if (store.dogs.isEmpty && !store.wizardCompleted) {
+      return const WizardScreen();
+    }
     final today = DateTime.now();
     final d0 = DateTime(today.year, today.month, today.day);
     final overdue = store.dogs.fold<int>(0, (s, d) => s + d.overdue.length);
@@ -58,9 +62,9 @@ class DogListScreen extends StatelessWidget {
                 ),
               ),
             SectionHeader(
-              tr('I tuoi cani'),
+              tr('I tuoi animali'),
               subtitle: store.dogs.isEmpty
-                  ? tr('Aggiungi il primo cane per iniziare')
+                  ? tr('Aggiungi il primo animale per iniziare')
                   : '${store.dogs.length} ${store.dogs.length == 1 ? 'libretto' : 'libretti'} salvati sul dispositivo',
               padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
               trailing: OutlinedButton.icon(
@@ -78,14 +82,23 @@ class DogListScreen extends StatelessWidget {
             if (store.dogs.isEmpty)
               EmptyState(
                 icon: Icons.pets,
-                title: tr('Nessun cane ancora'),
+                title: tr('Nessun animale ancora'),
                 message: tr('Crea il libretto con anagrafica, vaccini, terapie e scadenze.'),
-                action: FilledButton.icon(
-                  onPressed: () =>
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const DogFormScreen())),
-                  icon: const Icon(Icons.add),
-                  label: Text(tr('Aggiungi cane')),
-                ),
+                action: Column(mainAxisSize: MainAxisSize.min, children: [
+                  FilledButton.icon(
+                    onPressed: () =>
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const DogFormScreen())),
+                    icon: const Icon(Icons.add),
+                    label: Text(tr('Aggiungi animale')),
+                  ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
+                    icon: const Icon(Icons.cloud_download_outlined),
+                    label: Text(tr('Ripristina un backup esistente')),
+                  ),
+                ]),
               )
             else
               for (final d in store.dogs)
@@ -96,7 +109,7 @@ class DogListScreen extends StatelessWidget {
             if (store.dogs.isNotEmpty)
               NavyBand(
                 title: tr('Azioni rapide'),
-                subtitle: tr('Registra qualcosa per tutti i cani'),
+                subtitle: tr('Registra qualcosa per tutti gli animali'),
                 child: Row(children: [
                   Expanded(
                     child: _Tile(
@@ -143,6 +156,9 @@ class _Header extends StatelessWidget {
   final int soon;
   const _Header({required this.store, required this.overdue, required this.soon});
 
+  int get _dogs => store.dogs.where((d) => d.type == AnimalType.dog).length;
+  int get _cats => store.dogs.where((d) => d.type == AnimalType.cat).length;
+
   /// Saluto con il solo nome del proprietario, se impostato su almeno un cane.
   String get _greeting {
     final owner = store.dogs
@@ -181,10 +197,7 @@ class _Header extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(18, MediaQuery.of(context).padding.top + 12, 10, 24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(11),
-                child: Image.asset('assets/app_icon.png', width: 36, height: 36),
-              ),
+              Image.asset('assets/app_icon.png', width: 42, height: 42),
               const SizedBox(width: 11),
               const Expanded(
                 child: Text('BauBook',
@@ -215,13 +228,17 @@ class _Header extends StatelessWidget {
                     letterSpacing: -.6,
                     height: 1.1)),
             const SizedBox(height: 6),
-            Text(tr('Scegli il cane di cui vuoi consultare il libretto.'),
+            Text(tr("Scegli l'animale di cui vuoi consultare il libretto."),
                 style: TextStyle(color: Colors.white.withValues(alpha: .82), fontSize: 13.5, height: 1.35)),
             if (store.dogs.isNotEmpty) ...[
               const SizedBox(height: 18),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                _Stat(Icons.pets, '${store.dogs.length}',
-                    store.dogs.length == 1 ? tr('cane') : tr('cani')),
+                if (_dogs > 0)
+                  _Stat(Icons.pets, '$_dogs', _dogs == 1 ? tr('cane') : tr('cani'),
+                      image: 'assets/paw_dog.png'),
+                if (_cats > 0)
+                  _Stat(Icons.pets, '$_cats', _cats == 1 ? tr('gatto') : tr('gatti'),
+                      image: 'assets/paw_cat.png'),
                 if (soon > 0) _Stat(Icons.event_outlined, '$soon', tr('entro 7 giorni')),
                 if (overdue > 0)
                   _Stat(Icons.warning_amber_rounded, '$overdue', tr('scadute'), warn: true),
@@ -242,7 +259,7 @@ Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(owner ? 'Proprietario per tutti i cani' : 'Veterinario per tutti i cani'),
+      title: Text(owner ? 'Proprietario per tutti gli animali' : 'Veterinario per tutti gli animali'),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(
           controller: name,
@@ -269,7 +286,8 @@ Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
     await store.setVetForAll(name.text.trim(), phone.text.trim());
   }
   if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Dati aggiornati per tutti i cani'))));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(tr('Dati aggiornati per tutti gli animali'))));
   }
 }
 
@@ -278,7 +296,8 @@ class _Stat extends StatelessWidget {
   final String value;
   final String label;
   final bool warn;
-  const _Stat(this.icon, this.value, this.label, {this.warn = false});
+  final String? image;
+  const _Stat(this.icon, this.value, this.label, {this.warn = false, this.image});
 
   @override
   Widget build(BuildContext context) {
@@ -291,7 +310,7 @@ class _Stat extends StatelessWidget {
         border: Border.all(color: warn ? Pal.red.withValues(alpha: .2) : Colors.white.withValues(alpha: .16)),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 14, color: fg),
+        image == null ? Icon(icon, size: 14, color: fg) : Image.asset(image!, width: 15, height: 15),
         const SizedBox(width: 6),
         Text('$value $label',
             style: TextStyle(color: fg, fontSize: 11.5, fontWeight: FontWeight.w700)),
@@ -362,7 +381,12 @@ class DogAvatar extends StatelessWidget {
         child: Container(
           color: Pal.tint,
           child: file == null
-              ? Icon(Icons.pets, color: Pal.blue, size: side * .45)
+              ? Padding(
+                  padding: EdgeInsets.all(side * .13),
+                  child: Image.asset(
+                      dog.type == AnimalType.cat ? 'assets/paw_cat.png' : 'assets/paw_dog.png',
+                      fit: BoxFit.contain),
+                )
               : Image.file(file, fit: BoxFit.cover, width: side, height: side),
         ),
       ),

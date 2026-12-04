@@ -35,7 +35,7 @@ class RestoreResult {
 
   String get message {
     final b = StringBuffer(
-        '${tr('Ripristino completato')}: $dogs ${dogs == 1 ? tr('cane') : tr('cani')}');
+        '${tr('Ripristino completato')}: $dogs ${dogs == 1 ? tr('animale') : tr('animali')}');
     if (skippedEntries > 0) {
       b.write(', $skippedEntries '
           '${skippedEntries == 1 ? tr('voce non leggibile saltata') : tr('voci non leggibili saltate')}');
@@ -68,10 +68,25 @@ class AppStore extends ChangeNotifier {
   static const _autoBackupDirKey = 'auto_backup_dir';
   static const _autoBackupDaysKey = 'auto_backup_days';
   static const _autoBackupKeepKey = 'auto_backup_keep';
+  static const _contactsKey = 'useful_contacts_v1';
+  static const _wizardDoneKey = 'wizard_done';
+  static const _defaultOwnerNameKey = 'default_owner_name';
+  static const _defaultOwnerPhoneKey = 'default_owner_phone';
+  static const _defaultVetNameKey = 'default_vet_name';
+  static const _defaultVetPhoneKey = 'default_vet_phone';
+  static const _defaultVetMobileKey = 'default_vet_mobile';
 
   /// Canale nativo (Android) che scrive in una cartella scelta dall'utente.
   static const _safChannel = MethodChannel('it.baubook.app/saf');
   List<Dog> dogs = [];
+  List<UsefulContact> usefulContacts = [];
+
+  bool wizardCompleted = false;
+  String defaultOwnerName = '';
+  String defaultOwnerPhone = '';
+  String defaultVetName = '';
+  String defaultVetPhone = '';
+  String defaultVetMobile = '';
 
   /// Chiavi API per provider (salvate nello storage cifrato).
   final Map<AiProvider, String> apiKeys = {};
@@ -209,11 +224,26 @@ class AppStore extends ChangeNotifier {
       } catch (_) {}
     }
     lastBackup = DateTime.tryParse(_prefs.getString(_lastBackupKey) ?? '');
+    try {
+      final rawC = _prefs.getString(_contactsKey);
+      if (rawC != null) {
+        usefulContacts = (jsonDecode(rawC) as List)
+            .whereType<Map>()
+            .map((e) => UsefulContact.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+      }
+    } catch (_) {}
     lastAutoBackup = DateTime.tryParse(_prefs.getString(_autoBackupKey) ?? '');
     autoBackupEnabled = _prefs.getBool(_autoBackupEnabledKey) ?? true;
     autoBackupDir = _prefs.getString(_autoBackupDirKey) ?? '';
     autoBackupDays = _prefs.getInt(_autoBackupDaysKey) ?? 1;
     autoBackupKeep = _prefs.getInt(_autoBackupKeepKey) ?? 7;
+    wizardCompleted = _prefs.getBool(_wizardDoneKey) ?? false;
+    defaultOwnerName = _prefs.getString(_defaultOwnerNameKey) ?? '';
+    defaultOwnerPhone = _prefs.getString(_defaultOwnerPhoneKey) ?? '';
+    defaultVetName = _prefs.getString(_defaultVetNameKey) ?? '';
+    defaultVetPhone = _prefs.getString(_defaultVetPhoneKey) ?? '';
+    defaultVetMobile = _prefs.getString(_defaultVetMobileKey) ?? '';
     for (final d in dogs) {
       for (final e in d.entries) {
         await _schedule(d, e);
@@ -354,6 +384,42 @@ class AppStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> completeWizard() async {
+    wizardCompleted = true;
+    await _prefs.setBool(_wizardDoneKey, true);
+    notifyListeners();
+  }
+
+  Future<void> setDefaults({
+    String? ownerName,
+    String? ownerPhone,
+    String? vetName,
+    String? vetPhone,
+    String? vetMobile,
+  }) async {
+    if (ownerName != null) {
+      defaultOwnerName = ownerName;
+      await _prefs.setString(_defaultOwnerNameKey, ownerName);
+    }
+    if (ownerPhone != null) {
+      defaultOwnerPhone = ownerPhone;
+      await _prefs.setString(_defaultOwnerPhoneKey, ownerPhone);
+    }
+    if (vetName != null) {
+      defaultVetName = vetName;
+      await _prefs.setString(_defaultVetNameKey, vetName);
+    }
+    if (vetPhone != null) {
+      defaultVetPhone = vetPhone;
+      await _prefs.setString(_defaultVetPhoneKey, vetPhone);
+    }
+    if (vetMobile != null) {
+      defaultVetMobile = vetMobile;
+      await _prefs.setString(_defaultVetMobileKey, vetMobile);
+    }
+    notifyListeners();
+  }
+
   /// Promemoria se non c'è mai stato un backup o l'ultimo è vecchio di più di 14 giorni.
   bool get backupDue =>
       dogs.isNotEmpty && (lastBackup == null || DateTime.now().difference(lastBackup!).inDays >= 14);
@@ -364,6 +430,27 @@ class AppStore extends ChangeNotifier {
     if (previous != null) await _prefs.setString('${_key}_bak', previous);
     await _prefs.setString(_key, data);
     notifyListeners();
+  }
+
+  Future<void> _saveContacts() async {
+    await _prefs.setString(_contactsKey, jsonEncode(usefulContacts.map((c) => c.toJson()).toList()));
+    notifyListeners();
+  }
+
+  Future<void> addContact(UsefulContact c) async {
+    usefulContacts.add(c);
+    await _saveContacts();
+  }
+
+  Future<void> updateContact(UsefulContact c) async {
+    final i = usefulContacts.indexWhere((x) => x.id == c.id);
+    if (i >= 0) usefulContacts[i] = c;
+    await _saveContacts();
+  }
+
+  Future<void> deleteContact(String id) async {
+    usefulContacts.removeWhere((x) => x.id == id);
+    await _saveContacts();
   }
 
   String newId() => DateTime.now().microsecondsSinceEpoch.toString();
@@ -401,6 +488,7 @@ class AppStore extends ChangeNotifier {
       'app': 'baubook',
       'version': 1,
       'dogs': dogs.map((d) => d.toJson()).toList(),
+      'contacts': usefulContacts.map((c) => c.toJson()).toList(),
       'files': files,
       'ai': {
         if (customBaseUrl.isNotEmpty) 'baseUrl': customBaseUrl,
@@ -455,7 +543,7 @@ class AppStore extends ChangeNotifier {
     }
     final rawDogs = data['dogs'];
     if (rawDogs is! List || rawDogs.isEmpty) {
-      throw BackupException(tr('Il backup non contiene nessun cane da ripristinare.'));
+      throw BackupException(tr('Il backup non contiene nessun animale da ripristinare.'));
     }
 
     var declaredEntries = 0;
@@ -469,7 +557,7 @@ class AppStore extends ChangeNotifier {
       } catch (_) {}
     }
     if (restored.isEmpty) {
-      throw BackupException(tr('Il backup non contiene cani leggibili: file danneggiato o troppo vecchio.'));
+      throw BackupException(tr('Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.'));
     }
     final skippedEntries =
         declaredEntries - restored.fold<int>(0, (s, d) => s + d.entries.length);
@@ -529,8 +617,20 @@ class AppStore extends ChangeNotifier {
     }
     var restoredKeys = 0;
     try {
+      final rawC = data['contacts'];
+      if (rawC is List) {
+        usefulContacts = rawC
+            .whereType<Map>()
+            .map((e) => UsefulContact.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+        await _saveContacts();
+      }
+    } catch (_) {}
+    try {
       restoredKeys = await _restoreAi(data['ai']);
     } catch (_) {}
+    // I dati appena ripristinati vengono da un backup: niente promemoria "Fai un backup".
+    await markBackup();
 
     return RestoreResult(dogs.length,
         skippedEntries: skippedEntries, skippedFiles: skippedFiles, restoredKeys: restoredKeys);

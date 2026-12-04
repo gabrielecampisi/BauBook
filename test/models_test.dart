@@ -32,4 +32,28 @@ void main() {
     expect(copy.upcoming.map((e) => e.id), ['b']);
     expect(copy.latest(EntryType.weight)!.value, 25.5);
   });
+
+  test('tipo animale: predefinito cane, i gatti restano gatti nel backup', () {
+    final cat = Dog(
+      id: '2',
+      name: 'Micia',
+      breed: 'Europeo',
+      microchip: '',
+      birthDate: DateTime(2021, 3, 1),
+      type: AnimalType.cat,
+      entries: [
+        Entry(id: 'd', type: EntryType.fivfelv, date: DateTime(2026, 1, 5), title: 'Positivo'),
+      ],
+    );
+    expect(cat.isCat, isTrue);
+    final copy = Dog.fromJson(cat.toJson());
+    expect(copy.type, AnimalType.cat);
+    expect(copy.latest(EntryType.fivfelv)!.title, 'Positivo');
+
+    // Backup vecchi senza il campo: diventano cani, senza perdere le voci.
+    final old = cat.toJson()..remove('type');
+    final restored = Dog.fromJson(old);
+    expect(restored.type, AnimalType.dog);
+    expect(restored.entries.length, 1);
+  });
 }

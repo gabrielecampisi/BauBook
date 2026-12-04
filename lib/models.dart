@@ -1,6 +1,6 @@
 import 'l10n.dart';
 
-enum EntryType { vaccine, parasite, deworming, weight, analysis, therapy, visit, surgery }
+enum EntryType { vaccine, parasite, deworming, weight, analysis, therapy, visit, surgery, fivfelv }
 
 extension EntryTypeX on EntryType {
   String get label => tr(switch (this) {
@@ -12,6 +12,7 @@ extension EntryTypeX on EntryType {
         EntryType.therapy => 'Terapie',
         EntryType.visit => 'Visite e farmaci',
         EntryType.surgery => 'Sterilizzazione e interventi',
+        EntryType.fivfelv => 'Test FIV/FeLV',
       });
   String get singular => tr(switch (this) {
         EntryType.vaccine => 'Vaccinazione',
@@ -22,8 +23,37 @@ extension EntryTypeX on EntryType {
         EntryType.therapy => 'Terapia',
         EntryType.visit => 'Visita / farmaco',
         EntryType.surgery => 'Intervento',
+        EntryType.fivfelv => 'Test FIV/FeLV',
       });
 }
+
+enum AnimalType { dog, cat }
+
+extension AnimalTypeX on AnimalType {
+  /// Etichetta della specie: Cane / Gatto.
+  String get label => tr(switch (this) {
+        AnimalType.dog => 'Cane',
+        AnimalType.cat => 'Gatto',
+      });
+
+  /// Parola dopo l'articolo già presente (del, al, un): cane / gatto.
+  String get one => tr(switch (this) {
+        AnimalType.dog => 'cane',
+        AnimalType.cat => 'gatto',
+      });
+
+  /// Plurale: cani / gatti.
+  String get many => tr(switch (this) {
+        AnimalType.dog => 'cani',
+        AnimalType.cat => 'gatti',
+      });
+}
+
+/// Gruppi sanguigni riconosciuti per specie.
+const dogBloodTypes = ['DEA 1 positivo', 'DEA 1 negativo', 'Non noto'];
+const catBloodTypes = ['A', 'B', 'AB', 'Mik', 'Non noto'];
+
+List<String> bloodTypesFor(AnimalType t) => t == AnimalType.cat ? catBloodTypes : dogBloodTypes;
 
 class Entry {
   final String id;
@@ -107,15 +137,59 @@ class Entry {
   }
 }
 
+/// Contatto utile (veterinario di fiducia, toelettatore, pensione, emergenza…)
+/// salvato tra i "Contatti Utili" e incluso nel backup.
+class UsefulContact {
+  final String id;
+  String name;
+  String role;
+  String phone;
+  String email;
+  String notes;
+  UsefulContact({
+    required this.id,
+    this.name = '',
+    this.role = '',
+    this.phone = '',
+    this.email = '',
+    this.notes = '',
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'role': role,
+        'phone': phone,
+        'email': email,
+        'notes': notes,
+      };
+
+  factory UsefulContact.fromJson(Map<String, dynamic> j) {
+    final id = j['id'];
+    return UsefulContact(
+      id: id is String && id.isNotEmpty ? id : '${DateTime.now().microsecondsSinceEpoch}',
+      name: (j['name'] ?? '').toString(),
+      role: (j['role'] ?? '').toString(),
+      phone: (j['phone'] ?? '').toString(),
+      email: (j['email'] ?? '').toString(),
+      notes: (j['notes'] ?? '').toString(),
+    );
+  }
+}
+
 class Dog {
   final String id;
   String name;
   String breed;
+
+  /// Specie: cane (predefinito anche per i backup vecchi) o gatto.
+  AnimalType type;
   String microchip;
   DateTime birthDate;
   String? photoPath;
   String vetName;
   String vetPhone;
+  String vetMobile;
   String sex;
   bool neutered;
   String coat;
@@ -133,11 +207,13 @@ class Dog {
     required this.id,
     required this.name,
     required this.breed,
+    this.type = AnimalType.dog,
     required this.microchip,
     required this.birthDate,
     this.photoPath,
     this.vetName = '',
     this.vetPhone = '',
+    this.vetMobile = '',
     this.sex = '',
     this.neutered = false,
     this.coat = '',
@@ -154,6 +230,8 @@ class Dog {
 
   List<Entry> of(EntryType t) =>
       entries.where((e) => e.type == t).toList()..sort((a, b) => b.date.compareTo(a.date));
+
+  bool get isCat => type == AnimalType.cat;
 
   Entry? latest(EntryType t) {
     final l = of(t);
@@ -201,11 +279,13 @@ class Dog {
         'id': id,
         'name': name,
         'breed': breed,
+        'type': type.name,
         'microchip': microchip,
         'birthDate': birthDate.toIso8601String(),
         'photoPath': photoPath,
         'vetName': vetName,
         'vetPhone': vetPhone,
+        'vetMobile': vetMobile,
         'sex': sex,
         'neutered': neutered,
         'coat': coat,
@@ -239,11 +319,13 @@ class Dog {
       id: id is String && id.isNotEmpty ? id : '${DateTime.now().microsecondsSinceEpoch}',
       name: name is String && name.isNotEmpty ? name : 'Senza nome',
       breed: (j['breed'] ?? '').toString(),
+      type: AnimalType.values.where((t) => t.name == j['type']).firstOrNull ?? AnimalType.dog,
       microchip: (microchip ?? '').toString(),
       birthDate: d(j['birthDate']) ?? DateTime.now(),
       photoPath: j['photoPath'] is String && (j['photoPath'] as String).isNotEmpty ? j['photoPath'] as String : null,
       vetName: (j['vetName'] ?? '').toString(),
       vetPhone: (j['vetPhone'] ?? '').toString(),
+      vetMobile: (j['vetMobile'] ?? '').toString(),
       sex: (j['sex'] ?? '').toString(),
       neutered: j['neutered'] == true,
       coat: (j['coat'] ?? '').toString(),

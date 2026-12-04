@@ -12,6 +12,7 @@ import '../l10n.dart';
 
 String emergencyText(Dog d) {
   final lines = <String>[
+    'Specie: ${d.type.label}',
     'Nome: ${d.name}',
     if (d.breed.isNotEmpty) 'Razza: ${d.breed}',
     if (d.microchip.isNotEmpty) 'Microchip: ${d.microchip}',
@@ -21,7 +22,8 @@ String emergencyText(Dog d) {
     if (d.ownerName.isNotEmpty) 'Proprietario: ${d.ownerName}',
     if (d.ownerPhone.isNotEmpty) 'Tel: ${d.ownerPhone}',
     if (d.vetName.isNotEmpty) 'Veterinario: ${d.vetName}',
-    if (d.vetPhone.isNotEmpty) 'Tel vet: ${d.vetPhone}',
+    if (d.vetPhone.isNotEmpty) 'Tel vet (fisso): ${d.vetPhone}',
+    if (d.vetMobile.isNotEmpty) 'Tel vet (mobile): ${d.vetMobile}',
   ];
   return lines.join('\n');
 }
@@ -65,7 +67,7 @@ class _QrScreenState extends State<QrScreen> {
   String get _fileName {
     // Si tolgono solo i caratteri non validi nei nomi file: gli accenti restano.
     final safe = dog.name.replaceAll(RegExp(r'[\\/:*?"<>|\r\n]+'), '').trim();
-    return 'qr_${safe.isEmpty ? 'cane' : safe}.png';
+    return 'qr_${safe.isEmpty ? 'animale' : safe}.png';
   }
 
   void _msg(String t) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
@@ -203,10 +205,10 @@ class _QrScreenState extends State<QrScreen> {
             child: Row(children: [
               const IconBadge(Icons.print_outlined, Pal.blue, size: 38),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova il cane ha subito i contatti.',
-                  style: TextStyle(fontSize: 12.5, height: 1.4, color: Pal.ink),
+                  tr("Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti."),
+                  style: const TextStyle(fontSize: 12.5, height: 1.4, color: Pal.ink),
                 ),
               ),
             ]),

@@ -7,6 +7,7 @@ import '../changelog.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'backup_screen.dart';
+import 'useful_contacts_screen.dart';
 
 /// Pagina di download: la Release lascia scegliere la variante adatta al telefono.
 const appDownloadUrl = 'https://github.com/gabrielecampisi/BauBook/releases/latest';
@@ -80,7 +81,7 @@ class _MoreSheet extends StatelessWidget {
 
   Future<void> _shareLink(BuildContext context) async {
     await SharePlus.instance.share(ShareParams(
-      text: '${tr('BauBook, il libretto sanitario per il tuo cane')}: $appDownloadUrl',
+      text: '${tr('BauBook, il libretto sanitario per i tuoi animali')}: $appDownloadUrl',
       subject: 'BauBook',
     ));
   }
@@ -196,6 +197,30 @@ class _MoreSheet extends StatelessWidget {
                             fontSize: 14, fontWeight: FontWeight.w700, color: Pal.navy)),
                     const SizedBox(height: 2),
                     Text(tr('Salva o ripristina dati e foto.'),
+                        style: TextStyle(fontSize: 12, height: 1.35, color: Colors.grey.shade700)),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: Pal.cyan),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            SurfaceCard(
+              padding: const EdgeInsets.all(14),
+              onTap: () {
+                final nav = Navigator.of(context);
+                Navigator.pop(context);
+                nav.push(MaterialPageRoute(builder: (_) => const UsefulContactsScreen()));
+              },
+              child: Row(children: [
+                const IconBadge(Icons.contacts_outlined, Pal.cyan, size: 38),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(tr('Contatti Utili'),
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700, color: Pal.navy)),
+                    const SizedBox(height: 2),
+                    Text(tr('Veterinari, toelettatori, pensioni e numeri di emergenza.'),
                         style: TextStyle(fontSize: 12, height: 1.35, color: Colors.grey.shade700)),
                   ]),
                 ),

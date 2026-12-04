@@ -1,8 +1,8 @@
 # BauBook 🐾
 
-**Il libretto sanitario del tuo cane, sul telefono.** Vaccini, terapie, scadenze, analisi, promemoria
-e un assistente AI che conosce lo storico del cane. Offline, senza account, senza server: i dati
-restano sul dispositivo.
+**Il libretto sanitario dei tuoi animali (cani e gatti), sul telefono.** Vaccini, terapie, scadenze,
+analisi, promemoria e un assistente AI che conosce lo storico di ogni animale. Offline, senza
+account, senza server: i dati restano sul dispositivo.
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Piattaforma](https://img.shields.io/badge/piattaforma-Android-3DDC84?logo=android&logoColor=white)](#installare-lapk)
@@ -60,7 +60,12 @@ rispondere alle domande.
   e farmaci, sterilizzazione e interventi.
 - **Anagrafica**: razza, microchip, data di nascita, sesso, mantello, gruppo sanguigno, allergie,
   patologie, note, foto del cane.
-- **Contatti**: proprietario e veterinario con telefono, pronti da condividere in caso di emergenza.
+- **Contatti**: proprietario e veterinario con telefono (fisso e mobile/WhatsApp), pronti da
+  condividere in caso di emergenza.
+- **Specie**: supporto a cani e gatti, con gruppi sanguigni specifici per specie e icona dedicata
+  (zampa) per ciascuno.
+- **Contatti utili**: rubrica di veterinari, toelettatori, pensioni e numeri di emergenza, gestita
+  dal pannello **Altro** e inclusa nel backup.
 - **Storico in ordine**: ogni voce con data, dettagli, costo, note e allegati.
 
 ### Scadenze che si calcolano da sole
@@ -123,8 +128,11 @@ l'ultima vaccinazione di Remì?", "cosa devo dare a Maggie questa settimana?").
 
 ### Backup e ripristino
 
-- **File JSON** con cani, voci, foto e allegati: si salva dove vuoi e si ripristina su un altro
-  telefono.
+- **File JSON** con animali, voci, foto, allegati e contatti utili: si salva dove vuoi e si
+  ripristina su un altro telefono.
+- **Wizard di primo avvio**: guida iniziale per inserire i dati del proprietario, del veterinario
+  (con scansione QR) e il primo animale; è possibile ripristinare un backup esistente o saltare
+  ogni passaggio.
 - **Cifratura con password**: AES-256-GCM con chiave derivata da PBKDF2-HMAC-SHA256 (120.000
   iterazioni). Senza la password il file non è leggibile.
 - **Copia automatica** giornaliera delle ultime 7 nella cartella privata dell'app.
@@ -196,7 +204,7 @@ i dati dell'app.
 lib/
   main.dart                 avvio, lingua, tema
   store.dart                stato, persistenza, backup/ripristino, notifiche
-  models.dart               Dog, Entry, tipi di voce
+  models.dart               Dog, Entry, UsefulContact, tipi di voce
   utils.dart                date localizzate, ricorrenze, ICS
   gemini_service.dart       assistente AI, provider e fallback dei modelli
   ai_backup.dart            cifratura: backup con password, chiavi API
@@ -206,7 +214,9 @@ lib/
   pdf_export.dart           libretto PDF
   changelog.dart            versione e note di rilascio
   screens/
-    dog_list_screen.dart    home: cani, scadenze, azioni rapide
+    dog_list_screen.dart    home: animali (cani/gatti), scadenze, azioni rapide
+    wizard_screen.dart      wizard di primo avvio
+    useful_contacts_screen.dart  contatti utili
     dog_detail_screen.dart  scheda del cane, storico, terapie, allegati
     dog_form_screen.dart    anagrafica
     assistant_screen.dart   assistente AI e conferma delle proposte
@@ -214,7 +224,7 @@ lib/
     backup_screen.dart      backup e ripristino
     expenses_screen.dart    spese per anno
     qr_screen.dart          QR di emergenza
-    more_sheet.dart         pannello utilità, QR per condividere l'app
+    more_sheet.dart         pannello utilità, QR per condividere l'app, contatti utili
 ```
 
 

@@ -79,6 +79,7 @@ IconData typeIcon(EntryType t) => switch (t) {
       EntryType.therapy => Icons.medication_outlined,
       EntryType.visit => Icons.medical_services_outlined,
       EntryType.surgery => Icons.healing_outlined,
+      EntryType.fivfelv => Icons.coronavirus_outlined,
     };
 
 /// Maschera un dato personale quando la build è fatta per gli screenshot.
@@ -124,8 +125,10 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
               }
             },
             itemBuilder: (_) => [
-              PopupMenuItem(value: 'edit', child: Text(tr('Modifica cane'))),
-              PopupMenuItem(value: 'delete', child: Text(tr('Elimina cane'))),
+              PopupMenuItem(
+                  value: 'edit', child: Text(trp('Modifica {a}', {'a': dog.type.one}))),
+              PopupMenuItem(
+                  value: 'delete', child: Text(trp('Elimina {a}', {'a': dog.type.one}))),
             ],
           ),
         ],
@@ -206,7 +209,8 @@ List<String> _healthRows(Dog d) => [
       if (d.allergies.isNotEmpty) 'Allergie: ${d.allergies}',
       if (d.conditions.isNotEmpty) 'Patologie: ${d.conditions}',
       if (d.chipDate != null) 'Microchip applicato il ${fmtDate(d.chipDate!)}',
-      if (d.registryDate != null) 'Iscrizione anagrafe: ${fmtDate(d.registryDate!)}',
+      if (d.registryDate != null)
+        '${d.isCat ? 'Iscrizione anagrafe felina' : 'Iscrizione anagrafe'}: ${fmtDate(d.registryDate!)}',
     ];
 
 bool _hasHealth(Dog d) => _healthRows(d).isNotEmpty;
@@ -300,29 +304,33 @@ class _SummaryState extends State<_Summary> {
                     lastPar == null ? '—' : '${lastPar.title.isEmpty ? 'Somministrato' : lastPar.title} · ${fmtDate(lastPar.date)}'),
                 const Divider(color: Colors.white54, height: 24),
                 row('Veterinario', dog.vetName.isEmpty ? '—' : _mask(dog.vetName)),
-                if (dog.vetPhone.isNotEmpty) ...[
-                  row('Telefono', _mask(dog.vetPhone)),
+                if (dog.vetPhone.isNotEmpty || dog.vetMobile.isNotEmpty) ...[
+                  if (dog.vetPhone.isNotEmpty) row('Telefono (fisso)', _mask(dog.vetPhone)),
+                  if (dog.vetMobile.isNotEmpty) row('Telefono (mobile)', _mask(dog.vetMobile)),
                   const SizedBox(height: 6),
                   Row(children: [
-                    _VetAction(
-                      icon: Icons.call_outlined,
-                      label: 'Chiama',
-                      onTap: () => launchUrl(Uri(scheme: 'tel', path: dog.vetPhone)),
-                    ),
-                    const SizedBox(width: 10),
-                    _VetAction(
-                      icon: Icons.chat_outlined,
-                      label: 'WhatsApp',
-                      onTap: () async {
-                        final uri = whatsappUri(dog.vetPhone);
-                        if (uri == null) {
-                          ScaffoldMessenger.of(context)
-                              .showSnackBar(SnackBar(content: Text(tr('Numero non valido per WhatsApp'))));
-                          return;
-                        }
-                        await launchUrl(uri, mode: LaunchMode.externalApplication);
-                      },
-                    ),
+                    if (dog.vetPhone.isNotEmpty) ...[
+                      _VetAction(
+                        icon: Icons.call_outlined,
+                        label: 'Chiama',
+                        onTap: () => launchUrl(Uri(scheme: 'tel', path: dog.vetPhone)),
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                    if (dog.vetMobile.isNotEmpty)
+                      _VetAction(
+                        icon: Icons.chat_outlined,
+                        label: 'WhatsApp',
+                        onTap: () async {
+                          final uri = whatsappUri(dog.vetMobile);
+                          if (uri == null) {
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(tr('Numero non valido per WhatsApp'))));
+                            return;
+                          }
+                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                        },
+                      ),
                   ]),
                 ],
           ]),
@@ -369,7 +377,7 @@ class _SummaryState extends State<_Summary> {
             _LinkCard(
                 icon: Icons.qr_code_2_outlined,
                 title: 'QR di emergenza',
-                subtitle: 'Dati essenziali del cane in un codice.',
+                subtitle: tr("Dati essenziali dell'animale in un codice."),
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QrScreen(dog: dog)))),
             _LinkCard(
                 icon: Icons.payments_outlined,
@@ -519,7 +527,14 @@ class _HeaderAvatar extends StatelessWidget {
             child: Container(
               color: Pal.tint,
               child: file == null
-                  ? const Center(child: Icon(Icons.pets, color: Pal.blue, size: 30))
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Image.asset(
+                            dog.type == AnimalType.cat ? 'assets/paw_cat.png' : 'assets/paw_dog.png',
+                            fit: BoxFit.contain),
+                      ),
+                    )
                   : Image.file(file, fit: BoxFit.cover, width: side, height: side),
             ),
           ),
@@ -674,6 +689,7 @@ class _HealthPage extends StatelessWidget {
       EntryType.therapy,
       EntryType.visit,
       EntryType.surgery,
+      if (dog.type == AnimalType.cat) EntryType.fivfelv,
     ];
     final desc = {
       EntryType.vaccine: 'Date di vaccinazione e richiami',
@@ -682,6 +698,7 @@ class _HealthPage extends StatelessWidget {
       EntryType.therapy: 'Terapie con farmaco, periodo e posologia',
       EntryType.visit: 'Visite veterinarie e farmaci',
       EntryType.surgery: 'Sterilizzazione e interventi chirurgici',
+      EntryType.fivfelv: 'Test FIV/FeLV con data ed esito',
     };
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -689,7 +706,7 @@ class _HealthPage extends StatelessWidget {
         Text(tr('Salute'),
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -.3)),
         const SizedBox(height: 2),
-        Text(tr('Gestisci le cure e i controlli del tuo cane'),
+        Text(tr('Gestisci le cure e i controlli del tuo animale'),
             style: TextStyle(fontSize: 12.5, color: Theme.of(context).hintColor)),
         const SizedBox(height: 16),
         for (final t in types)
@@ -1283,6 +1300,7 @@ class _EntrySheetState extends State<EntrySheet> {
         EntryType.analysis => 'Tipo di analisi',
         EntryType.therapy => 'Farmaco',
         EntryType.surgery => 'Tipologia (es. Sterilizzazione)',
+        EntryType.fivfelv => 'Esito (es. Positivo / Negativo)',
         _ => 'Motivo / farmaco',
       };
 
@@ -1349,10 +1367,32 @@ class _EntrySheetState extends State<EntrySheet> {
           Text('${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
+          if (t == EntryType.parasite && widget.dog?.type == AnimalType.cat) ...[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Pal.warnBg,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Pal.orange.withValues(alpha: .35)),
+              ),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Icon(Icons.warning_amber_rounded, size: 20, color: Pal.warn),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    tr('Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.'),
+                    style: const TextStyle(fontSize: 12, height: 1.35, color: Pal.ink),
+                  ),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 12),
+          ],
           if (t == EntryType.parasite && widget.entry == null && multi)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(tr('Applica a tutti i cani')),
+              title: Text(tr('Applica a tutti gli animali')),
               value: _all,
               onChanged: widget.forAll ? null : (v) => setState(() => _all = v),
             ),
@@ -1440,7 +1480,7 @@ class _EntrySheetState extends State<EntrySheet> {
               Expanded(
                 child: Text(
                   _dogWeight == null
-                      ? 'Serve un peso del cane per calcolare la dose.'
+                      ? tr("Serve un peso dell'animale per calcolare la dose.")
                       : _dosePreview().isEmpty
                           ? 'Peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg: inserisci mg/kg.'
                           : 'Dose: ${_dosePreview()} · peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg',

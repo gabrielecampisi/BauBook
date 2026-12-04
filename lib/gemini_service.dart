@@ -104,7 +104,7 @@ class GeminiService {
           {
             'name': 'add_entry',
             'description':
-                'Aggiunge un record al libretto di uno o più cani: vaccinazione, antiparassitario, sverminazione, peso, analisi, terapia, visita o intervento (es. sterilizzazione).',
+                'Aggiunge un record al libretto di uno o più animali (cani e gatti): vaccinazione, antiparassitario, sverminazione, peso, analisi, terapia, visita, intervento o test FIV/FeLV.',
             'parameters': {
               'type': 'OBJECT',
               'properties': {
@@ -112,11 +112,21 @@ class GeminiService {
                   'type': 'ARRAY',
                   'items': {'type': 'STRING'},
                   'description':
-                      'Nomi dei cani. Usa ["*"] per applicare a tutti i cani.',
+                      'Nomi degli animali. Usa ["*"] per applicare a tutti gli animali.',
                 },
                 'type': {
                   'type': 'STRING',
-                  'enum': ['vaccine', 'parasite', 'deworming', 'weight', 'analysis', 'therapy', 'visit', 'surgery'],
+                  'enum': [
+                    'vaccine',
+                    'parasite',
+                    'deworming',
+                    'weight',
+                    'analysis',
+                    'therapy',
+                    'visit',
+                    'surgery',
+                    'fivfelv'
+                  ],
                 },
                 'date': {
                   'type': 'STRING',
@@ -210,6 +220,7 @@ class GeminiService {
       'terapia' => EntryType.therapy,
       'visita' => EntryType.visit,
       'intervento' => EntryType.surgery,
+      'fivfelv' || 'fiv' || 'felv' || 'test fiv' || 'test felv' => EntryType.fivfelv,
       _ => EntryType.values.where((t) => t.name == s).firstOrNull,
     };
   }
@@ -345,13 +356,13 @@ class GeminiService {
   }) async {
     final now = DateTime.now();
     final today = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-    final system = 'Sei l\'assistente di un libretto sanitario per cani. Oggi è $today. '
-        'Cani disponibili: ${dogs.map((d) => d.name).join(', ')}. '
+    final system = 'Sei l\'assistente di un libretto sanitario per cani e gatti. Oggi è $today. '
+        'Animali disponibili: ${dogs.map((d) => d.name).join(', ')}. '
         'Quando l\'utente chiede di registrare qualcosa, chiama add_entry. '
         'Sverminazione (sverminare, vermifugo, sverminazione) va registrata con type="deworming": '
         'NON usare type="parasite", che è riservato ad antiparassitari esterni (spot-on, collari, spray). '
         'Risolvi date relative (oggi, ieri, domani) rispetto a oggi. '
-        'Se mancano informazioni essenziali (quale cane, quale dato) chiedile con una breve domanda. '
+        'Se mancano informazioni essenziali (quale animale, quale dato) chiedile con una breve domanda. '
         'Puoi anche CONSULTARE lo storico riportato in fondo e rispondere a domande su date, vaccinazioni, '
         'richiami, pesi, terapie e interventi (es. "quando è stata l\'ultima vaccinazione di Remì"). '
         'Per correggere o eliminare una voce esistente usa update_entry o delete_entry con l\'id '
@@ -559,7 +570,7 @@ class GeminiService {
 
     var text = texts.join('\n').trim();
     if (misses.isNotEmpty) {
-      text = '${text.isEmpty ? '' : '$text\n'}Non trovo questi cani: ${misses.join(', ')}.';
+      text = '${text.isEmpty ? '' : '$text\n'}Non trovo questi animali: ${misses.join(', ')}.';
     }
     if (notFound.isNotEmpty) {
       text = '${text.isEmpty ? '' : '$text\n'}Non trovo queste voci: ${notFound.join(', ')}.';

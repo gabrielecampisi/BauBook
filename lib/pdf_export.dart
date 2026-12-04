@@ -230,7 +230,8 @@ Future<void> exportDogPdf(Dog dog) async {
       pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
         pw.Expanded(
           child: pw.Column(children: [
-            _pair('Nome dell\'animale', dog.name, tr('Specie e razza'), 'Cane${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}'),
+            _pair('Nome dell\'animale', dog.name, tr('Specie e razza'),
+                '${dog.type.label}${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}'),
             _pair('Sesso, sterilizzato sì/no', sex, 'Data di nascita', '${fmtDate(dog.birthDate)} (${dog.age})'),
             _pair('Mantello e segni particolari', coat, 'Numero di microchip', dog.microchip),
             _pair(tr('Proprietario'), dog.ownerName, 'Telefono del proprietario', dog.ownerPhone),
@@ -271,7 +272,9 @@ Future<void> exportDogPdf(Dog dog) async {
       pw.Row(children: [
         pw.Expanded(flex: 3, child: _field('Veterinario di fiducia e clinica', dog.vetName)),
         pw.SizedBox(width: 22),
-        pw.Expanded(flex: 2, child: _field(tr('Telefono'), dog.vetPhone)),
+        pw.Expanded(flex: 2, child: _field(tr('Telefono (fisso)'), dog.vetPhone)),
+        pw.SizedBox(width: 22),
+        pw.Expanded(flex: 2, child: _field(tr('Telefono (mobile)'), dog.vetMobile)),
       ]),
       _h('Vaccinazioni'),
       _table(
@@ -339,6 +342,20 @@ Future<void> exportDogPdf(Dog dog) async {
         ],
         widths: const {0: pw.FlexColumnWidth(1.4), 1: pw.FlexColumnWidth(2.6), 2: pw.FlexColumnWidth(4)},
       ),
+      if (dog.of(EntryType.fivfelv).isNotEmpty) ...[
+        _h('Test FIV/FeLV'),
+        _table(
+          [tr('Data'), 'Esito', 'Note'],
+          [
+            for (final e in dog.of(EntryType.fivfelv)) [fmtDate(e.date), e.title, e.notes],
+          ],
+          widths: const {
+            0: pw.FlexColumnWidth(1.4),
+            1: pw.FlexColumnWidth(2),
+            2: pw.FlexColumnWidth(3.6),
+          },
+        ),
+      ],
       _h(tr('Peso')),
       if (weights.length >= 2) ...[_weightChart(weights), pw.SizedBox(height: 8)],
       _table(

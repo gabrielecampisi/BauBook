@@ -76,7 +76,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
   final _scroll = ScrollController();
   final _msgs = <_Msg>[
     _Msg(false,
-        'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti i cani ieri".'),
+        'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti gli animali ieri".'),
   ];
   bool _busy = false;
   final _speech = stt.SpeechToText();
@@ -126,7 +126,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
       if (store.activeKey.isEmpty || !mounted) return;
     }
     if (store.dogs.isEmpty) {
-      setState(() => _msgs.add(_Msg(false, 'Aggiungi prima almeno un cane.')));
+      setState(() => _msgs.add(_Msg(false, 'Aggiungi prima almeno un animale.')));
       return;
     }
     setState(() {
