@@ -93,13 +93,7 @@ class _WizardScreenState extends State<WizardScreen> {
 
   Widget _skipButton() {
     return TextButton(
-      onPressed: () {
-        if (_step < 2) {
-          setState(() => _step++);
-        } else {
-          _finish();
-        }
-      },
+      onPressed: _finish,
       child: Text(tr('Salta')),
     );
   }
