@@ -223,6 +223,10 @@ class AppStore extends ChangeNotifier {
     unawaited(autoBackupIfDue());
   }
 
+  /// iOS non ha il selettore di cartelle né il canale SAF: le copie
+  /// automatiche restano nei Documenti dell'app, visibili in File.
+  bool get _isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
   /// Cartella privata dell'app per le copie automatiche.
   Future<Directory> _privateAutoDir() async {
     final dir = await getApplicationDocumentsDirectory();
@@ -233,6 +237,7 @@ class AppStore extends ChangeNotifier {
 
   /// Cartella in cui finiscono le copie automatiche, in forma leggibile.
   String get autoBackupDirLabel {
+    if (_isIOS) return tr('File › Sul mio iPhone › BauBook › baubook_auto');
     final dir = autoBackupDir;
     if (dir.isEmpty) return tr("Cartella privata dell'app");
     if (dir.startsWith('content://') || dir.startsWith('file://')) {
@@ -297,7 +302,8 @@ class AppStore extends ChangeNotifier {
       String two(int v) => v.toString().padLeft(2, '0');
       final name =
           'baubook_auto_${n.year}${two(n.month)}${two(n.day)}_${two(n.hour)}${two(n.minute)}.json';
-      if (autoBackupDir.startsWith('content://')) {
+      if (!_isIOS && autoBackupDir.startsWith('content://')) {
+        // Canale nativo Android (Storage Access Framework).
         await _safChannel.invokeMethod<void>('write', {
           'treeUri': autoBackupDir,
           'name': name,
@@ -306,7 +312,9 @@ class AppStore extends ChangeNotifier {
         });
       } else {
         final Directory target;
-        if (autoBackupDir.isEmpty) {
+        if (autoBackupDir.isEmpty || _isIOS) {
+          // Su iOS qualunque percorso scelto su un altro telefono viene
+          // ignorato: i Documenti dell'app sono l'unica destinazione valida.
           target = await _privateAutoDir();
         } else if (autoBackupDir.startsWith('file://')) {
           target = Directory(Uri.parse(autoBackupDir).toFilePath());

@@ -1,4 +1,5 @@
-# Miscellaneous
+# SDK Flutter locale usato per compilare la versione iOS
+.tooling/
 *.class
 *.log
 *.pyc

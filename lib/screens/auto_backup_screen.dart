@@ -1,6 +1,7 @@
 import 'package:android_file_picker/android_file_picker.dart'
     show AndroidSAFAccessMode, AndroidSAFGrant, AndroidSAFOptions, FilePickerAndroidOptions;
 import 'package:file_picker/file_picker.dart' show FilePicker;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -121,6 +122,10 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
+    // Su iOS il selettore di cartelle non esiste: le copie restano nella
+    // cartella dell'app, visibile in File perché Info.plist abilita la
+    // condivisione dei documenti.
+    final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
     return Scaffold(
       appBar: AppBar(
         leading: const BackButton(),
@@ -141,35 +146,40 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                           fontSize: 14.5, fontWeight: FontWeight.w700, color: Pal.ink)),
                   const SizedBox(height: 3),
                   Text(store.autoBackupDirLabel,
-                      style: TextStyle(fontSize: 12.5, height: 1.35, color: Pal.muted)),
+                      style: const TextStyle(fontSize: 12.5, height: 1.35, color: Pal.muted)),
                 ]),
               ),
             ]),
             const SizedBox(height: 12),
             Text(
-              store.autoBackupDir.isEmpty
-                  ? tr("Le copie nella cartella privata non si vedono dal file manager e si "
-                      "cancellano disinstallando: scegli una cartella per tenerle fuori dall'app.")
-                  : tr("Nella cartella scelta le copie restano anche se disinstalli l'app."),
+              isIOS
+                  ? tr("Su iPhone le copie finiscono nella cartella dell'app, che trovi in "
+                      "File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non "
+                      "disinstalli l'app.")
+                  : store.autoBackupDir.isEmpty
+                      ? tr("Le copie nella cartella privata non si vedono dal file manager e si "
+                          "cancellano disinstallando: scegli una cartella per tenerle fuori dall'app.")
+                      : tr("Nella cartella scelta le copie restano anche se disinstalli l'app."),
               style: TextStyle(fontSize: 12, height: 1.45, color: Colors.grey.shade800),
             ),
             const SizedBox(height: 14),
-            Row(children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: _busy ? null : _chooseFolder,
-                  icon: const Icon(Icons.folder_open, size: 19),
-                  label: Text(tr('Scegli cartella')),
+            if (!isIOS)
+              Row(children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: _busy ? null : _chooseFolder,
+                    icon: const Icon(Icons.folder_open, size: 19),
+                    label: Text(tr('Scegli cartella')),
+                  ),
                 ),
-              ),
-              if (store.autoBackupDir.isNotEmpty) ...[
-                const SizedBox(width: 10),
-                OutlinedButton(
-                  onPressed: _busy ? null : _useAppFolder,
-                  child: Text(tr("Cartella dell'app")),
-                ),
-              ],
-            ]),
+                if (store.autoBackupDir.isNotEmpty) ...[
+                  const SizedBox(width: 10),
+                  OutlinedButton(
+                    onPressed: _busy ? null : _useAppFolder,
+                    child: Text(tr("Cartella dell'app")),
+                  ),
+                ],
+              ]),
           ]),
         ),
         if (_busy)
