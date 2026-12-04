@@ -708,10 +708,11 @@ class AppStore extends ChangeNotifier {
     await _save();
   }
 
-  Future<void> setVetForAll(String name, String phone) async {
+  Future<void> setVetForAll(String name, String phone, String mobile) async {
     for (final d in dogs) {
       d.vetName = name;
       d.vetPhone = phone;
+      d.vetMobile = mobile;
     }
     await _save();
   }

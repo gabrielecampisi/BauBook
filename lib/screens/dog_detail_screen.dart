@@ -1364,8 +1364,16 @@ class _EntrySheetState extends State<EntrySheet> {
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Row(children: [
+            IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => Navigator.pop(context),
+            ),
+            Expanded(
+              child: Text('${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+          ]),
           const SizedBox(height: 16),
           if (t == EntryType.parasite && widget.dog?.type == AnimalType.cat) ...[
             Container(

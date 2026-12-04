@@ -256,6 +256,7 @@ Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
   final last = store.dogs.isEmpty ? null : store.dogs.last;
   final name = TextEditingController(text: owner ? last?.ownerName : last?.vetName);
   final phone = TextEditingController(text: owner ? last?.ownerPhone : last?.vetPhone);
+  final mobile = TextEditingController(text: owner ? '' : (last?.vetMobile ?? ''));
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -270,8 +271,18 @@ Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
         TextField(
           controller: phone,
           keyboardType: TextInputType.phone,
-          decoration: InputDecoration(labelText: tr('Telefono')),
+          decoration: InputDecoration(labelText: tr('Telefono (fisso)')),
         ),
+        if (!owner) ...[
+          const SizedBox(height: 12),
+          TextField(
+            controller: mobile,
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(
+                labelText: tr('Telefono (mobile/WhatsApp)'),
+                helperText: tr('Il numero mobile è quello usato per WhatsApp.')),
+          ),
+        ],
       ]),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Annulla'))),
@@ -283,7 +294,7 @@ Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
   if (owner) {
     await store.setOwnerForAll(name.text.trim(), phone.text.trim());
   } else {
-    await store.setVetForAll(name.text.trim(), phone.text.trim());
+    await store.setVetForAll(name.text.trim(), phone.text.trim(), mobile.text.trim());
   }
   if (context.mounted) {
     ScaffoldMessenger.of(context)
