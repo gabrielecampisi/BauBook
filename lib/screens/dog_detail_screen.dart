@@ -121,6 +121,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
     );
     return Scaffold(
       backgroundColor: Colors.transparent,
+      extendBodyBehindAppBar: _tab == 0,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -185,7 +186,12 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
         child: SafeArea(
           child: Row(
             children: [
-              Expanded(child: _nav()),
+              Expanded(
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.1,
+                  child: _nav(),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.only(right: 10, bottom: 6),
                 child: _AgentBubble(onTap: () => openAssistant(context)),
@@ -293,34 +299,40 @@ class _SummaryState extends State<_Summary> {
     super.dispose();
   }
 
-  /// Muffin (come nella Home) con le zampe appoggiate sul bordo del pannello.
+  /// Muffin (wizard_2) con le zampe appoggiate sul bordo del primo box; la testa
+  /// sale dietro la barra superiore, come nel riferimento.
   Widget _muffinBlock(Widget card) => LayoutBuilder(
     builder: (context, box) {
-      final m = (box.maxWidth * .40).clamp(120.0, 180.0);
+      final m = (box.maxWidth * .30).clamp(104.0, 150.0);
       final head = m * (.96 - .045);
-      return Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Column(
-            children: [
-              SizedBox(height: head),
-              card,
-            ],
-          ),
-          Positioned(
-            left: 0,
-            top: 0,
-            width: m,
-            height: m,
-            child: IgnorePointer(
-              child: Image.asset(
-                'assets/muffin_home.png',
-                fit: BoxFit.contain,
-                excludeFromSemantics: true,
+      final inset = MediaQuery.paddingOf(context).top;
+      final gap = (inset + 4 > head + 2 ? inset + 4 : head + 2) - head;
+      return Padding(
+        padding: EdgeInsets.only(top: gap),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Column(
+              children: [
+                SizedBox(height: head),
+                card,
+              ],
+            ),
+            Positioned(
+              left: -4,
+              top: 0,
+              width: m,
+              height: m,
+              child: IgnorePointer(
+                child: Image.asset(
+                  'assets/muffin_wizard_2.png',
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       );
     },
   );
@@ -331,26 +343,27 @@ class _SummaryState extends State<_Summary> {
     Entry? lastWeight,
     Entry? lastPar,
   ) {
-    final male = dog.sex == 'Maschio';
-    final female = dog.sex == 'Femmina';
-    final band = male
-        ? const Color(0xff5aa9e6)
-        : female
-        ? const Color(0xfff0708f)
-        : const Color(0xffd0985e);
-    const brown = BauDesign.brown;
-    Widget line(IconData icon, String text) => Padding(
-      padding: const EdgeInsets.only(top: 4),
+    const white = Colors.white;
+    Widget line(IconData icon, String label, String value) => Padding(
+      padding: const EdgeInsets.only(top: 7),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: brown, size: 19),
-          const SizedBox(width: 8),
+          Icon(icon, color: white, size: 20),
+          const SizedBox(width: 9),
           Expanded(
-            child: Text(
-              text,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: '$label: '),
+                  TextSpan(
+                    text: value,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ],
+              ),
               style: BauDesign.body.copyWith(
-                color: brown,
+                color: white,
                 fontSize: 14,
                 height: 1.25,
               ),
@@ -359,195 +372,206 @@ class _SummaryState extends State<_Summary> {
         ],
       ),
     );
-
-    final identity = Container(
-      decoration: BoxDecoration(
-        color: BauDesign.cream,
-        borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BauDesign.shadow],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              width: 34,
-              color: band,
-              alignment: Alignment.center,
-              child: Icon(
-                male
-                    ? Icons.male
-                    : female
-                    ? Icons.female
-                    : Icons.pets,
-                color: Colors.white,
-                size: 26,
-              ),
-            ),
-            Expanded(
-              child: CustomPaint(
-                painter: const BauStitchPainter(radius: 22),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _PetPhoto(
-                            dog: dog,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => DogFormScreen(dog: dog),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  dog.name,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: BauDesign.title.copyWith(
-                                    fontSize: 26,
-                                    height: 1.05,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  dog.breed.isEmpty
-                                      ? 'Razza non indicata'
-                                      : dog.breed,
-                                  style: BauDesign.body.copyWith(
-                                    color: brown,
-                                    fontSize: 15,
-                                  ),
-                                ),
-                                line(Icons.cake_outlined, dog.age),
-                                if (lastWeight != null)
-                                  line(
-                                    Icons.monitor_weight_outlined,
-                                    '${lastWeight.value} kg',
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      line(
-                        Icons.calendar_today_outlined,
-                        'Nato il ${fmtDate(dog.birthDate)}',
-                      ),
-                      line(
-                        Icons.memory,
-                        'Microchip: ${dog.microchip.isEmpty ? '—' : _mask(dog.microchip)}',
-                      ),
-                      line(
-                        Icons.bug_report_outlined,
-                        'Ultimo antiparassitario: ${lastPar == null ? '—' : '${lastPar.title.isEmpty ? 'Somministrato' : lastPar.title} · ${fmtDate(lastPar.date)}'}',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+    Widget rule() => Container(
+      margin: const EdgeInsets.only(top: 9),
+      height: 1.5,
+      color: const Color(0x99ffffff),
     );
 
-    final hasPhone = dog.vetPhone.isNotEmpty || dog.vetMobile.isNotEmpty;
-    final vet = BauPanel(
-      color: const Color(0xffe3f2fd),
-      stitch: const Color(0xff5aa9e6),
-      padding: const EdgeInsets.all(14),
+    final hasVet =
+        dog.vetName.isNotEmpty ||
+        dog.vetPhone.isNotEmpty ||
+        dog.vetMobile.isNotEmpty;
+    Widget phone(IconData icon, String v) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: white, size: 18),
+        const SizedBox(width: 5),
+        Flexible(
+          child: Text(
+            _mask(v),
+            style: BauDesign.body.copyWith(
+              color: white,
+              fontWeight: FontWeight.w800,
+              fontSize: 14,
+            ),
+          ),
+        ),
+      ],
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xff2f86dc), Color(0xff1b5fb4)],
+        ),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: const Color(0xffbfe3fb), width: 2.5),
+        boxShadow: const [BauDesign.shadow],
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.home_outlined, color: Pal.blue, size: 30),
-              const SizedBox(width: 10),
               Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'Veterinario: ',
-                        style: BauDesign.body.copyWith(color: brown),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      dog.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: BauDesign.title.copyWith(
+                        color: white,
+                        fontSize: 32,
+                        height: 1.05,
                       ),
-                      TextSpan(
-                        text: dog.vetName.isEmpty ? '—' : _mask(dog.vetName),
-                        style: BauDesign.body.copyWith(
-                          color: brown,
-                          fontWeight: FontWeight.w800,
-                        ),
+                    ),
+                    Text(
+                      dog.breed.isEmpty ? 'Razza non indicata' : dog.breed,
+                      style: BauDesign.body.copyWith(
+                        color: white,
+                        fontSize: 16,
                       ),
-                    ],
-                  ),
+                    ),
+                    rule(),
+                    line(
+                      Icons.calendar_month_outlined,
+                      dog.isCat ? 'Nata il' : 'Nato il',
+                      '${fmtDate(dog.birthDate)} (${dog.age})',
+                    ),
+                    if (dog.microchip.isNotEmpty)
+                      line(Icons.memory, 'Microchip', _mask(dog.microchip)),
+                    if (lastWeight != null)
+                      line(
+                        Icons.monitor_weight_outlined,
+                        'Ultimo peso',
+                        '${lastWeight.value} kg · ${fmtDate(lastWeight.date)}',
+                      ),
+                    if (lastPar != null)
+                      line(
+                        Icons.bug_report_outlined,
+                        'Ultimo antiparassitario',
+                        '${lastPar.title.isEmpty ? 'Somministrato' : lastPar.title} · ${fmtDate(lastPar.date)}',
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              _PetPhoto(
+                dog: dog,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => DogFormScreen(dog: dog)),
                 ),
               ),
             ],
           ),
-          if (dog.vetPhone.isNotEmpty) line(Icons.call, _mask(dog.vetPhone)),
-          if (dog.vetMobile.isNotEmpty)
-            line(Icons.phone_iphone, _mask(dog.vetMobile)),
-          if (hasPhone)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _VetAction(
-                      icon: Icons.call_outlined,
-                      label: 'Chiama',
-                      enabled: dog.vetPhone.isNotEmpty,
-                      onTap: () =>
-                          launchUrl(Uri(scheme: 'tel', path: dog.vetPhone)),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _VetAction(
-                      icon: Icons.chat_outlined,
-                      label: 'WhatsApp',
-                      enabled: dog.vetMobile.isNotEmpty,
-                      green: true,
-                      onTap: () async {
-                        final uri = whatsappUri(dog.vetMobile);
-                        if (uri == null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                tr('Numero non valido per WhatsApp'),
+          if (hasVet) ...[
+            rule(),
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.local_hospital_outlined,
+                  color: white,
+                  size: 34,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (dog.vetName.isNotEmpty)
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              const TextSpan(text: 'Veterinario: '),
+                              TextSpan(
+                                text: _mask(dog.vetName),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                          );
-                          return;
-                        }
-                        await launchUrl(
-                          uri,
-                          mode: LaunchMode.externalApplication,
-                        );
-                      },
-                    ),
+                            ],
+                          ),
+                          style: BauDesign.body.copyWith(
+                            color: white,
+                            fontSize: 15,
+                          ),
+                        ),
+                      if (dog.vetPhone.isNotEmpty || dog.vetMobile.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Wrap(
+                            spacing: 18,
+                            runSpacing: 4,
+                            children: [
+                              if (dog.vetPhone.isNotEmpty)
+                                phone(Icons.call, dog.vetPhone),
+                              if (dog.vetMobile.isNotEmpty)
+                                phone(Icons.phone_iphone, dog.vetMobile),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
+            if (dog.vetPhone.isNotEmpty || dog.vetMobile.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _VetAction(
+                        icon: Icons.call,
+                        label: 'Chiama',
+                        enabled: dog.vetPhone.isNotEmpty,
+                        onTap: () =>
+                            launchUrl(Uri(scheme: 'tel', path: dog.vetPhone)),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _VetAction(
+                        icon: Icons.chat_outlined,
+                        label: 'WhatsApp',
+                        enabled: dog.vetMobile.isNotEmpty,
+                        green: true,
+                        onTap: () async {
+                          final uri = whatsappUri(dog.vetMobile);
+                          if (uri == null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  tr('Numero non valido per WhatsApp'),
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          await launchUrl(
+                            uri,
+                            mode: LaunchMode.externalApplication,
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ],
       ),
     );
-    return Column(children: [identity, const SizedBox(height: 12), vet]);
   }
 
   List<({Entry e, String label})> _eventsOn(DateTime day) {
@@ -660,12 +684,27 @@ class _SummaryState extends State<_Summary> {
                             ),
                           ),
                           Expanded(
-                            child: Text(
-                              r,
-                              style: TextStyle(
-                                fontSize: 13,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: r.contains(': ')
+                                        ? r.substring(0, r.indexOf(': ') + 2)
+                                        : r,
+                                  ),
+                                  if (r.contains(': '))
+                                    TextSpan(
+                                      text: r.substring(r.indexOf(': ') + 2),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              style: BauDesign.body.copyWith(
+                                fontSize: 14,
                                 height: 1.45,
-                                color: Colors.grey.shade800,
+                                color: BauDesign.brown,
                               ),
                             ),
                           ),
@@ -979,7 +1018,9 @@ class _PetPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = MediaQuery.sizeOf(context).width < 370 ? 92.0 : 108.0;
+    final side = MediaQuery.sizeOf(context).width < 370 ? 96.0 : 112.0;
+    final female = dog.sex == 'Femmina';
+    final male = dog.sex == 'Maschio';
     final file = dog.photoPath != null && File(dog.photoPath!).existsSync()
         ? File(dog.photoPath!)
         : null;
@@ -1025,6 +1066,27 @@ class _PetPhoto extends StatelessWidget {
                 ),
               ),
             ),
+            if (female || male)
+              Positioned(
+                right: -8,
+                top: -8,
+                child: Container(
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: female
+                        ? const Color(0xfff0708f)
+                        : const Color(0xff5aa9e6),
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: cardShadow,
+                  ),
+                  child: Icon(
+                    female ? Icons.female : Icons.male,
+                    color: Colors.white,
+                    size: 22,
+                  ),
+                ),
+              ),
             Positioned(
               right: -5,
               bottom: -5,
@@ -1139,7 +1201,7 @@ class _VetAction extends StatelessWidget {
   Widget build(BuildContext context) => TextButton.icon(
     style: TextButton.styleFrom(
       foregroundColor: green ? const Color(0xff22a45b) : Pal.blue,
-      backgroundColor: Colors.white,
+      backgroundColor: BauDesign.cream,
       disabledForegroundColor: Colors.grey,
       side: const BorderSide(color: Color(0xff9ad4f7), width: 1.6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
@@ -1343,6 +1405,7 @@ class _HealthPage extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         MuffinPerch(
+          asset: 'assets/muffin_wizard_2.png',
           message: tr(
             'Qui trovi tutto ciò che riguarda la salute del tuo animale!',
           ),
@@ -1470,6 +1533,7 @@ class _EntryListState extends State<EntryList> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
         children: [
           MuffinPerch(
+            asset: 'assets/muffin_wizard_2.png',
             message: tr(
               type == EntryType.analysis
                   ? 'Qui puoi registrare e consultare le analisi del tuo animale!'
