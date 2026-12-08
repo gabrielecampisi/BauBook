@@ -9,19 +9,23 @@ const extraTranslations = <String, Map<String, String>>{
     'animale': 'animal',
     'animali': 'animals',
     'Tipo di animale': 'Animal type',
-    'Iscrizione anagrafe felina (opzionale)': 'Feline registry entry (optional)',
+    'Iscrizione anagrafe felina (opzionale)':
+        'Feline registry entry (optional)',
     'Test FIV/FeLV': 'FIV/FeLV test',
     'Esito': 'Result',
     'Specie': 'Species',
-    "Dati essenziali dell'animale in un codice.": 'Key data about the animal in one code.',
-    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.':
-        'Warning: many dog parasite products contain permethrin, which is toxic to cats. Use only cat-specific products.',
+    "Dati essenziali dell'animale in un codice.":
+        'Key data about the animal in one code.',
+    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.': 'Warning: many dog parasite products contain permethrin, which is toxic to cats. Use only cat-specific products.',
     'Applica a tutti gli animali': 'Apply to all animals',
-    'Gestisci le cure e i controlli del tuo animale': "Manage your animal's care and check-ups",
-    "Serve un peso dell'animale per calcolare la dose.": 'An animal weight is needed to calculate the dose.',
+    'Gestisci le cure e i controlli del tuo animale':
+        "Manage your animal's care and check-ups",
+    "Serve un peso dell'animale per calcolare la dose.":
+        'An animal weight is needed to calculate the dose.',
     'Aggiungi la foto': 'Add photo',
     'Modifica {a}': 'Edit {a}',
     'Nuovo {a}': 'New {a}',
+    'Inserimento {a}': '{a} details',
     'Aggiungi {a}': 'Add {a}',
     'Elimina {a}': 'Delete {a}',
     'Specie e razza': 'Species and breed',
@@ -68,9 +72,11 @@ const extraTranslations = <String, Map<String, String>>{
     'Ferma dettatura': 'Stop dictation',
     'Backup non riuscito: {e}': 'Backup failed: {e}',
     'Ripristino non riuscito: {e}': 'Restore failed: {e}',
-    'Impossibile leggere il file selezionato: {e}': 'Cannot read the selected file: {e}',
+    'Impossibile leggere il file selezionato: {e}':
+        'Cannot read the selected file: {e}',
     'Fatto! Ho aggiunto {n} al libretto. ✅': 'Done! Added {n} to the record. ✅',
-    'Fatto! Ho aggiornato il libretto ({n} {w}). ✅': 'Done! Record updated ({n} {w}). ✅',
+    'Fatto! Ho aggiornato il libretto ({n} {w}). ✅':
+        'Done! Record updated ({n} {w}). ✅',
     'il record': 'the entry',
     'i record': 'the entries',
     'modifica': 'change',
@@ -89,8 +95,7 @@ const extraTranslations = <String, Map<String, String>>{
         'Interface in Italian, English, French, Spanish and German.',
     'Assistente AI con provider multipli e cambio automatico del modello.':
         'AI assistant with multiple providers and automatic model fallback.',
-    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.':
-        'The assistant reads the history, answers questions and proposes changes to confirm.',
+    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.': 'The assistant reads the history, answers questions and proposes changes to confirm.',
     'Backup con password, copia automatica e chiavi API ripristinate.':
         'Password-protected backup, automatic copies and restored API keys.',
     'Promemoria ricorrenti: il richiamo successivo si programma da solo.':
@@ -99,8 +104,7 @@ const extraTranslations = <String, Map<String, String>>{
         'Medicine dose calculated from the weight.',
     'Sverminazione con richiamo predefinito.':
         'Deworming with a default booster.',
-    'Modelli AI modificabili per provider.':
-        'Editable AI models per provider.',
+    'Modelli AI modificabili per provider.': 'Editable AI models per provider.',
     'Numero di versione in home con changelog.':
         'Version number on the home screen with changelog.',
     'Pulsante per sostenere l\'app con una donazione.':
@@ -114,11 +118,16 @@ const extraTranslations = <String, Map<String, String>>{
     'chiavi API': 'API keys',
     'ripristinate': 'restored',
     'Password errata o file danneggiato.': 'Wrong password or damaged file.',
-    'Questo file non è un backup di BauBook.': 'This file is not a BauBook backup.',
-    'Il backup non contiene nessun animale da ripristinare.': 'The backup contains no animal to restore.',
-    'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.': 'The backup contains no readable animals: damaged file or too old.',
-    'Il file non è leggibile: non sembra un backup di BauBook.': 'The file is unreadable: it does not look like a BauBook backup.',
-    'Condivisione non disponibile: usa "Salva"': 'Sharing unavailable: use "Save"',
+    'Questo file non è un backup di BauBook.':
+        'This file is not a BauBook backup.',
+    'Il backup non contiene nessun animale da ripristinare.':
+        'The backup contains no animal to restore.',
+    'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.':
+        'The backup contains no readable animals: damaged file or too old.',
+    'Il file non è leggibile: non sembra un backup di BauBook.':
+        'The file is unreadable: it does not look like a BauBook backup.',
+    'Condivisione non disponibile: usa "Salva"':
+        'Sharing unavailable: use "Save"',
     'Esportazione non riuscita: {e}': 'Export failed: {e}',
     'Salvataggio non riuscito: {e}': 'Save failed: {e}',
     'Salva il QR': 'Save the QR',
@@ -131,7 +140,8 @@ const extraTranslations = <String, Map<String, String>>{
     '{t} — da somministrare oggi': '{t} — to be given today',
     '{n}: {t}': '{n}: {t}',
     '"{v}" è già nell\'elenco': '"{v}" is already in the list',
-    'Elenco vuoto: torno ai modelli predefiniti': 'Empty list: back to the default models',
+    'Elenco vuoto: torno ai modelli predefiniti':
+        'Empty list: back to the default models',
     'Modelli predefiniti ripristinati': 'Default models restored',
     'Registrati su {u}': 'Sign up at {u}',
     'I dati attuali dell\'app saranno sostituiti con quelli del file.':
@@ -167,9 +177,11 @@ const extraTranslations = <String, Map<String, String>>{
     'Nessuna copia automatica finora': 'No automatic copies yet',
     'Ultima: {d}': 'Last: {d}',
     'Copia automatica creata': 'Automatic copy created',
-    'Non riesco a scrivere nella cartella scelta.': 'I can\'t write to the chosen folder.',
+    'Non riesco a scrivere nella cartella scelta.':
+        'I can\'t write to the chosen folder.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Copies in the private folder are not visible in the file manager and are deleted when the app is uninstalled: choose a folder to keep them outside the app.',
-    'Nella cartella scelta le copie restano anche se disinstalli l\'app.': 'In the chosen folder copies stay even if you uninstall the app.',
+    'Nella cartella scelta le copie restano anche se disinstalli l\'app.':
+        'In the chosen folder copies stay even if you uninstall the app.',
   },
   'fr': {
     'Cane': 'Chien',
@@ -179,19 +191,23 @@ const extraTranslations = <String, Map<String, String>>{
     'animale': 'animal',
     'animali': 'animaux',
     'Tipo di animale': "Type d'animal",
-    'Iscrizione anagrafe felina (opzionale)': 'Inscription au registre félin (facultatif)',
+    'Iscrizione anagrafe felina (opzionale)':
+        'Inscription au registre félin (facultatif)',
     'Test FIV/FeLV': 'Test FIV/FeLV',
     'Esito': 'Résultat',
     'Specie': 'Espèce',
-    "Dati essenziali dell'animale in un codice.": "Les données essentielles de l'animal dans un code.",
-    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.':
-        'Attention : de nombreux antiparasitaires pour chiens contiennent de la perméthrine, toxique pour les chats. Utilisez uniquement des produits spécifiques aux chats.',
+    "Dati essenziali dell'animale in un codice.":
+        "Les données essentielles de l'animal dans un code.",
+    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.': 'Attention : de nombreux antiparasitaires pour chiens contiennent de la perméthrine, toxique pour les chats. Utilisez uniquement des produits spécifiques aux chats.',
     'Applica a tutti gli animali': 'Appliquer à tous les animaux',
-    'Gestisci le cure e i controlli del tuo animale': 'Gérez les soins et les contrôles de votre animal',
-    "Serve un peso dell'animale per calcolare la dose.": "Le poids de l'animal est nécessaire pour calculer la dose.",
+    'Gestisci le cure e i controlli del tuo animale':
+        'Gérez les soins et les contrôles de votre animal',
+    "Serve un peso dell'animale per calcolare la dose.":
+        "Le poids de l'animal est nécessaire pour calculer la dose.",
     'Aggiungi la foto': 'Ajouter une photo',
     'Modifica {a}': 'Modifier {a}',
     'Nuovo {a}': 'Nouveau {a}',
+    'Inserimento {a}': 'Saisie {a}',
     'Aggiungi {a}': 'Ajouter {a}',
     'Elimina {a}': 'Supprimer {a}',
     'Specie e razza': 'Espèce et race',
@@ -205,7 +221,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Prossimo richiamo': 'Rappel suivant',
     'Prossima scadenza': 'Prochaine échéance',
     'Posologia': 'Posologie',
-    'Cosa è stato prescritto o consigliato': 'Ce qui a été prescrit ou conseillé',
+    'Cosa è stato prescritto o consigliato':
+        'Ce qui a été prescrit ou conseillé',
     'Esame o documento': 'Examen ou document',
     'Allegato, pagina dedicata': 'Pièce jointe, page dédiée',
     'Allegato: {d}': 'Pièce jointe : {d}',
@@ -241,28 +258,25 @@ const extraTranslations = <String, Map<String, String>>{
     'Impossibile leggere il file selezionato: {e}':
         'Impossible de lire le fichier sélectionné : {e}',
     'Fatto! Ho aggiunto {n} al libretto. ✅': 'Fait ! {n} ajouté au carnet. ✅',
-    'Fatto! Ho aggiornato il libretto ({n} {w}). ✅': 'Fait ! Carnet mis à jour ({n} {w}). ✅',
+    'Fatto! Ho aggiornato il libretto ({n} {w}). ✅':
+        'Fait ! Carnet mis à jour ({n} {w}). ✅',
     'il record': "l'enregistrement",
     'i record': 'les enregistrements',
     'modifica': 'modification',
     'modifiche': 'modifications',
     'Nessun modello impostato per {p}: aggiungilo da "Modelli AI".':
         'Aucun modèle défini pour {p} : ajoutez-en un depuis « Modèles IA ».',
-    'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.':
-        "Définissez l'URL du fournisseur compatible OpenAI dans la fenêtre du fournisseur IA.",
-    'Nessun modello configurato per {p}: aggiungilo da "Modelli AI".':
-        'Aucun modèle configuré pour {p} : ajoutez-en un depuis « Modèles IA ».',
-    'Il backup è protetto da password.': 'La sauvegarde est protégée par un mot de passe.',
+    'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.': "Définissez l'URL du fournisseur compatible OpenAI dans la fenêtre du fournisseur IA.",
+    'Nessun modello configurato per {p}: aggiungilo da "Modelli AI".': 'Aucun modèle configuré pour {p} : ajoutez-en un depuis « Modèles IA ».',
+    'Il backup è protetto da password.':
+        'La sauvegarde est protégée par un mot de passe.',
     'Documento condiviso': 'Document partagé',
     'Aggiunto al calendario': 'Ajouté au calendrier',
     'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.':
         'Interface en italien, anglais, français, espagnol et allemand.',
-    'Assistente AI con provider multipli e cambio automatico del modello.':
-        'Assistant IA avec plusieurs fournisseurs et changement automatique de modèle.',
-    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.':
-        "L'assistant lit l'historique, répond aux questions et propose des modifications à confirmer.",
-    'Backup con password, copia automatica e chiavi API ripristinate.':
-        'Sauvegarde avec mot de passe, copies automatiques et clés API restaurées.',
+    'Assistente AI con provider multipli e cambio automatico del modello.': 'Assistant IA avec plusieurs fournisseurs et changement automatique de modèle.',
+    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.': "L'assistant lit l'historique, répond aux questions et propose des modifications à confirmer.",
+    'Backup con password, copia automatica e chiavi API ripristinate.': 'Sauvegarde avec mot de passe, copies automatiques et clés API restaurées.',
     'Promemoria ricorrenti: il richiamo successivo si programma da solo.':
         'Rappels récurrents : le rappel suivant se programme tout seul.',
     'Dose dei farmaci calcolata dal peso.':
@@ -283,12 +297,17 @@ const extraTranslations = <String, Map<String, String>>{
     'chiave API': 'clé API',
     'chiavi API': 'clés API',
     'ripristinate': 'restaurées',
-    'Password errata o file danneggiato.': 'Mot de passe incorrect ou fichier endommagé.',
-    'Questo file non è un backup di BauBook.': "Ce fichier n'est pas une sauvegarde BauBook.",
-    'Il backup non contiene nessun animale da ripristinare.': 'La sauvegarde ne contient aucun animal à restaurer.',
+    'Password errata o file danneggiato.':
+        'Mot de passe incorrect ou fichier endommagé.',
+    'Questo file non è un backup di BauBook.':
+        "Ce fichier n'est pas une sauvegarde BauBook.",
+    'Il backup non contiene nessun animale da ripristinare.':
+        'La sauvegarde ne contient aucun animal à restaurer.',
     'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.': 'La sauvegarde ne contient aucun animal lisible : fichier endommagé ou trop ancien.',
-    'Il file non è leggibile: non sembra un backup di BauBook.': "Le fichier est illisible : ce n'est pas une sauvegarde BauBook.",
-    'Condivisione non disponibile: usa "Salva"': 'Partage indisponible : utilisez « Enregistrer »',
+    'Il file non è leggibile: non sembra un backup di BauBook.':
+        "Le fichier est illisible : ce n'est pas une sauvegarde BauBook.",
+    'Condivisione non disponibile: usa "Salva"':
+        'Partage indisponible : utilisez « Enregistrer »',
     'Esportazione non riuscita: {e}': 'Export échoué : {e}',
     'Salvataggio non riuscito: {e}': 'Enregistrement échoué : {e}',
     'Salva il QR': 'Enregistrer le QR',
@@ -301,7 +320,8 @@ const extraTranslations = <String, Map<String, String>>{
     '{t} — da somministrare oggi': '{t} — à administrer aujourd’hui',
     '{n}: {t}': '{n} : {t}',
     '"{v}" è già nell\'elenco': '« {v} » est déjà dans la liste',
-    'Elenco vuoto: torno ai modelli predefiniti': 'Liste vide : retour aux modèles par défaut',
+    'Elenco vuoto: torno ai modelli predefiniti':
+        'Liste vide : retour aux modèles par défaut',
     'Modelli predefiniti ripristinati': 'Modèles par défaut rétablis',
     'Registrati su {u}': "Inscrivez-vous sur {u}",
     'I dati attuali dell\'app saranno sostituiti con quelli del file.':
@@ -318,7 +338,8 @@ const extraTranslations = <String, Map<String, String>>{
     'BauBook, il libretto sanitario per i tuoi animali':
         'BauBook, le carnet de santé de vos animaux',
     'Versioni e cambiamenti di BauBook': 'Versions et changements de BauBook',
-    'Salva o ripristina dati e foto.': 'Enregistrer ou restaurer données et photos.',
+    'Salva o ripristina dati e foto.':
+        'Enregistrer ou restaurer données et photos.',
     'Cartella privata dell\'app': 'Dossier privé de l’app',
     'Cartella scelta': 'Dossier choisi',
     'Cartella dell\'app': 'Dossier de l’app',
@@ -334,10 +355,12 @@ const extraTranslations = <String, Map<String, String>>{
     '{n} copie': '{n} copies',
     'Attiva la copia automatica': 'Copies automatiques',
     'Fai una copia ora': 'Faire une copie maintenant',
-    'Nessuna copia automatica finora': 'Aucune copie automatique pour le moment',
+    'Nessuna copia automatica finora':
+        'Aucune copie automatique pour le moment',
     'Ultima: {d}': 'Dernière : {d}',
     'Copia automatica creata': 'Copie automatique créée',
-    'Non riesco a scrivere nella cartella scelta.': 'Impossible d’écrire dans le dossier choisi.',
+    'Non riesco a scrivere nella cartella scelta.':
+        'Impossible d’écrire dans le dossier choisi.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Les copies du dossier privé ne sont pas visibles dans le gestionnaire de fichiers et sont supprimées à la désinstallation : choisissez un dossier pour les garder hors de l’app.',
     'Nella cartella scelta le copie restano anche se disinstalli l\'app.': 'Dans le dossier choisi, les copies restent même après désinstallation.',
   },
@@ -349,19 +372,23 @@ const extraTranslations = <String, Map<String, String>>{
     'animale': 'animal',
     'animali': 'animales',
     'Tipo di animale': 'Tipo de animal',
-    'Iscrizione anagrafe felina (opzionale)': 'Inscripción en el registro felino (opcional)',
+    'Iscrizione anagrafe felina (opzionale)':
+        'Inscripción en el registro felino (opcional)',
     'Test FIV/FeLV': 'Prueba FIV/FeLV',
     'Esito': 'Resultado',
     'Specie': 'Especie',
-    "Dati essenziali dell'animale in un codice.": 'Los datos esenciales del animal en un código.',
-    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.':
-        'Atención: muchos antiparasitarios para perros contienen permetrina, tóxica para los gatos. Usa solo productos específicos para gatos.',
+    "Dati essenziali dell'animale in un codice.":
+        'Los datos esenciales del animal en un código.',
+    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.': 'Atención: muchos antiparasitarios para perros contienen permetrina, tóxica para los gatos. Usa solo productos específicos para gatos.',
     'Applica a tutti gli animali': 'Aplicar a todos los animales',
-    'Gestisci le cure e i controlli del tuo animale': 'Gestiona los cuidados y controles de tu animal',
-    "Serve un peso dell'animale per calcolare la dose.": 'Hace falta el peso del animal para calcular la dosis.',
+    'Gestisci le cure e i controlli del tuo animale':
+        'Gestiona los cuidados y controles de tu animal',
+    "Serve un peso dell'animale per calcolare la dose.":
+        'Hace falta el peso del animal para calcular la dosis.',
     'Aggiungi la foto': 'Añadir una foto',
     'Modifica {a}': 'Editar {a}',
     'Nuovo {a}': 'Nuevo {a}',
+    'Inserimento {a}': 'Alta de {a}',
     'Aggiungi {a}': 'Añadir {a}',
     'Elimina {a}': 'Eliminar {a}',
     'Specie e razza': 'Especie y raza',
@@ -410,7 +437,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Ripristino non riuscito: {e}': 'Restauración no realizada: {e}',
     'Impossibile leggere il file selezionato: {e}':
         'No se puede leer el archivo seleccionado: {e}',
-    'Fatto! Ho aggiunto {n} al libretto. ✅': '¡Hecho! {n} añadido a la cartilla. ✅',
+    'Fatto! Ho aggiunto {n} al libretto. ✅':
+        '¡Hecho! {n} añadido a la cartilla. ✅',
     'Fatto! Ho aggiornato il libretto ({n} {w}). ✅':
         '¡Hecho! Cartilla actualizada ({n} {w}). ✅',
     'il record': 'el registro',
@@ -419,19 +447,18 @@ const extraTranslations = <String, Map<String, String>>{
     'modifiche': 'cambios',
     'Nessun modello impostato per {p}: aggiungilo da "Modelli AI".':
         'Ningún modelo definido para {p}: añade uno en «Modelos de IA».',
-    'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.':
-        'Configura la URL del proveedor compatible con OpenAI en el diálogo del proveedor.',
+    'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.': 'Configura la URL del proveedor compatible con OpenAI en el diálogo del proveedor.',
     'Nessun modello configurato per {p}: aggiungilo da "Modelli AI".':
         'Ningún modelo configurado para {p}: añade uno en «Modelos de IA».',
-    'Il backup è protetto da password.': 'La copia está protegida con contraseña.',
+    'Il backup è protetto da password.':
+        'La copia está protegida con contraseña.',
     'Documento condiviso': 'Documento compartido',
     'Aggiunto al calendario': 'Añadido al calendario',
     'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.':
         'Interfaz en italiano, inglés, francés, español y alemán.',
     'Assistente AI con provider multipli e cambio automatico del modello.':
         'Asistente de IA con varios proveedores y cambio automático de modelo.',
-    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.':
-        'El asistente lee el historial, responde preguntas y propone cambios a confirmar.',
+    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.': 'El asistente lee el historial, responde preguntas y propone cambios a confirmar.',
     'Backup con password, copia automatica e chiavi API ripristinate.':
         'Copia con contraseña, copias automáticas y claves API restauradas.',
     'Promemoria ricorrenti: il richiamo successivo si programma da solo.':
@@ -454,12 +481,17 @@ const extraTranslations = <String, Map<String, String>>{
     'chiave API': 'clave API',
     'chiavi API': 'claves API',
     'ripristinate': 'restauradas',
-    'Password errata o file danneggiato.': 'Contraseña incorrecta o archivo dañado.',
-    'Questo file non è un backup di BauBook.': 'Este archivo no es una copia de BauBook.',
-    'Il backup non contiene nessun animale da ripristinare.': 'La copia no contiene ningún animal que restaurar.',
+    'Password errata o file danneggiato.':
+        'Contraseña incorrecta o archivo dañado.',
+    'Questo file non è un backup di BauBook.':
+        'Este archivo no es una copia de BauBook.',
+    'Il backup non contiene nessun animale da ripristinare.':
+        'La copia no contiene ningún animal que restaurar.',
     'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.': 'La copia no contiene animales legibles: archivo dañado o demasiado antiguo.',
-    'Il file non è leggibile: non sembra un backup di BauBook.': 'El archivo no se puede leer: no parece una copia de BauBook.',
-    'Condivisione non disponibile: usa "Salva"': 'Compartir no disponible: usa «Guardar»',
+    'Il file non è leggibile: non sembra un backup di BauBook.':
+        'El archivo no se puede leer: no parece una copia de BauBook.',
+    'Condivisione non disponibile: usa "Salva"':
+        'Compartir no disponible: usa «Guardar»',
     'Esportazione non riuscita: {e}': 'Exportación no realizada: {e}',
     'Salvataggio non riuscito: {e}': 'Guardado no realizado: {e}',
     'Salva il QR': 'Guardar el QR',
@@ -472,7 +504,8 @@ const extraTranslations = <String, Map<String, String>>{
     '{t} — da somministrare oggi': '{t} — a administrar hoy',
     '{n}: {t}': '{n}: {t}',
     '"{v}" è già nell\'elenco': '«{v}» ya está en la lista',
-    'Elenco vuoto: torno ai modelli predefiniti': 'Lista vacía: vuelvo a los modelos predeterminados',
+    'Elenco vuoto: torno ai modelli predefiniti':
+        'Lista vacía: vuelvo a los modelos predeterminados',
     'Modelli predefiniti ripristinati': 'Modelos predeterminados restaurados',
     'Registrati su {u}': 'Regístrate en {u}',
     'I dati attuali dell\'app saranno sostituiti con quelli del file.':
@@ -508,9 +541,11 @@ const extraTranslations = <String, Map<String, String>>{
     'Nessuna copia automatica finora': 'Todavía no hay copias automáticas',
     'Ultima: {d}': 'Última: {d}',
     'Copia automatica creata': 'Copia automática creada',
-    'Non riesco a scrivere nella cartella scelta.': 'No puedo escribir en la carpeta elegida.',
+    'Non riesco a scrivere nella cartella scelta.':
+        'No puedo escribir en la carpeta elegida.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Las copias de la carpeta privada no se ven en el gestor de archivos y se borran al desinstalar: elige una carpeta para guardarlas fuera de la app.',
-    'Nella cartella scelta le copie restano anche se disinstalli l\'app.': 'En la carpeta elegida las copias se quedan aunque desinstales la app.',
+    'Nella cartella scelta le copie restano anche se disinstalli l\'app.':
+        'En la carpeta elegida las copias se quedan aunque desinstales la app.',
   },
   'de': {
     'Cane': 'Hund',
@@ -520,19 +555,23 @@ const extraTranslations = <String, Map<String, String>>{
     'animale': 'Tier',
     'animali': 'Tiere',
     'Tipo di animale': 'Tierart',
-    'Iscrizione anagrafe felina (opzionale)': 'Eintragung ins Katzenregister (optional)',
+    'Iscrizione anagrafe felina (opzionale)':
+        'Eintragung ins Katzenregister (optional)',
     'Test FIV/FeLV': 'FIV/FeLV-Test',
     'Esito': 'Ergebnis',
     'Specie': 'Art',
-    "Dati essenziali dell'animale in un codice.": 'Die wichtigsten Daten des Tieres in einem Code.',
-    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.':
-        'Achtung: Viele Parasitenmittel für Hunde enthalten Permethrin, das für Katzen giftig ist. Verwende nur Produkte für Katzen.',
+    "Dati essenziali dell'animale in un codice.":
+        'Die wichtigsten Daten des Tieres in einem Code.',
+    'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.': 'Achtung: Viele Parasitenmittel für Hunde enthalten Permethrin, das für Katzen giftig ist. Verwende nur Produkte für Katzen.',
     'Applica a tutti gli animali': 'Auf alle Tiere anwenden',
-    'Gestisci le cure e i controlli del tuo animale': 'Pflege und Kontrollen deines Tieres verwalten',
-    "Serve un peso dell'animale per calcolare la dose.": 'Für die Dosisberechnung wird das Gewicht des Tieres benötigt.',
+    'Gestisci le cure e i controlli del tuo animale':
+        'Pflege und Kontrollen deines Tieres verwalten',
+    "Serve un peso dell'animale per calcolare la dose.":
+        'Für die Dosisberechnung wird das Gewicht des Tieres benötigt.',
     'Aggiungi la foto': 'Foto hinzufügen',
     'Modifica {a}': '{a} bearbeiten',
     'Nuovo {a}': 'Neu: {a}',
+    'Inserimento {a}': '{a} erfassen',
     'Aggiungi {a}': '{a} hinzufügen',
     'Elimina {a}': '{a} löschen',
     'Specie e razza': 'Art und Rasse',
@@ -581,7 +620,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Ripristino non riuscito: {e}': 'Wiederherstellung fehlgeschlagen: {e}',
     'Impossibile leggere il file selezionato: {e}':
         'Die ausgewählte Datei kann nicht gelesen werden: {e}',
-    'Fatto! Ho aggiunto {n} al libretto. ✅': 'Fertig! {n} zum Impfpass hinzugefügt. ✅',
+    'Fatto! Ho aggiunto {n} al libretto. ✅':
+        'Fertig! {n} zum Impfpass hinzugefügt. ✅',
     'Fatto! Ho aggiornato il libretto ({n} {w}). ✅':
         'Fertig! Impfpass aktualisiert ({n} {w}). ✅',
     'il record': 'der Eintrag',
@@ -590,23 +630,18 @@ const extraTranslations = <String, Map<String, String>>{
     'modifiche': 'Änderungen',
     'Nessun modello impostato per {p}: aggiungilo da "Modelli AI".':
         'Kein Modell für {p}: eins unter „KI-Modelle“ hinzufügen.',
-    'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.':
-        'Die URL des OpenAI-kompatiblen Anbieters im KI-Anbieter-Dialog setzen.',
+    'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.': 'Die URL des OpenAI-kompatiblen Anbieters im KI-Anbieter-Dialog setzen.',
     'Nessun modello configurato per {p}: aggiungilo da "Modelli AI".':
         'Kein Modell für {p} konfiguriert: eins unter „KI-Modelle“ hinzufügen.',
     'Il backup è protetto da password.': 'Die Sicherung ist passwortgeschützt.',
     'Documento condiviso': 'Geteiltes Dokument',
     'Aggiunto al calendario': 'Zum Kalender hinzugefügt',
-    'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.':
-        'Benutzeroberfläche auf Italienisch, Englisch, Französisch, Spanisch und Deutsch.',
+    'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.': 'Benutzeroberfläche auf Italienisch, Englisch, Französisch, Spanisch und Deutsch.',
     'Assistente AI con provider multipli e cambio automatico del modello.':
         'KI-Assistent mit mehreren Anbietern und automatischem Modellwechsel.',
-    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.':
-        'Der Assistent liest den Verlauf, beantwortet Fragen und schlägt Änderungen zur Bestätigung vor.',
-    'Backup con password, copia automatica e chiavi API ripristinate.':
-        'Sicherung mit Passwort, automatische Kopien und wiederhergestellte API-Schlüssel.',
-    'Promemoria ricorrenti: il richiamo successivo si programma da solo.':
-        'Wiederkehrende Erinnerungen: die nächste Auffrischung wird automatisch geplant.',
+    'L\'assistente legge lo storico, risponde alle domande e propone modifiche da confermare.': 'Der Assistent liest den Verlauf, beantwortet Fragen und schlägt Änderungen zur Bestätigung vor.',
+    'Backup con password, copia automatica e chiavi API ripristinate.': 'Sicherung mit Passwort, automatische Kopien und wiederhergestellte API-Schlüssel.',
+    'Promemoria ricorrenti: il richiamo successivo si programma da solo.': 'Wiederkehrende Erinnerungen: die nächste Auffrischung wird automatisch geplant.',
     'Dose dei farmaci calcolata dal peso.':
         'Medikamentendosis aus dem Gewicht berechnet.',
     'Sverminazione con richiamo predefinito.':
@@ -625,12 +660,17 @@ const extraTranslations = <String, Map<String, String>>{
     'chiave API': 'API-Schlüssel',
     'chiavi API': 'API-Schlüssel',
     'ripristinate': 'wiederhergestellt',
-    'Password errata o file danneggiato.': 'Falsches Passwort oder beschädigte Datei.',
-    'Questo file non è un backup di BauBook.': 'Diese Datei ist keine BauBook-Sicherung.',
-    'Il backup non contiene nessun animale da ripristinare.': 'Die Sicherung enthält kein Tier zum Wiederherstellen.',
+    'Password errata o file danneggiato.':
+        'Falsches Passwort oder beschädigte Datei.',
+    'Questo file non è un backup di BauBook.':
+        'Diese Datei ist keine BauBook-Sicherung.',
+    'Il backup non contiene nessun animale da ripristinare.':
+        'Die Sicherung enthält kein Tier zum Wiederherstellen.',
     'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.': 'Die Sicherung enthält keine lesbaren Tiere: beschädigte oder zu alte Datei.',
-    'Il file non è leggibile: non sembra un backup di BauBook.': 'Die Datei ist unlesbar: keine BauBook-Sicherung.',
-    'Condivisione non disponibile: usa "Salva"': 'Teilen nicht verfügbar: „Speichern“ verwenden',
+    'Il file non è leggibile: non sembra un backup di BauBook.':
+        'Die Datei ist unlesbar: keine BauBook-Sicherung.',
+    'Condivisione non disponibile: usa "Salva"':
+        'Teilen nicht verfügbar: „Speichern“ verwenden',
     'Esportazione non riuscita: {e}': 'Export fehlgeschlagen: {e}',
     'Salvataggio non riuscito: {e}': 'Speichern fehlgeschlagen: {e}',
     'Salva il QR': 'QR speichern',
@@ -643,7 +683,8 @@ const extraTranslations = <String, Map<String, String>>{
     '{t} — da somministrare oggi': '{t} — heute zu verabreichen',
     '{n}: {t}': '{n}: {t}',
     '"{v}" è già nell\'elenco': '„{v}“ ist bereits in der Liste',
-    'Elenco vuoto: torno ai modelli predefiniti': 'Leere Liste: zurück zu den Standardmodellen',
+    'Elenco vuoto: torno ai modelli predefiniti':
+        'Leere Liste: zurück zu den Standardmodellen',
     'Modelli predefiniti ripristinati': 'Standardmodelle wiederhergestellt',
     'Registrati su {u}': 'Registriere dich auf {u}',
     'I dati attuali dell\'app saranno sostituiti con quelli del file.':
@@ -652,15 +693,15 @@ const extraTranslations = <String, Map<String, String>>{
     'Condividi ({n})': 'Teilen ({n})',
     'Altro': 'Mehr',
     'Condividi app': 'App teilen',
-    'Inquadra il codice con un altro telefono per scaricare BauBook.':
-        'Scanne den Code mit einem anderen Telefon, um BauBook herunterzuladen.',
+    'Inquadra il codice con un altro telefono per scaricare BauBook.': 'Scanne den Code mit einem anderen Telefon, um BauBook herunterzuladen.',
     'Condividi link': 'Link teilen',
     'Apri pagina': 'Seite öffnen',
     'Impossibile aprire il link': 'Link konnte nicht geöffnet werden',
     'BauBook, il libretto sanitario per i tuoi animali':
         'BauBook, das Gesundheitsheft für deine Tiere',
     'Versioni e cambiamenti di BauBook': 'BauBook-Versionen und Änderungen',
-    'Salva o ripristina dati e foto.': 'Daten und Fotos sichern oder wiederherstellen.',
+    'Salva o ripristina dati e foto.':
+        'Daten und Fotos sichern oder wiederherstellen.',
     'Cartella privata dell\'app': 'Privater App-Ordner',
     'Cartella scelta': 'Gewählter Ordner',
     'Cartella dell\'app': 'App-Ordner',
@@ -679,8 +720,10 @@ const extraTranslations = <String, Map<String, String>>{
     'Nessuna copia automatica finora': 'Noch keine automatische Kopie',
     'Ultima: {d}': 'Letzte: {d}',
     'Copia automatica creata': 'Automatische Kopie erstellt',
-    'Non riesco a scrivere nella cartella scelta.': 'Ich kann nicht in den gewählten Ordner schreiben.',
+    'Non riesco a scrivere nella cartella scelta.':
+        'Ich kann nicht in den gewählten Ordner schreiben.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Kopien im privaten Ordner sind im Dateimanager nicht sichtbar und werden beim Deinstallieren gelöscht: wähle einen Ordner, um sie außerhalb der App zu behalten.',
-    'Nella cartella scelta le copie restano anche se disinstalli l\'app.': 'Im gewählten Ordner bleiben die Kopien auch nach dem Deinstallieren.',
+    'Nella cartella scelta le copie restano anche se disinstalli l\'app.':
+        'Im gewählten Ordner bleiben die Kopien auch nach dem Deinstallieren.',
   },
 };

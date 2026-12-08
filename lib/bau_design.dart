@@ -1,0 +1,486 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Opt-in palette sampled from the approved Home. No global theme overrides.
+abstract final class BauDesign {
+  static const sky = Color(0xff9ad8fb);
+  static const cream = Color(0xfffbf6ea);
+  static const paper = Color(0xfffefcf5);
+  static const shell = Color(0xfffbf1dd);
+  static const ink = Color(0xff542719);
+  static const brown = Color(0xff6b3410);
+  static const action = Color(0xff176abb);
+  static const stitch = Color(0xffd0985e);
+  static const gap = 12.0;
+  static const radius = 20.0;
+  static const target = 48.0;
+  static const maxWidth = 540.0;
+  static const shadow = BoxShadow(
+    color: Color(0x22000000),
+    blurRadius: 8,
+    offset: Offset(0, 3),
+  );
+  static const title = TextStyle(
+    color: ink,
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+  );
+  static const body = TextStyle(color: ink, fontSize: 16, height: 1.35);
+  static double inset(double width) => width < 390
+      ? 12
+      : width < 430
+      ? 16
+      : 20;
+}
+
+/// Pannello chiaro con bordo bianco e cucitura tratteggiata, come nel template.
+class BauPanel extends StatelessWidget {
+  const BauPanel({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(12),
+    this.margin,
+    this.color = BauDesign.cream,
+    this.stitch = BauDesign.stitch,
+    this.radius = 26,
+    this.shadow = true,
+  });
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? margin;
+  final Color color;
+  final Color stitch;
+  final double radius;
+  final bool shadow;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: margin,
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: Colors.white, width: 2),
+      boxShadow: shadow ? const [BauDesign.shadow] : null,
+    ),
+    child: CustomPaint(
+      painter: BauStitchPainter(radius: radius - 2, color: stitch),
+      child: Padding(padding: padding, child: child),
+    ),
+  );
+}
+
+/// Cucitura tratteggiata interna a un pannello arrotondato.
+class BauStitchPainter extends CustomPainter {
+  const BauStitchPainter({
+    this.color = BauDesign.stitch,
+    this.radius = 22,
+    this.inset = 6,
+  });
+  final Color color;
+  final double radius;
+  final double inset;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTRB(
+      inset,
+      inset,
+      size.width - inset,
+      size.height - inset,
+    );
+    if (rect.width <= 4 || rect.height <= 4) return;
+    final path = Path()
+      ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)));
+    final paint = Paint()
+      ..color = color.withValues(alpha: .85)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    for (final metric in path.computeMetrics()) {
+      for (double d = 0; d < metric.length; d += 8) {
+        canvas.drawPath(metric.extractPath(d, d + 4.5), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant BauStitchPainter old) =>
+      old.color != color || old.radius != radius || old.inset != inset;
+}
+
+/// Pilot only. The caller supplies localized text and the approved portrait.
+/// The tail meets the portrait at mouth height without covering its details.
+class MuffinSpeechBubble extends StatelessWidget {
+  const MuffinSpeechBubble({
+    super.key,
+    required this.greeting,
+    required this.message,
+    required this.portrait,
+  });
+  final String greeting, message;
+  final ImageProvider portrait;
+  @override
+  Widget build(BuildContext context) => Center(
+    heightFactor: 1,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: BauDesign.maxWidth),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final side = box.maxWidth < 390 ? 146.0 : 164.0;
+          return Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: BauDesign.inset(box.maxWidth),
+              vertical: 8,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: CustomPaint(
+                    painter: const _Bubble(),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 14, 20, 14),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(greeting, style: BauDesign.title),
+                          const SizedBox(height: 6),
+                          Text(
+                            message,
+                            style: BauDesign.body.copyWith(fontSize: 15),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Image(
+                  image: portrait,
+                  width: side,
+                  height: side,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
+
+/// Sfondo acquerello condiviso da tutte le pagine: cielo azzurro, macchie
+/// morbide, impronte sparse e onda in basso.
+class BauBackdrop extends StatelessWidget {
+  const BauBackdrop({super.key});
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: const BauBackdropPainter(),
+    child: const SizedBox.expand(),
+  );
+}
+
+class BauBackdropPainter extends CustomPainter {
+  const BauBackdropPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final w = size.width;
+    final h = size.height;
+
+    // Cielo acquerello: base quasi uniforme con macchie morbide.
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xff93d4fb), Color(0xffa6ddfb), Color(0xffa5dcfa)],
+        ).createShader(rect),
+    );
+
+    void wash(Offset c, double rx, double ry, Color color) {
+      canvas.drawOval(
+        Rect.fromCenter(center: c, width: rx * 2, height: ry * 2),
+        Paint()
+          ..color = color
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 26),
+      );
+    }
+
+    final lightWash = Colors.white.withValues(alpha: .16);
+    final deepWash = const Color(0xff6fbde9).withValues(alpha: .13);
+    wash(Offset(w * .18, h * .05), w * .30, h * .05, lightWash);
+    wash(Offset(w * .78, h * .11), w * .26, h * .04, lightWash);
+    wash(Offset(w * .62, h * .22), w * .20, h * .05, lightWash);
+    wash(Offset(w * .05, h * .32), w * .16, h * .05, deepWash);
+    wash(Offset(w * .96, h * .30), w * .18, h * .05, deepWash);
+    wash(Offset(w * .30, h * .44), w * .18, h * .05, lightWash);
+    wash(Offset(w * .88, h * .47), w * .14, h * .04, deepWash);
+    wash(Offset(w * .52, h * .55), w * .30, h * .04, lightWash);
+    wash(Offset(w * .20, h * .78), w * .22, h * .04, deepWash);
+    wash(Offset(w * .74, h * .64), w * .16, h * .04, lightWash);
+    wash(Offset(w * .45, h * .72), w * .25, h * .04, lightWash);
+
+    // Onda più scura in fondo, con bordo chiaro come nel template.
+    final wave = Path()
+      ..moveTo(0, h * .902)
+      ..cubicTo(w * .22, h * .862, w * .40, h * .936, w * .60, h * .921)
+      ..cubicTo(w * .80, h * .906, w * .90, h * .872, w, h * .889)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(wave, Paint()..color = const Color(0xff7fc4f0));
+    final crest = Path()
+      ..moveTo(0, h * .902)
+      ..cubicTo(w * .22, h * .862, w * .40, h * .936, w * .60, h * .921)
+      ..cubicTo(w * .80, h * .906, w * .90, h * .872, w, h * .889);
+    canvas.drawPath(
+      crest,
+      Paint()
+        ..color = const Color(0xffbdeafa).withValues(alpha: .8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // Impronte azzurre sparse, alcune inclinate.
+    final pawColor = const Color(0xff3f97d3).withValues(alpha: .40);
+    _paintPaw(canvas, Offset(w * .06, h * .20), .95, pawColor, -.35);
+    _paintPaw(canvas, Offset(w * .92, h * .075), .75, pawColor, .30);
+    _paintPaw(canvas, Offset(w * .97, h * .165), .60, pawColor, -.45);
+    _paintPaw(canvas, Offset(w * .10, h * .845), .80, pawColor, .25);
+    _paintPaw(canvas, Offset(w * .27, h * .885), .65, pawColor, -.40);
+    _paintPaw(canvas, Offset(w * .55, h * .855), .70, pawColor, .35);
+    _paintPaw(canvas, Offset(w * .73, h * .905), .75, pawColor, -.20);
+
+    // Cuore disegnato a tratto, in tinta sabbia.
+    _paintHeart(
+      canvas,
+      Offset(w * .37, h * .915),
+      29,
+      const Color(0xffc9b28c).withValues(alpha: .85),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+void _paintHeart(Canvas canvas, Offset c, double s, Color color) {
+  final paint = Paint()
+    ..color = color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3
+    ..strokeCap = StrokeCap.round;
+  final path = Path()
+    ..moveTo(c.dx, c.dy + s * .75)
+    ..cubicTo(
+      c.dx - s * 1.6,
+      c.dy - s * .2,
+      c.dx - s * .8,
+      c.dy - s * 1.1,
+      c.dx,
+      c.dy - s * .45,
+    )
+    ..cubicTo(
+      c.dx + s * .8,
+      c.dy - s * 1.1,
+      c.dx + s * 1.6,
+      c.dy - s * .2,
+      c.dx,
+      c.dy + s * .75,
+    );
+  canvas.drawPath(path, paint);
+}
+
+void _paintPaw(
+  Canvas canvas,
+  Offset center,
+  double scale,
+  Color color, [
+  double rotation = 0,
+]) {
+  canvas.save();
+  canvas.translate(center.dx, center.dy);
+  canvas.rotate(rotation);
+  final fill = Paint()..color = color;
+  final pads = [
+    Offset(-10, -10),
+    Offset(-4, -17),
+    Offset(4, -17),
+    Offset(10, -10),
+  ];
+  for (final p in pads) {
+    canvas.drawOval(
+      Rect.fromCenter(center: p * scale, width: 8 * scale, height: 10 * scale),
+      fill,
+    );
+  }
+  final main = Path()
+    ..moveTo(-12 * scale, 6 * scale)
+    ..quadraticBezierTo(-12 * scale, -3 * scale, -5 * scale, -5 * scale)
+    ..quadraticBezierTo(0, -8 * scale, 5 * scale, -5 * scale)
+    ..quadraticBezierTo(13 * scale, -3 * scale, 12 * scale, 6 * scale)
+    ..quadraticBezierTo(10 * scale, 14 * scale, 0, 10 * scale)
+    ..quadraticBezierTo(-10 * scale, 14 * scale, -12 * scale, 6 * scale)
+    ..close();
+  canvas.drawPath(main, fill);
+  canvas.restore();
+}
+
+class _Bubble extends CustomPainter {
+  const _Bubble();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTWH(0, 0, size.width - 14, size.height);
+    final y = rect.center.dy;
+    final shape = Path.combine(
+      PathOperation.union,
+      Path()..addRRect(
+        RRect.fromRectAndRadius(rect, const Radius.circular(BauDesign.radius)),
+      ),
+      Path()
+        ..moveTo(rect.right - 2, y - 9)
+        ..lineTo(size.width, y + 3)
+        ..lineTo(rect.right - 2, y + 9)
+        ..close(),
+    );
+    canvas.drawShadow(shape, BauDesign.shadow.color, 3, false);
+    canvas.drawPath(shape, Paint()..color = BauDesign.cream);
+    final thread = Paint()
+      ..color = BauDesign.stitch
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final seam = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          rect.deflate(5),
+          const Radius.circular(BauDesign.radius - 5),
+        ),
+      );
+    for (final line in seam.computeMetrics()) {
+      for (double d = 0; d < line.length; d += 7) {
+        canvas.drawPath(line.extractPath(d, d + 4), thread);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Bubble oldDelegate) => false;
+}
+
+/// Titolo "a pillola" per le AppBar, come nei riferimenti approvati.
+class BauTitle extends StatelessWidget {
+  const BauTitle(this.text, {super.key, this.icon});
+  final String text;
+  final IconData? icon;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+    decoration: BoxDecoration(
+      color: BauDesign.cream,
+      borderRadius: BorderRadius.circular(999),
+      border: Border.all(color: Colors.white, width: 2),
+      boxShadow: const [BauDesign.shadow],
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[
+          Icon(icon, size: 20, color: BauDesign.action),
+          const SizedBox(width: 6),
+        ],
+        Flexible(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: BauDesign.brown,
+              fontSize: 19,
+              fontWeight: FontWeight.w800,
+              height: 1.15,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Muffin con le zampe appoggiate sul bordo superiore del primo pannello,
+/// senza fumetto. Il testo opzionale sta accanto a Muffin, come semplice titolo.
+class MuffinPerch extends StatelessWidget {
+  const MuffinPerch({
+    super.key,
+    required this.child,
+    this.message,
+    this.asset = 'assets/muffin_home.png',
+    this.size = 124,
+  });
+  final Widget child;
+  final String? message;
+  final String asset;
+  final double size;
+
+  static const _visible = .96;
+  static const _overlap = .045;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final m = box.maxWidth < 360 ? size * .85 : size;
+      final scale = MediaQuery.textScalerOf(context).scale(13) / 13;
+      final h = m * (_visible - _overlap);
+      final textH = message == null ? 0.0 : 70.0 * scale.clamp(1.0, 1.8);
+      final head = h > textH ? h : textH;
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Column(
+            children: [
+              SizedBox(
+                height: head,
+                child: message == null
+                    ? null
+                    : Padding(
+                        padding: EdgeInsets.only(left: m + 4, right: 8),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            message!,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: BauDesign.body.copyWith(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: BauDesign.brown,
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
+              child,
+            ],
+          ),
+          Positioned(
+            left: 0,
+            top: head - h,
+            width: m,
+            height: m,
+            child: IgnorePointer(
+              child: Image.asset(
+                asset,
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}

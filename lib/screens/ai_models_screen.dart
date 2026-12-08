@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../bau_design.dart';
 import '../gemini_service.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -62,8 +63,14 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           onSubmitted: (x) => Navigator.pop(ctx, x),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Annulla'))),
-          TextButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(tr('Salva'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(tr('Annulla')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, c.text),
+            child: Text(tr('Salva')),
+          ),
         ],
       ),
     );
@@ -93,7 +100,8 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     if (mounted) _msg(tr('Modelli predefiniti ripristinati'));
   }
 
-  void _msg(String t) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
+  void _msg(String t) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
 
   @override
   Widget build(BuildContext context) {
@@ -103,76 +111,111 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: const BackButton(),
-        title: Text(tr('Modelli AI')),
-        bottom: const PreferredSize(preferredSize: Size.fromHeight(3), child: AccentLine()),
+        title: BauTitle(tr('Modelli AI')),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
         children: [
-          DropdownButtonFormField<AiProvider>(
-            initialValue: _prov,
-            decoration: InputDecoration(labelText: tr('Provider')),
-            items: [
-              for (final p in AiProvider.values) DropdownMenuItem(value: p, child: Text(p.label)),
-            ],
-            onChanged: (p) {
-              if (p == null) return;
-              setState(() => _prov = p);
-            },
+          MuffinPerch(
+            message: tr('Scegli i modelli AI che preferisci!'),
+            child: DropdownButtonFormField<AiProvider>(
+              isExpanded: true,
+              initialValue: _prov,
+              decoration: InputDecoration(labelText: tr('Provider')),
+              items: [
+                for (final p in AiProvider.values)
+                  DropdownMenuItem(value: p, child: Text(p.label)),
+              ],
+              onChanged: (p) {
+                if (p == null) return;
+                setState(() => _prov = p);
+              },
+            ),
           ),
           const SizedBox(height: 10),
           Text(
             'I modelli vengono provati in quest\'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.',
-            style: TextStyle(fontSize: 12.5, height: 1.4, color: Colors.grey.shade700),
+            style: TextStyle(
+              fontSize: 12.5,
+              height: 1.4,
+              color: Colors.grey.shade700,
+            ),
           ),
           const SizedBox(height: 16),
-          Row(children: [
+          Row(
+            children: [
               Expanded(
                 child: TextField(
                   controller: _ctrl,
-                  decoration: InputDecoration(labelText: tr('ID modello da aggiungere')),
+                  decoration: InputDecoration(
+                    labelText: tr('ID modello da aggiungere'),
+                  ),
                   onSubmitted: _add,
                 ),
               ),
               const SizedBox(width: 8),
-              FilledButton(onPressed: () => _add(_ctrl.text), child: Text(tr('Aggiungi'))),
-            ]),
-            const SizedBox(height: 8),
-            Row(children: [
-              Text(custom ? 'Elenco personalizzato' : 'Elenco predefinito',
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+              FilledButton(
+                onPressed: () => _add(_ctrl.text),
+                child: Text(tr('Aggiungi')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Text(
+                custom ? 'Elenco personalizzato' : 'Elenco predefinito',
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+              ),
               const Spacer(),
               if (custom)
-                TextButton(onPressed: _reset, child: Text(tr('Ripristina predefiniti'))),
-            ]),
-            for (final m in list)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: SurfaceCard(
-                  padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-                  onTap: () => _edit(m),
-                  child: Row(children: [
+                TextButton(
+                  onPressed: _reset,
+                  child: Text(tr('Ripristina predefiniti')),
+                ),
+            ],
+          ),
+          for (final m in list)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: SurfaceCard(
+                padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+                onTap: () => _edit(m),
+                child: Row(
+                  children: [
                     const Icon(Icons.memory, size: 18, color: Pal.blue),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(m,
-                          style: const TextStyle(
-                              fontSize: 13.5, fontWeight: FontWeight.w600, color: Pal.ink)),
+                      child: Text(
+                        m,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                          color: Pal.ink,
+                        ),
+                      ),
                     ),
                     IconButton(
                       tooltip: tr('Elimina'),
-                      icon: const Icon(Icons.delete_outline, color: Pal.red, size: 20),
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        color: Pal.red,
+                        size: 20,
+                      ),
                       onPressed: () => _remove(m),
                     ),
-                  ]),
+                  ],
                 ),
               ),
-            if (list.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Text(tr('Nessun modello: aggiungine uno per usare questo provider.'),
-                    style: TextStyle(fontSize: 12.5, color: Colors.grey.shade700)),
+            ),
+          if (list.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Text(
+                tr('Nessun modello: aggiungine uno per usare questo provider.'),
+                style: TextStyle(fontSize: 12.5, color: Colors.grey.shade700),
               ),
+            ),
         ],
       ),
     );

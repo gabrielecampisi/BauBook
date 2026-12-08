@@ -32,14 +32,25 @@ class _MicButtonState extends State<MicButton> {
       onError: (_) => _active?._stopped(),
     );
     if (!ok) {
-      msg.showSnackBar(SnackBar(content: Text(tr('Dettatura non disponibile: controlla il permesso del microfono'))));
+      msg.showSnackBar(
+        SnackBar(
+          content: Text(
+            tr(
+              'Dettatura non disponibile: controlla il permesso del microfono',
+            ),
+          ),
+        ),
+      );
       return;
     }
     final base = widget.controller.text.trim();
     _active = this;
     setState(() => _listening = true);
     await _speech.listen(
-      listenOptions: stt.SpeechListenOptions(localeId: 'it_IT', partialResults: true),
+      listenOptions: stt.SpeechListenOptions(
+        localeId: 'it_IT',
+        partialResults: true,
+      ),
       onResult: (r) {
         final words = r.recognizedWords;
         final text = base.isEmpty ? words : '$base $words';
@@ -65,8 +76,11 @@ class _MicButtonState extends State<MicButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-        tooltip: _listening ? tr('Ferma dettatura') : tr('Detta'),
-        icon: Icon(_listening ? Icons.stop_circle : Icons.mic_none, color: _listening ? Colors.red : Pal.cyan),
-        onPressed: _toggle,
-      );
+    tooltip: _listening ? tr('Ferma dettatura') : tr('Detta'),
+    icon: Icon(
+      _listening ? Icons.stop_circle : Icons.mic_none,
+      color: _listening ? Colors.red : Pal.cyan,
+    ),
+    onPressed: _toggle,
+  );
 }

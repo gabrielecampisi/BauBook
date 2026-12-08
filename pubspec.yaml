@@ -97,10 +97,34 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/logo_baubook.png
     - assets/assistant.png
+    - visuals/muffin_master/1000076334.png
+    - assets/muffin_home.png
+    - assets/muffin_wizard_1.png
+    - assets/muffin_wizard_2.png
+    - assets/muffin_wizard_3.png
+    - assets/muffin_wizard_4.png
+    - assets/muffin_wizard_5.png
+    - assets/muffin_wizard_6.png
+    - visuals/muffin/home.png
+    - visuals/muffin/nuovo_animale.png
+    - visuals/muffin/wizard_2.png
     - assets/app_icon.png
     - assets/paw_dog.png
     - assets/paw_cat.png
+
+  fonts:
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Baloo2-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Baloo2-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Baloo2-ExtraBold.ttf
+          weight: 800
 
   # To add assets to your application, add an assets section, like this:
   # assets:

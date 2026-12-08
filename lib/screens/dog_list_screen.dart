@@ -1,8 +1,11 @@
 import 'dart:io';
+import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../bau_design.dart';
+import 'expenses_screen.dart';
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -20,312 +23,1365 @@ class DogListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    if (store.dogs.isEmpty && !store.wizardCompleted) {
+    if (!store.wizardCompleted &&
+        (store.dogs.isEmpty || store.wizardInProgress)) {
       return const WizardScreen();
     }
     final today = DateTime.now();
     final d0 = DateTime(today.year, today.month, today.day);
     final overdue = store.dogs.fold<int>(0, (s, d) => s + d.overdue.length);
     final soon = store.dogs.fold<int>(
-        0, (s, d) => s + d.upcoming.where((e) => e.nextDate!.difference(d0).inDays <= 7).length);
+      0,
+      (s, d) =>
+          s +
+          d.upcoming
+              .where((e) => e.nextDate!.difference(d0).inDays <= 7)
+              .length,
+    );
     return Scaffold(
-      floatingActionButton: const AssistantButton(size: 56),
-      body: Stack(children: [
-        ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            _Header(store: store, overdue: overdue, soon: soon),
-            const AccentLine(),
-            if (store.backupDue)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                child: SurfaceCard(
-                  color: const Color(0xFFFFF7E6),
-                  padding: const EdgeInsets.all(14),
-                  onTap: () =>
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
-                  child: Row(children: [
-                    const IconBadge(Icons.cloud_upload_outlined, Pal.orange, size: 38),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(tr('Fai un backup'),
-                            style: const TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w700, color: Pal.navy)),
-                        const SizedBox(height: 2),
-                        Text(tr('Non perdere foto e dati: tocca per salvarli ora.'),
-                            style: const TextStyle(fontSize: 12, height: 1.35, color: Pal.warn)),
-                      ]),
-                    ),
-                    const Icon(Icons.chevron_right, color: Pal.orange),
-                  ]),
-                ),
+      backgroundColor: BauDesign.sky,
+      floatingActionButton: Semantics(
+        button: true,
+        label: 'Agent',
+        child: _AgentButton(onTap: () => openAssistant(context)),
+      ),
+      body: Stack(
+        children: [
+          const Positioned.fill(child: BauBackdrop()),
+          SafeArea(
+            bottom: false,
+            child: DefaultTextStyle(
+              style: const TextStyle(
+                fontFamily: 'Baloo2',
+                color: BauDesign.brown,
+                height: 1.2,
               ),
-            SectionHeader(
-              tr('I tuoi animali'),
-              subtitle: store.dogs.isEmpty
-                  ? tr('Aggiungi il primo animale per iniziare')
-                  : '${store.dogs.length} ${store.dogs.length == 1 ? 'libretto' : 'libretti'} salvati sul dispositivo',
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
-              trailing: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  minimumSize: const Size(0, 40),
-                  textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
-                ),
-                onPressed: () =>
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const DogFormScreen())),
-                icon: const Icon(Icons.add, size: 20),
-                label: Text(tr('Aggiungi')),
+              child: LayoutBuilder(
+                builder: (context, page) {
+                  final pad = page.maxWidth >= 700 ? 24.0 : 10.0;
+                  return ListView(
+                    padding: EdgeInsets.fromLTRB(pad, 0, pad, 124),
+                    children: [
+                      BauHeaderBlock(
+                        panel: _StatsStrip(
+                          store: store,
+                          soon: soon,
+                          overdue: overdue,
+                        ),
+                        onSettings: () => showMoreSheet(context),
+                      ),
+                      const SizedBox(height: 18),
+                      _FriendsHeader(
+                        onAdd: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const DogFormScreen(),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      _FriendsList(dogs: store.dogs),
+                      if (store.backupDue)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6, bottom: 4),
+                          child: BauPanel(
+                            color: const Color(0xfffff6e2),
+                            radius: 20,
+                            padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                            child: _BackupCard(
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BackupScreen(),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (store.dogs.isNotEmpty)
+                        _QuickActions(
+                          onParasite: () => showEntrySheet(
+                            context,
+                            null,
+                            EntryType.parasite,
+                            forAll: true,
+                          ),
+                          onContacts: () => _contacts(context),
+                          onExpenses: () => _expenses(context),
+                        ),
+                    ],
+                  );
+                },
               ),
             ),
-            if (store.dogs.isEmpty)
-              EmptyState(
-                icon: Icons.pets,
-                title: tr('Nessun animale ancora'),
-                message: tr('Crea il libretto con anagrafica, vaccini, terapie e scadenze.'),
-                action: Column(mainAxisSize: MainAxisSize.min, children: [
-                  FilledButton.icon(
-                    onPressed: () =>
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => const DogFormScreen())),
-                    icon: const Icon(Icons.add),
-                    label: Text(tr('Aggiungi animale')),
-                  ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () =>
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
-                    icon: const Icon(Icons.cloud_download_outlined),
-                    label: Text(tr('Ripristina un backup esistente')),
-                  ),
-                ]),
-              )
-            else
-              for (final d in store.dogs)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                  child: _DogCard(dog: d),
-                ),
-            if (store.dogs.isNotEmpty)
-              NavyBand(
-                title: tr('Azioni rapide'),
-                subtitle: tr('Registra qualcosa per tutti gli animali'),
-                child: Row(children: [
-                  Expanded(
-                    child: _Tile(
-                      icon: Icons.bug_report_outlined,
-                      label: tr('Antiparassitario a tutti'),
-                      onTap: () => showEntrySheet(context, null, EntryType.parasite, forAll: true),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _Tile(
-                      icon: Icons.person_outline,
-                      label: 'Dati proprietario',
-                      onTap: () => _contactDialog(context, owner: true),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _Tile(
-                      icon: Icons.local_hospital_outlined,
-                      label: 'Dati veterinario',
-                      onTap: () => _contactDialog(context, owner: false),
-                    ),
-                  ),
-                ]),
-              ),
-            const SizedBox(height: 96),
-          ],
-        ),
-        Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: MediaQuery.of(context).padding.top,
-            child: const ColoredBox(color: Pal.navy)),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 }
 
+// ---------------------------------------------------------------------------
+// Sfondo: acquerello azzurro, impronte e onda in basso.
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Testata: Muffin, wordmark, sottotitolo, impostazioni.
+// ---------------------------------------------------------------------------
+
+/// Testata + pannello statistiche: Muffin e' disegnato sopra il pannello e
+/// le zampe lo sormontano leggermente.
+class BauHeaderBlock extends StatelessWidget {
+  final Widget panel;
+  final VoidCallback? onSettings;
+  const BauHeaderBlock({super.key, required this.panel, this.onSettings});
+
+  /// Quanto le zampe affondano nel bordo superiore del pannello (frazione
+  /// della dimensione di Muffin).
+  static const pawOverlap = .045;
+
+  /// Il PNG di Muffin ha ~4% di trasparenza sotto le zampe: la testata si
+  /// dimensiona sul bordo visibile, cosi' le zampe appoggiano sul pannello.
+  static const _muffinVisible = .96;
+
+  static double muffinSize(double width) => width >= 900
+      ? 210.0
+      : width >= 600
+      ? 184.0
+      : (width * .40).clamp(136.0, 172.0);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = box.maxWidth;
+      final muffin = muffinSize(width);
+      final scale = MediaQuery.textScalerOf(context).scale(13) / 13;
+      final headerHeight =
+          muffin * (_muffinVisible - pawOverlap) +
+          12 * (scale - 1).clamp(0.0, 1.5);
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Column(
+            children: [
+              _Header(
+                height: headerHeight,
+                muffin: muffin,
+                onSettings: onSettings,
+              ),
+              panel,
+            ],
+          ),
+          Positioned(
+            left: -width * .012,
+            top: 0,
+            width: muffin,
+            height: muffin,
+            child: IgnorePointer(
+              child: Image.asset(
+                'visuals/muffin/home.png',
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 class _Header extends StatelessWidget {
+  final double height;
+  final double muffin;
+  final VoidCallback? onSettings;
+  const _Header({
+    required this.height,
+    required this.muffin,
+    required this.onSettings,
+  });
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = box.maxWidth;
+      final subtitleSize = width >= 600
+          ? 14.5
+          : width < 380
+          ? 12.0
+          : 13.0;
+      return SizedBox(
+        height: height,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: muffin - 2,
+              right: 42,
+              top: 2,
+              bottom: 0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 400),
+                      child: const _Wordmark(),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.topCenter,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: (width - muffin - 40).clamp(80.0, 520.0),
+                        ),
+                        child: _HeaderSubtitle(size: subtitleSize),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (onSettings != null)
+              Positioned(
+                right: 0,
+                top: 4,
+                child: _SettingsButton(onTap: onSettings!),
+              ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// Contorno bianco multiplo + ombra soffice, come nel template approvato.
+List<Shadow> _outlineShadows({
+  double spread = 1.6,
+  double blur = 1.2,
+  Color color = Colors.white,
+  bool drop = true,
+}) => [
+  for (final o in const [
+    Offset(-1, 0),
+    Offset(1, 0),
+    Offset(0, -1),
+    Offset(0, 1),
+    Offset(-.7, -.7),
+    Offset(.7, -.7),
+    Offset(-.7, .7),
+    Offset(.7, .7),
+  ])
+    Shadow(
+      color: color,
+      offset: Offset(o.dx * spread, o.dy * spread),
+      blurRadius: blur,
+    ),
+  if (drop)
+    Shadow(
+      color: const Color(0x33000000),
+      offset: const Offset(0, 2.5),
+      blurRadius: 3.5,
+    ),
+];
+
+class _HeaderSubtitle extends StatelessWidget {
+  final double size;
+  const _HeaderSubtitle({required this.size});
+
+  @override
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _build(context, box.maxWidth));
+
+  Widget _build(BuildContext context, double maxWidth) {
+    final full = tr('Il libretto digitale dei tuoi amici a 4 zampe');
+    var text = full;
+    final cut = full.indexOf(' digitale ');
+    final probe = TextPainter(
+      text: TextSpan(
+        text: full,
+        style: TextStyle(
+          fontFamily: 'Baloo2',
+          fontSize: size,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    // Con spazio sufficiente il sottotitolo sta su una riga sola.
+    final fitsOneLine = probe.width + 26 <= maxWidth;
+    if (cut >= 0 && !fitsOneLine) {
+      text =
+          '${full.substring(0, cut + ' digitale'.length)}\n'
+          '${full.substring(cut + ' digitale '.length)}';
+    }
+    final boldIndex = text.indexOf('4 zampe');
+    final spans = <InlineSpan>[];
+    if (boldIndex >= 0) {
+      spans.add(TextSpan(text: text.substring(0, boldIndex)));
+      spans.add(
+        TextSpan(
+          text: text.substring(boldIndex, boldIndex + '4 zampe'.length),
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+            color: Color(0xff4d230c),
+          ),
+        ),
+      );
+      spans.add(TextSpan(text: text.substring(boldIndex + 7)));
+    } else {
+      spans.add(TextSpan(text: text));
+    }
+    spans.add(
+      const WidgetSpan(
+        alignment: PlaceholderAlignment.middle,
+        child: Padding(
+          padding: EdgeInsets.only(left: 4),
+          child: Icon(
+            Icons.favorite_border,
+            size: 18,
+            color: BauDesign.brown,
+            shadows: [
+              Shadow(
+                color: Colors.white,
+                offset: Offset(-1.2, 0),
+                blurRadius: 1,
+              ),
+              Shadow(
+                color: Colors.white,
+                offset: Offset(1.2, 0),
+                blurRadius: 1,
+              ),
+              Shadow(
+                color: Colors.white,
+                offset: Offset(0, -1.4),
+                blurRadius: 1,
+              ),
+              Shadow(
+                color: Colors.white,
+                offset: Offset(0, 1.4),
+                blurRadius: 1,
+              ),
+              Shadow(
+                color: Color(0x33000000),
+                offset: Offset(0, 2.5),
+                blurRadius: 3,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Text.rich(
+      TextSpan(children: spans),
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontFamily: 'Baloo2',
+        color: BauDesign.brown,
+        fontSize: size,
+        fontWeight: FontWeight.w700,
+        height: 1.12,
+        shadows: _outlineShadows(spread: 1.4, blur: 1),
+      ),
+    );
+  }
+}
+
+/// Titolo con contorno bianco per restare leggibile sul cielo.
+class _Outlined extends StatelessWidget {
+  final String text;
+  final double size;
+  final FontWeight weight;
+  const _Outlined(
+    this.text, {
+    required this.size,
+    this.weight = FontWeight.w800,
+  });
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: TextStyle(
+      fontFamily: 'Baloo2',
+      color: BauDesign.brown,
+      fontSize: size,
+      fontWeight: weight,
+      height: 1.12,
+      letterSpacing: -.2,
+      shadows: _outlineShadows(spread: 1.7, blur: 1.1),
+    ),
+  );
+}
+
+class _Wordmark extends StatelessWidget {
+  const _Wordmark();
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = box.maxWidth;
+      final wordmark = Image.asset(
+        'assets/logo_baubook.png',
+        width: width,
+        fit: BoxFit.contain,
+        semanticLabel: 'BauBook',
+        excludeFromSemantics: false,
+      );
+      return Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          Transform.translate(
+            offset: const Offset(0, 4),
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: 3.5, sigmaY: 3.5),
+              child: ColorFiltered(
+                colorFilter: const ColorFilter.mode(
+                  Color(0x40000000),
+                  BlendMode.srcIn,
+                ),
+                child: Image.asset(
+                  'assets/logo_baubook.png',
+                  width: width,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+              ),
+            ),
+          ),
+          wordmark,
+        ],
+      );
+    },
+  );
+}
+
+class _SettingsButton extends StatelessWidget {
+  final VoidCallback onTap;
+  const _SettingsButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 40,
+    height: 40,
+    child: Material(
+      color: Colors.transparent,
+      shape: const CircleBorder(),
+      child: Ink(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xfff9efdd),
+          border: Border.all(color: Colors.white, width: 3),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x33000000),
+              blurRadius: 6,
+              offset: Offset(0, 3),
+            ),
+          ],
+        ),
+        child: CustomPaint(
+          painter: const _DashedCirclePainter(
+            color: Color(0xffc9a375),
+            inset: 5,
+          ),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: const Center(
+              child: Icon(
+                Icons.settings_outlined,
+                size: 22,
+                color: BauDesign.brown,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _DashedCirclePainter extends CustomPainter {
+  final Color color;
+  final double inset;
+  const _DashedCirclePainter({required this.color, required this.inset});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final radius = (size.shortestSide - inset * 2) / 2;
+    final path = Path()
+      ..addOval(
+        Rect.fromCircle(center: size.center(Offset.zero), radius: radius),
+      );
+    final paint = Paint()
+      ..color = color.withValues(alpha: .85)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.3;
+    for (final metric in path.computeMetrics()) {
+      for (double d = 0; d < metric.length; d += 7) {
+        canvas.drawPath(metric.extractPath(d, d + 3.6), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedCirclePainter old) =>
+      old.color != color || old.inset != inset;
+}
+
+/// Elenco degli animali: una colonna sui telefoni, due sui display larghi.
+class _FriendsList extends StatelessWidget {
+  final List<Dog> dogs;
+  const _FriendsList({required this.dogs});
+
+  @override
+  Widget build(BuildContext context) {
+    if (dogs.isEmpty) return const _EmptyCard();
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth < 760) {
+          return Column(children: [for (final d in dogs) _FriendCard(dog: d)]);
+        }
+        final cols = box.maxWidth >= 1180 ? 3 : 2;
+        final cellWidth = (box.maxWidth - 12 * (cols - 1)) / cols;
+        return Wrap(
+          spacing: 12,
+          children: [
+            for (final d in dogs)
+              SizedBox(
+                width: cellWidth,
+                child: _FriendCard(dog: d),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Striscia statistiche: 4 riquadri tratteggiati.
+// ---------------------------------------------------------------------------
+
+class _StatsStrip extends StatelessWidget {
   final AppStore store;
-  final int overdue;
   final int soon;
-  const _Header({required this.store, required this.overdue, required this.soon});
+  final int overdue;
+  const _StatsStrip({
+    required this.store,
+    required this.soon,
+    required this.overdue,
+  });
 
   int get _dogs => store.dogs.where((d) => d.type == AnimalType.dog).length;
   int get _cats => store.dogs.where((d) => d.type == AnimalType.cat).length;
 
-  /// Saluto con il solo nome del proprietario, se impostato su almeno un cane.
-  String get _greeting {
-    final owner = store.dogs
-        .map((d) => d.ownerName.trim())
-        .where((n) => n.isNotEmpty)
-        .firstOrNull;
-    if (owner == null) return tr('Ciao! 🐾');
-    return '${tr('Ciao')} ${owner.split(RegExp(r'\s+')).first}';
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(gradient: Pal.gradient),
-      child: Stack(children: [
-        Positioned(
-          right: -44,
-          top: -46,
-          child: Icon(Icons.pets, size: 200, color: Colors.white.withValues(alpha: .07)),
+    final chips = <Widget>[
+      if (_dogs > 0)
+        _StatChip(
+          image: 'assets/paw_dog.png',
+          value: _dogs,
+          label: tr(_dogs == 1 ? 'cane' : 'cani'),
+          background: const Color(0xffe3effc),
         ),
-        Positioned(
-          left: -60,
-          bottom: -80,
-          child: Container(
-            width: 170,
-            height: 170,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: .05),
-            ),
+      if (_cats > 0)
+        _StatChip(
+          image: 'assets/paw_cat.png',
+          value: _cats,
+          label: tr(_cats == 1 ? 'gatto' : 'gatti'),
+          background: const Color(0xfffce6ef),
+        ),
+      if (soon > 0)
+        _StatChip(
+          icon: Icons.calendar_month,
+          iconColor: BauDesign.action,
+          value: soon,
+          label: tr(soon == 1 ? 'scadenza' : 'scadenze'),
+          background: const Color(0xffdff4f3),
+        ),
+      if (overdue > 0)
+        _StatChip(
+          icon: Icons.warning_amber_rounded,
+          iconColor: const Color(0xffe8960c),
+          value: overdue,
+          label: tr(overdue == 1 ? 'scaduta' : 'scadute'),
+          background: const Color(0xfffff0d2),
+        ),
+    ];
+    return SizedBox(
+      width: double.infinity,
+      child: BauPanel(
+        color: const Color(0xfff7ead4),
+        radius: 26,
+        padding: const EdgeInsets.fromLTRB(10, 16, 10, 12),
+        child: Center(
+          child: Wrap(
+            alignment: WrapAlignment.spaceEvenly,
+            runAlignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            // Senza pillole il pannello resta una fascia slim su cui
+            // appoggiano le zampe di Muffin.
+            children: chips.isEmpty ? const [SizedBox(height: 14)] : chips,
           ),
         ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(18, MediaQuery.of(context).padding.top + 12, 10, 24),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Image.asset('assets/app_icon.png', width: 42, height: 42),
-              const SizedBox(width: 11),
-              const Expanded(
-                child: Text('BauBook',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -.3)),
-              ),
-              Material(
-                color: Colors.white.withValues(alpha: .14),
-                shape: const CircleBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: IconButton(
-                  tooltip: tr('Altro'),
-                  color: Colors.white,
-                  icon: const Icon(Icons.more_horiz, size: 22),
-                  onPressed: () => showMoreSheet(context),
-                ),
-              ),
-            ]),
-            const SizedBox(height: 26),
-            Text(_greeting,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 27,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -.6,
-                    height: 1.1)),
-            const SizedBox(height: 6),
-            Text(tr("Scegli l'animale di cui vuoi consultare il libretto."),
-                style: TextStyle(color: Colors.white.withValues(alpha: .82), fontSize: 13.5, height: 1.35)),
-            if (store.dogs.isNotEmpty) ...[
-              const SizedBox(height: 18),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                if (_dogs > 0)
-                  _Stat(Icons.pets, '$_dogs', _dogs == 1 ? tr('cane') : tr('cani'),
-                      image: 'assets/paw_dog.png'),
-                if (_cats > 0)
-                  _Stat(Icons.pets, '$_cats', _cats == 1 ? tr('gatto') : tr('gatti'),
-                      image: 'assets/paw_cat.png'),
-                if (soon > 0) _Stat(Icons.event_outlined, '$soon', tr('entro 7 giorni')),
-                if (overdue > 0)
-                  _Stat(Icons.warning_amber_rounded, '$overdue', tr('scadute'), warn: true),
-              ]),
-            ],
-          ]),
-        ),
-      ]),
+      ),
     );
   }
 }
 
-Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
-  final store = context.read<AppStore>();
-  final last = store.dogs.isEmpty ? null : store.dogs.last;
-  final name = TextEditingController(text: owner ? last?.ownerName : last?.vetName);
-  final phone = TextEditingController(text: owner ? last?.ownerPhone : last?.vetPhone);
-  final mobile = TextEditingController(text: owner ? '' : (last?.vetMobile ?? ''));
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(owner ? 'Proprietario per tutti gli animali' : 'Veterinario per tutti gli animali'),
-      content: Column(mainAxisSize: MainAxisSize.min, children: [
-        TextField(
-          controller: name,
-          textCapitalization: TextCapitalization.words,
-          decoration: InputDecoration(labelText: owner ? 'Proprietario' : 'Veterinario'),
+class _StatChip extends StatelessWidget {
+  final IconData? icon;
+  final Color? iconColor;
+  final String? image;
+  final int value;
+  final String label;
+  final Color background;
+  const _StatChip({
+    this.icon,
+    this.iconColor,
+    this.image,
+    required this.value,
+    required this.label,
+    required this.background,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+    decoration: BoxDecoration(
+      color: background,
+      borderRadius: BorderRadius.circular(22),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x14000000),
+          blurRadius: 4,
+          offset: Offset(0, 2),
         ),
-        const SizedBox(height: 12),
-        TextField(
-          controller: phone,
-          keyboardType: TextInputType.phone,
-          decoration: InputDecoration(labelText: tr('Telefono (fisso)')),
-        ),
-        if (!owner) ...[
-          const SizedBox(height: 12),
-          TextField(
-            controller: mobile,
-            keyboardType: TextInputType.phone,
-            decoration: InputDecoration(
-                labelText: tr('Telefono (mobile/WhatsApp)'),
-                helperText: tr('Il numero mobile è quello usato per WhatsApp.')),
+      ],
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        image != null
+            ? Image.asset(image!, width: 24, height: 24)
+            : Icon(icon, size: 24, color: iconColor),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '$value ',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                TextSpan(
+                  text: label,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Color(0xff3e2a1c), height: 1.1),
           ),
-        ],
-      ]),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Annulla'))),
-        TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Applica a tutti'))),
+        ),
       ],
     ),
   );
-  if (ok != true) return;
-  if (owner) {
-    await store.setOwnerForAll(name.text.trim(), phone.text.trim());
-  } else {
-    await store.setVetForAll(name.text.trim(), phone.text.trim(), mobile.text.trim());
-  }
-  if (context.mounted) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(tr('Dati aggiornati per tutti gli animali'))));
-  }
 }
 
-class _Stat extends StatelessWidget {
-  final IconData icon;
-  final String value;
-  final String label;
-  final bool warn;
-  final String? image;
-  const _Stat(this.icon, this.value, this.label, {this.warn = false, this.image});
+// ---------------------------------------------------------------------------
+// Intestazione elenco animali e pulsante aggiungi.
+// ---------------------------------------------------------------------------
+
+class _FriendsHeader extends StatelessWidget {
+  final VoidCallback onAdd;
+  const _FriendsHeader({required this.onAdd});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final narrow =
+          box.maxWidth < 345 || MediaQuery.textScalerOf(context).scale(12) > 15;
+      final title = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset('assets/paw_dog.png', width: 35, height: 35),
+          const SizedBox(width: 6),
+          Flexible(
+            child: _Outlined(
+              tr('I miei amici'),
+              size: 24,
+              weight: FontWeight.w800,
+            ),
+          ),
+        ],
+      );
+      if (narrow) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            title,
+            const SizedBox(height: 8),
+            _AddButton(onTap: onAdd, stretch: true),
+          ],
+        );
+      }
+      return Row(
+        children: [
+          Expanded(child: title),
+          const SizedBox(width: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 190),
+            child: _AddButton(onTap: onAdd),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+class _AddButton extends StatelessWidget {
+  final VoidCallback onTap;
+  final bool stretch;
+  const _AddButton({required this.onTap, this.stretch = false});
 
   @override
   Widget build(BuildContext context) {
-    final fg = warn ? Pal.red : Colors.white;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-      decoration: BoxDecoration(
-        color: warn ? Pal.warnBg : Colors.white.withValues(alpha: .16),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: warn ? Pal.red.withValues(alpha: .2) : Colors.white.withValues(alpha: .16)),
+    final child = Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff4199ea), Color(0xff0d55a6)],
+          ),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: Colors.white, width: 2.5),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x40000000),
+              blurRadius: 8,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              mainAxisSize: stretch ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.add, size: 25, color: Colors.white),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    tr('Aggiungi animale'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Baloo2',
+                      color: Colors.white,
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        image == null ? Icon(icon, size: 14, color: fg) : Image.asset(image!, width: 15, height: 15),
-        const SizedBox(width: 6),
-        Text('$value $label',
-            style: TextStyle(color: fg, fontSize: 11.5, fontWeight: FontWeight.w700)),
-      ]),
+    );
+    return stretch
+        ? SizedBox(width: double.infinity, child: child)
+        : ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: child,
+          );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Card animale.
+// ---------------------------------------------------------------------------
+
+class DogAvatar extends StatelessWidget {
+  final Dog dog;
+  final double radius;
+  const DogAvatar(this.dog, {super.key, this.radius = 30});
+
+  @override
+  Widget build(BuildContext context) {
+    final side = radius * 2;
+    final file = dog.photoPath != null && File(dog.photoPath!).existsSync()
+        ? File(dog.photoPath!)
+        : null;
+    return Container(
+      width: side,
+      height: side,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(side * .30),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x22000000),
+            blurRadius: 5,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(side * .26),
+        child: Container(
+          color: dog.type == AnimalType.cat
+              ? const Color(0xffe4effb)
+              : const Color(0xfff8e6df),
+          child: file == null
+              ? Padding(
+                  padding: EdgeInsets.all(side * .13),
+                  child: Image.asset(
+                    dog.type == AnimalType.cat
+                        ? 'assets/paw_cat.png'
+                        : 'assets/paw_dog.png',
+                    fit: BoxFit.contain,
+                  ),
+                )
+              : Image.file(file, fit: BoxFit.cover, width: side, height: side),
+        ),
+      ),
+    );
+  }
+}
+
+class _FriendCard extends StatelessWidget {
+  final Dog dog;
+  const _FriendCard({required this.dog});
+
+  @override
+  Widget build(BuildContext context) {
+    // Prossima attività solo se entro 10 giorni (le scadute restano sempre).
+    final now = DateTime.now();
+    final limit = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).add(const Duration(days: 10));
+    final next = dog.upcoming
+        .where((e) => !e.nextDate!.isAfter(limit))
+        .firstOrNull;
+    final expired = dog.overdue.firstOrNull;
+    String label(Entry e) => e.title.isEmpty ? e.type.singular : e.title;
+    final age = dog.age.split(' ').map(tr).join(' ');
+    // Regola colori della banda: rossa per le scadute, celeste per i maschi,
+    // rosa per le femmine; neutra quando il sesso non è indicato.
+    final accent = expired != null
+        ? Pal.red
+        : dog.sex == 'Maschio'
+        ? const Color(0xff56b9ea)
+        : dog.sex == 'Femmina'
+        ? Pal.pink
+        : const Color(0xffd8c3a5);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final scale = MediaQuery.textScalerOf(context).scale(12);
+        final narrow = box.maxWidth < 350 || scale > 14.6;
+        final badge = expired != null
+            ? _StatusBadge(
+                kind: _StatusKind.late,
+                title: label(expired),
+                detail: _distance(expired.nextDate!),
+              )
+            : next != null
+            ? _StatusBadge(
+                kind: _StatusKind.soon,
+                title: label(next),
+                detail: _distance(next.nextDate!),
+              )
+            : const _StatusBadge(kind: _StatusKind.ok, title: '', detail: '');
+        final identity = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    dog.name,
+                    maxLines: narrow ? 2 : 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xff5e2b10),
+                      fontSize: 21,
+                      fontWeight: FontWeight.w800,
+                      height: 1.05,
+                      letterSpacing: -.1,
+                    ),
+                  ),
+                ),
+                if (dog.sex == 'Maschio' || dog.sex == 'Femmina') ...[
+                  const SizedBox(width: 5),
+                  Icon(
+                    dog.sex == 'Maschio' ? Icons.male : Icons.female,
+                    size: 21,
+                    color: dog.sex == 'Maschio'
+                        ? const Color(0xff2b7fd0)
+                        : const Color(0xffe0559a),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              dog.breed.isEmpty ? tr('Meticcio') : dog.breed,
+              maxLines: narrow ? 2 : 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Color(0xff4b3a2a),
+                fontSize: 13.5,
+                fontWeight: FontWeight.w600,
+                height: 1.15,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Row(
+              children: [
+                const Icon(
+                  Icons.calendar_month,
+                  size: 18,
+                  color: BauDesign.action,
+                ),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    age,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xff43362a),
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (narrow)
+              Padding(
+                padding: const EdgeInsets.only(top: 8, right: 4),
+                child: Align(alignment: Alignment.centerLeft, child: badge),
+              ),
+          ],
+        );
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: BoxDecoration(
+            color: const Color(0xfffdf6e7),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.white, width: 2.5),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x1f000000),
+                blurRadius: 12,
+                offset: Offset(0, 5),
+              ),
+              BoxShadow(
+                color: Color(0x14000000),
+                blurRadius: 2,
+                offset: Offset(0, 1),
+              ),
+            ],
+          ),
+          child: CustomPaint(
+            painter: const BauStitchPainter(
+              color: Color(0xffc9a375),
+              radius: 17,
+              inset: 5.5,
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(19.5),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  splashColor: accent.withValues(alpha: .22),
+                  highlightColor: accent.withValues(alpha: .10),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => DogDetailScreen(dogId: dog.id),
+                    ),
+                  ),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          width: 8,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color.lerp(accent, Colors.white, .25)!,
+                                accent,
+                              ],
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(9, 9, 10, 9),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: DogAvatar(dog, radius: 26),
+                          ),
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: identity,
+                          ),
+                        ),
+                        if (!narrow)
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 150),
+                            child: Center(child: badge),
+                          ),
+                        const Padding(
+                          padding: EdgeInsets.only(right: 4, left: 2),
+                          child: Icon(
+                            Icons.chevron_right,
+                            color: BauDesign.action,
+                            size: 28,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+enum _StatusKind { late, soon, ok }
+
+class _StatusBadge extends StatelessWidget {
+  final _StatusKind kind;
+  final String title;
+  final String detail;
+  const _StatusBadge({
+    required this.kind,
+    required this.title,
+    required this.detail,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, border, fg, icon, iconColor) = switch (kind) {
+      _StatusKind.late => (
+        const Color(0xfffbdfe2),
+        const Color(0xfff0b0b7),
+        const Color(0xffab1010),
+        Icons.event_busy,
+        const Color(0xffe01f1f),
+      ),
+      _StatusKind.soon => (
+        const Color(0xffe2effc),
+        const Color(0xffa7cdef),
+        const Color(0xff0f5c9f),
+        Icons.calendar_month,
+        const Color(0xff1d7ac7),
+      ),
+      _StatusKind.ok => (
+        const Color(0xffe7f6da),
+        const Color(0xffaed891),
+        const Color(0xff2d7b1d),
+        Icons.check_circle,
+        const Color(0xff3da432),
+      ),
+    };
+    final text = kind == _StatusKind.ok ? tr('Tutto in regola') : title;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: border, width: 1.6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 22, color: iconColor),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  text,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Baloo2',
+                    fontSize: 12.5,
+                    height: 1.12,
+                    fontWeight: FontWeight.w700,
+                    color: fg,
+                  ),
+                ),
+                if (kind != _StatusKind.ok)
+                  Text(
+                    detail,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Baloo2',
+                      fontSize: 12.5,
+                      height: 1.12,
+                      fontWeight: FontWeight.w700,
+                      color: fg,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyCard extends StatelessWidget {
+  const _EmptyCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return BauPanel(
+      color: const Color(0xfffdf6e7),
+      radius: 20,
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          const CircleAvatar(
+            backgroundColor: Color(0xffffffff),
+            child: Icon(Icons.pets, color: BauDesign.action),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr('Nessun animale ancora'),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xff3e2a1c),
+                  ),
+                ),
+                Text(
+                  tr(
+                    'Crea il libretto con anagrafica, vaccini, terapie e scadenze.',
+                  ),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xff4a4a4a),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const BackupScreen()),
+                  ),
+                  icon: const Icon(Icons.cloud_download_outlined, size: 18),
+                  label: Text(tr('Ripristina un backup esistente')),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Backup (dopo l'elenco) e azioni rapide.
+// ---------------------------------------------------------------------------
+
+class _BackupCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _BackupCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      onTap: onTap,
+      child: Row(
+        children: [
+          const IconBadge(Icons.cloud_upload_outlined, Pal.orange, size: 38),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr('Fai un backup'),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: BauDesign.brown,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  tr('Non perdere foto e dati: tocca per salvarli ora.'),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    color: Pal.warn,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: Pal.orange),
+        ],
+      ),
+    ),
+  );
+}
+
+class _QuickActions extends StatelessWidget {
+  final VoidCallback onParasite;
+  final VoidCallback onContacts;
+  final VoidCallback onExpenses;
+  const _QuickActions({
+    required this.onParasite,
+    required this.onContacts,
+    required this.onExpenses,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = [
+      _Tile(
+        icon: Icons.bug_report_outlined,
+        label: tr('Antiparassitario a tutti'),
+        onTap: onParasite,
+      ),
+      _Tile(
+        icon: Icons.contacts_outlined,
+        label: tr('Dati proprietario e veterinario'),
+        onTap: onContacts,
+      ),
+      _Tile(icon: Icons.paid_outlined, label: tr('Spese'), onTap: onExpenses),
+    ];
+    return BauPanel(
+      margin: const EdgeInsets.fromLTRB(2, 8, 2, 0),
+      color: const Color(0xffdff2fd),
+      stitch: const Color(0xff7fbbe0),
+      radius: 24,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.bolt_rounded,
+                color: Color(0xfff0a500),
+                size: 26,
+              ),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  tr('Azioni rapide'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xff3e2a1c),
+                    fontSize: 21,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 3),
+          Text(
+            tr('Registra qualcosa per tutti gli animali'),
+            style: const TextStyle(
+              color: Color(0xff6b5a49),
+              fontSize: 12.5,
+              height: 1.2,
+            ),
+          ),
+          const SizedBox(height: 11),
+          LayoutBuilder(
+            builder: (context, box) {
+              final narrow =
+                  box.maxWidth < 300 ||
+                  MediaQuery.textScalerOf(context).scale(12) > 14;
+              if (narrow) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final tile in tiles)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 7),
+                        child: tile,
+                      ),
+                  ],
+                );
+              }
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final tile in tiles)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: tile,
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }
@@ -337,154 +1393,280 @@ class _Tile extends StatelessWidget {
   const _Tile({required this.icon, required this.label, required this.onTap});
 
   @override
-  Widget build(BuildContext context) => Material(
-        color: Colors.white,
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      color: const Color(0xfffffdf7),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: Colors.white, width: 1.5),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x22000000),
+          blurRadius: 4,
+          offset: Offset(0, 2),
+        ),
+      ],
+    ),
+    child: CustomPaint(
+      painter: const BauStitchPainter(
+        color: Color(0xffe0a96a),
+        radius: 12,
+        inset: 4,
+      ),
+      child: Material(
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-            child: Column(children: [
-              IconBadge(icon, Pal.blue, size: 40),
-              const SizedBox(height: 10),
-              Text(label,
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: BauDesign.action, size: 28),
+                const SizedBox(height: 6),
+                Text(
+                  label,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: Pal.navy, fontWeight: FontWeight.w700, fontSize: 12, height: 1.3)),
-            ]),
+                    color: Color(0xff3e2a1c),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
-/// Quanto manca (o da quanto è scaduto): "oggi", "domani", "tra 9 g", "scaduto da 32 g".
+class _AgentButton extends StatelessWidget {
+  final VoidCallback onTap;
+  const _AgentButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(3),
+    decoration: const BoxDecoration(
+      shape: BoxShape.circle,
+      color: Colors.white,
+      boxShadow: [
+        BoxShadow(
+          color: Color(0x33000000),
+          blurRadius: 9,
+          offset: Offset(0, 4),
+        ),
+      ],
+    ),
+    child: Material(
+      color: Colors.transparent,
+      shape: const CircleBorder(),
+      child: Ink(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff2e88da), Color(0xff0a54a3)],
+          ),
+          border: Border.all(color: const Color(0xffc9ebff), width: 2),
+        ),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: const SizedBox(
+            width: 76,
+            height: 76,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Icon(
+                      Icons.chat_bubble_outline,
+                      color: Colors.white,
+                      size: 31,
+                    ),
+                    Positioned(
+                      right: -6,
+                      top: -4,
+                      child: Icon(
+                        Icons.auto_awesome,
+                        color: Color(0xffffd447),
+                        size: 12,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 2),
+                Text(
+                  'Agent',
+                  textScaler: TextScaler.noScaling,
+                  style: TextStyle(
+                    fontFamily: 'Baloo2',
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    height: 1.05,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Dialoghi e azioni.
+// ---------------------------------------------------------------------------
+
+Future<void> _contacts(BuildContext context) async {
+  final owner = await showModalBottomSheet<bool>(
+    context: context,
+    useSafeArea: true,
+    builder: (c) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          for (final value in [true, false])
+            ListTile(
+              title: Text(tr(value ? 'Dati proprietario' : 'Dati veterinario')),
+              onTap: () => Navigator.pop(c, value),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (context.mounted && owner != null) {
+    await _contactDialog(context, owner: owner);
+  }
+}
+
+Future<void> _expenses(BuildContext context) async {
+  final store = context.read<AppStore>();
+  final dogs = List<Dog>.of(store.dogs);
+  if (dogs.isEmpty) return;
+  final id = dogs.length == 1
+      ? dogs.single.id
+      : await showModalBottomSheet<String>(
+          context: context,
+          useSafeArea: true,
+          builder: (c) => SafeArea(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: dogs.length,
+              itemBuilder: (_, i) => ListTile(
+                leading: DogAvatar(dogs[i], radius: 20),
+                title: Text(dogs[i].name),
+                subtitle: Text(dogs[i].breed),
+                onTap: () => Navigator.pop(c, dogs[i].id),
+              ),
+            ),
+          ),
+        );
+  if (!context.mounted || id == null) return;
+  final dog = store.dogs.where((d) => d.id == id).firstOrNull;
+  if (dog != null) {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ExpensesScreen(dog: dog)),
+    );
+  }
+}
+
+Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
+  final store = context.read<AppStore>();
+  final last = store.dogs.isEmpty ? null : store.dogs.last;
+  final name = TextEditingController(
+    text: owner ? last?.ownerName : last?.vetName,
+  );
+  final phone = TextEditingController(
+    text: owner ? last?.ownerPhone : last?.vetPhone,
+  );
+  final mobile = TextEditingController(
+    text: owner ? '' : (last?.vetMobile ?? ''),
+  );
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      scrollable: true,
+      title: Text(tr(owner ? 'Dati proprietario' : 'Dati veterinario')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: name,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(
+              labelText: tr(owner ? 'Proprietario' : 'Veterinario'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: phone,
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(labelText: tr('Telefono (fisso)')),
+          ),
+          if (!owner) ...[
+            const SizedBox(height: 12),
+            TextField(
+              controller: mobile,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(
+                labelText: tr('Telefono (mobile/WhatsApp)'),
+                helperText: tr('Il numero mobile è quello usato per WhatsApp.'),
+              ),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(tr('Annulla')),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(tr('Applica a tutti')),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  if (owner) {
+    await store.setOwnerForAll(name.text.trim(), phone.text.trim());
+  } else {
+    await store.setVetForAll(
+      name.text.trim(),
+      phone.text.trim(),
+      mobile.text.trim(),
+    );
+  }
+  if (context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(tr('Dati aggiornati per tutti gli animali'))),
+    );
+  }
+}
+
+/// Quanto manca (o da quanto è scaduto): "oggi", "domani", "tra 9 giorni".
 String _distance(DateTime date) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final day = DateTime(date.year, date.month, date.day);
   final days = day.difference(today).inDays;
-  if (days == 0) return 'oggi';
-  if (days == 1) return 'domani';
-  if (days == -1) return 'ieri';
-  return days < 0 ? 'scaduto da ${-days} g' : 'tra $days g';
-}
-
-class DogAvatar extends StatelessWidget {
-  final Dog dog;
-  final double radius;
-  const DogAvatar(this.dog, {super.key, this.radius = 30});
-
-  @override
-  Widget build(BuildContext context) {
-    final side = radius * 2;
-    final file = dog.photoPath != null && File(dog.photoPath!).existsSync() ? File(dog.photoPath!) : null;
-    return Container(
-      width: side,
-      height: side,
-      padding: const EdgeInsets.all(2.5),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(side * .32),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(side * .27),
-        child: Container(
-          color: Pal.tint,
-          child: file == null
-              ? Padding(
-                  padding: EdgeInsets.all(side * .13),
-                  child: Image.asset(
-                      dog.type == AnimalType.cat ? 'assets/paw_cat.png' : 'assets/paw_dog.png',
-                      fit: BoxFit.contain),
-                )
-              : Image.file(file, fit: BoxFit.cover, width: side, height: side),
-        ),
-      ),
-    );
-  }
-}
-
-class _DogCard extends StatelessWidget {
-  final Dog dog;
-  const _DogCard({required this.dog});
-
-  @override
-  Widget build(BuildContext context) {
-    // Prossima attività solo se entro 10 giorni (le scadute restano sempre).
-    final now = DateTime.now();
-    final limit = DateTime(now.year, now.month, now.day).add(const Duration(days: 10));
-    final next = dog.upcoming.where((e) => !e.nextDate!.isAfter(limit)).firstOrNull;
-    final expired = dog.overdue.firstOrNull;
-    String label(Entry e) => e.title.isEmpty ? e.type.singular : e.title;
-    final status = expired != null
-        ? (
-            icon: Icons.warning_amber_rounded,
-            color: Pal.red,
-            text: '${label(expired)} · ${_distance(expired.nextDate!)}'
-          )
-        : next == null
-            ? null
-            : (
-                icon: Icons.schedule,
-                color: Pal.orange,
-                text: '${label(next)} · ${_distance(next.nextDate!)}'
-              );
-    // Banda a sinistra: rosso se c'è una scadenza, altrimenti colore per sesso.
-    final accent = expired != null
-        ? Pal.red
-        : dog.sex == 'Femmina'
-            ? Pal.pink
-            : dog.sex == 'Maschio'
-                ? Pal.sky
-                : null;
-    return SurfaceCard(
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-      accent: accent,
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DogDetailScreen(dogId: dog.id))),
-      child: Row(children: [
-        DogAvatar(dog, radius: 36),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(dog.name,
-                style: const TextStyle(
-                    color: Pal.ink, fontSize: 17.5, fontWeight: FontWeight.w700, letterSpacing: -.2)),
-            const SizedBox(height: 3),
-            Text('${dog.breed.isEmpty ? 'Meticcio' : dog.breed} · ${dog.age}',
-                style: TextStyle(color: Colors.grey.shade700, fontSize: 12.5)),
-            if (status != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 9),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: status.color.withValues(alpha: .10),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(status.icon, size: 13, color: status.color),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(status.text,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              fontSize: 11.5,
-                              height: 1.15,
-                              color: status.color,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                  ]),
-                ),
-              ),
-          ]),
-        ),
-        const SizedBox(width: 6),
-        Icon(Icons.chevron_right, color: Pal.blue.withValues(alpha: .55), size: 22),
-      ]),
-    );
-  }
+  if (days == 0) return tr('oggi');
+  if (days == 1) return tr('domani');
+  if (days == -1) return tr('ieri');
+  return trp(days < 0 ? 'scaduto da {n} giorni' : 'tra {n} giorni', {
+    'n': days.abs().toString(),
+  });
 }

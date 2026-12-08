@@ -11,18 +11,30 @@ import 'package:cryptography/cryptography.dart';
 /// decifrarlo: serve a evitare esposizioni accidentali (cloud, condivisioni),
 /// non a difendersi da chi possiede il telefono e l'app.
 class AiBackupCrypto {
-  static const _secret = 'BauBook|libretto-digitale|v1|4f1c9a7e2b6d4c58a1f3e0d7b9c2a6f5';
+  static const _secret =
+      'BauBook|libretto-digitale|v1|4f1c9a7e2b6d4c58a1f3e0d7b9c2a6f5';
   static const _iterations = 60000;
 
   static final _aes = AesGcm.with256bits();
-  static final _pbkdf2 =
-      Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: _iterations, bits: 256);
+  static final _pbkdf2 = Pbkdf2(
+    macAlgorithm: Hmac.sha256(),
+    iterations: _iterations,
+    bits: 256,
+  );
 
-  static Future<Map<String, dynamic>> encrypt(Map<String, dynamic> payload) async {
+  static Future<Map<String, dynamic>> encrypt(
+    Map<String, dynamic> payload,
+  ) async {
     final rnd = Random.secure();
     final salt = List<int>.generate(16, (_) => rnd.nextInt(256));
-    final key = await _pbkdf2.deriveKey(secretKey: SecretKey(utf8.encode(_secret)), nonce: salt);
-    final box = await _aes.encrypt(utf8.encode(jsonEncode(payload)), secretKey: key);
+    final key = await _pbkdf2.deriveKey(
+      secretKey: SecretKey(utf8.encode(_secret)),
+      nonce: salt,
+    );
+    final box = await _aes.encrypt(
+      utf8.encode(jsonEncode(payload)),
+      secretKey: key,
+    );
     return {
       'v': 1,
       'alg': 'aes-gcm',
@@ -35,13 +47,18 @@ class AiBackupCrypto {
 
   /// Restituisce null se il blocco non è decifrabile (file danneggiato o di
   /// un'altra versione): in quel caso il ripristino dei soli dati prosegue.
-  static Future<Map<String, dynamic>?> decrypt(Map<dynamic, dynamic> box) async {
+  static Future<Map<String, dynamic>?> decrypt(
+    Map<dynamic, dynamic> box,
+  ) async {
     try {
       final salt = base64Decode(box['salt'] as String);
       final nonce = base64Decode(box['nonce'] as String);
       final mac = base64Decode(box['mac'] as String);
       final data = base64Decode(box['data'] as String);
-      final key = await _pbkdf2.deriveKey(secretKey: SecretKey(utf8.encode(_secret)), nonce: salt);
+      final key = await _pbkdf2.deriveKey(
+        secretKey: SecretKey(utf8.encode(_secret)),
+        nonce: salt,
+      );
       final clear = await _aes.decrypt(
         SecretBox(data, nonce: nonce, mac: Mac(mac)),
         secretKey: key,
@@ -60,14 +77,26 @@ class AiBackupCrypto {
 class BackupCrypto {
   static const iterations = 120000;
   static final _aes = AesGcm.with256bits();
-  static final _pbkdf2 =
-      Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: iterations, bits: 256);
+  static final _pbkdf2 = Pbkdf2(
+    macAlgorithm: Hmac.sha256(),
+    iterations: iterations,
+    bits: 256,
+  );
 
-  static Future<Map<String, dynamic>> encrypt(String password, Map<String, dynamic> data) async {
+  static Future<Map<String, dynamic>> encrypt(
+    String password,
+    Map<String, dynamic> data,
+  ) async {
     final rnd = Random.secure();
     final salt = List<int>.generate(16, (_) => rnd.nextInt(256));
-    final key = await _pbkdf2.deriveKey(secretKey: SecretKey(utf8.encode(password)), nonce: salt);
-    final box = await _aes.encrypt(utf8.encode(jsonEncode(data)), secretKey: key);
+    final key = await _pbkdf2.deriveKey(
+      secretKey: SecretKey(utf8.encode(password)),
+      nonce: salt,
+    );
+    final box = await _aes.encrypt(
+      utf8.encode(jsonEncode(data)),
+      secretKey: key,
+    );
     return {
       'app': 'baubook',
       'version': 2,
@@ -83,13 +112,18 @@ class BackupCrypto {
 
   /// null con password errata o file danneggiato.
   static Future<Map<String, dynamic>?> decrypt(
-      String password, Map<dynamic, dynamic> box) async {
+    String password,
+    Map<dynamic, dynamic> box,
+  ) async {
     try {
       final salt = base64Decode(box['salt'] as String);
       final nonce = base64Decode(box['nonce'] as String);
       final mac = base64Decode(box['mac'] as String);
       final data = base64Decode(box['data'] as String);
-      final key = await _pbkdf2.deriveKey(secretKey: SecretKey(utf8.encode(password)), nonce: salt);
+      final key = await _pbkdf2.deriveKey(
+        secretKey: SecretKey(utf8.encode(password)),
+        nonce: salt,
+      );
       final clear = await _aes.decrypt(
         SecretBox(data, nonce: nonce, mac: Mac(mac)),
         secretKey: key,

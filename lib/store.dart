@@ -30,23 +30,34 @@ class RestoreResult {
   final int skippedEntries;
   final int skippedFiles;
   final int restoredKeys;
-  const RestoreResult(this.dogs,
-      {this.skippedEntries = 0, this.skippedFiles = 0, this.restoredKeys = 0});
+  const RestoreResult(
+    this.dogs, {
+    this.skippedEntries = 0,
+    this.skippedFiles = 0,
+    this.restoredKeys = 0,
+  });
 
   String get message {
     final b = StringBuffer(
-        '${tr('Ripristino completato')}: $dogs ${dogs == 1 ? tr('animale') : tr('animali')}');
+      '${tr('Ripristino completato')}: $dogs ${dogs == 1 ? tr('animale') : tr('animali')}',
+    );
     if (skippedEntries > 0) {
-      b.write(', $skippedEntries '
-          '${skippedEntries == 1 ? tr('voce non leggibile saltata') : tr('voci non leggibili saltate')}');
+      b.write(
+        ', $skippedEntries '
+        '${skippedEntries == 1 ? tr('voce non leggibile saltata') : tr('voci non leggibili saltate')}',
+      );
     }
     if (skippedFiles > 0) {
-      b.write(', $skippedFiles '
-          '${skippedFiles == 1 ? tr('allegato non disponibile') : tr('allegati non disponibili')}');
+      b.write(
+        ', $skippedFiles '
+        '${skippedFiles == 1 ? tr('allegato non disponibile') : tr('allegati non disponibili')}',
+      );
     }
     if (restoredKeys > 0) {
-      b.write(', $restoredKeys ${restoredKeys == 1 ? tr('chiave API') : tr('chiavi API')} '
-          '${tr('ripristinate')}');
+      b.write(
+        ', $restoredKeys ${restoredKeys == 1 ? tr('chiave API') : tr('chiavi API')} '
+        '${tr('ripristinate')}',
+      );
     }
     return '$b.';
   }
@@ -82,6 +93,8 @@ class AppStore extends ChangeNotifier {
   List<UsefulContact> usefulContacts = [];
 
   bool wizardCompleted = false;
+  // Vero mentre il wizard e' aperto: evita che aggiungere il primo animale lo chiuda.
+  bool wizardInProgress = false;
   String defaultOwnerName = '';
   String defaultOwnerPhone = '';
   String defaultVetName = '';
@@ -137,7 +150,7 @@ class AppStore extends ChangeNotifier {
   Future<void> setAiModels(AiProvider p, List<String> list) async {
     final clean = <String>[
       for (final m in list)
-        if (m.trim().isNotEmpty) m.trim()
+        if (m.trim().isNotEmpty) m.trim(),
     ];
     if (clean.isEmpty) {
       aiModels.remove(p);
@@ -152,9 +165,10 @@ class AppStore extends ChangeNotifier {
 
   Future<void> _persistAiModels() async {
     if (!_loadedPrefs) return;
-    await _prefs.setString(_aiModelsKey, jsonEncode({
-      for (final e in aiModels.entries) e.key.name: e.value,
-    }));
+    await _prefs.setString(
+      _aiModelsKey,
+      jsonEncode({for (final e in aiModels.entries) e.key.name: e.value}),
+    );
   }
 
   Future<void> setProvider(AiProvider p) async {
@@ -207,12 +221,18 @@ class AppStore extends ChangeNotifier {
         for (final e in (jsonDecode(rawModels) as Map).entries) {
           final p = AiProvider.values.where((x) => x.name == e.key).firstOrNull;
           if (p == null || e.value is! List) continue;
-          final list = (e.value as List).map((x) => x.toString()).where((x) => x.trim().isNotEmpty).toList();
+          final list = (e.value as List)
+              .map((x) => x.toString())
+              .where((x) => x.trim().isNotEmpty)
+              .toList();
           if (list.isNotEmpty) aiModels[p] = list;
         }
       }
     } catch (_) {}
-    provider = AiProvider.values.where((p) => p.name == _prefs.getString(_providerKey)).firstOrNull ??
+    provider =
+        AiProvider.values
+            .where((p) => p.name == _prefs.getString(_providerKey))
+            .firstOrNull ??
         AiProvider.gemini;
     final raw = _prefs.getString(_key);
     final bak = _prefs.getString('${_key}_bak');
@@ -274,7 +294,9 @@ class AppStore extends ChangeNotifier {
       try {
         final segments = Uri.parse(dir).pathSegments;
         var name = segments.isEmpty ? '' : Uri.decodeComponent(segments.last);
-        name = name.replaceFirst('primary:', '').replaceFirst(RegExp(r'^/+'), '');
+        name = name
+            .replaceFirst('primary:', '')
+            .replaceFirst(RegExp(r'^/+'), '');
         if (name.isNotEmpty) return name;
       } catch (_) {}
     }
@@ -295,7 +317,12 @@ class AppStore extends ChangeNotifier {
   }
 
   /// Salva le preferenze della copia automatica.
-  Future<void> setAutoBackup({bool? enabled, String? dir, int? days, int? keep}) async {
+  Future<void> setAutoBackup({
+    bool? enabled,
+    String? dir,
+    int? days,
+    int? keep,
+  }) async {
     if (enabled != null) {
       autoBackupEnabled = enabled;
       await _prefs.setBool(_autoBackupEnabledKey, enabled);
@@ -323,7 +350,9 @@ class AppStore extends ChangeNotifier {
     if (!force && !autoBackupEnabled) return false;
     final every = autoBackupDays < 1 ? 1 : autoBackupDays;
     final last = lastAutoBackup;
-    if (!force && last != null && DateTime.now().difference(last) < Duration(days: every)) {
+    if (!force &&
+        last != null &&
+        DateTime.now().difference(last) < Duration(days: every)) {
       return false;
     }
     try {
@@ -367,11 +396,12 @@ class AppStore extends ChangeNotifier {
 
   Future<void> _pruneAutoBackups(Directory dir) async {
     try {
-      final files = (await dir.list().toList())
-          .whereType<File>()
-          .where((f) => p.basename(f.path).startsWith('baubook_auto_'))
-          .toList()
-        ..sort((a, b) => b.path.compareTo(a.path));
+      final files =
+          (await dir.list().toList())
+              .whereType<File>()
+              .where((f) => p.basename(f.path).startsWith('baubook_auto_'))
+              .toList()
+            ..sort((a, b) => b.path.compareTo(a.path));
       for (final f in files.skip(autoBackupKeep < 1 ? 1 : autoBackupKeep)) {
         await f.delete();
       }
@@ -385,6 +415,7 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> completeWizard() async {
+    wizardInProgress = false;
     wizardCompleted = true;
     await _prefs.setBool(_wizardDoneKey, true);
     notifyListeners();
@@ -422,7 +453,9 @@ class AppStore extends ChangeNotifier {
 
   /// Promemoria se non c'è mai stato un backup o l'ultimo è vecchio di più di 14 giorni.
   bool get backupDue =>
-      dogs.isNotEmpty && (lastBackup == null || DateTime.now().difference(lastBackup!).inDays >= 14);
+      dogs.isNotEmpty &&
+      (lastBackup == null ||
+          DateTime.now().difference(lastBackup!).inDays >= 14);
 
   Future<void> _save() async {
     final data = jsonEncode(dogs.map((d) => d.toJson()).toList());
@@ -433,7 +466,10 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> _saveContacts() async {
-    await _prefs.setString(_contactsKey, jsonEncode(usefulContacts.map((c) => c.toJson()).toList()));
+    await _prefs.setString(
+      _contactsKey,
+      jsonEncode(usefulContacts.map((c) => c.toJson()).toList()),
+    );
     notifyListeners();
   }
 
@@ -470,7 +506,8 @@ class AppStore extends ChangeNotifier {
         if (path == null || path.isEmpty) return;
         try {
           final f = File(path);
-          if (await f.exists()) files[p.basename(path)] = base64Encode(await f.readAsBytes());
+          if (await f.exists())
+            files[p.basename(path)] = base64Encode(await f.readAsBytes());
         } catch (_) {}
       }
 
@@ -483,7 +520,10 @@ class AppStore extends ChangeNotifier {
     }
     // Le chiavi API viaggiano cifrate (AES-GCM); i modelli personalizzati
     // sono semplici elenchi di ID e vanno in chiaro.
-    final keys = {for (final e in apiKeys.entries) if (e.value.isNotEmpty) e.key.name: e.value};
+    final keys = {
+      for (final e in apiKeys.entries)
+        if (e.value.isNotEmpty) e.key.name: e.value,
+    };
     return {
       'app': 'baubook',
       'version': 1,
@@ -528,7 +568,10 @@ class AppStore extends ChangeNotifier {
 
   /// Ripristina da un backup in memoria; sostituisce i dati attuali.
   /// Valida tutto prima di toccare i dati esistenti.
-  Future<RestoreResult> restoreBackupBytes(Uint8List bytes, {String? password}) async {
+  Future<RestoreResult> restoreBackupBytes(
+    Uint8List bytes, {
+    String? password,
+  }) async {
     var data = _decodeBackup(bytes);
     if (data['encrypted'] == true) {
       if (password == null || password.isEmpty) throw BackupPasswordRequired();
@@ -543,7 +586,9 @@ class AppStore extends ChangeNotifier {
     }
     final rawDogs = data['dogs'];
     if (rawDogs is! List || rawDogs.isEmpty) {
-      throw BackupException(tr('Il backup non contiene nessun animale da ripristinare.'));
+      throw BackupException(
+        tr('Il backup non contiene nessun animale da ripristinare.'),
+      );
     }
 
     var declaredEntries = 0;
@@ -551,13 +596,19 @@ class AppStore extends ChangeNotifier {
     for (final raw in rawDogs) {
       if (raw is! Map) continue;
       final map = Map<String, dynamic>.from(raw);
-      declaredEntries += map['entries'] is List ? (map['entries'] as List).length : 0;
+      declaredEntries += map['entries'] is List
+          ? (map['entries'] as List).length
+          : 0;
       try {
         restored.add(Dog.fromJson(map));
       } catch (_) {}
     }
     if (restored.isEmpty) {
-      throw BackupException(tr('Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.'));
+      throw BackupException(
+        tr(
+          'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.',
+        ),
+      );
     }
     final skippedEntries =
         declaredEntries - restored.fold<int>(0, (s, d) => s + d.entries.length);
@@ -566,9 +617,12 @@ class AppStore extends ChangeNotifier {
     if (kIsWeb) {
       // Nel browser non esiste un file system dell'app: restano solo i dati.
       skippedFiles = restored.fold<int>(
-          0,
-          (s, d) =>
-              s + (d.photoPath != null ? 1 : 0) + d.entries.where((e) => e.path != null).length);
+        0,
+        (s, d) =>
+            s +
+            (d.photoPath != null ? 1 : 0) +
+            d.entries.where((e) => e.path != null).length,
+      );
       for (final d in restored) {
         d.photoPath = null;
         for (final e in d.entries) {
@@ -632,8 +686,12 @@ class AppStore extends ChangeNotifier {
     // I dati appena ripristinati vengono da un backup: niente promemoria "Fai un backup".
     await markBackup();
 
-    return RestoreResult(dogs.length,
-        skippedEntries: skippedEntries, skippedFiles: skippedFiles, restoredKeys: restoredKeys);
+    return RestoreResult(
+      dogs.length,
+      skippedEntries: skippedEntries,
+      skippedFiles: skippedFiles,
+      restoredKeys: restoredKeys,
+    );
   }
 
   /// Ripristina i modelli personalizzati e le chiavi API cifrate del backup.
@@ -641,15 +699,18 @@ class AppStore extends ChangeNotifier {
   Future<int> _restoreAi(dynamic raw) async {
     if (raw is! Map) return 0;
     final baseUrl = raw['baseUrl'];
-    if (baseUrl is String && baseUrl.trim().isNotEmpty) await setCustomBaseUrl(baseUrl);
+    if (baseUrl is String && baseUrl.trim().isNotEmpty)
+      await setCustomBaseUrl(baseUrl);
     final models = raw['models'];
     if (models is Map) {
       aiModels.clear();
       for (final e in models.entries) {
         final p = AiProvider.values.where((x) => x.name == e.key).firstOrNull;
         if (p == null || e.value is! List) continue;
-        final list =
-            (e.value as List).map((x) => x.toString().trim()).where((x) => x.isNotEmpty).toList();
+        final list = (e.value as List)
+            .map((x) => x.toString().trim())
+            .where((x) => x.isNotEmpty)
+            .toList();
         if (list.isNotEmpty) aiModels[p] = list;
       }
       await _persistAiModels();
@@ -680,16 +741,20 @@ class AppStore extends ChangeNotifier {
     try {
       text = utf8.decode(bytes);
     } catch (_) {
-      throw BackupException(tr('Il file non è leggibile: non sembra un backup di BauBook.'));
+      throw BackupException(
+        tr('Il file non è leggibile: non sembra un backup di BauBook.'),
+      );
     }
     dynamic data;
     try {
       data = jsonDecode(text);
     } on FormatException {
       throw BackupException(
-          'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.');
+        'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.',
+      );
     }
-    if (data is! Map || (data['app'] != 'baubook' && data['app'] != 'libretto_digitale')) {
+    if (data is! Map ||
+        (data['app'] != 'baubook' && data['app'] != 'libretto_digitale')) {
       throw BackupException(tr('Questo file non è un backup di BauBook.'));
     }
     return Map<String, dynamic>.from(data);
@@ -775,7 +840,10 @@ class AppStore extends ChangeNotifier {
     await _schedule(dog, e);
   }
 
-  Future<void> saveEntryForAll(Entry template, {Iterable<Dog>? dogsList}) async {
+  Future<void> saveEntryForAll(
+    Entry template, {
+    Iterable<Dog>? dogsList,
+  }) async {
     for (final dog in dogsList ?? dogs) {
       final e = Entry(
         id: '${newId()}${dog.id}',

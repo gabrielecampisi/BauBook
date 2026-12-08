@@ -22,9 +22,24 @@ void main() {
       microchip: '123',
       birthDate: DateTime(2020, 1, 1),
       entries: [
-        Entry(id: 'a', type: EntryType.vaccine, date: DateTime(2020, 1, 1), nextDate: DateTime(2021, 1, 1)),
-        Entry(id: 'b', type: EntryType.vaccine, date: DateTime.now(), nextDate: future),
-        Entry(id: 'c', type: EntryType.weight, date: DateTime.now(), value: 25.5),
+        Entry(
+          id: 'a',
+          type: EntryType.vaccine,
+          date: DateTime(2020, 1, 1),
+          nextDate: DateTime(2021, 1, 1),
+        ),
+        Entry(
+          id: 'b',
+          type: EntryType.vaccine,
+          date: DateTime.now(),
+          nextDate: future,
+        ),
+        Entry(
+          id: 'c',
+          type: EntryType.weight,
+          date: DateTime.now(),
+          value: 25.5,
+        ),
       ],
     );
     final copy = Dog.fromJson(dog.toJson());
@@ -42,7 +57,12 @@ void main() {
       birthDate: DateTime(2021, 3, 1),
       type: AnimalType.cat,
       entries: [
-        Entry(id: 'd', type: EntryType.fivfelv, date: DateTime(2026, 1, 5), title: 'Positivo'),
+        Entry(
+          id: 'd',
+          type: EntryType.fivfelv,
+          date: DateTime(2026, 1, 5),
+          title: 'Positivo',
+        ),
       ],
     );
     expect(cat.isCat, isTrue);

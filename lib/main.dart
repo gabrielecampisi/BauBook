@@ -3,6 +3,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
 import 'l10n.dart';
+import 'bau_design.dart';
 import 'notifications.dart';
 import 'screens/dog_list_screen.dart';
 import 'store.dart';
@@ -37,6 +38,14 @@ class DogApp extends StatelessWidget {
         Locale('de'),
       ],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      // Lo sfondo acquerello vive dietro al Navigator: tutte le pagine e i
+      // popup trasparenti lo mostrano senza doverlo ridisegnare.
+      builder: (context, child) => Stack(
+        children: [
+          const Positioned.fill(child: BauBackdrop()),
+          Positioned.fill(child: child ?? const SizedBox.shrink()),
+        ],
+      ),
       home: const DogListScreen(),
     );
   }

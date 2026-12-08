@@ -1,30 +1,40 @@
 import 'l10n.dart';
 
-enum EntryType { vaccine, parasite, deworming, weight, analysis, therapy, visit, surgery, fivfelv }
+enum EntryType {
+  vaccine,
+  parasite,
+  deworming,
+  weight,
+  analysis,
+  therapy,
+  visit,
+  surgery,
+  fivfelv,
+}
 
 extension EntryTypeX on EntryType {
   String get label => tr(switch (this) {
-        EntryType.vaccine => 'Vaccini',
-        EntryType.parasite => 'Antiparassitari',
-        EntryType.deworming => 'Sverminazione',
-        EntryType.weight => 'Peso',
-        EntryType.analysis => 'Analisi',
-        EntryType.therapy => 'Terapie',
-        EntryType.visit => 'Visite e farmaci',
-        EntryType.surgery => 'Sterilizzazione e interventi',
-        EntryType.fivfelv => 'Test FIV/FeLV',
-      });
+    EntryType.vaccine => 'Vaccini',
+    EntryType.parasite => 'Antiparassitari',
+    EntryType.deworming => 'Sverminazione',
+    EntryType.weight => 'Peso',
+    EntryType.analysis => 'Analisi',
+    EntryType.therapy => 'Terapie',
+    EntryType.visit => 'Visite e farmaci',
+    EntryType.surgery => 'Sterilizzazione e interventi',
+    EntryType.fivfelv => 'Test FIV/FeLV',
+  });
   String get singular => tr(switch (this) {
-        EntryType.vaccine => 'Vaccinazione',
-        EntryType.parasite => 'Antiparassitario',
-        EntryType.deworming => 'Sverminazione',
-        EntryType.weight => 'Peso',
-        EntryType.analysis => 'Analisi',
-        EntryType.therapy => 'Terapia',
-        EntryType.visit => 'Visita / farmaco',
-        EntryType.surgery => 'Intervento',
-        EntryType.fivfelv => 'Test FIV/FeLV',
-      });
+    EntryType.vaccine => 'Vaccinazione',
+    EntryType.parasite => 'Antiparassitario',
+    EntryType.deworming => 'Sverminazione',
+    EntryType.weight => 'Peso',
+    EntryType.analysis => 'Analisi',
+    EntryType.therapy => 'Terapia',
+    EntryType.visit => 'Visita / farmaco',
+    EntryType.surgery => 'Intervento',
+    EntryType.fivfelv => 'Test FIV/FeLV',
+  });
 }
 
 enum AnimalType { dog, cat }
@@ -32,28 +42,29 @@ enum AnimalType { dog, cat }
 extension AnimalTypeX on AnimalType {
   /// Etichetta della specie: Cane / Gatto.
   String get label => tr(switch (this) {
-        AnimalType.dog => 'Cane',
-        AnimalType.cat => 'Gatto',
-      });
+    AnimalType.dog => 'Cane',
+    AnimalType.cat => 'Gatto',
+  });
 
   /// Parola dopo l'articolo già presente (del, al, un): cane / gatto.
   String get one => tr(switch (this) {
-        AnimalType.dog => 'cane',
-        AnimalType.cat => 'gatto',
-      });
+    AnimalType.dog => 'cane',
+    AnimalType.cat => 'gatto',
+  });
 
   /// Plurale: cani / gatti.
   String get many => tr(switch (this) {
-        AnimalType.dog => 'cani',
-        AnimalType.cat => 'gatti',
-      });
+    AnimalType.dog => 'cani',
+    AnimalType.cat => 'gatti',
+  });
 }
 
 /// Gruppi sanguigni riconosciuti per specie.
 const dogBloodTypes = ['DEA 1 positivo', 'DEA 1 negativo', 'Non noto'];
 const catBloodTypes = ['A', 'B', 'AB', 'Mik', 'Non noto'];
 
-List<String> bloodTypesFor(AnimalType t) => t == AnimalType.cat ? catBloodTypes : dogBloodTypes;
+List<String> bloodTypesFor(AnimalType t) =>
+    t == AnimalType.cat ? catBloodTypes : dogBloodTypes;
 
 class Entry {
   final String id;
@@ -90,38 +101,47 @@ class Entry {
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   /// Visita futura messa a calendario: la scadenza coincide con la data della visita.
-  bool get isAppointment => type == EntryType.visit && nextDate != null && dayKey(nextDate!) == dayKey(date);
+  bool get isAppointment =>
+      type == EntryType.visit &&
+      nextDate != null &&
+      dayKey(nextDate!) == dayKey(date);
 
   bool doneOn(DateTime d) => doneDays.contains(dayKey(d));
 
   /// Giorni totali della terapia, se ha una data di fine.
-  int? get totalDays => endDate == null ? null : endDate!.difference(date).inDays + 1;
+  int? get totalDays =>
+      endDate == null ? null : endDate!.difference(date).inDays + 1;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type.name,
-        'date': date.toIso8601String(),
-        'title': title,
-        'value': value,
-        'nextDate': nextDate?.toIso8601String(),
-        'endDate': endDate?.toIso8601String(),
-        'dosage': dosage,
-        'kind': kind,
-        'notes': notes,
-        'path': path,
-        'cost': cost,
-        'doneDays': doneDays,
-      };
+    'id': id,
+    'type': type.name,
+    'date': date.toIso8601String(),
+    'title': title,
+    'value': value,
+    'nextDate': nextDate?.toIso8601String(),
+    'endDate': endDate?.toIso8601String(),
+    'dosage': dosage,
+    'kind': kind,
+    'notes': notes,
+    'path': path,
+    'cost': cost,
+    'doneDays': doneDays,
+  };
 
   /// Lettura tollerante: un tipo sconosciuto (backup di altre versioni) diventa
   /// una visita, i campi assenti prendono un valore di default.
   factory Entry.fromJson(Map<String, dynamic> j) {
-    DateTime? d(dynamic v) => v == null ? null : DateTime.tryParse(v.toString());
+    DateTime? d(dynamic v) =>
+        v == null ? null : DateTime.tryParse(v.toString());
     final id = j['id'];
     final path = j['path'];
     return Entry(
-      id: id is String && id.isNotEmpty ? id : '${DateTime.now().microsecondsSinceEpoch}',
-      type: EntryType.values.where((t) => t.name == j['type']).firstOrNull ?? EntryType.visit,
+      id: id is String && id.isNotEmpty
+          ? id
+          : '${DateTime.now().microsecondsSinceEpoch}',
+      type:
+          EntryType.values.where((t) => t.name == j['type']).firstOrNull ??
+          EntryType.visit,
       date: d(j['date']) ?? DateTime.now(),
       title: (j['title'] ?? '').toString(),
       value: num.tryParse('${j['value'] ?? ''}')?.toDouble(),
@@ -132,7 +152,9 @@ class Entry {
       notes: (j['notes'] ?? '').toString(),
       path: path is String && path.isNotEmpty ? path : null,
       cost: num.tryParse('${j['cost'] ?? ''}')?.toDouble(),
-      doneDays: (j['doneDays'] as List? ?? const []).whereType<String>().toList(),
+      doneDays: (j['doneDays'] as List? ?? const [])
+          .whereType<String>()
+          .toList(),
     );
   }
 }
@@ -156,18 +178,20 @@ class UsefulContact {
   });
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'role': role,
-        'phone': phone,
-        'email': email,
-        'notes': notes,
-      };
+    'id': id,
+    'name': name,
+    'role': role,
+    'phone': phone,
+    'email': email,
+    'notes': notes,
+  };
 
   factory UsefulContact.fromJson(Map<String, dynamic> j) {
     final id = j['id'];
     return UsefulContact(
-      id: id is String && id.isNotEmpty ? id : '${DateTime.now().microsecondsSinceEpoch}',
+      id: id is String && id.isNotEmpty
+          ? id
+          : '${DateTime.now().microsecondsSinceEpoch}',
       name: (j['name'] ?? '').toString(),
       role: (j['role'] ?? '').toString(),
       phone: (j['phone'] ?? '').toString(),
@@ -229,7 +253,8 @@ class Dog {
   }) : entries = entries ?? [];
 
   List<Entry> of(EntryType t) =>
-      entries.where((e) => e.type == t).toList()..sort((a, b) => b.date.compareTo(a.date));
+      entries.where((e) => e.type == t).toList()
+        ..sort((a, b) => b.date.compareTo(a.date));
 
   bool get isCat => type == AnimalType.cat;
 
@@ -244,15 +269,19 @@ class Dog {
     final today = DateTime.now();
     final start = DateTime(today.year, today.month, today.day);
     return entries
-        .where((e) =>
-            e.nextDate != null &&
-            e.nextDate!.isBefore(start) &&
-            !e.isAppointment &&
-            !entries.any((o) =>
-                o.id != e.id &&
-                o.type == e.type &&
-                o.title.toLowerCase() == e.title.toLowerCase() &&
-                o.date.isAfter(e.date)))
+        .where(
+          (e) =>
+              e.nextDate != null &&
+              e.nextDate!.isBefore(start) &&
+              !e.isAppointment &&
+              !entries.any(
+                (o) =>
+                    o.id != e.id &&
+                    o.type == e.type &&
+                    o.title.toLowerCase() == e.title.toLowerCase() &&
+                    o.date.isAfter(e.date),
+              ),
+        )
         .toList()
       ..sort((a, b) => a.nextDate!.compareTo(b.nextDate!));
   }
@@ -260,7 +289,9 @@ class Dog {
   List<Entry> get upcoming {
     final today = DateTime.now();
     final start = DateTime(today.year, today.month, today.day);
-    return entries.where((e) => e.nextDate != null && !e.nextDate!.isBefore(start)).toList()
+    return entries
+        .where((e) => e.nextDate != null && !e.nextDate!.isBefore(start))
+        .toList()
       ..sort((a, b) => a.nextDate!.compareTo(b.nextDate!));
   }
 
@@ -276,34 +307,35 @@ class Dog {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'breed': breed,
-        'type': type.name,
-        'microchip': microchip,
-        'birthDate': birthDate.toIso8601String(),
-        'photoPath': photoPath,
-        'vetName': vetName,
-        'vetPhone': vetPhone,
-        'vetMobile': vetMobile,
-        'sex': sex,
-        'neutered': neutered,
-        'coat': coat,
-        'tattoo': tattoo,
-        'bloodType': bloodType,
-        'allergies': allergies,
-        'conditions': conditions,
-        'chipDate': chipDate?.toIso8601String(),
-        'registryDate': registryDate?.toIso8601String(),
-        'ownerName': ownerName,
-        'ownerPhone': ownerPhone,
-        'entries': entries.map((e) => e.toJson()).toList(),
-      };
+    'id': id,
+    'name': name,
+    'breed': breed,
+    'type': type.name,
+    'microchip': microchip,
+    'birthDate': birthDate.toIso8601String(),
+    'photoPath': photoPath,
+    'vetName': vetName,
+    'vetPhone': vetPhone,
+    'vetMobile': vetMobile,
+    'sex': sex,
+    'neutered': neutered,
+    'coat': coat,
+    'tattoo': tattoo,
+    'bloodType': bloodType,
+    'allergies': allergies,
+    'conditions': conditions,
+    'chipDate': chipDate?.toIso8601String(),
+    'registryDate': registryDate?.toIso8601String(),
+    'ownerName': ownerName,
+    'ownerPhone': ownerPhone,
+    'entries': entries.map((e) => e.toJson()).toList(),
+  };
 
   /// Lettura tollerante: le voci illeggibili vengono saltate invece di far
   /// fallire tutto il ripristino.
   factory Dog.fromJson(Map<String, dynamic> j) {
-    DateTime? d(dynamic v) => v == null ? null : DateTime.tryParse(v.toString());
+    DateTime? d(dynamic v) =>
+        v == null ? null : DateTime.tryParse(v.toString());
     final rawEntries = j['entries'] is List ? j['entries'] as List : const [];
     final entries = <Entry>[];
     for (final raw in rawEntries) {
@@ -316,13 +348,20 @@ class Dog {
     final name = j['name'];
     final microchip = j['microchip'];
     return Dog(
-      id: id is String && id.isNotEmpty ? id : '${DateTime.now().microsecondsSinceEpoch}',
+      id: id is String && id.isNotEmpty
+          ? id
+          : '${DateTime.now().microsecondsSinceEpoch}',
       name: name is String && name.isNotEmpty ? name : 'Senza nome',
       breed: (j['breed'] ?? '').toString(),
-      type: AnimalType.values.where((t) => t.name == j['type']).firstOrNull ?? AnimalType.dog,
+      type:
+          AnimalType.values.where((t) => t.name == j['type']).firstOrNull ??
+          AnimalType.dog,
       microchip: (microchip ?? '').toString(),
       birthDate: d(j['birthDate']) ?? DateTime.now(),
-      photoPath: j['photoPath'] is String && (j['photoPath'] as String).isNotEmpty ? j['photoPath'] as String : null,
+      photoPath:
+          j['photoPath'] is String && (j['photoPath'] as String).isNotEmpty
+          ? j['photoPath'] as String
+          : null,
       vetName: (j['vetName'] ?? '').toString(),
       vetPhone: (j['vetPhone'] ?? '').toString(),
       vetMobile: (j['vetMobile'] ?? '').toString(),

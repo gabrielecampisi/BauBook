@@ -15,7 +15,9 @@ class L10n {
 
   static void init() {
     final locales = PlatformDispatcher.instance.locales;
-    final lang = locales.isEmpty ? 'en' : locales.first.languageCode.toLowerCase();
+    final lang = locales.isEmpty
+        ? 'en'
+        : locales.first.languageCode.toLowerCase();
     code = supported.contains(lang) ? lang : 'en';
   }
 
@@ -40,6 +42,83 @@ String trp(String template, Map<String, String> args) {
 }
 
 const _en = <String, String>{
+  'Un biscottino per me?': 'A treat for me?',
+  'Scegli il tuo regalo:': 'Choose your gift:',
+  'Un biscottino': 'A treat',
+  'Due biscottini': 'Two treats',
+  'Una scatola di biscotti': 'A box of treats',
+  'Fai felice Muffin': 'Make Muffin happy',
+  'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!': 'Hi! I\'m Muffin! BauBook was born from love for animals and I want it to stay free and ad-free. If you like, you can give me a treat! I promise not to eat them all at once... maybe!',
+  'Attiva l’Assistente AI': 'Enable the AI Assistant',
+  'Quale IA vuoi usare?': 'Which AI do you want to use?',
+  'Come ottenere una API key gratuita? Registrati su {u}':
+      'How to get a free API key? Sign up at {u}',
+  'Hai completato la configurazione iniziale di BauBook!':
+      'You have completed BauBook\'s initial setup!',
+  'Ora puoi iniziare a gestire la salute, le scadenze e tutto ciò che riguarda i tuoi amici a 4 zampe.': 'Now you can start managing the health, deadlines and everything about your 4-legged friends.',
+  'Cosa hai impostato:': 'What you have set up:',
+  'Proprietario (opzionale)': 'Owner (optional)',
+  'Assistente AI (opzionale)': 'AI Assistant (optional)',
+  'Inizia a usare BauBook': 'Start using BauBook',
+  'Aggiungi un altro animale': 'Add another animal',
+  'Vuoi attivare l’Assistente di BauBook? Ti aiuterà con consigli e informazioni utili sui tuoi animali.': 'Do you want to enable the BauBook Assistant? It will help you with tips and useful information about your pets.',
+  'Il tuo veterinario': 'Your vet',
+  'Inserisci i dati del tuo veterinario di fiducia. È facoltativo e potrai aggiungerli o modificarli in qualsiasi momento.': 'Enter your trusted vet\'s details. It\'s optional and you can add or edit them at any time.',
+  'I tuoi dati': 'Your data',
+  'I tuoi dati aiutano a personalizzare i libretti e a identificarti come proprietario.':
+      'Your data helps personalise the booklets and identify you as the owner.',
+  'Restano riservati, salvati sul dispositivo e non vengono inviati ai servizi AI.':
+      'They stay private, saved on the device and are not sent to AI services.',
+  'Sono facoltativi e modificabili in qualsiasi momento.':
+      'They are optional and can be changed at any time.',
+  'Il telefono compare nel QR di emergenza e nel PDF solo se lo inserisci.': 'The phone number appears in the emergency QR and in the PDF only if you enter it.',
+  'Il tuo primo amico a 4 zampe': 'Your first 4-legged friend',
+  'Inserisci i dati del tuo animale. Potrai aggiungerne altri in qualsiasi momento!':
+      'Enter your pet\'s details. You can add more at any time!',
+  'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.':
+      "Enter your 4-legged friend's details. You can edit them at any time.",
+  '{n} animali aggiunti: {names}': '{n} animals added: {names}',
+  'Benvenuto': "Welcome",
+  'Animale': "Pet",
+  'Veterinario': "Vet",
+  'Assistente AI': "AI assistant",
+  'Ciao!': "Hi!",
+  'Sono Muffin!': "I’m Muffin!",
+  'Ti aiuterò a configurare BauBook passo dopo passo, per gestire al meglio i tuoi amici a 4 zampe!': "I’ll help you set up BauBook step by step, to take the best care of your 4-legged friends!",
+  'Aggiungi i tuoi animali': "Add your pets",
+  'Configura i tuoi dati': "Set up your details",
+  'Imposta il veterinario': "Set your vet",
+  'Salta wizard': "Skip wizard",
+  'Inizia': "Start",
+  'Tutto pronto!': "All set!",
+  'Hai completato la configurazione. Muffin ti aspetta nella home!':
+      "Setup complete. Muffin is waiting for you on the home screen!",
+  'Per usare l’assistente AI serve una chiave API: puoi configurarla ora oppure più tardi dalle impostazioni.': "The AI assistant needs an API key: you can set it up now or later from settings.",
+  'Configura assistente AI': "Set up AI assistant",
+  'scaduta': 'overdue',
+  'Proprietario e veterinario': 'Owner and vet',
+  'Dati proprietario e veterinario': 'Owner and vet details',
+  'I miei amici': 'My friends',
+  'Tutto in regola': 'All up to date',
+  'Il libretto digitale dei tuoi amici a 4 zampe':
+      'The digital health record for your four-legged friends',
+  'scadenza': 'due',
+  'scadenze': 'due',
+  'scaduto da {n} giorni': '{n} days overdue',
+  'tra {n} giorni': 'in {n} days',
+  'libretto salvato sul dispositivo': 'record on this device',
+  'libretti salvati sul dispositivo': 'records on this device',
+  'Meticcio': 'Mixed breed',
+  'anno': 'year',
+  'anni': 'years',
+  'mese': 'month',
+  'mesi': 'months',
+  'e': 'and',
+  'oggi': 'today',
+  'domani': 'tomorrow',
+  'ieri': 'yesterday',
+  'scaduto da {n} g': '{n} d overdue',
+  'tra {n} g': 'in {n} d',
   'Aggiungi': 'Add',
   'Aggiungi animale': 'Add animal',
   'Aggiungi un animale': 'Add an animal',
@@ -53,15 +132,14 @@ const _en = <String, String>{
   'Backup e ripristino': 'Backup and restore',
   'Calendario': 'Calendar',
   'Chiave API': 'API key',
-  'Colore del mantello e segni particolari': 'Coat colour and distinguishing marks',
+  'Colore del mantello e segni particolari':
+      'Coat colour and distinguishing marks',
   'Condividi': 'Share',
-  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.":
-      'Share or save the QR as a PNG: print it or put it on the collar so whoever finds the animal has the contacts right away.',
+  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.": 'Share or save the QR as a PNG: print it or put it on the collar so whoever finds the animal has the contacts right away.',
   'Conferma': 'Confirm',
   'Conferma eliminazione': 'Confirm deletion',
   'Costo in € (opzionale)': 'Cost in € (optional)',
-  'Crea il libretto con anagrafica, vaccini, terapie e scadenze.':
-      'Create the health record with details, vaccines, treatments and due dates.',
+  'Crea il libretto con anagrafica, vaccini, terapie e scadenze.': 'Create the health record with details, vaccines, treatments and due dates.',
   'Dati aggiornati per tutti gli animali': 'Data updated for all animals',
   'Dettatura non disponibile: controlla il permesso del microfono':
       'Dictation unavailable: check the microphone permission',
@@ -73,7 +151,8 @@ const _en = <String, String>{
   'Femmina': 'Female',
   'Fine': 'End',
   'Gestisci i modelli…': 'Manage models…',
-  'Gestisci le cure e i controlli del tuo animale': "Manage your animal's care and check-ups",
+  'Gestisci le cure e i controlli del tuo animale':
+      "Manage your animal's care and check-ups",
   'Gruppo sanguigno': 'Blood type',
   'ID modello': 'Model ID',
   'ID modello da aggiungere': 'Model ID to add',
@@ -85,7 +164,8 @@ const _en = <String, String>{
   'Inserisci il farmaco': 'Enter the medicine',
   'Inserisci la data di nascita': 'Enter the date of birth',
   'Inserisci un peso valido': 'Enter a valid weight',
-  'La data di fine precede quella di inizio': 'The end date is before the start date',
+  'La data di fine precede quella di inizio':
+      'The end date is before the start date',
   'Libretto sanitario personale': 'Personal health record',
   'Maschio': 'Male',
   'Modelli AI': 'AI models',
@@ -107,7 +187,8 @@ const _en = <String, String>{
   'Numero non valido per WhatsApp': 'Invalid number for WhatsApp',
   'Patologie croniche': 'Chronic conditions',
   'Peso (kg)': 'Weight (kg)',
-  'Posologia (es. 1 compressa ogni 12 ore)': 'Dosage (e.g. 1 tablet every 12 hours)',
+  'Posologia (es. 1 compressa ogni 12 ore)':
+      'Dosage (e.g. 1 tablet every 12 hours)',
   'Proprietario': 'Owner',
   'Prossime attività': 'Upcoming tasks',
   'Provider': 'Provider',
@@ -122,6 +203,29 @@ const _en = <String, String>{
   'Ripristinare il backup?': 'Restore the backup?',
   'Ripristina un backup esistente': 'Restore an existing backup',
   'Salta': 'Skip',
+  'Qui puoi personalizzare BauBook come preferisci!':
+      "Here you can customise BauBook as you like!",
+  'Qui puoi inserire i tuoi dati. È facoltativo, ma può essere utile, ad esempio nel QR code!': "Here you can enter your details. It’s optional, but handy, for example in the QR code!",
+  'Vuoi aggiungere i dati del tuo veterinario? Così potrai contattarlo rapidamente!':
+      "Want to add your vet’s details? You’ll be able to contact them quickly!",
+  'Ciao, sono Muffin! Ti do una zampa a iniziare?':
+      "Hi, I’m Muffin! Shall we get started together?",
+  'Metti al sicuro i dati dei tuoi animali con un backup!':
+      "Keep your pets’ data safe with a backup!",
+  'Scegli i modelli AI che preferisci!': "Choose the AI models you prefer!",
+  'Tieni sotto controllo le spese del tuo animale!':
+      "Keep your pet’s expenses under control!",
+  'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!':
+      "The emergency QR helps whoever finds your pet contact you!",
+  'Aggiungiamo il tuo nuovo amico! Compila le informazioni che vuoi salvare nel suo libretto.': "Let’s add your new friend! Fill in the information you want to save in their booklet.",
+  'Qui trovi tutto ciò che riguarda la salute del tuo animale!':
+      "Here you’ll find everything about your pet’s health!",
+  'Qui puoi registrare e consultare le analisi del tuo animale!':
+      "Here you can record and view your pet’s tests!",
+  'Qui puoi tenere traccia dei progressi del tuo animale!':
+      "Here you can track your pet’s progress!",
+  'Qui trovi i contatti utili per il tuo animale!':
+      "Here are the useful contacts for your pet!",
   'Indietro': 'Back',
   'Passaggio {n} / {t}': 'Step {n} / {t}',
   'Avanti': 'Next',
@@ -133,13 +237,13 @@ const _en = <String, String>{
   'Scansiona QR code': 'Scan QR code',
   'Telefono veterinario (fisso)': 'Vet phone (landline)',
   'Telefono veterinario (mobile/WhatsApp)': 'Vet phone (mobile/WhatsApp)',
-  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.':
-      'Manage your animals\' health records: vaccines, treatments, due dates and more.',
+  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.': 'Manage your animals\' health records: vaccines, treatments, due dates and more.',
   'Scegli come iniziare:': 'Choose how to start:',
   'Nessun dato obbligatorio.': 'No required fields.',
   'Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.':
       'No required fields. The mobile number is the one used for WhatsApp.',
-  'Il numero mobile è quello usato per WhatsApp.': 'The mobile number is the one used for WhatsApp.',
+  'Il numero mobile è quello usato per WhatsApp.':
+      'The mobile number is the one used for WhatsApp.',
   'Contatti Utili': 'Useful Contacts',
   'Nuovo contatto': 'New contact',
   'Modifica contatto': 'Edit contact',
@@ -150,15 +254,18 @@ const _en = <String, String>{
   'Veterinari, toelettatori, pensioni e numeri di emergenza.':
       'Vets, groomers, boarding and emergency numbers.',
   'Senza nome': 'Unnamed',
-  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.':
-      'All data stays saved only on your device: no information is shared or sent to external servers.',
-  'Aggiungi il tuo primo animale per iniziare.': 'Add your first animal to get started.',
+  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.': 'All data stays saved only on your device: no information is shared or sent to external servers.',
+  'Aggiungi il tuo primo animale per iniziare.':
+      'Add your first animal to get started.',
   'Email': 'Email',
   'Telefono (fisso)': 'Phone (landline)',
   'Telefono (mobile)': 'Phone (mobile)',
-  'Copia automatica configurabile: cartella, periodicità e numero di copie.': 'Configurable automatic copy: folder, frequency and number of copies.',
-  'File › Sul mio iPhone › BauBook › baubook_auto': 'File › On my iPhone › BauBook › baubook_auto',
-  'Il link per le donazioni punta al profilo PayPal corretto.': 'The donation link points to the correct PayPal profile.',
+  'Copia automatica configurabile: cartella, periodicità e numero di copie.':
+      'Configurable automatic copy: folder, frequency and number of copies.',
+  'File › Sul mio iPhone › BauBook › baubook_auto':
+      'File › On my iPhone › BauBook › baubook_auto',
+  'Il link per le donazioni punta al profilo PayPal corretto.':
+      'The donation link points to the correct PayPal profile.',
   'QR scaricato': 'QR downloaded',
   'Ruota a destra': 'Rotate right',
   'Ruota a sinistra': 'Rotate left',
@@ -256,8 +363,7 @@ const _en = <String, String>{
   'cani': 'dogs',
   'entro 7 giorni': 'within 7 days',
   'scadute': 'overdue',
-  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.":
-      "If you like the app, please consider a small donation to support development.",
+  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.": "If you like the app, please consider a small donation to support development.",
   'Fai una donazione': 'Make a donation',
   'Dona': 'Donate',
   'Novità': "What's new",
@@ -265,6 +371,80 @@ const _en = <String, String>{
 };
 
 const _fr = <String, String>{
+  'Un biscottino per me?': 'Une friandise pour moi ?',
+  'Scegli il tuo regalo:': 'Choisis ton cadeau :',
+  'Un biscottino': 'Une friandise',
+  'Due biscottini': 'Deux friandises',
+  'Una scatola di biscotti': 'Une boîte de friandises',
+  'Fai felice Muffin': 'Fais plaisir à Muffin',
+  'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!': 'Salut ! Je suis Muffin ! BauBook est née de l\'amour des animaux et je veux qu\'elle reste gratuite et sans publicité. Si tu veux, tu peux m\'offrir une friandise ! Je promets de ne pas tout manger d\'un coup... peut-être !',
+  'Attiva l’Assistente AI': 'Activer l’Assistant IA',
+  'Quale IA vuoi usare?': 'Quelle IA veux-tu utiliser ?',
+  'Come ottenere una API key gratuita? Registrati su {u}':
+      'Comment obtenir une clé API gratuite ? Inscris-toi sur {u}',
+  'Hai completato la configurazione iniziale di BauBook!':
+      'Tu as terminé la configuration initiale de BauBook !',
+  'Ora puoi iniziare a gestire la salute, le scadenze e tutto ciò che riguarda i tuoi amici a 4 zampe.': 'Tu peux maintenant gérer la santé, les échéances et tout ce qui concerne tes amis à 4 pattes.',
+  'Cosa hai impostato:': 'Ce que tu as configuré :',
+  'Proprietario (opzionale)': 'Propriétaire (facultatif)',
+  'Assistente AI (opzionale)': 'Assistant IA (facultatif)',
+  'Inizia a usare BauBook': 'Commencer à utiliser BauBook',
+  'Aggiungi un altro animale': 'Ajouter un autre animal',
+  'Vuoi attivare l’Assistente di BauBook? Ti aiuterà con consigli e informazioni utili sui tuoi animali.': 'Veux-tu activer l’Assistant BauBook ? Il t’aidera avec des conseils et des informations utiles sur tes animaux.',
+  'Il tuo veterinario': 'Ton vétérinaire',
+  'Inserisci i dati del tuo veterinario di fiducia. È facoltativo e potrai aggiungerli o modificarli in qualsiasi momento.': 'Saisis les données de ton vétérinaire de confiance. C\'est facultatif et tu pourras les ajouter ou les modifier à tout moment.',
+  'I tuoi dati': 'Tes données',
+  'I tuoi dati aiutano a personalizzare i libretti e a identificarti come proprietario.': 'Tes données aident à personnaliser les carnets et à t\'identifier comme propriétaire.',
+  'Restano riservati, salvati sul dispositivo e non vengono inviati ai servizi AI.': 'Elles restent privées, enregistrées sur l\'appareil et ne sont pas envoyées aux services d\'IA.',
+  'Sono facoltativi e modificabili in qualsiasi momento.':
+      'Elles sont facultatives et modifiables à tout moment.',
+  'Il telefono compare nel QR di emergenza e nel PDF solo se lo inserisci.': 'Le téléphone apparaît dans le QR d\'urgence et dans le PDF uniquement si tu le saisis.',
+  'Il tuo primo amico a 4 zampe': 'Ton premier ami à 4 pattes',
+  'Inserisci i dati del tuo animale. Potrai aggiungerne altri in qualsiasi momento!': 'Saisis les données de ton animal. Tu pourras en ajouter d\'autres à tout moment !',
+  'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.': 'Saisis les informations de ton ami à 4 pattes. Tu pourras les modifier à tout moment.',
+  '{n} animali aggiunti: {names}': '{n} animaux ajoutés : {names}',
+  'Benvenuto': "Bienvenue",
+  'Animale': "Animal",
+  'Veterinario': "Vétérinaire",
+  'Assistente AI': "Assistant IA",
+  'Ciao!': "Salut !",
+  'Sono Muffin!': "Je suis Muffin !",
+  'Ti aiuterò a configurare BauBook passo dopo passo, per gestire al meglio i tuoi amici a 4 zampe!': "Je t’aiderai à configurer BauBook pas à pas, pour mieux gérer tes amis à 4 pattes !",
+  'Aggiungi i tuoi animali': "Ajoute tes animaux",
+  'Configura i tuoi dati': "Configure tes données",
+  'Imposta il veterinario': "Renseigne le vétérinaire",
+  'Salta wizard': "Passer l’assistant",
+  'Inizia': "Commencer",
+  'Tutto pronto!': "Tout est prêt !",
+  'Hai completato la configurazione. Muffin ti aspetta nella home!':
+      "Configuration terminée. Muffin t’attend sur l’accueil !",
+  'Per usare l’assistente AI serve una chiave API: puoi configurarla ora oppure più tardi dalle impostazioni.': "L’assistant IA nécessite une clé API : tu peux la configurer maintenant ou plus tard dans les réglages.",
+  'Configura assistente AI': "Configurer l’assistant IA",
+  'scaduta': 'en retard',
+  'Proprietario e veterinario': 'Propriétaire et vétérinaire',
+  'Dati proprietario e veterinario':
+      'Coordonnées du propriétaire et du vétérinaire',
+  'I miei amici': 'Mes amis',
+  'Tutto in regola': 'Tout est à jour',
+  'Il libretto digitale dei tuoi amici a 4 zampe':
+      'Le carnet numérique de vos amis à quatre pattes',
+  'scadenza': 'échéance',
+  'scadenze': 'échéances',
+  'scaduto da {n} giorni': 'en retard de {n} jours',
+  'tra {n} giorni': 'dans {n} jours',
+  'libretto salvato sul dispositivo': 'carnet sur cet appareil',
+  'libretti salvati sul dispositivo': 'carnets sur cet appareil',
+  'Meticcio': 'Croisé',
+  'anno': 'an',
+  'anni': 'ans',
+  'mese': 'mois',
+  'mesi': 'mois',
+  'e': 'et',
+  'oggi': 'aujourd’hui',
+  'domani': 'demain',
+  'ieri': 'hier',
+  'scaduto da {n} g': 'retard de {n} j',
+  'tra {n} g': 'dans {n} j',
   'Aggiungi': 'Ajouter',
   'Aggiungi animale': 'Ajouter un animal',
   'Aggiungi un animale': 'Ajouter un animal',
@@ -278,16 +458,17 @@ const _fr = <String, String>{
   'Backup e ripristino': 'Sauvegarde et restauration',
   'Calendario': 'Calendrier',
   'Chiave API': 'Clé API',
-  'Colore del mantello e segni particolari': 'Couleur du pelage et signes particuliers',
+  'Colore del mantello e segni particolari':
+      'Couleur du pelage et signes particuliers',
   'Condividi': 'Partager',
-  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.":
-      "Partagez ou enregistrez le QR en PNG : imprimez-le ou fixez-le au collier pour que la personne qui trouve l'animal ait tout de suite les contacts.",
+  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.": "Partagez ou enregistrez le QR en PNG : imprimez-le ou fixez-le au collier pour que la personne qui trouve l'animal ait tout de suite les contacts.",
   'Conferma': 'Confirmer',
   'Conferma eliminazione': 'Confirmer la suppression',
   'Costo in € (opzionale)': 'Coût en € (facultatif)',
   'Crea il libretto con anagrafica, vaccini, terapie e scadenze.':
       'Créez le carnet avec identité, vaccins, traitements et échéances.',
-  'Dati aggiornati per tutti gli animali': 'Données mises à jour pour tous les animaux',
+  'Dati aggiornati per tutti gli animali':
+      'Données mises à jour pour tous les animaux',
   'Dettatura non disponibile: controlla il permesso del microfono':
       'Dictée indisponible : vérifiez la permission du micro',
   'Elimina': 'Supprimer',
@@ -298,19 +479,20 @@ const _fr = <String, String>{
   'Femmina': 'Femelle',
   'Fine': 'Fin',
   'Gestisci i modelli…': 'Gérer les modèles…',
-  'Gestisci le cure e i controlli del tuo animale': 'Gérez les soins et les contrôles de votre animal',
+  'Gestisci le cure e i controlli del tuo animale':
+      'Gérez les soins et les contrôles de votre animal',
   'Gruppo sanguigno': 'Groupe sanguin',
   'ID modello': 'ID du modèle',
   'ID modello da aggiungere': 'ID du modèle à ajouter',
   'Immagine dalla galleria': 'Image de la galerie',
   'Input vocale': 'Saisie vocale',
   'Inquadra il codice del microchip': 'Cadrez le code de la puce',
-  'Inserisci il costo nelle voci di vaccini, visite, terapie e interventi.':
-      'Saisissez le coût dans les vaccins, visites, traitements et interventions.',
+  'Inserisci il costo nelle voci di vaccini, visite, terapie e interventi.': 'Saisissez le coût dans les vaccins, visites, traitements et interventions.',
   'Inserisci il farmaco': 'Saisissez le médicament',
   'Inserisci la data di nascita': 'Saisissez la date de naissance',
   'Inserisci un peso valido': 'Saisissez un poids valide',
-  'La data di fine precede quella di inizio': 'La date de fin précède celle de début',
+  'La data di fine precede quella di inizio':
+      'La date de fin précède celle de début',
   'Libretto sanitario personale': 'Carnet de santé personnel',
   'Maschio': 'Mâle',
   'Modelli AI': 'Modèles IA',
@@ -318,7 +500,8 @@ const _fr = <String, String>{
   'Modifica': 'Modifier',
   'Modifica (ruota / ritaglia)': 'Modifier (pivoter / recadrer)',
   'Modifica animale': "Modifier l'animal",
-  'Modifica immagine (ruota / ritaglia)': "Modifier l'image (pivoter / recadrer)",
+  'Modifica immagine (ruota / ritaglia)':
+      "Modifier l'image (pivoter / recadrer)",
   'Modifica modello': 'Modifier le modèle',
   'Nessun dato registrato': 'Aucune donnée enregistrée',
   'Nessun modello: aggiungine uno per usare questo provider.':
@@ -332,7 +515,8 @@ const _fr = <String, String>{
   'Numero non valido per WhatsApp': 'Numéro non valide pour WhatsApp',
   'Patologie croniche': 'Maladies chroniques',
   'Peso (kg)': 'Poids (kg)',
-  'Posologia (es. 1 compressa ogni 12 ore)': 'Posologie (ex. 1 comprimé toutes les 12 h)',
+  'Posologia (es. 1 compressa ogni 12 ore)':
+      'Posologie (ex. 1 comprimé toutes les 12 h)',
   'Proprietario': 'Propriétaire',
   'Prossime attività': 'Prochaines tâches',
   'Provider': 'Fournisseur',
@@ -347,6 +531,29 @@ const _fr = <String, String>{
   'Ripristinare il backup?': 'Restaurer la sauvegarde ?',
   'Ripristina un backup esistente': 'Restaurer une sauvegarde existante',
   'Salta': 'Passer',
+  'Qui puoi personalizzare BauBook come preferisci!':
+      "Ici tu peux personnaliser BauBook comme tu préfères !",
+  'Qui puoi inserire i tuoi dati. È facoltativo, ma può essere utile, ad esempio nel QR code!': "Ici tu peux saisir tes données. C’est facultatif, mais utile, par exemple dans le QR code !",
+  'Vuoi aggiungere i dati del tuo veterinario? Così potrai contattarlo rapidamente!': "Tu veux ajouter les coordonnées de ton vétérinaire ? Tu pourras le contacter rapidement !",
+  'Ciao, sono Muffin! Ti do una zampa a iniziare?':
+      "Salut, je suis Muffin ! On commence ensemble ?",
+  'Metti al sicuro i dati dei tuoi animali con un backup!':
+      "Mets les données de tes animaux à l’abri avec une sauvegarde !",
+  'Scegli i modelli AI che preferisci!':
+      "Choisis les modèles d’IA que tu préfères !",
+  'Tieni sotto controllo le spese del tuo animale!':
+      "Garde un œil sur les dépenses de ton animal !",
+  'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!':
+      "Le QR d’urgence aide celui qui trouve ton animal à te contacter !",
+  'Aggiungiamo il tuo nuovo amico! Compila le informazioni che vuoi salvare nel suo libretto.': "Ajoutons ton nouvel ami ! Remplis les informations que tu veux garder dans son carnet.",
+  'Qui trovi tutto ciò che riguarda la salute del tuo animale!':
+      "Ici tu trouves tout sur la santé de ton animal !",
+  'Qui puoi registrare e consultare le analisi del tuo animale!':
+      "Ici tu peux enregistrer et consulter les analyses de ton animal !",
+  'Qui puoi tenere traccia dei progressi del tuo animale!':
+      "Ici tu peux suivre les progrès de ton animal !",
+  'Qui trovi i contatti utili per il tuo animale!':
+      "Ici tu trouves les contacts utiles pour ton animal !",
   'Indietro': 'Retour',
   'Passaggio {n} / {t}': 'Étape {n} / {t}',
   'Avanti': 'Suivant',
@@ -357,14 +564,14 @@ const _fr = <String, String>{
   'Inserisci i tuoi dati': 'Saisir vos données',
   'Scansiona QR code': 'Scanner un QR code',
   'Telefono veterinario (fisso)': 'Téléphone du vétérinaire (fixe)',
-  'Telefono veterinario (mobile/WhatsApp)': 'Téléphone du vétérinaire (mobile/WhatsApp)',
-  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.':
-      'Gérez le carnet de santé de vos animaux : vaccins, traitements, échéances et plus.',
+  'Telefono veterinario (mobile/WhatsApp)':
+      'Téléphone du vétérinaire (mobile/WhatsApp)',
+  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.': 'Gérez le carnet de santé de vos animaux : vaccins, traitements, échéances et plus.',
   'Scegli come iniziare:': 'Choisissez comment commencer :',
   'Nessun dato obbligatorio.': 'Aucun champ obligatoire.',
-  'Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.':
-      'Aucun champ obligatoire. Le numéro mobile est celui utilisé pour WhatsApp.',
-  'Il numero mobile è quello usato per WhatsApp.': 'Le numéro mobile est celui utilisé pour WhatsApp.',
+  'Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.': 'Aucun champ obligatoire. Le numéro mobile est celui utilisé pour WhatsApp.',
+  'Il numero mobile è quello usato per WhatsApp.':
+      'Le numéro mobile est celui utilisé pour WhatsApp.',
   'Contatti Utili': 'Contacts utiles',
   'Nuovo contatto': 'Nouveau contact',
   'Modifica contatto': 'Modifier le contact',
@@ -375,15 +582,17 @@ const _fr = <String, String>{
   'Veterinari, toelettatori, pensioni e numeri di emergenza.':
       'Vétérinaires, toiletteurs, pensions et numéros d\'urgence.',
   'Senza nome': 'Sans nom',
-  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.':
-      'Toutes les données restent enregistrées uniquement sur votre appareil : aucune information n\'est partagée ni envoyée à des serveurs externes.',
-  'Aggiungi il tuo primo animale per iniziare.': 'Ajoutez votre premier animal pour commencer.',
+  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.': 'Toutes les données restent enregistrées uniquement sur votre appareil : aucune information n\'est partagée ni envoyée à des serveurs externes.',
+  'Aggiungi il tuo primo animale per iniziare.':
+      'Ajoutez votre premier animal pour commencer.',
   'Email': 'E-mail',
   'Telefono (fisso)': 'Téléphone (fixe)',
   'Telefono (mobile)': 'Téléphone (mobile)',
   'Copia automatica configurabile: cartella, periodicità e numero di copie.': 'Copie automatique configurable : dossier, périodicité et nombre de copies.',
-  'File › Sul mio iPhone › BauBook › baubook_auto': 'Fichier › Sur mon iPhone › BauBook › baubook_auto',
-  'Il link per le donazioni punta al profilo PayPal corretto.': 'Le lien de don pointe vers le profil PayPal correct.',
+  'File › Sul mio iPhone › BauBook › baubook_auto':
+      'Fichier › Sur mon iPhone › BauBook › baubook_auto',
+  'Il link per le donazioni punta al profilo PayPal corretto.':
+      'Le lien de don pointe vers le profil PayPal correct.',
   'QR scaricato': 'QR téléchargé',
   'Ruota a destra': 'Pivoter à droite',
   'Ruota a sinistra': 'Pivoter à gauche',
@@ -391,7 +600,8 @@ const _fr = <String, String>{
   'Salva': 'Enregistrer',
   'Salva i dati sul tuo cloud': 'Enregistrez vos données sur votre cloud',
   'Salva modifiche': 'Enregistrer les modifications',
-  'Scadenze di vaccini e antiparassitari': 'Échéances vaccins et antiparasitaires',
+  'Scadenze di vaccini e antiparassitari':
+      'Échéances vaccins et antiparasitaires',
   'Scansiona barcode': 'Scanner le code-barres',
   'Scansiona con fotocamera': 'Scanner avec la caméra',
   'Scansiona microchip': 'Scanner la puce',
@@ -416,8 +626,7 @@ const _fr = <String, String>{
   'URL endpoint *': 'URL du point de terminaison *',
   'Usa': 'Utiliser',
   'Veterinario (opzionale)': 'Vétérinaire (facultatif)',
-  'Visita programmata: sarà nel calendario con promemoria 7 giorni prima.':
-      'Visite programmée : elle ira au calendrier avec un rappel 7 jours avant.',
+  'Visita programmata: sarà nel calendario con promemoria 7 giorni prima.': 'Visite programmée : elle ira au calendrier avec un rappel 7 jours avant.',
   'mg per kg': 'mg par kg',
   'mg per ml': 'mg par ml',
   'Backup locale': 'Sauvegarde locale',
@@ -472,16 +681,17 @@ const _fr = <String, String>{
   'I tuoi animali': 'Vos animaux',
   'Nessun animale ancora': 'Aucun animal pour le moment',
   'Azioni rapide': 'Actions rapides',
-  'Registra qualcosa per tutti gli animali': 'Enregistrez quelque chose pour tous les animaux',
+  'Registra qualcosa per tutti gli animali':
+      'Enregistrez quelque chose pour tous les animaux',
   'Antiparassitario a tutti': 'Antiparasitaire pour tous',
-  'Aggiungi il primo animale per iniziare': 'Ajoutez votre premier animal pour commencer',
+  'Aggiungi il primo animale per iniziare':
+      'Ajoutez votre premier animal pour commencer',
   'Ciao': 'Salut',
   'cane': 'chien',
   'cani': 'chiens',
   'entro 7 giorni': 'dans 7 jours',
   'scadute': 'en retard',
-  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.":
-      "Si l'app vous plaît, envisagez un petit don pour soutenir le développement.",
+  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.": "Si l'app vous plaît, envisagez un petit don pour soutenir le développement.",
   'Fai una donazione': 'Faire un don',
   'Dona': 'Donner',
   'Novità': 'Nouveautés',
@@ -489,6 +699,79 @@ const _fr = <String, String>{
 };
 
 const _es = <String, String>{
+  'Un biscottino per me?': '¿Un premio para mí?',
+  'Scegli il tuo regalo:': 'Elige tu regalo:',
+  'Un biscottino': 'Un premio',
+  'Due biscottini': 'Dos premios',
+  'Una scatola di biscotti': 'Una caja de premios',
+  'Fai felice Muffin': 'Haz feliz a Muffin',
+  'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!': '¡Hola! ¡Soy Muffin! BauBook nació del amor por los animales y quiero que siga siendo gratuita y sin publicidad. Si quieres, ¡puedes regalarme un premio! Prometo no comérmelos todos juntos... ¡quizá!',
+  'Attiva l’Assistente AI': 'Activar el Asistente IA',
+  'Quale IA vuoi usare?': '¿Qué IA quieres usar?',
+  'Come ottenere una API key gratuita? Registrati su {u}':
+      '¿Cómo obtener una clave API gratis? Regístrate en {u}',
+  'Hai completato la configurazione iniziale di BauBook!':
+      '¡Has completado la configuración inicial de BauBook!',
+  'Ora puoi iniziare a gestire la salute, le scadenze e tutto ciò che riguarda i tuoi amici a 4 zampe.': 'Ahora puedes empezar a gestionar la salud, los plazos y todo lo relacionado con tus amigos de 4 patas.',
+  'Cosa hai impostato:': 'Lo que has configurado:',
+  'Proprietario (opzionale)': 'Propietario (opcional)',
+  'Assistente AI (opzionale)': 'Asistente IA (opcional)',
+  'Inizia a usare BauBook': 'Empezar a usar BauBook',
+  'Aggiungi un altro animale': 'Añadir otro animal',
+  'Vuoi attivare l’Assistente di BauBook? Ti aiuterà con consigli e informazioni utili sui tuoi animali.': '¿Quieres activar el Asistente de BauBook? Te ayudará con consejos e información útil sobre tus mascotas.',
+  'Il tuo veterinario': 'Tu veterinario',
+  'Inserisci i dati del tuo veterinario di fiducia. È facoltativo e potrai aggiungerli o modificarli in qualsiasi momento.': 'Introduce los datos de tu veterinario de confianza. Es opcional y podrás añadirlos o modificarlos en cualquier momento.',
+  'I tuoi dati': 'Tus datos',
+  'I tuoi dati aiutano a personalizzare i libretti e a identificarti come proprietario.': 'Tus datos ayudan a personalizar las cartillas y a identificarte como propietario.',
+  'Restano riservati, salvati sul dispositivo e non vengono inviati ai servizi AI.': 'Permanecen privados, guardados en el dispositivo y no se envían a servicios de IA.',
+  'Sono facoltativi e modificabili in qualsiasi momento.':
+      'Son opcionales y modificables en cualquier momento.',
+  'Il telefono compare nel QR di emergenza e nel PDF solo se lo inserisci.': 'El teléfono aparece en el QR de emergencia y en el PDF solo si lo introduces.',
+  'Il tuo primo amico a 4 zampe': 'Tu primer amigo de 4 patas',
+  'Inserisci i dati del tuo animale. Potrai aggiungerne altri in qualsiasi momento!': 'Introduce los datos de tu mascota. ¡Podrás añadir más en cualquier momento!',
+  'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.': 'Introduce los datos de tu amigo de 4 patas. Podrás modificarlos en cualquier momento.',
+  '{n} animali aggiunti: {names}': '{n} animales añadidos: {names}',
+  'Benvenuto': "Bienvenido",
+  'Animale': "Animal",
+  'Veterinario': "Veterinario",
+  'Assistente AI': "Asistente IA",
+  'Ciao!': "¡Hola!",
+  'Sono Muffin!': "¡Soy Muffin!",
+  'Ti aiuterò a configurare BauBook passo dopo passo, per gestire al meglio i tuoi amici a 4 zampe!': "Te ayudaré a configurar BauBook paso a paso, ¡para cuidar lo mejor posible de tus amigos de 4 patas!",
+  'Aggiungi i tuoi animali': "Añade tus animales",
+  'Configura i tuoi dati': "Configura tus datos",
+  'Imposta il veterinario': "Indica el veterinario",
+  'Salta wizard': "Omitir asistente",
+  'Inizia': "Empezar",
+  'Tutto pronto!': "¡Todo listo!",
+  'Hai completato la configurazione. Muffin ti aspetta nella home!':
+      "Configuración completada. ¡Muffin te espera en la pantalla de inicio!",
+  'Per usare l’assistente AI serve una chiave API: puoi configurarla ora oppure più tardi dalle impostazioni.': "El asistente IA necesita una clave API: puedes configurarla ahora o más tarde en los ajustes.",
+  'Configura assistente AI': "Configurar asistente IA",
+  'scaduta': 'vencida',
+  'Proprietario e veterinario': 'Titular y veterinario',
+  'Dati proprietario e veterinario': 'Datos del titular y del veterinario',
+  'I miei amici': 'Mis amigos',
+  'Tutto in regola': 'Todo al día',
+  'Il libretto digitale dei tuoi amici a 4 zampe':
+      'El carnet digital de tus amigos de cuatro patas',
+  'scadenza': 'vencimiento',
+  'scadenze': 'vencimientos',
+  'scaduto da {n} giorni': 'hace {n} días',
+  'tra {n} giorni': 'en {n} días',
+  'libretto salvato sul dispositivo': 'cartilla en este dispositivo',
+  'libretti salvati sul dispositivo': 'cartillas en este dispositivo',
+  'Meticcio': 'Mestizo',
+  'anno': 'año',
+  'anni': 'años',
+  'mese': 'mes',
+  'mesi': 'meses',
+  'e': 'y',
+  'oggi': 'hoy',
+  'domani': 'mañana',
+  'ieri': 'ayer',
+  'scaduto da {n} g': 'hace {n} días',
+  'tra {n} g': 'en {n} días',
   'Aggiungi': 'Añadir',
   'Aggiungi animale': 'Añadir animal',
   'Aggiungi un animale': 'Añadir un animal',
@@ -502,16 +785,17 @@ const _es = <String, String>{
   'Backup e ripristino': 'Copia de seguridad y restauración',
   'Calendario': 'Calendario',
   'Chiave API': 'Clave API',
-  'Colore del mantello e segni particolari': 'Color del pelaje y señas particulares',
+  'Colore del mantello e segni particolari':
+      'Color del pelaje y señas particulares',
   'Condividi': 'Compartir',
-  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.":
-      "Comparte o guarda el QR como PNG: imprímelo o ponlo en el collar para que quien encuentre al animal tenga los contactos.",
+  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.": "Comparte o guarda el QR como PNG: imprímelo o ponlo en el collar para que quien encuentre al animal tenga los contactos.",
   'Conferma': 'Confirmar',
   'Conferma eliminazione': 'Confirmar eliminación',
   'Costo in € (opzionale)': 'Coste en € (opcional)',
   'Crea il libretto con anagrafica, vaccini, terapie e scadenze.':
       'Crea el carnet con datos, vacunas, tratamientos y vencimientos.',
-  'Dati aggiornati per tutti gli animali': 'Datos actualizados para todos los animales',
+  'Dati aggiornati per tutti gli animali':
+      'Datos actualizados para todos los animales',
   'Dettatura non disponibile: controlla il permesso del microfono':
       'Dictado no disponible: comprueba el permiso del micrófono',
   'Elimina': 'Eliminar',
@@ -522,7 +806,8 @@ const _es = <String, String>{
   'Femmina': 'Hembra',
   'Fine': 'Fin',
   'Gestisci i modelli…': 'Gestionar modelos…',
-  'Gestisci le cure e i controlli del tuo animale': 'Gestiona los cuidados y controles de tu animal',
+  'Gestisci le cure e i controlli del tuo animale':
+      'Gestiona los cuidados y controles de tu animal',
   'Gruppo sanguigno': 'Grupo sanguíneo',
   'ID modello': 'ID del modelo',
   'ID modello da aggiungere': 'ID del modelo a añadir',
@@ -534,7 +819,8 @@ const _es = <String, String>{
   'Inserisci il farmaco': 'Introduce el medicamento',
   'Inserisci la data di nascita': 'Introduce la fecha de nacimiento',
   'Inserisci un peso valido': 'Introduce un peso válido',
-  'La data di fine precede quella di inizio': 'La fecha de fin es anterior a la de inicio',
+  'La data di fine precede quella di inizio':
+      'La fecha de fin es anterior a la de inicio',
   'Libretto sanitario personale': 'Cartilla sanitaria personal',
   'Maschio': 'Macho',
   'Modelli AI': 'Modelos de IA',
@@ -556,7 +842,8 @@ const _es = <String, String>{
   'Numero non valido per WhatsApp': 'Número no válido para WhatsApp',
   'Patologie croniche': 'Patologías crónicas',
   'Peso (kg)': 'Peso (kg)',
-  'Posologia (es. 1 compressa ogni 12 ore)': 'Posología (ej. 1 comprimido cada 12 h)',
+  'Posologia (es. 1 compressa ogni 12 ore)':
+      'Posología (ej. 1 comprimido cada 12 h)',
   'Proprietario': 'Propietario',
   'Prossime attività': 'Próximas tareas',
   'Provider': 'Proveedor',
@@ -571,6 +858,29 @@ const _es = <String, String>{
   'Ripristinare il backup?': '¿Restaurar la copia de seguridad?',
   'Ripristina un backup esistente': 'Restaurar una copia existente',
   'Salta': 'Omitir',
+  'Qui puoi personalizzare BauBook come preferisci!':
+      "¡Aquí puedes personalizar BauBook como prefieras!",
+  'Qui puoi inserire i tuoi dati. È facoltativo, ma può essere utile, ad esempio nel QR code!': "Aquí puedes introducir tus datos. Es opcional, pero útil, por ejemplo en el código QR.",
+  'Vuoi aggiungere i dati del tuo veterinario? Così potrai contattarlo rapidamente!': "¿Quieres añadir los datos de tu veterinario? ¡Podrás contactarlo rápidamente!",
+  'Ciao, sono Muffin! Ti do una zampa a iniziare?':
+      "¡Hola, soy Muffin! ¿Empezamos juntos?",
+  'Metti al sicuro i dati dei tuoi animali con un backup!':
+      "¡Pon a salvo los datos de tus animales con una copia de seguridad!",
+  'Scegli i modelli AI che preferisci!':
+      "¡Elige los modelos de IA que prefieras!",
+  'Tieni sotto controllo le spese del tuo animale!':
+      "¡Controla los gastos de tu animal!",
+  'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!':
+      "¡El QR de emergencia ayuda a quien encuentre a tu animal a contactarte!",
+  'Aggiungiamo il tuo nuovo amico! Compila le informazioni che vuoi salvare nel suo libretto.': "¡Añadamos a tu nuevo amigo! Rellena la información que quieras guardar en su cartilla.",
+  'Qui trovi tutto ciò che riguarda la salute del tuo animale!':
+      "¡Aquí encuentras todo sobre la salud de tu animal!",
+  'Qui puoi registrare e consultare le analisi del tuo animale!':
+      "¡Aquí puedes registrar y consultar los análisis de tu animal!",
+  'Qui puoi tenere traccia dei progressi del tuo animale!':
+      "¡Aquí puedes seguir el progreso de tu animal!",
+  'Qui trovi i contatti utili per il tuo animale!':
+      "¡Aquí tienes los contactos útiles para tu animal!",
   'Indietro': 'Atrás',
   'Passaggio {n} / {t}': 'Paso {n} / {t}',
   'Avanti': 'Siguiente',
@@ -581,14 +891,14 @@ const _es = <String, String>{
   'Inserisci i tuoi dati': 'Introduce tus datos',
   'Scansiona QR code': 'Escanear código QR',
   'Telefono veterinario (fisso)': 'Teléfono del veterinario (fijo)',
-  'Telefono veterinario (mobile/WhatsApp)': 'Teléfono del veterinario (móvil/WhatsApp)',
-  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.':
-      'Gestiona el carné sanitario de tus animales: vacunas, tratamientos, vencimientos y más.',
+  'Telefono veterinario (mobile/WhatsApp)':
+      'Teléfono del veterinario (móvil/WhatsApp)',
+  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.': 'Gestiona el carné sanitario de tus animales: vacunas, tratamientos, vencimientos y más.',
   'Scegli come iniziare:': 'Elige cómo empezar:',
   'Nessun dato obbligatorio.': 'Ningún campo obligatorio.',
-  'Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.':
-      'Ningún campo obligatorio. El número móvil es el que se usa para WhatsApp.',
-  'Il numero mobile è quello usato per WhatsApp.': 'El número móvil es el que se usa para WhatsApp.',
+  'Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.': 'Ningún campo obligatorio. El número móvil es el que se usa para WhatsApp.',
+  'Il numero mobile è quello usato per WhatsApp.':
+      'El número móvil es el que se usa para WhatsApp.',
   'Contatti Utili': 'Contactos útiles',
   'Nuovo contatto': 'Nuevo contacto',
   'Modifica contatto': 'Editar contacto',
@@ -599,15 +909,17 @@ const _es = <String, String>{
   'Veterinari, toelettatori, pensioni e numeri di emergenza.':
       'Veterinarios, peluqueros, residencias y números de emergencia.',
   'Senza nome': 'Sin nombre',
-  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.':
-      'Todos los datos se guardan solo en tu dispositivo: ninguna información se comparte ni se envía a servidores externos.',
-  'Aggiungi il tuo primo animale per iniziare.': 'Añade tu primer animal para empezar.',
+  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.': 'Todos los datos se guardan solo en tu dispositivo: ninguna información se comparte ni se envía a servidores externos.',
+  'Aggiungi il tuo primo animale per iniziare.':
+      'Añade tu primer animal para empezar.',
   'Email': 'Correo',
   'Telefono (fisso)': 'Teléfono (fijo)',
   'Telefono (mobile)': 'Teléfono (móvil)',
   'Copia automatica configurabile: cartella, periodicità e numero di copie.': 'Copia automática configurable: carpeta, periodicidad y número de copias.',
-  'File › Sul mio iPhone › BauBook › baubook_auto': 'Archivo › En mi iPhone › BauBook › baubook_auto',
-  'Il link per le donazioni punta al profilo PayPal corretto.': 'El enlace de donación apunta al perfil PayPal correcto.',
+  'File › Sul mio iPhone › BauBook › baubook_auto':
+      'Archivo › En mi iPhone › BauBook › baubook_auto',
+  'Il link per le donazioni punta al profilo PayPal corretto.':
+      'El enlace de donación apunta al perfil PayPal correcto.',
   'QR scaricato': 'QR descargado',
   'Ruota a destra': 'Girar a la derecha',
   'Ruota a sinistra': 'Girar a la izquierda',
@@ -615,7 +927,8 @@ const _es = <String, String>{
   'Salva': 'Guardar',
   'Salva i dati sul tuo cloud': 'Guarda tus datos en tu nube',
   'Salva modifiche': 'Guardar cambios',
-  'Scadenze di vaccini e antiparassitari': 'Vencimientos de vacunas y antiparasitarios',
+  'Scadenze di vaccini e antiparassitari':
+      'Vencimientos de vacunas y antiparasitarios',
   'Scansiona barcode': 'Escanear código de barras',
   'Scansiona con fotocamera': 'Escanear con la cámara',
   'Scansiona microchip': 'Escanear microchip',
@@ -688,7 +1001,8 @@ const _es = <String, String>{
   'Tipologia': 'Tipo',
   'Motivo della visita': 'Motivo de la visita',
   'Prodotto antiparassitario': 'Producto antiparasitario',
-  'Tipo di sverminazione (es. Vermifugo)': 'Tipo de desparasitación (ej. comprimido)',
+  'Tipo di sverminazione (es. Vermifugo)':
+      'Tipo de desparasitación (ej. comprimido)',
   'Tipo di analisi': 'Tipo de análisis',
   'Farmaco': 'Medicamento',
   'Dove si trova': 'Dónde está',
@@ -696,16 +1010,17 @@ const _es = <String, String>{
   'I tuoi animali': 'Tus animales',
   'Nessun animale ancora': 'Aún no hay animales',
   'Azioni rapide': 'Acciones rápidas',
-  'Registra qualcosa per tutti gli animali': 'Registra algo para todos los animales',
+  'Registra qualcosa per tutti gli animali':
+      'Registra algo para todos los animales',
   'Antiparassitario a tutti': 'Antiparasitario para todos',
-  'Aggiungi il primo animale per iniziare': 'Añade tu primer animal para empezar',
+  'Aggiungi il primo animale per iniziare':
+      'Añade tu primer animal para empezar',
   'Ciao': 'Hola',
   'cane': 'perro',
   'cani': 'perros',
   'entro 7 giorni': 'en 7 días',
   'scadute': 'vencidas',
-  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.":
-      'Si te gusta la app, considera una pequeña donación para apoyar el desarrollo.',
+  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.": 'Si te gusta la app, considera una pequeña donación para apoyar el desarrollo.',
   'Fai una donazione': 'Hacer una donación',
   'Dona': 'Donar',
   'Novità': 'Novedades',
@@ -713,6 +1028,78 @@ const _es = <String, String>{
 };
 
 const _de = <String, String>{
+  'Un biscottino per me?': 'Ein Leckerli für mich?',
+  'Scegli il tuo regalo:': 'Wähle dein Geschenk:',
+  'Un biscottino': 'Ein Leckerli',
+  'Due biscottini': 'Zwei Leckerlis',
+  'Una scatola di biscotti': 'Eine Schachtel Leckerlis',
+  'Fai felice Muffin': 'Muffin glücklich machen',
+  'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!': 'Hallo! Ich bin Muffin! BauBook ist aus Liebe zu Tieren entstanden und soll kostenlos und werbefrei bleiben. Wenn du magst, schenk mir ein Leckerli! Ich verspreche, nicht alle auf einmal zu fressen... vielleicht!',
+  'Attiva l’Assistente AI': 'KI-Assistent aktivieren',
+  'Quale IA vuoi usare?': 'Welche KI möchtest du nutzen?',
+  'Come ottenere una API key gratuita? Registrati su {u}':
+      'Wie bekomme ich einen kostenlosen API-Key? Registriere dich bei {u}',
+  'Hai completato la configurazione iniziale di BauBook!':
+      'Du hast die Ersteinrichtung von BauBook abgeschlossen!',
+  'Ora puoi iniziare a gestire la salute, le scadenze e tutto ciò che riguarda i tuoi amici a 4 zampe.': 'Jetzt kannst du Gesundheit, Termine und alles rund um deine Freunde auf 4 Pfoten verwalten.',
+  'Cosa hai impostato:': 'Das hast du eingerichtet:',
+  'Proprietario (opzionale)': 'Besitzer (optional)',
+  'Assistente AI (opzionale)': 'KI-Assistent (optional)',
+  'Inizia a usare BauBook': 'BauBook verwenden',
+  'Aggiungi un altro animale': 'Weiteres Tier hinzufügen',
+  'Vuoi attivare l’Assistente di BauBook? Ti aiuterà con consigli e informazioni utili sui tuoi animali.': 'Möchtest du den BauBook-Assistenten aktivieren? Er hilft dir mit Tipps und nützlichen Informationen zu deinen Tieren.',
+  'Il tuo veterinario': 'Dein Tierarzt',
+  'Inserisci i dati del tuo veterinario di fiducia. È facoltativo e potrai aggiungerli o modificarli in qualsiasi momento.': 'Gib die Daten deines Tierarztes des Vertrauens ein. Es ist optional und du kannst sie jederzeit hinzufügen oder ändern.',
+  'I tuoi dati': 'Deine Daten',
+  'I tuoi dati aiutano a personalizzare i libretti e a identificarti come proprietario.': 'Deine Daten helfen, die Hefte zu personalisieren und dich als Besitzer zu identifizieren.',
+  'Restano riservati, salvati sul dispositivo e non vengono inviati ai servizi AI.': 'Sie bleiben privat, auf dem Gerät gespeichert und werden nicht an KI-Dienste gesendet.',
+  'Sono facoltativi e modificabili in qualsiasi momento.':
+      'Sie sind optional und jederzeit änderbar.',
+  'Il telefono compare nel QR di emergenza e nel PDF solo se lo inserisci.': 'Die Telefonnummer erscheint im Notfall-QR und im PDF nur, wenn du sie eingibst.',
+  'Il tuo primo amico a 4 zampe': 'Dein erster Freund auf 4 Pfoten',
+  'Inserisci i dati del tuo animale. Potrai aggiungerne altri in qualsiasi momento!': 'Gib die Daten deines Tieres ein. Du kannst jederzeit weitere hinzufügen!',
+  'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.': 'Gib die Daten deines vierbeinigen Freundes ein. Du kannst sie jederzeit ändern.',
+  '{n} animali aggiunti: {names}': '{n} Tiere hinzugefügt: {names}',
+  'Benvenuto': "Willkommen",
+  'Animale': "Tier",
+  'Veterinario': "Tierarzt",
+  'Assistente AI': "KI-Assistent",
+  'Ciao!': "Hallo!",
+  'Sono Muffin!': "Ich bin Muffin!",
+  'Ti aiuterò a configurare BauBook passo dopo passo, per gestire al meglio i tuoi amici a 4 zampe!': "Ich helfe dir, BauBook Schritt für Schritt einzurichten, um deine vierbeinigen Freunde bestmöglich zu verwalten!",
+  'Aggiungi i tuoi animali': "Füge deine Tiere hinzu",
+  'Configura i tuoi dati': "Richte deine Daten ein",
+  'Imposta il veterinario': "Tierarzt festlegen",
+  'Salta wizard': "Assistent überspringen",
+  'Inizia': "Los geht’s",
+  'Tutto pronto!': "Alles bereit!",
+  'Hai completato la configurazione. Muffin ti aspetta nella home!': "Einrichtung abgeschlossen. Muffin wartet auf dich auf dem Startbildschirm!",
+  'Per usare l’assistente AI serve una chiave API: puoi configurarla ora oppure più tardi dalle impostazioni.': "Für den KI-Assistenten brauchst du einen API-Schlüssel: du kannst ihn jetzt oder später in den Einstellungen einrichten.",
+  'Configura assistente AI': "KI-Assistent einrichten",
+  'scaduta': 'überfällig',
+  'Proprietario e veterinario': 'Halter und Tierarzt',
+  'Dati proprietario e veterinario': 'Halter- und Tierarztdaten',
+  'I miei amici': 'Meine Freunde',
+  'Tutto in regola': 'Alles aktuell',
+  'Il libretto digitale dei tuoi amici a 4 zampe':
+      'Das digitale Gesundheitsheft für deine vierbeinigen Freunde',
+  'scadenza': 'Fälligkeit',
+  'scadenze': 'Fälligkeiten',
+  'scaduto da {n} giorni': 'seit {n} Tagen überfällig',
+  'tra {n} giorni': 'in {n} Tagen',
+  'libretto salvato sul dispositivo': 'Heft auf diesem Gerät',
+  'libretti salvati sul dispositivo': 'Hefte auf diesem Gerät',
+  'Meticcio': 'Mischling',
+  'anno': 'Jahr',
+  'anni': 'Jahre',
+  'mese': 'Monat',
+  'mesi': 'Monate',
+  'e': 'und',
+  'oggi': 'heute',
+  'domani': 'morgen',
+  'ieri': 'gestern',
+  'scaduto da {n} g': 'seit {n} Tagen überfällig',
+  'tra {n} g': 'in {n} Tagen',
   'Aggiungi': 'Hinzufügen',
   'Aggiungi animale': 'Tier hinzufügen',
   'Aggiungi un animale': 'Ein Tier hinzufügen',
@@ -728,8 +1115,7 @@ const _de = <String, String>{
   'Chiave API': 'API-Schlüssel',
   'Colore del mantello e segni particolari': 'Fellfarbe und besondere Merkmale',
   'Condividi': 'Teilen',
-  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.":
-      'QR als PNG teilen oder speichern: ausdrucken oder ans Halsband – so hat jeder Finder sofort die Kontakte.',
+  "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.": 'QR als PNG teilen oder speichern: ausdrucken oder ans Halsband – so hat jeder Finder sofort die Kontakte.',
   'Conferma': 'Bestätigen',
   'Conferma eliminazione': 'Löschen bestätigen',
   'Costo in € (opzionale)': 'Kosten in € (optional)',
@@ -746,7 +1132,8 @@ const _de = <String, String>{
   'Femmina': 'Weibchen',
   'Fine': 'Ende',
   'Gestisci i modelli…': 'Modelle verwalten…',
-  'Gestisci le cure e i controlli del tuo animale': 'Pflege und Kontrollen deines Tieres verwalten',
+  'Gestisci le cure e i controlli del tuo animale':
+      'Pflege und Kontrollen deines Tieres verwalten',
   'Gruppo sanguigno': 'Blutgruppe',
   'ID modello': 'Modell-ID',
   'ID modello da aggiungere': 'Modell-ID hinzufügen',
@@ -758,7 +1145,8 @@ const _de = <String, String>{
   'Inserisci il farmaco': 'Medikament eingeben',
   'Inserisci la data di nascita': 'Geburtsdatum eingeben',
   'Inserisci un peso valido': 'Gültiges Gewicht eingeben',
-  'La data di fine precede quella di inizio': 'Das Enddatum liegt vor dem Startdatum',
+  'La data di fine precede quella di inizio':
+      'Das Enddatum liegt vor dem Startdatum',
   'Libretto sanitario personale': 'Persönlicher Gesundheitspass',
   'Maschio': 'Rüde',
   'Modelli AI': 'KI-Modelle',
@@ -766,7 +1154,8 @@ const _de = <String, String>{
   'Modifica': 'Bearbeiten',
   'Modifica (ruota / ritaglia)': 'Bearbeiten (drehen / zuschneiden)',
   'Modifica animale': 'Tier bearbeiten',
-  'Modifica immagine (ruota / ritaglia)': 'Bild bearbeiten (drehen / zuschneiden)',
+  'Modifica immagine (ruota / ritaglia)':
+      'Bild bearbeiten (drehen / zuschneiden)',
   'Modifica modello': 'Modell bearbeiten',
   'Nessun dato registrato': 'Keine Daten erfasst',
   'Nessun modello: aggiungine uno per usare questo provider.':
@@ -780,7 +1169,8 @@ const _de = <String, String>{
   'Numero non valido per WhatsApp': 'Ungültige Nummer für WhatsApp',
   'Patologie croniche': 'Chronische Erkrankungen',
   'Peso (kg)': 'Gewicht (kg)',
-  'Posologia (es. 1 compressa ogni 12 ore)': 'Dosierung (z. B. 1 Tablette alle 12 Std.)',
+  'Posologia (es. 1 compressa ogni 12 ore)':
+      'Dosierung (z. B. 1 Tablette alle 12 Std.)',
   'Proprietario': 'Besitzer',
   'Prossime attività': 'Nächste Aufgaben',
   'Provider': 'Anbieter',
@@ -793,8 +1183,32 @@ const _de = <String, String>{
   'Ripristina': 'Wiederherstellen',
   'Ripristina predefiniti': 'Standard wiederherstellen',
   'Ripristinare il backup?': 'Sicherung wiederherstellen?',
-  'Ripristina un backup esistente': 'Eine vorhandene Sicherung wiederherstellen',
+  'Ripristina un backup esistente':
+      'Eine vorhandene Sicherung wiederherstellen',
   'Salta': 'Überspringen',
+  'Qui puoi personalizzare BauBook come preferisci!':
+      "Hier kannst du BauBook ganz nach Wunsch anpassen!",
+  'Qui puoi inserire i tuoi dati. È facoltativo, ma può essere utile, ad esempio nel QR code!': "Hier kannst du deine Daten eintragen. Optional, aber nützlich, z. B. im QR-Code!",
+  'Vuoi aggiungere i dati del tuo veterinario? Così potrai contattarlo rapidamente!': "Möchtest du die Daten deines Tierarztes hinzufügen? So erreichst du ihn schnell!",
+  'Ciao, sono Muffin! Ti do una zampa a iniziare?':
+      "Hallo, ich bin Muffin! Legen wir gemeinsam los?",
+  'Metti al sicuro i dati dei tuoi animali con un backup!':
+      "Sichere die Daten deiner Tiere mit einem Backup!",
+  'Scegli i modelli AI che preferisci!':
+      "Wähle die KI-Modelle, die du bevorzugst!",
+  'Tieni sotto controllo le spese del tuo animale!':
+      "Behalte die Ausgaben für dein Tier im Blick!",
+  'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!':
+      "Der Notfall-QR hilft dem Finder deines Tiers, dich zu kontaktieren!",
+  'Aggiungiamo il tuo nuovo amico! Compila le informazioni che vuoi salvare nel suo libretto.': "Fügen wir deinen neuen Freund hinzu! Trage die Infos ein, die du in seinem Heft speichern möchtest.",
+  'Qui trovi tutto ciò che riguarda la salute del tuo animale!':
+      "Hier findest du alles zur Gesundheit deines Tiers!",
+  'Qui puoi registrare e consultare le analisi del tuo animale!':
+      "Hier kannst du die Untersuchungen deines Tiers erfassen und ansehen!",
+  'Qui puoi tenere traccia dei progressi del tuo animale!':
+      "Hier kannst du die Fortschritte deines Tiers verfolgen!",
+  'Qui trovi i contatti utili per il tuo animale!':
+      "Hier findest du nützliche Kontakte für dein Tier!",
   'Indietro': 'Zurück',
   'Passaggio {n} / {t}': 'Schritt {n} / {t}',
   'Avanti': 'Weiter',
@@ -805,14 +1219,15 @@ const _de = <String, String>{
   'Inserisci i tuoi dati': 'Deine Daten eingeben',
   'Scansiona QR code': 'QR-Code scannen',
   'Telefono veterinario (fisso)': 'Telefon des Tierarztes (Festnetz)',
-  'Telefono veterinario (mobile/WhatsApp)': 'Telefon des Tierarztes (Mobil/WhatsApp)',
-  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.':
-      'Verwalte das Gesundheitsheft deiner Tiere: Impfungen, Behandlungen, Fälligkeiten und mehr.',
+  'Telefono veterinario (mobile/WhatsApp)':
+      'Telefon des Tierarztes (Mobil/WhatsApp)',
+  'Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.': 'Verwalte das Gesundheitsheft deiner Tiere: Impfungen, Behandlungen, Fälligkeiten und mehr.',
   'Scegli come iniziare:': 'Wähle, wie du starten möchtest:',
   'Nessun dato obbligatorio.': 'Keine Pflichtfelder.',
   'Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.':
       'Keine Pflichtfelder. Die Mobilnummer ist die für WhatsApp.',
-  'Il numero mobile è quello usato per WhatsApp.': 'Die Mobilnummer ist die für WhatsApp.',
+  'Il numero mobile è quello usato per WhatsApp.':
+      'Die Mobilnummer ist die für WhatsApp.',
   'Contatti Utili': 'Nützliche Kontakte',
   'Nuovo contatto': 'Neuer Kontakt',
   'Modifica contatto': 'Kontakt bearbeiten',
@@ -823,15 +1238,17 @@ const _de = <String, String>{
   'Veterinari, toelettatori, pensioni e numeri di emergenza.':
       'Tierärzte, Hundesalons, Pensionen und Notfallnummern.',
   'Senza nome': 'Ohne Namen',
-  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.':
-      'Alle Daten werden nur auf deinem Gerät gespeichert: keine Informationen werden geteilt oder an externe Server gesendet.',
-  'Aggiungi il tuo primo animale per iniziare.': 'Füge dein erstes Tier hinzu, um zu starten.',
+  'Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.': 'Alle Daten werden nur auf deinem Gerät gespeichert: keine Informationen werden geteilt oder an externe Server gesendet.',
+  'Aggiungi il tuo primo animale per iniziare.':
+      'Füge dein erstes Tier hinzu, um zu starten.',
   'Email': 'E-Mail',
   'Telefono (fisso)': 'Telefon (Festnetz)',
   'Telefono (mobile)': 'Telefon (Mobil)',
   'Copia automatica configurabile: cartella, periodicità e numero di copie.': 'Konfigurierbare automatische Kopie: Ordner, Häufigkeit und Anzahl der Kopien.',
-  'File › Sul mio iPhone › BauBook › baubook_auto': 'Datei › Auf meinem iPhone › BauBook › baubook_auto',
-  'Il link per le donazioni punta al profilo PayPal corretto.': 'Der Spendenlink verweist auf das richtige PayPal-Profil.',
+  'File › Sul mio iPhone › BauBook › baubook_auto':
+      'Datei › Auf meinem iPhone › BauBook › baubook_auto',
+  'Il link per le donazioni punta al profilo PayPal corretto.':
+      'Der Spendenlink verweist auf das richtige PayPal-Profil.',
   'QR scaricato': 'QR heruntergeladen',
   'Ruota a destra': 'Nach rechts drehen',
   'Ruota a sinistra': 'Nach links drehen',
@@ -839,7 +1256,8 @@ const _de = <String, String>{
   'Salva': 'Speichern',
   'Salva i dati sul tuo cloud': 'Daten in deiner Cloud speichern',
   'Salva modifiche': 'Änderungen speichern',
-  'Scadenze di vaccini e antiparassitari': 'Fälligkeiten von Impfungen und Parasitenschutz',
+  'Scadenze di vaccini e antiparassitari':
+      'Fälligkeiten von Impfungen und Parasitenschutz',
   'Scansiona barcode': 'Barcode scannen',
   'Scansiona con fotocamera': 'Mit Kamera scannen',
   'Scansiona microchip': 'Mikrochip scannen',
@@ -928,8 +1346,7 @@ const _de = <String, String>{
   'cani': 'Hunde',
   'entro 7 giorni': 'in 7 Tagen',
   'scadute': 'überfällig',
-  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.":
-      'Wenn dir die App gefällt, denk über eine kleine Spende zur Unterstützung nach.',
+  "Se vi piace l'app, considerate una piccola donazione per supportare gli sviluppi.": 'Wenn dir die App gefällt, denk über eine kleine Spende zur Unterstützung nach.',
   'Fai una donazione': 'Jetzt spenden',
   'Dona': 'Spenden',
   'Novità': 'Neuigkeiten',

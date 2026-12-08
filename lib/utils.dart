@@ -5,23 +5,33 @@ import 'l10n.dart';
 import 'models.dart';
 
 String _intlLocale(String code) => switch (code) {
-      'it' => 'it_IT',
-      'fr' => 'fr_FR',
-      'es' => 'es_ES',
-      'de' => 'de_DE',
-      _ => 'en_US',
-    };
+  'it' => 'it_IT',
+  'fr' => 'fr_FR',
+  'es' => 'es_ES',
+  'de' => 'de_DE',
+  _ => 'en_US',
+};
 
 final _fmtCache = <String, DateFormat>{};
 final dateFmt = DateFormat('d MMM yyyy', 'it_IT');
 
 /// Data nel formato della lingua attiva (es. "3 dic 2026" / "3 Dec 2026").
-String fmtDate(DateTime d) =>
-    (_fmtCache[L10n.code] ??= DateFormat('d MMM yyyy', _intlLocale(L10n.code))).format(d);
+String fmtDate(DateTime d) => (_fmtCache[L10n.code] ??= DateFormat(
+  'd MMM yyyy',
+  _intlLocale(L10n.code),
+)).format(d);
 
 String fmtEuro(double v) => '€ ${v.toStringAsFixed(2).replaceAll('.', ',')}';
 
-const parasiteKinds = ['Spot-On', 'Collare', 'Pasticca', 'Spray', 'Shampoo', 'Iniezione', 'Altro'];
+const parasiteKinds = [
+  'Spot-On',
+  'Collare',
+  'Pasticca',
+  'Spray',
+  'Shampoo',
+  'Iniezione',
+  'Altro',
+];
 
 /// Link wa.me dal numero; senza prefisso internazionale assume l'Italia (+39).
 Uri? whatsappUri(String phone) {
@@ -45,19 +55,19 @@ DateTime addMonths(DateTime d, int months) {
 
 /// Intervallo di ripetizione di una voce ricorrente, in mesi.
 int? entryRepeatMonths(Entry e) => switch (e.type) {
-      EntryType.vaccine => 12,
-      EntryType.deworming => 3,
-      EntryType.parasite => defaultRepeatMonths(e.kind),
-      _ => null,
-    };
+  EntryType.vaccine => 12,
+  EntryType.deworming => 3,
+  EntryType.parasite => defaultRepeatMonths(e.kind),
+  _ => null,
+};
 
 /// Intervallo di ripetizione tipico per tipo di antiparassitario (mesi).
 int defaultRepeatMonths(String kind) => switch (kind) {
-      'Collare' => 6,
-      'Iniezione' => 6,
-      'Pasticca' => 3,
-      _ => 1,
-    };
+  'Collare' => 6,
+  'Iniezione' => 6,
+  'Pasticca' => 3,
+  _ => 1,
+};
 
 String icsForEntry(String dogName, String what, DateTime day) {
   String two(int n) => n.toString().padLeft(2, '0');

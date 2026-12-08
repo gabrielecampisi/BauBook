@@ -20,10 +20,14 @@ class Notifications {
         ),
       );
       await _plugin
-          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.requestNotificationsPermission();
       await _plugin
-          .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >()
           ?.requestPermissions(alert: true, badge: true, sound: true);
       _ready = true;
     } catch (_) {
@@ -33,29 +37,45 @@ class Notifications {
 
   static int _id(String id) => id.hashCode & 0x7fffffff;
 
-  static Future<void> schedule(String id, String title, String body, DateTime day,
-      {bool appointment = false}) async {
+  static Future<void> schedule(
+    String id,
+    String title,
+    String body,
+    DateTime day, {
+    bool appointment = false,
+  }) async {
     await _one(
-        id,
-        title,
-        appointment
-            ? trp('{b}: oggi', {'b': body})
-            : trp('{b} in scadenza oggi', {'b': body}),
-        day);
+      id,
+      title,
+      appointment
+          ? trp('{b}: oggi', {'b': body})
+          : trp('{b} in scadenza oggi', {'b': body}),
+      day,
+    );
     await _one(
-        '${id}_pre',
-        title,
-        appointment
-            ? trp('{b}: domani', {'b': body})
-            : trp('{b} scade domani', {'b': body}),
-        day.subtract(const Duration(days: 1)));
+      '${id}_pre',
+      title,
+      appointment
+          ? trp('{b}: domani', {'b': body})
+          : trp('{b} scade domani', {'b': body}),
+      day.subtract(const Duration(days: 1)),
+    );
     if (appointment) {
-      await _one('${id}_wk', title, trp('{b}: tra 7 giorni', {'b': body}),
-          day.subtract(const Duration(days: 7)));
+      await _one(
+        '${id}_wk',
+        title,
+        trp('{b}: tra 7 giorni', {'b': body}),
+        day.subtract(const Duration(days: 7)),
+      );
     }
   }
 
-  static Future<void> _one(String id, String title, String body, DateTime day) async {
+  static Future<void> _one(
+    String id,
+    String title,
+    String body,
+    DateTime day,
+  ) async {
     if (!_ready) return;
     final at = DateTime(day.year, day.month, day.day, 9);
     if (at.isBefore(DateTime.now())) return;
@@ -66,8 +86,12 @@ class Notifications {
         body: body,
         scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
         notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails('reminders', tr('Promemoria'),
-              importance: Importance.high, priority: Priority.high),
+          android: AndroidNotificationDetails(
+            'reminders',
+            tr('Promemoria'),
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
           iOS: const DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -75,13 +99,25 @@ class Notifications {
     } catch (_) {}
   }
 
-  static Future<void> scheduleDaily(String id, String title, String body, DateTime from, DateTime? to) async {
+  static Future<void> scheduleDaily(
+    String id,
+    String title,
+    String body,
+    DateTime from,
+    DateTime? to,
+  ) async {
     final now = DateTime.now();
     var day = DateTime(from.year, from.month, from.day);
     final today = DateTime(now.year, now.month, now.day);
     if (day.isBefore(today)) day = today;
-    final last = to == null ? day.add(const Duration(days: 29)) : DateTime(to.year, to.month, to.day);
-    for (var i = 0; i < _maxDaily && !day.isAfter(last); i++, day = day.add(const Duration(days: 1))) {
+    final last = to == null
+        ? day.add(const Duration(days: 29))
+        : DateTime(to.year, to.month, to.day);
+    for (
+      var i = 0;
+      i < _maxDaily && !day.isAfter(last);
+      i++, day = day.add(const Duration(days: 1))
+    ) {
       await _one('${id}_t$i', title, body, day);
     }
   }
