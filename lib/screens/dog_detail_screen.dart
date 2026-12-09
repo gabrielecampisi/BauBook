@@ -108,20 +108,29 @@ class DogDetailScreen extends StatefulWidget {
 
 class _DogDetailScreenState extends State<DogDetailScreen> {
   int _tab = 0;
+  final _scrolls = List.generate(4, (_) => ScrollController());
+
+  @override
+  void dispose() {
+    for (final c in _scrolls) {
+      c.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
     final dog = store.dogs.where((d) => d.id == widget.dogId).firstOrNull;
     if (dog == null) return const Scaffold();
-    final titles = [dog.name, 'Salute', 'Peso', 'Analisi'];
+    final inset = MediaQuery.paddingOf(context).top + kToolbarHeight;
     void edit() => Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => DogFormScreen(dog: dog)),
     );
-    return Scaffold(
+    final scaffold = Scaffold(
       backgroundColor: Colors.transparent,
-      extendBodyBehindAppBar: _tab == 0,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -131,7 +140,18 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
           tooltip: tr('Indietro'),
           onTap: () => Navigator.maybePop(context),
         ),
-        title: _NamePill(titles[_tab]),
+        title: Padding(
+          padding: EdgeInsets.only(
+            left:
+                (_muffinGeometry(MediaQuery.sizeOf(context).width - 32, 0).m -
+                        12)
+                    .clamp(0.0, 90.0),
+          ),
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.0,
+            child: _NamePill(dog.name),
+          ),
+        ),
         actions: [
           _RoundAction(
             icon: Icons.picture_as_pdf_outlined,
@@ -175,10 +195,20 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
       body: IndexedStack(
         index: _tab,
         children: [
-          _Summary(dog: dog, onEdit: edit),
-          _HealthPage(dog: dog),
-          EntryList(dog: dog, type: EntryType.weight),
-          EntryList(dog: dog, type: EntryType.analysis),
+          _Summary(dog: dog, onEdit: edit, scroll: _scrolls[0]),
+          _HealthPage(dog: dog, scroll: _scrolls[1], inset: inset),
+          EntryList(
+            dog: dog,
+            type: EntryType.weight,
+            scroll: _scrolls[2],
+            inset: inset,
+          ),
+          EntryList(
+            dog: dog,
+            type: EntryType.analysis,
+            scroll: _scrolls[3],
+            inset: inset,
+          ),
         ],
       ),
       bottomNavigationBar: Container(
@@ -188,7 +218,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
             children: [
               Expanded(
                 child: MediaQuery.withClampedTextScaling(
-                  maxScaleFactor: 1.1,
+                  maxScaleFactor: 1.0,
                   child: _nav(),
                 ),
               ),
@@ -201,6 +231,50 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
         ),
       ),
     );
+    return LayoutBuilder(
+      builder: (context, box) {
+        final g = _muffinGeometry(
+          box.maxWidth - 32,
+          MediaQuery.paddingOf(context).top + kToolbarHeight,
+        );
+        return Stack(
+          children: [
+            scaffold,
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: _scrolls[_tab],
+                builder: (_, _) => Stack(
+                  children: [
+                    Positioned(
+                      left: 40,
+                      top:
+                          g.gap -
+                          (_scrolls[_tab].hasClients
+                              ? _scrolls[_tab].offset
+                              : 0),
+                      width: g.m,
+                      height: g.m,
+                      child: IgnorePointer(
+                        child: Image.asset(
+                          const [
+                            'assets/muffin_wizard_2.png',
+                            'assets/muffin_salute.png',
+                            'assets/muffin_peso.png',
+                            'assets/muffin_analisi.png',
+                          ][_tab],
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _nav() => NavigationBar(
@@ -211,7 +285,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
     indicatorColor: Pal.tint,
     labelTextStyle: WidgetStateProperty.resolveWith(
       (s) => TextStyle(
-        fontSize: 12,
+        fontSize: 11.5,
         fontWeight: s.contains(WidgetState.selected)
             ? FontWeight.bold
             : FontWeight.normal,
@@ -280,10 +354,120 @@ List<String> _healthRows(Dog d) => [
 
 bool _hasHealth(Dog d) => _healthRows(d).isNotEmpty;
 
+({double m, double head, double gap}) _muffinGeometry(
+  double width,
+  double inset,
+) {
+  final m = (width * .27).clamp(92.0, 140.0);
+  final head = m * (.96 - .045);
+  final top = inset + 4 > head + 2 ? inset + 4 : head + 2;
+  return (m: m, head: head, gap: top - head);
+}
+
+/// Pannello di intestazione condiviso con la scheda Salute.
+Widget _tabPanel(
+  IconData icon,
+  String title, {
+  String? subtitle,
+  Widget? trailing,
+}) => BauPanel(
+  color: const Color(0xffdff2fd),
+  stitch: const Color(0xff7fbbe0),
+  padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+  child: Row(
+    children: [
+      Icon(icon, color: BauDesign.brown, size: 28),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: BauDesign.title.copyWith(fontSize: 22)),
+            if (subtitle != null)
+              Text(
+                subtitle,
+                style: BauDesign.body.copyWith(
+                  fontSize: 13,
+                  color: BauDesign.brown,
+                ),
+              ),
+          ],
+        ),
+      ),
+      ?trailing,
+    ],
+  ),
+);
+
+/// Intestazione delle tab Salute/Peso/Analisi: pannello ai piedi di Muffin.
+Widget _tabTop(
+  double inset,
+  IconData icon,
+  String title, {
+  String? subtitle,
+  Widget? trailing,
+}) => LayoutBuilder(
+  builder: (context, box) {
+    final g = _muffinGeometry(box.maxWidth, inset);
+    return Padding(
+      padding: EdgeInsets.only(top: g.gap + g.head),
+      child: _tabPanel(icon, title, subtitle: subtitle, trailing: trailing),
+    );
+  },
+);
+
+/// Nelle sottoschede sanitarie Muffin scorre insieme al pannello, con
+/// dimensione, allineamento e sovrapposizione identici alla scheda Salute.
+Widget _healthEntryTop(EntryType type, String subtitle, double inset) =>
+    LayoutBuilder(
+      builder: (context, box) {
+        final g = _muffinGeometry(box.maxWidth, inset);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(top: g.gap + g.head),
+              child: _tabPanel(
+                typeIcon(type),
+                type.label,
+                subtitle: tr(subtitle),
+              ),
+            ),
+            Positioned(
+              left: 24,
+              top: g.gap,
+              width: g.m,
+              height: g.m,
+              child: IgnorePointer(
+                child: Image.asset(
+                  switch (type) {
+                    EntryType.vaccine => 'visuals/muffin/vaccini.png',
+                    EntryType.parasite => 'visuals/muffin/antiparassitari.png',
+                    EntryType.deworming => 'visuals/muffin/sverminazione.png',
+                    EntryType.therapy => 'visuals/muffin/terapie.png',
+                    EntryType.visit => 'visuals/muffin/visite.png',
+                    EntryType.surgery => 'visuals/muffin/chirurgia.png',
+                    _ => 'assets/muffin_salute.png',
+                  },
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+
 class _Summary extends StatefulWidget {
   final Dog dog;
   final VoidCallback onEdit;
-  const _Summary({required this.dog, required this.onEdit});
+  final ScrollController scroll;
+  const _Summary({
+    required this.dog,
+    required this.onEdit,
+    required this.scroll,
+  });
   @override
   State<_Summary> createState() => _SummaryState();
 }
@@ -291,48 +475,18 @@ class _Summary extends StatefulWidget {
 class _SummaryState extends State<_Summary> {
   DateTime _focused = DateTime.now();
   DateTime? _selected;
-  final _scroll = ScrollController();
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
 
   /// Muffin (wizard_2) con le zampe appoggiate sul bordo del primo box; la testa
   /// sale dietro la barra superiore, come nel riferimento.
   Widget _muffinBlock(Widget card) => LayoutBuilder(
     builder: (context, box) {
-      final m = (box.maxWidth * .30).clamp(104.0, 150.0);
-      final head = m * (.96 - .045);
-      final inset = MediaQuery.paddingOf(context).top;
-      final gap = (inset + 4 > head + 2 ? inset + 4 : head + 2) - head;
+      final g = _muffinGeometry(
+        box.maxWidth,
+        MediaQuery.paddingOf(context).top,
+      );
       return Padding(
-        padding: EdgeInsets.only(top: gap),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Column(
-              children: [
-                SizedBox(height: head),
-                card,
-              ],
-            ),
-            Positioned(
-              left: -4,
-              top: 0,
-              width: m,
-              height: m,
-              child: IgnorePointer(
-                child: Image.asset(
-                  'assets/muffin_wizard_2.png',
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
-                ),
-              ),
-            ),
-          ],
-        ),
+        padding: EdgeInsets.only(top: g.gap + g.head),
+        child: card,
       );
     },
   );
@@ -625,7 +779,7 @@ class _SummaryState extends State<_Summary> {
         ? <({Entry e, String label})>[]
         : _eventsOn(_selected!);
     return ListView(
-      controller: _scroll,
+      controller: widget.scroll,
       padding: const EdgeInsets.only(bottom: 24),
       children: [
         Padding(
@@ -1150,36 +1304,39 @@ class _NamePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      decoration: BoxDecoration(
-        color: BauDesign.cream,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BauDesign.shadow],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.pets, color: BauDesign.brown, size: 20),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: BauDesign.brown,
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                height: 1.15,
-              ),
-            ),
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final paws = box.maxWidth >= 150;
+        const paw = Icon(Icons.pets, color: BauDesign.brown, size: 16);
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: BauDesign.cream,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: Colors.white, width: 2),
+            boxShadow: const [BauDesign.shadow],
           ),
-          const SizedBox(width: 8),
-          const Icon(Icons.pets, color: BauDesign.brown, size: 20),
-        ],
-      ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (paws) ...[paw, const SizedBox(width: 6)],
+              Flexible(
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: BauDesign.title.copyWith(
+                    fontFamily: 'Baloo2',
+                    fontSize: 22,
+                    height: 1.15,
+                  ),
+                ),
+              ),
+              if (paws) ...[const SizedBox(width: 6), paw],
+            ],
+          ),
+        );
+      },
     ),
   );
 }
@@ -1379,7 +1536,13 @@ class _DaysChip extends StatelessWidget {
 
 class _HealthPage extends StatelessWidget {
   final Dog dog;
-  const _HealthPage({required this.dog});
+  final ScrollController scroll;
+  final double inset;
+  const _HealthPage({
+    required this.dog,
+    required this.scroll,
+    required this.inset,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1402,32 +1565,14 @@ class _HealthPage extends StatelessWidget {
       EntryType.fivfelv: 'Test FIV/FeLV con data ed esito',
     };
     return ListView(
-      padding: const EdgeInsets.all(16),
+      controller: scroll,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       children: [
-        MuffinPerch(
-          asset: 'assets/muffin_wizard_2.png',
-          message: tr(
-            'Qui trovi tutto ciò che riguarda la salute del tuo animale!',
-          ),
-          child: BauPanel(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  tr('Salute'),
-                  style: BauDesign.title.copyWith(fontSize: 22),
-                ),
-                Text(
-                  tr('Gestisci le cure e i controlli del tuo animale'),
-                  style: BauDesign.body.copyWith(
-                    fontSize: 13,
-                    color: BauDesign.brown,
-                  ),
-                ),
-              ],
-            ),
-          ),
+        _tabTop(
+          inset,
+          Icons.health_and_safety_outlined,
+          tr('Salute'),
+          subtitle: tr('Gestisci le cure e i controlli del tuo animale'),
         ),
         const SizedBox(height: 16),
         for (final t in types)
@@ -1444,19 +1589,56 @@ class _HealthPage extends StatelessWidget {
                   builder: (_) => ChangeNotifierProvider.value(
                     value: context.read<AppStore>(),
                     child: Scaffold(
-                      appBar: AppBar(
-                        title: Text(
-                          trp('{n} · {t}', {'n': dog.name, 't': t.label}),
-                        ),
-                        bottom: const PreferredSize(
-                          preferredSize: Size.fromHeight(3),
-                          child: AccentLine(),
-                        ),
-                      ),
+                      extendBodyBehindAppBar: t != EntryType.fivfelv,
+                      appBar: t == EntryType.fivfelv
+                          ? AppBar(
+                              title: Text(
+                                trp('{n} · {t}', {'n': dog.name, 't': t.label}),
+                              ),
+                              bottom: const PreferredSize(
+                                preferredSize: Size.fromHeight(3),
+                                child: AccentLine(),
+                              ),
+                            )
+                          : AppBar(
+                              backgroundColor: Colors.transparent,
+                              elevation: 0,
+                              scrolledUnderElevation: 0,
+                              leading: _RoundAction(
+                                icon: Icons.arrow_back,
+                                tooltip: tr('Indietro'),
+                                onTap: () => Navigator.maybePop(context),
+                              ),
+                              title: Padding(
+                                padding: EdgeInsets.only(
+                                  left:
+                                      (_muffinGeometry(
+                                                MediaQuery.sizeOf(context)
+                                                        .width -
+                                                    32,
+                                                0,
+                                              ).m -
+                                              12)
+                                          .clamp(0.0, 90.0),
+                                ),
+                                child: MediaQuery.withClampedTextScaling(
+                                  maxScaleFactor: 1.0,
+                                  child: _NamePill(dog.name),
+                                ),
+                              ),
+                              centerTitle: true,
+                            ),
                       body: Consumer<AppStore>(
                         builder: (_, s, _) {
                           final d = s.dogs.firstWhere((x) => x.id == dog.id);
-                          return EntryList(dog: d, type: t);
+                          return EntryList(
+                            dog: d,
+                            type: t,
+                            inset: t == EntryType.fivfelv ? null : inset,
+                            healthSubtitle: t == EntryType.fivfelv
+                                ? null
+                                : desc[t],
+                          );
                         },
                       ),
                     ),
@@ -1475,7 +1657,17 @@ class _HealthPage extends StatelessWidget {
 class EntryList extends StatefulWidget {
   final Dog dog;
   final EntryType type;
-  const EntryList({super.key, required this.dog, required this.type});
+  final ScrollController? scroll;
+  final double? inset;
+  final String? healthSubtitle;
+  const EntryList({
+    super.key,
+    required this.dog,
+    required this.type,
+    this.scroll,
+    this.inset,
+    this.healthSubtitle,
+  });
 
   @override
   State<EntryList> createState() => _EntryListState();
@@ -1512,7 +1704,34 @@ class _EntryListState extends State<EntryList> {
   @override
   Widget build(BuildContext context) {
     final items = dog.of(type);
+    final healthStyle = widget.healthSubtitle != null;
     final selectable = type == EntryType.analysis && _withFile.isNotEmpty;
+    final Widget? selectHeader = _selecting
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextButton(
+                onPressed: () => setState(() {
+                  if (_sel.length == _withFile.length) {
+                    _sel.clear();
+                  } else {
+                    _sel.addAll(_withFile.map((e) => e.id));
+                  }
+                }),
+                child: Text(
+                  _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
+                ),
+              ),
+              TextButton(onPressed: _exit, child: Text(tr('Fine'))),
+            ],
+          )
+        : selectable
+        ? TextButton.icon(
+            onPressed: () => setState(() => _selecting = true),
+            icon: const Icon(Icons.checklist),
+            label: Text(tr('Seleziona')),
+          )
+        : null;
     return Scaffold(
       backgroundColor: Colors.transparent,
       floatingActionButton: _selecting
@@ -1530,54 +1749,98 @@ class _EntryListState extends State<EntryList> {
               child: const Icon(Icons.add),
             ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+        controller: widget.scroll,
+        padding: EdgeInsets.fromLTRB(
+          16,
+          widget.inset == null && !healthStyle ? 16 : 0,
+          16,
+          100,
+        ),
         children: [
-          MuffinPerch(
-            asset: 'assets/muffin_wizard_2.png',
-            message: tr(
+          if (healthStyle)
+            _healthEntryTop(type, widget.healthSubtitle!, widget.inset!)
+          else if (widget.inset != null)
+            _tabTop(
+              widget.inset!,
               type == EntryType.analysis
-                  ? 'Qui puoi registrare e consultare le analisi del tuo animale!'
-                  : 'Qui puoi tenere traccia dei progressi del tuo animale!',
-            ),
-            child: BauPanel(
-              padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      type.label,
-                      style: BauDesign.title.copyWith(fontSize: 22),
-                    ),
-                  ),
-                  if (selectable && !_selecting)
-                    TextButton.icon(
-                      onPressed: () => setState(() => _selecting = true),
-                      icon: const Icon(Icons.checklist),
-                      label: Text(tr('Seleziona')),
-                    ),
-                  if (_selecting) ...[
-                    TextButton(
-                      onPressed: () => setState(() {
-                        if (_sel.length == _withFile.length) {
-                          _sel.clear();
-                        } else {
-                          _sel.addAll(_withFile.map((e) => e.id));
-                        }
-                      }),
+                  ? Icons.science_outlined
+                  : Icons.monitor_weight_outlined,
+              type.label,
+              subtitle: tr(
+                type == EntryType.analysis
+                    ? 'Esami e referti'
+                    : "Controlla l'andamento del peso",
+              ),
+              trailing: selectHeader,
+            )
+          else
+            MuffinPerch(
+              asset: 'assets/muffin_wizard_2.png',
+              message: tr(
+                type == EntryType.analysis
+                    ? 'Qui puoi registrare e consultare le analisi del tuo animale!'
+                    : 'Qui puoi tenere traccia dei progressi del tuo animale!',
+              ),
+              child: BauPanel(
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: Text(
-                        _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
+                        type.label,
+                        style: BauDesign.title.copyWith(fontSize: 22),
                       ),
                     ),
-                    TextButton(onPressed: _exit, child: Text(tr('Fine'))),
+                    if (selectable && !_selecting)
+                      TextButton.icon(
+                        onPressed: () => setState(() => _selecting = true),
+                        icon: const Icon(Icons.checklist),
+                        label: Text(tr('Seleziona')),
+                      ),
+                    if (_selecting) ...[
+                      TextButton(
+                        onPressed: () => setState(() {
+                          if (_sel.length == _withFile.length) {
+                            _sel.clear();
+                          } else {
+                            _sel.addAll(_withFile.map((e) => e.id));
+                          }
+                        }),
+                        child: Text(
+                          _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
+                        ),
+                      ),
+                      TextButton(onPressed: _exit, child: Text(tr('Fine'))),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
+          SizedBox(height: healthStyle ? 16 : 12),
           if (type == EntryType.weight && items.length >= 2)
             _WeightChart(items: items),
-          if (items.isEmpty)
+          if (items.isEmpty && healthStyle)
+            BauPanel(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              child: Column(
+                children: [
+                  IconBadge(typeIcon(type), Pal.of(type.name), size: 52),
+                  const SizedBox(height: 12),
+                  Text(
+                    tr('Nessun elemento'),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.title,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Tocca + per aggiungere la prima voce in ${type.label.toLowerCase()}.',
+                    textAlign: TextAlign.center,
+                    style: BauDesign.body.copyWith(fontSize: 14),
+                  ),
+                ],
+              ),
+            )
+          else if (items.isEmpty)
             EmptyState(
               icon: typeIcon(type),
               title: 'Nessun elemento',
@@ -1586,7 +1849,9 @@ class _EntryListState extends State<EntryList> {
             ),
           for (final e in items)
             Padding(
-              padding: const EdgeInsets.only(top: 12),
+              padding: EdgeInsets.only(
+                top: healthStyle && identical(e, items.first) ? 0 : 12,
+              ),
               child: _selecting
                   ? Row(
                       children: [
@@ -1622,7 +1887,11 @@ class _EntryListState extends State<EntryList> {
                         ),
                         child: const Icon(Icons.delete, color: Colors.white),
                       ),
-                      child: _EntryCard(dog: dog, entry: e),
+                      child: _EntryCard(
+                        dog: dog,
+                        entry: e,
+                        healthStyle: healthStyle,
+                      ),
                     ),
             ),
         ],
@@ -1709,7 +1978,12 @@ class _TherapyTracker extends StatelessWidget {
 class _EntryCard extends StatelessWidget {
   final Dog dog;
   final Entry entry;
-  const _EntryCard({required this.dog, required this.entry});
+  final bool healthStyle;
+  const _EntryCard({
+    required this.dog,
+    required this.entry,
+    this.healthStyle = false,
+  });
 
   String get _title {
     final e = entry;
@@ -1767,27 +2041,46 @@ class _EntryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              NavyBadge(e.type.singular),
-              const Spacer(),
-              if (e.path != null)
-                const Padding(
-                  padding: EdgeInsets.only(right: 8),
-                  child: Icon(Icons.attach_file, size: 18),
-                ),
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Text(
+          if (healthStyle)
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                IconBadge(typeIcon(e.type), color, size: 34),
+                NavyBadge(e.type.singular),
+                if (e.path != null) const Icon(Icons.attach_file, size: 18),
+                Text(
                   _dates,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                  style: BauDesign.body.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            )
+          else
+            Row(
+              children: [
+                NavyBadge(e.type.singular),
+                const Spacer(),
+                if (e.path != null)
+                  const Padding(
+                    padding: EdgeInsets.only(right: 8),
+                    child: Icon(Icons.attach_file, size: 18),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Text(
+                    _dates,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           const SizedBox(height: 8),
           InkWell(
             onTap: e.path != null ? () => _openAttachment(context) : null,
@@ -1795,8 +2088,11 @@ class _EntryCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Pal.tint.withValues(alpha: .7),
+                color: healthStyle
+                    ? BauDesign.paper
+                    : Pal.tint.withValues(alpha: .7),
                 borderRadius: BorderRadius.circular(12),
+                border: healthStyle ? Border.all(color: Pal.line) : null,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

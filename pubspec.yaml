@@ -103,6 +103,15 @@ flutter:
     - assets/muffin_home.png
     - assets/muffin_wizard_1.png
     - assets/muffin_wizard_2.png
+    - assets/muffin_salute.png
+    - visuals/muffin/vaccini.png
+    - visuals/muffin/antiparassitari.png
+    - visuals/muffin/sverminazione.png
+    - visuals/muffin/terapie.png
+    - visuals/muffin/visite.png
+    - visuals/muffin/chirurgia.png
+    - assets/muffin_peso.png
+    - assets/muffin_analisi.png
     - assets/muffin_wizard_3.png
     - assets/muffin_wizard_4.png
     - assets/muffin_wizard_5.png

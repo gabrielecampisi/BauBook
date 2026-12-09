@@ -20,6 +20,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Applica a tutti gli animali': 'Apply to all animals',
     'Gestisci le cure e i controlli del tuo animale':
         "Manage your animal's care and check-ups",
+    "Controlla l'andamento del peso": "Track your animal's weight trend",
+    "Esami e referti": "Tests and reports",
     "Serve un peso dell'animale per calcolare la dose.":
         'An animal weight is needed to calculate the dose.',
     'Aggiungi la foto': 'Add photo',
@@ -202,6 +204,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Applica a tutti gli animali': 'Appliquer à tous les animaux',
     'Gestisci le cure e i controlli del tuo animale':
         'Gérez les soins et les contrôles de votre animal',
+    "Controlla l'andamento del peso": "Suivez l'évolution du poids",
+    "Esami e referti": "Examens et rapports",
     "Serve un peso dell'animale per calcolare la dose.":
         "Le poids de l'animal est nécessaire pour calculer la dose.",
     'Aggiungi la foto': 'Ajouter une photo',
@@ -383,6 +387,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Applica a tutti gli animali': 'Aplicar a todos los animales',
     'Gestisci le cure e i controlli del tuo animale':
         'Gestiona los cuidados y controles de tu animal',
+    "Controlla l'andamento del peso": "Controla la evolución del peso",
+    "Esami e referti": "Análisis e informes",
     "Serve un peso dell'animale per calcolare la dose.":
         'Hace falta el peso del animal para calcular la dosis.',
     'Aggiungi la foto': 'Añadir una foto',
@@ -566,6 +572,8 @@ const extraTranslations = <String, Map<String, String>>{
     'Applica a tutti gli animali': 'Auf alle Tiere anwenden',
     'Gestisci le cure e i controlli del tuo animale':
         'Pflege und Kontrollen deines Tieres verwalten',
+    "Controlla l'andamento del peso": "Gewichtsverlauf im Blick",
+    "Esami e referti": "Untersuchungen und Befunde",
     "Serve un peso dell'animale per calcolare la dose.":
         'Für die Dosisberechnung wird das Gewicht des Tieres benötigt.',
     'Aggiungi la foto': 'Foto hinzufügen',
