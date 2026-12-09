@@ -4,6 +4,11 @@ const extraTranslations = <String, Map<String, String>>{
   'en': {
     "Le mie spese": "My expenses",
     "Tutti gli animali": "All animals",
+    "Totale": "Total",
+    "Tutti gli animali, spese raggruppate per tipologia":
+        "All animals, expenses grouped by type",
+    "Spese per tipologia": "Expenses by type",
+    "Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l'elenco completo.": "I can record vaccinations, parasite treatments, deworming, weights, analyses, therapies, visits and procedures; look up history and deadlines; correct or delete entries. Type «What can I do?» for the full list.",
     "Muffin ti ricorda!": "Muffin reminds you!",
     "Oggi è previsto: {what} per {name}": "Today: {what} for {name}",
     "Domani è previsto: {what} per {name}": "Tomorrow: {what} for {name}",
@@ -129,6 +134,15 @@ const extraTranslations = <String, Map<String, String>>{
     'Il backup è protetto da password.': 'The backup is password protected.',
     'Documento condiviso': 'Shared document',
     'Aggiunto al calendario': 'Added to the calendar',
+    'Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.':
+        'New Home-inspired graphic style applied to every page and popup.',
+    'Il QR di emergenza non include i dati del veterinario.':
+        'The emergency QR no longer includes the vet\'s details.',
+    'Con più animali, il totale delle spese è raggruppato per tipologia.':
+        'With more than one animal, the expense total is grouped by type.',
+    'Dopo il ripristino si torna subito alla Home e l\'assistente propone le chiavi API se mancano.': 'After restoring you go straight back to Home; the assistant suggests API keys when missing.',
+    'L\'assistente risponde a «Cosa posso fare?» con l\'elenco completo delle richieste.': 'The assistant answers «What can I do?» with the full list of requests.',
+    'Nella scheda animale il mobile non viene duplicato quando coincide con il fisso.': 'In the animal card the mobile number is not duplicated when it matches the landline.',
     // changelog
     'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.':
         'Interface in Italian, English, French, Spanish and German.',
@@ -229,6 +243,11 @@ const extraTranslations = <String, Map<String, String>>{
   'fr': {
     "Le mie spese": "Mes dépenses",
     "Tutti gli animali": "Tous les animaux",
+    "Totale": "Total",
+    "Tutti gli animali, spese raggruppate per tipologia":
+        "Tous les animaux, dépenses regroupées par type",
+    "Spese per tipologia": "Dépenses par type",
+    "Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l'elenco completo.": "Je peux enregistrer les vaccinations, les antiparasitaires, les vermifuges, les poids, les analyses, les traitements, les visites et les interventions ; consulter l'historique et les échéances ; corriger ou supprimer des entrées. Écrivez « Que puis-je faire ? » pour obtenir la liste complète.",
     "Muffin ti ricorda!": "Muffin te rappelle !",
     "Oggi è previsto: {what} per {name}": "Aujourd'hui : {what} pour {name}",
     "Domani è previsto: {what} per {name}": "Demain : {what} pour {name}",
@@ -356,6 +375,14 @@ const extraTranslations = <String, Map<String, String>>{
         'La sauvegarde est protégée par un mot de passe.',
     'Documento condiviso': 'Document partagé',
     'Aggiunto al calendario': 'Ajouté au calendrier',
+    'Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.': 'Nouveau style graphique inspiré de la Home appliqué à toutes les pages et fenêtres.',
+    'Il QR di emergenza non include i dati del veterinario.':
+        'Le QR d\'urgence n\'inclut plus les données du vétérinaire.',
+    'Con più animali, il totale delle spese è raggruppato per tipologia.':
+        'Avec plusieurs animaux, le total des dépenses est regroupé par type.',
+    'Dopo il ripristino si torna subito alla Home e l\'assistente propone le chiavi API se mancano.': 'Après la restauration, retour immédiat à la Home ; l\'assistant propose les clés API si elles manquent.',
+    'L\'assistente risponde a «Cosa posso fare?» con l\'elenco completo delle richieste.': 'L\'assistant répond à « Que puis-je faire ? » avec la liste complète des demandes.',
+    'Nella scheda animale il mobile non viene duplicato quando coincide con il fisso.': 'Dans la fiche de l\'animal, le mobile n\'est pas dupliqué s\'il correspond au fixe.',
     'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.':
         'Interface en italien, anglais, français, espagnol et allemand.',
     'Assistente AI con provider multipli e cambio automatico del modello.': 'Assistant IA avec plusieurs fournisseurs et changement automatique de modèle.',
@@ -455,6 +482,11 @@ const extraTranslations = <String, Map<String, String>>{
   'es': {
     "Le mie spese": "Mis gastos",
     "Tutti gli animali": "Todos los animales",
+    "Totale": "Total",
+    "Tutti gli animali, spese raggruppate per tipologia":
+        "Todos los animales, gastos agrupados por tipo",
+    "Spese per tipologia": "Gastos por tipo",
+    "Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l'elenco completo.": "Puedo registrar vacunaciones, antiparasitarios, desparasitaciones, pesos, análisis, tratamientos, visitas e intervenciones; consultar el historial y los vencimientos; corregir o eliminar entradas. Escribe «¿Qué puedo hacer?» para ver la lista completa.",
     "Muffin ti ricorda!": "¡Muffin te recuerda!",
     "Oggi è previsto: {what} per {name}": "Hoy: {what} para {name}",
     "Domani è previsto: {what} per {name}": "Mañana: {what} para {name}",
@@ -581,6 +613,14 @@ const extraTranslations = <String, Map<String, String>>{
         'La copia está protegida con contraseña.',
     'Documento condiviso': 'Documento compartido',
     'Aggiunto al calendario': 'Añadido al calendario',
+    'Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.': 'Nuevo estilo gráfico inspirado en la Home aplicado a todas las páginas y ventanas.',
+    'Il QR di emergenza non include i dati del veterinario.':
+        'El QR de emergencia ya no incluye los datos del veterinario.',
+    'Con più animali, il totale delle spese è raggruppato per tipologia.':
+        'Con varios animales, el total de gastos se agrupa por tipo.',
+    'Dopo il ripristino si torna subito alla Home e l\'assistente propone le chiavi API se mancano.': 'Tras la restauración se vuelve directamente a la Home; el asistente propone las claves API si faltan.',
+    'L\'assistente risponde a «Cosa posso fare?» con l\'elenco completo delle richieste.': 'El asistente responde a «¿Qué puedo hacer?» con la lista completa de peticiones.',
+    'Nella scheda animale il mobile non viene duplicato quando coincide con il fisso.': 'En la ficha del animal el móvil no se duplica si coincide con el fijo.',
     'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.':
         'Interfaz en italiano, inglés, francés, español y alemán.',
     'Assistente AI con provider multipli e cambio automatico del modello.':
@@ -681,6 +721,11 @@ const extraTranslations = <String, Map<String, String>>{
   'de': {
     "Le mie spese": "Meine Ausgaben",
     "Tutti gli animali": "Alle Tiere",
+    "Totale": "Gesamt",
+    "Tutti gli animali, spese raggruppate per tipologia":
+        "Alle Tiere, Ausgaben nach Art gruppiert",
+    "Spese per tipologia": "Ausgaben nach Art",
+    "Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l'elenco completo.": "Ich kann Impfungen, Parasitenbehandlungen, Entwurmungen, Gewichte, Analysen, Therapien, Besuche und Eingriffe erfassen; den Verlauf und Fristen abrufen; Einträge korrigieren oder löschen. Schreibe «Was kann ich tun?», um die vollständige Liste zu sehen.",
     "Muffin ti ricorda!": "Muffin erinnert dich!",
     "Oggi è previsto: {what} per {name}": "Heute fällig: {what} für {name}",
     "Domani è previsto: {what} per {name}": "Morgen fällig: {what} für {name}",
@@ -809,6 +854,14 @@ const extraTranslations = <String, Map<String, String>>{
     'Il backup è protetto da password.': 'Die Sicherung ist passwortgeschützt.',
     'Documento condiviso': 'Geteiltes Dokument',
     'Aggiunto al calendario': 'Zum Kalender hinzugefügt',
+    'Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.': 'Neuer, an der Home orientierter Grafikstil für alle Seiten und Dialoge.',
+    'Il QR di emergenza non include i dati del veterinario.':
+        'Der Notfall-QR-Code enthält keine Tierarztdaten mehr.',
+    'Con più animali, il totale delle spese è raggruppato per tipologia.':
+        'Bei mehreren Tieren werden die Gesamtausgaben nach Art gruppiert.',
+    'Dopo il ripristino si torna subito alla Home e l\'assistente propone le chiavi API se mancano.': 'Nach der Wiederherstellung geht es direkt zur Home; der Assistent schlägt fehlende API-Schlüssel vor.',
+    'L\'assistente risponde a «Cosa posso fare?» con l\'elenco completo delle richieste.': 'Der Assistent antwortet auf „Was kann ich tun?“ mit der vollständigen Liste der Anfragen.',
+    'Nella scheda animale il mobile non viene duplicato quando coincide con il fisso.': 'In der Tierkarte wird die Mobilnummer nicht doppelt angezeigt, wenn sie der Festnetznummer entspricht.',
     'Interfaccia in italiano, inglese, francese, spagnolo e tedesco.': 'Benutzeroberfläche auf Italienisch, Englisch, Französisch, Spanisch und Deutsch.',
     'Assistente AI con provider multipli e cambio automatico del modello.':
         'KI-Assistent mit mehreren Anbietern und automatischem Modellwechsel.',

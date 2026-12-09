@@ -22,9 +22,6 @@ String emergencyText(Dog d) {
     if (d.conditions.isNotEmpty) 'Patologie: ${d.conditions}',
     if (d.ownerName.isNotEmpty) 'Proprietario: ${d.ownerName}',
     if (d.ownerPhone.isNotEmpty) 'Tel: ${d.ownerPhone}',
-    if (d.vetName.isNotEmpty) 'Veterinario: ${d.vetName}',
-    if (d.vetPhone.isNotEmpty) 'Tel vet (fisso): ${d.vetPhone}',
-    if (d.vetMobile.isNotEmpty) 'Tel vet (mobile): ${d.vetMobile}',
   ];
   return lines.join('\n');
 }

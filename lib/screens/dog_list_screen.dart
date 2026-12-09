@@ -1702,25 +1702,50 @@ Future<void> _expenses(BuildContext context) async {
   final store = context.read<AppStore>();
   final dogs = List<Dog>.of(store.dogs);
   if (dogs.isEmpty) return;
+  const all = '__all__';
   final id = dogs.length == 1
       ? dogs.single.id
       : await showModalBottomSheet<String>(
           context: context,
           useSafeArea: true,
           builder: (c) => SafeArea(
-            child: ListView.builder(
+            child: ListView(
               shrinkWrap: true,
-              itemCount: dogs.length,
-              itemBuilder: (_, i) => ListTile(
-                leading: DogAvatar(dogs[i], radius: 20),
-                title: Text(dogs[i].name),
-                subtitle: Text(dogs[i].breed),
-                onTap: () => Navigator.pop(c, dogs[i].id),
-              ),
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.pie_chart_outline,
+                    color: BauDesign.action,
+                  ),
+                  title: Text(
+                    tr('Totale'),
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  subtitle: Text(
+                    tr('Tutti gli animali, spese raggruppate per tipologia'),
+                  ),
+                  onTap: () => Navigator.pop(c, all),
+                ),
+                const Divider(height: 1),
+                for (final dog in dogs)
+                  ListTile(
+                    leading: DogAvatar(dog, radius: 20),
+                    title: Text(dog.name),
+                    subtitle: Text(dog.breed),
+                    onTap: () => Navigator.pop(c, dog.id),
+                  ),
+              ],
             ),
           ),
         );
   if (!context.mounted || id == null) return;
+  if (id == all) {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ExpensesScreen()),
+    );
+    return;
+  }
   final dog = store.dogs.where((d) => d.id == id).firstOrNull;
   if (dog != null) {
     await Navigator.push(

@@ -1,7 +1,7 @@
 import 'l10n.dart';
 
 /// Versione mostrata in home. Tenerla allineata a `version:` in pubspec.yaml.
-const appVersion = '1.0.2';
+const appVersion = '1.0.3';
 
 class Release {
   final String version;
@@ -12,6 +12,20 @@ class Release {
 
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
 final changelog = <Release>[
+  Release('1.0.3', '9 dicembre 2026', [
+    tr('Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.'),
+    tr('Il QR di emergenza non include i dati del veterinario.'),
+    tr('Con più animali, il totale delle spese è raggruppato per tipologia.'),
+    tr(
+      'Dopo il ripristino si torna subito alla Home e l\'assistente propone le chiavi API se mancano.',
+    ),
+    tr(
+      'L\'assistente risponde a «Cosa posso fare?» con l\'elenco completo delle richieste.',
+    ),
+    tr(
+      'Nella scheda animale il mobile non viene duplicato quando coincide con il fisso.',
+    ),
+  ]),
   Release('1.0.2', '3 dicembre 2026', [
     tr(
       'Copia automatica configurabile: cartella, periodicità e numero di copie.',

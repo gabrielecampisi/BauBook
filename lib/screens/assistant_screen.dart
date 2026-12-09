@@ -35,6 +35,7 @@ class AssistantButton extends StatelessWidget {
 
 void openAssistant(BuildContext context) {
   final store = context.read<AppStore>();
+  final needsKey = store.activeKey.isEmpty;
   Navigator.push(
     context,
     MaterialPageRoute(
@@ -54,7 +55,7 @@ void openAssistant(BuildContext context) {
               ),
             ],
           ),
-          body: const AssistantScreen(),
+          body: AssistantScreen(openKeySettings: needsKey),
         ),
       ),
     ),
@@ -70,7 +71,9 @@ class _Msg {
 }
 
 class AssistantScreen extends StatefulWidget {
-  const AssistantScreen({super.key});
+  /// Apre subito le impostazioni delle API key quando manca la chiave.
+  final bool openKeySettings;
+  const AssistantScreen({super.key, this.openKeySettings = false});
   @override
   State<AssistantScreen> createState() => _AssistantScreenState();
 }
@@ -88,9 +91,11 @@ class _AssistantScreenState extends State<AssistantScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final prefs = await SharedPreferences.getInstance();
-      if (mounted && !(prefs.getBool('ai_disclaimer_seen_v1') ?? false)) {
+      if (!mounted) return;
+      if (!(prefs.getBool('ai_disclaimer_seen_v1') ?? false)) {
         await _showDisclaimer(first: true);
       }
+      if (mounted && widget.openKeySettings) await _askKey();
     });
   }
 
@@ -249,20 +254,24 @@ class _AssistantScreenState extends State<AssistantScreen> {
     super.dispose();
   }
 
+  void _showCapabilities(String text) {
+    setState(() {
+      _msgs.add(_Msg(true, text));
+      _msgs.add(_Msg(false, GeminiService.supportedCapabilities));
+      _ctrl.clear();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
+    });
+  }
+
   Future<void> _send() async {
     final text = _ctrl.text.trim();
     if (text.isEmpty || _busy) return;
     final store = context.read<AppStore>();
-    if (!GeminiService.recognisesPrompt(text, store.dogs)) {
-      setState(() {
-        _msgs.add(_Msg(true, text));
-        _msgs.add(_Msg(false, GeminiService.supportedCapabilities));
-        _ctrl.clear();
-      });
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients)
-          _scroll.jumpTo(_scroll.position.maxScrollExtent);
-      });
+    if (GeminiService.asksCapabilities(text) ||
+        !GeminiService.recognisesPrompt(text, store.dogs)) {
+      _showCapabilities(text);
       return;
     }
     if (store.activeKey.isEmpty) {
@@ -547,17 +556,34 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 child: BauPanel(
                   color: blue,
                   stitch: blueStitch,
-                  child: Text(
-                    tr(
-                      'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti gli animali ieri".',
-                    ),
-                    textAlign: TextAlign.center,
-                    style: BauDesign.body.copyWith(
-                      fontSize: 14.5,
-                      height: 1.4,
-                      fontWeight: FontWeight.w700,
-                      color: BauDesign.brown,
-                    ),
+                  child: Column(
+                    children: [
+                      Text(
+                        tr(
+                          'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti gli animali ieri".',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: BauDesign.body.copyWith(
+                          fontSize: 14.5,
+                          height: 1.4,
+                          fontWeight: FontWeight.w700,
+                          color: BauDesign.brown,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        tr(
+                          'Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l\'elenco completo.',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: BauDesign.body.copyWith(
+                          fontSize: 13,
+                          height: 1.35,
+                          fontWeight: FontWeight.w600,
+                          color: BauDesign.brown,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

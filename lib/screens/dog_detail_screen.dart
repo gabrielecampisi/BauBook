@@ -732,7 +732,9 @@ class _SummaryState extends State<_Summary> {
                 ),
               ],
             ),
-            if (dog.vetPhone.isNotEmpty) phone(dog.vetPhone),
+            if (dog.vetPhone.trim().isNotEmpty &&
+                dog.vetPhone.trim() != dog.vetMobile.trim())
+              phone(dog.vetPhone),
             if (dog.vetMobile.isNotEmpty) phone(dog.vetMobile, mobile: true),
           ],
         ],

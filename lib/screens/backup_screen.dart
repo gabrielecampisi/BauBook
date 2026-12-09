@@ -190,7 +190,16 @@ class _BackupScreenState extends State<BackupScreen> {
         }
         r = await store.restoreBackupBytes(bytes, password: pw);
       }
-      if (mounted) _msg(r.message);
+      if (mounted) {
+        await store.completeWizard();
+        if (mounted) {
+          final messenger = ScaffoldMessenger.of(context);
+          final message = r.message;
+          // Dopo il ripristino si torna subito alla Home con i nuovi dati.
+          Navigator.of(context).popUntil((route) => route.isFirst);
+          messenger.showSnackBar(SnackBar(content: Text(message)));
+        }
+      }
     } catch (e) {
       if (mounted) _msg(trp('Ripristino non riuscito: {e}', {'e': _clean(e)}));
     }

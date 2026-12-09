@@ -33,6 +33,12 @@ class ExpensesScreen extends StatelessWidget {
     }
     final total = items.fold<double>(0, (s, e) => s + e.cost!);
     final years = byYear.keys.toList()..sort((a, b) => b.compareTo(a));
+    final byType = <EntryType, double>{};
+    for (final e in items) {
+      byType[e.type] = (byType[e.type] ?? 0) + e.cost!;
+    }
+    final types = byType.keys.toList()
+      ..sort((a, b) => byType[b]!.compareTo(byType[a]!));
     final wide =
         MediaQuery.sizeOf(context).width >= 330 &&
         MediaQuery.textScalerOf(context).scale(10) <= 13;
@@ -151,6 +157,66 @@ class ExpensesScreen extends StatelessWidget {
               ),
             ),
           ),
+          if (d == null && types.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 18),
+              child: BauPanel(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.pie_chart_outline,
+                          color: BauDesign.action,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            tr('Spese per tipologia'),
+                            style: BauDesign.title.copyWith(fontSize: 18),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    for (final t in types)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Row(
+                          children: [
+                            Icon(typeIcon(t), size: 21, color: Pal.of(t.name)),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                t.label,
+                                style: BauDesign.body.copyWith(fontSize: 14.5),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 140),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  fmtEuro(byType[t]!),
+                                  style: BauDesign.title.copyWith(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    color: BauDesign.action,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           if (items.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),

@@ -334,17 +334,29 @@ class GeminiService {
     }
   }
 
-  static const supportedCapabilities = """Non ho riconosciuto la richiesta. Ecco cosa posso fare con il libretto di BauBook:
+  static const supportedCapabilities =
+      """Ecco cosa posso fare con il libretto di BauBook:
 
-• Registrare vaccinazioni e richiami, antiparassitari (tipo e scadenza), sverminazioni e richiami.
-• Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, appuntamenti, farmaci, sterilizzazioni e interventi chirurgici, test FIV/FeLV.
-• Consultare lo storico di ciascuna categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.
+• Registrare vaccinazioni, richiami e date di scadenza.
+• Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.
+• Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.
+• Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.
 • Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).
-• Registrare per un animale, più animali o tutti, usando date relative come oggi, ieri e domani.
+• Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.
+• Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».
 
-Esempi: «Registra il peso di 12 kg per il mio cane oggi», «Quando scade l'ultima vaccinazione?», «Sposta la visita a domani».
+Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.
 
 Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.""";
+
+  /// Riconosce la richiesta esplicita dell'elenco delle capacità.
+  static bool asksCapabilities(String message) {
+    final m = message.toLowerCase();
+    return RegExp(
+      r'cosa posso fare|che cosa (posso|puoi) fare|what can (i|you) do|que (puis-je|peux-tu) faire|qu[eé] puedes hacer|was (kann ich|kannst du) tun',
+      caseSensitive: false,
+    ).hasMatch(m);
+  }
 
   static bool recognisesPrompt(String message, List<Dog> dogs) {
     final m = message.toLowerCase();
