@@ -53,7 +53,7 @@ Con più di un animale ogni scheda resta separata, con la zampa del cane o del g
 PRIVACY
 Nessun account, nessun cloud, nessun dato ai nostri server. Le chiavi API stanno nella memoria sicura del telefono e viaggiano cifrate anche nel backup. Nessuna analytics, nessuna pubblicità.
 
-Il codice è aperto, con licenza GPL-3.0, su GitHub: github.com/gabrielecampisi/BauBook
+Informativa sulla privacy: gabrielecampisi.github.io/baubook-privacy/
 ```
 2.689 caratteri.
 
@@ -107,7 +107,7 @@ For anyone with a dog or a cat who is tired of hunting for dates and test result
 PRIVACY
 No account, no cloud, nothing sent to our servers. API keys stay in the phone's secure storage and travel encrypted in the backup.
 
-Open source, GPL-3.0 licence: github.com/gabrielecampisi/BauBook
+Privacy policy: gabrielecampisi.github.io/baubook-privacy/
 ```
 2.263 characters.
 
@@ -161,7 +161,7 @@ Pour qui a un chien ou un chat et ne veut plus chercher des dates et des résult
 PRIVACY
 Aucun compte, aucun cloud, aucune donnée envoyée à nos serveurs. Les clés API restent dans la mémoire sécurisée du téléphone et voyagent chiffrées dans la sauvegarde.
 
-Code ouvert, licence GPL-3.0 : github.com/gabrielecampisi/BauBook
+Politique de confidentialité : gabrielecampisi.github.io/baubook-privacy/
 ```
 2.635 caractères.
 
@@ -215,7 +215,7 @@ Para quien tiene un perro o un gato y quiere dejar de buscar fechas e informes e
 PRIVACIDAD
 Sin cuenta, sin nube, sin datos a nuestros servidores. Las claves de API se guardan en la memoria segura del teléfono y viajan cifradas en la copia de seguridad.
 
-Código abierto, con licencia GPL-3.0: github.com/gabrielecampisi/BauBook
+Política de privacidad: gabrielecampisi.github.io/baubook-privacy/
 ```
 2.465 caracteres.
 
@@ -269,7 +269,7 @@ Für alle mit Hund oder Katze, die Termine und Befunde nicht mehr zwischen Fotos
 DATENSCHUTZ
 Kein Konto, keine Cloud, keine Daten an unsere Server. API-Schlüssel liegen im sicheren Speicher des Telefons und werden auch in der Sicherung verschlüsselt.
 
-Open Source, Lizenz GPL-3.0: github.com/gabrielecampisi/BauBook
+Datenschutzerklärung: gabrielecampisi.github.io/baubook-privacy/
 ```
 2.538 Zeichen.
 

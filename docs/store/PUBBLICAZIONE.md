@@ -52,12 +52,13 @@ keytool -genkeypair -v -keystore keystore/baubook-release.jks -alias baubook \
    tipo App, gratis.
 2. **Scheda dello store** → copia i campi da `docs/store/play_store.md`.
 3. Carica l'icona, la grafica in evidenza e i 6 screenshot da `docs/store/screenshots/`.
-4. **Privacy policy**: il testo è pronto in `docs/privacy/index.html`. Il repository ha già
-   GitHub Pages attivo sulla cartella `docs`. Fai commit e push, poi usa questo indirizzo
-   nella Console: **https://gabrielecampisi.github.io/BauBook/privacy/**
-   Prima di pubblicare, sostituisci `tua-email@esempio.it` con la tua email vera: compare
-   due volte nel file (sezione 1 e sezione English). La stessa email va messa anche nel
-   campo assistenza della Console.
+4. **Privacy policy**: l'indirizzo da mettere nella Console è
+   **https://gabrielecampisi.github.io/baubook-privacy/**
+   La pagina sta nel repository pubblico `baubook-privacy`, separato dal codice dell'app
+   (che è privato). Una copia del file resta in `docs/privacy/index.html` per riferimento:
+   se cambi il testo, aggiornalo anche nel repository `baubook-privacy`, perché è quello
+   che vede il pubblico.
+   Email in pagina: `baubook@outlook.com`. La stessa email va nel campo assistenza della Console.
 
 ## 5. Moduli obbligatori
 

@@ -8,7 +8,7 @@ account, senza server: i dati restano sul dispositivo.
 [![Piattaforma](https://img.shields.io/badge/piattaforma-Android-3DDC84?logo=android&logoColor=white)](#installare-lapk)
 [![Release](https://img.shields.io/github/v/release/gabrielecampisi/BauBook?label=ultima%20versione)](https://github.com/gabrielecampisi/BauBook/releases/latest)
 [![Lingue](https://img.shields.io/badge/lingue-IT%20%C2%B7%20EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20DE-0E9AA7)](#cinque-lingue)
-[![Licenza](https://img.shields.io/badge/licenza-GPL--3.0-2C6E49)](LICENSE)
+[![Licenza](https://img.shields.io/badge/licenza-tutti%20i%20diritti%20riservati-B03A2E)](LICENSE)
 
 ## I problemi di tutti i giorni
 
@@ -236,8 +236,8 @@ questo repository. 🐾
 
 ## Licenza
 
-BauBook è rilasciato sotto **GNU General Public License v3.0**: puoi usarlo, studiarlo, modificarlo e
-condividerlo liberamente. Se distribuisci una versione modificata, deve restare sotto GPL-3.0 e con il
-codice sorgente disponibile.
+BauBook è un software **proprietario**: tutti i diritti riservati. Il codice, la grafica, il nome e il
+logo sono di proprietà dell'autore. Non è consentito copiare, modificare o ridistribuire il codice
+senza un permesso scritto.
 
 Copyright © 2026 Gabriele Campisi — testo completo della licenza in [LICENSE](LICENSE).
