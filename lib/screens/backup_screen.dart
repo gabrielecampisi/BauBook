@@ -76,13 +76,14 @@ class _BackupScreenState extends State<BackupScreen> {
   }
 
   Future<void> _backup() async {
+    if (_busy) return;
     // Nel browser non c'è un foglio di condivisione affidabile per i file:
     // il backup diventa un download.
     if (kIsWeb) return _backupLocal();
-    final pw = await _askPassword();
-    if (pw == null || !mounted) return;
     setState(() => _busy = true);
     try {
+      final pw = await _askPassword();
+      if (pw == null || !mounted) return;
       final store = context.read<AppStore>();
       final name = store.backupFileName;
       final bytes = await store.createBackupBytes(password: pw);
@@ -98,15 +99,17 @@ class _BackupScreenState extends State<BackupScreen> {
       if (r.status != ShareResultStatus.dismissed) await store.markBackup();
     } catch (e) {
       if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    if (mounted) setState(() => _busy = false);
   }
 
   Future<void> _backupLocal() async {
-    final pw = await _askPassword();
-    if (pw == null || !mounted) return;
+    if (_busy) return;
     setState(() => _busy = true);
     try {
+      final pw = await _askPassword();
+      if (pw == null || !mounted) return;
       final store = context.read<AppStore>();
       final name = store.backupFileName;
       final bytes = await store.createBackupBytes(password: pw);
@@ -124,8 +127,9 @@ class _BackupScreenState extends State<BackupScreen> {
       }
     } catch (e) {
       if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    if (mounted) setState(() => _busy = false);
   }
 
   Future<void> _restore() async {

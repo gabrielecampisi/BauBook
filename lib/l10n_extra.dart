@@ -182,6 +182,13 @@ const extraTranslations = <String, Map<String, String>>{
     'Condivisione non disponibile: usa "Salva"':
         'Sharing unavailable: use "Save"',
     'Esportazione non riuscita: {e}': 'Export failed: {e}',
+    'Salvataggio in corso…': 'Saving…',
+    'Impossibile completare il salvataggio. Riprova.':
+        'Could not save. Please try again.',
+    'Corretta la consegna delle notifiche dei promemoria delle terapie.':
+        'Fixed delivery of therapy reminder notifications.',
+    'Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.':
+        'Faster saves with a progress indicator and duplicate protection.',
     'Salvataggio non riuscito: {e}': 'Save failed: {e}',
     'Salva il QR': 'Save the QR',
     '{b}: oggi': '{b}: today',
@@ -419,6 +426,11 @@ const extraTranslations = <String, Map<String, String>>{
     'Condivisione non disponibile: usa "Salva"':
         'Partage indisponible : utilisez « Enregistrer »',
     'Esportazione non riuscita: {e}': 'Export échoué : {e}',
+    'Salvataggio in corso…': 'Enregistrement en cours…',
+    'Impossibile completare il salvataggio. Riprova.':
+        'Impossible d’enregistrer. Réessayez.',
+    'Corretta la consegna delle notifiche dei promemoria delle terapie.': 'Correction de la réception des notifications de rappel des traitements.',
+    'Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.': 'Enregistrements plus rapides avec indicateur de progression et protection contre les doublons.',
     'Salvataggio non riuscito: {e}': 'Enregistrement échoué : {e}',
     'Salva il QR': 'Enregistrer le QR',
     '{b}: oggi': '{b} : aujourd’hui',
@@ -659,6 +671,11 @@ const extraTranslations = <String, Map<String, String>>{
     'Condivisione non disponibile: usa "Salva"':
         'Compartir no disponible: usa «Guardar»',
     'Esportazione non riuscita: {e}': 'Exportación no realizada: {e}',
+    'Salvataggio in corso…': 'Guardando…',
+    'Impossibile completare il salvataggio. Riprova.':
+        'No se pudo guardar. Inténtalo de nuevo.',
+    'Corretta la consegna delle notifiche dei promemoria delle terapie.': 'Corregida la entrega de las notificaciones de recordatorio de tratamientos.',
+    'Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.': 'Guardados más rápidos con indicador de progreso y protección contra duplicados.',
     'Salvataggio non riuscito: {e}': 'Guardado no realizado: {e}',
     'Salva il QR': 'Guardar el QR',
     '{b}: oggi': '{b}: hoy',
@@ -896,6 +913,12 @@ const extraTranslations = <String, Map<String, String>>{
     'Condivisione non disponibile: usa "Salva"':
         'Teilen nicht verfügbar: „Speichern“ verwenden',
     'Esportazione non riuscita: {e}': 'Export fehlgeschlagen: {e}',
+    'Salvataggio in corso…': 'Wird gespeichert…',
+    'Impossibile completare il salvataggio. Riprova.':
+        'Speichern nicht möglich. Bitte erneut versuchen.',
+    'Corretta la consegna delle notifiche dei promemoria delle terapie.':
+        'Zustellung der Therapie-Erinnerungen korrigiert.',
+    'Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.': 'Schnelleres Speichern mit Fortschrittsanzeige und Schutz vor Duplikaten.',
     'Salvataggio non riuscito: {e}': 'Speichern fehlgeschlagen: {e}',
     'Salva il QR': 'QR speichern',
     '{b}: oggi': '{b}: heute',

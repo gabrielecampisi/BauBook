@@ -2383,6 +2383,8 @@ class EntrySheet extends StatefulWidget {
 }
 
 class _EntrySheetState extends State<EntrySheet> {
+  bool _saving = false;
+  Entry? _draft;
   late final _attachments = <String>[
     ...?widget.entry?.attachments,
     if (widget.attachment != null) widget.attachment!,
@@ -2446,6 +2448,7 @@ class _EntrySheetState extends State<EntrySheet> {
     final old = index == null ? const TherapyReminder() : _reminders[index];
     final days = TextEditingController(text: '${old.everyDays}');
     var time = TimeOfDay(hour: old.hour, minute: old.minute);
+    var submitted = false;
     final result = await showDialog<TherapyReminder>(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -2486,14 +2489,18 @@ class _EntrySheetState extends State<EntrySheet> {
                   (int.tryParse(days.text) ?? 0) < 1 ||
                       (int.tryParse(days.text) ?? 0) > 3650
                   ? null
-                  : () => Navigator.pop(
-                      ctx,
-                      TherapyReminder(
-                        everyDays: int.parse(days.text),
-                        hour: time.hour,
-                        minute: time.minute,
-                      ),
-                    ),
+                  : () {
+                      if (submitted) return;
+                      submitted = true;
+                      Navigator.pop(
+                        ctx,
+                        TherapyReminder(
+                          everyDays: int.parse(days.text),
+                          hour: time.hour,
+                          minute: time.minute,
+                        ),
+                      );
+                    },
               child: Text(tr('Salva')),
             ),
           ],
@@ -2593,6 +2600,7 @@ class _EntrySheetState extends State<EntrySheet> {
   };
 
   Future<void> _save() async {
+    if (_saving || _picking) return;
     double? v;
     if (widget.type == EntryType.weight) {
       v = double.tryParse(_value.text.replaceAll(',', '.'));
@@ -2625,484 +2633,527 @@ class _EntrySheetState extends State<EntrySheet> {
         return;
       }
     }
-    final store = context.read<AppStore>();
-    final e =
-        widget.entry ??
-        Entry(
-          id: store.newId(),
-          type: widget.type,
-          date: _date,
-          path: widget.attachment,
-        );
-    e
-      ..date = _date
-      ..title = _title.text.trim()
-      ..value = v
-      ..nextDate = _appointment ? _date : (_hasNext ? _next : null)
-      ..endDate = widget.type == EntryType.therapy ? _end : null
-      ..dosage = widget.type == EntryType.therapy ? _dosage.text.trim() : ''
-      ..kind = widget.type == EntryType.parasite ? _kind : ''
-      ..cost = widget.type == EntryType.weight
-          ? null
-          : double.tryParse(_cost.text.replaceAll(',', '.'))
-      ..notes = _notes.text.trim()
-      ..path = _attachments.firstOrNull
-      ..extraPaths = _attachments.skip(1).toList()
-      ..excludeFromPdf = widget.type == EntryType.analysis && _exclude
-      ..reminders = widget.type == EntryType.therapy ? List.of(_reminders) : [];
-    if (_all && widget.entry == null) {
-      await store.saveEntryForAll(e);
-    } else {
-      await store.saveEntry(widget.dog!, e);
-      for (final extra in widget.extraAttachments) {
-        final c =
-            Entry(id: store.newId(), type: e.type, date: e.date, path: extra)
-              ..title = e.title
-              ..notes = e.notes
-              ..cost = null
-              ..excludeFromPdf = e.excludeFromPdf;
-        await store.saveEntry(widget.dog!, c);
+    FocusScope.of(context).unfocus();
+    setState(() => _saving = true);
+    try {
+      final store = context.read<AppStore>();
+      final e =
+          widget.entry ??
+          (_draft ??= Entry(
+            id: store.newId(),
+            type: widget.type,
+            date: _date,
+            path: widget.attachment,
+          ));
+      e
+        ..date = _date
+        ..title = _title.text.trim()
+        ..value = v
+        ..nextDate = _appointment ? _date : (_hasNext ? _next : null)
+        ..endDate = widget.type == EntryType.therapy ? _end : null
+        ..dosage = widget.type == EntryType.therapy ? _dosage.text.trim() : ''
+        ..kind = widget.type == EntryType.parasite ? _kind : ''
+        ..cost = widget.type == EntryType.weight
+            ? null
+            : double.tryParse(_cost.text.replaceAll(',', '.'))
+        ..notes = _notes.text.trim()
+        ..path = _attachments.firstOrNull
+        ..extraPaths = _attachments.skip(1).toList()
+        ..excludeFromPdf = widget.type == EntryType.analysis && _exclude
+        ..reminders = widget.type == EntryType.therapy
+            ? List.of(_reminders)
+            : [];
+      if (_all && widget.entry == null) {
+        await store.saveEntryForAll(e);
+      } else {
+        await store.saveEntry(widget.dog!, e);
+        for (final (index, extra) in widget.extraAttachments.indexed) {
+          final c =
+              Entry(
+                  id: '${e.id}:attachment:$index',
+                  type: e.type,
+                  date: e.date,
+                  path: extra,
+                )
+                ..title = e.title
+                ..notes = e.notes
+                ..cost = null
+                ..excludeFromPdf = e.excludeFromPdf;
+          await store.saveEntry(widget.dog!, c);
+        }
+      }
+      if (mounted) Navigator.pop(context);
+    } catch (error) {
+      if (mounted) {
+        showSaveError(context, error);
+        setState(() => _saving = false);
       }
     }
-    if (mounted) Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final t = widget.type;
     final multi = context.watch<AppStore>().dogs.length > 1;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        0,
-        20,
-        MediaQuery.of(context).viewInsets.bottom + 20,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
+    return PopScope(
+      canPop: !_saving,
+      child: AbsorbPointer(
+        absorbing: _saving,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            0,
+            20,
+            MediaQuery.of(context).viewInsets.bottom + 20,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed: () => Navigator.pop(context),
-                ),
-                Expanded(
-                  child: Text(
-                    '${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            if (t == EntryType.parasite &&
-                widget.dog?.type == AnimalType.cat) ...[
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Pal.warnBg,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Pal.orange.withValues(alpha: .35)),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                Row(
                   children: [
-                    const Icon(
-                      Icons.warning_amber_rounded,
-                      size: 20,
-                      color: Pal.warn,
+                    IconButton(
+                      icon: const Icon(Icons.arrow_back),
+                      onPressed: () => Navigator.pop(context),
                     ),
-                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        tr(
-                          'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.',
-                        ),
+                        '${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
                         style: const TextStyle(
-                          fontSize: 12,
-                          height: 1.35,
-                          color: Pal.ink,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 12),
-            ],
-            if (t == EntryType.parasite && widget.entry == null && multi)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(tr('Applica a tutti gli animali')),
-                value: _all,
-                onChanged: widget.forAll
-                    ? null
-                    : (v) => setState(() => _all = v),
-              ),
-            if (t == EntryType.parasite) ...[
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  tr('Tipo'),
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 0,
-                  children: [
-                    for (final k in parasiteKinds)
-                      ChoiceChip(
-                        label: Text(k, style: const TextStyle(color: Pal.navy)),
-                        selected: _kind == k,
-                        onSelected: (s) => setState(() {
-                          _kind = s ? k : '';
-                          if (s && widget.entry == null) {
-                            _repeat = defaultRepeatMonths(k);
-                            _next = addMonths(_date, _repeat!);
-                          }
-                        }),
+                const SizedBox(height: 16),
+                if (t == EntryType.parasite &&
+                    widget.dog?.type == AnimalType.cat) ...[
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Pal.warnBg,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Pal.orange.withValues(alpha: .35),
                       ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-            ],
-            if (t == EntryType.weight)
-              TextField(
-                controller: _value,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(labelText: tr('Peso (kg)')),
-              )
-            else
-              TextField(
-                controller: _title,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: _titleLabel,
-                  suffixIcon: MicButton(controller: _title),
-                ),
-              ),
-            if (t == EntryType.surgery) ...[
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final k in const ['Sterilizzazione', 'Castrazione'])
-                      ActionChip(
-                        label: Text(k, style: const TextStyle(color: Pal.navy)),
-                        onPressed: () => setState(() => _title.text = k),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-            if (t == EntryType.therapy) ...[
-              const SizedBox(height: 12),
-              TextField(
-                controller: _dosage,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: tr('Posologia (es. 1 compressa ogni 12 ore)'),
-                  suffixIcon: MicButton(controller: _dosage),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _mgKg,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(labelText: tr('mg per kg')),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.warning_amber_rounded,
+                          size: 20,
+                          color: Pal.warn,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            tr(
+                              'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.',
+                            ),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              height: 1.35,
+                              color: Pal.ink,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: TextField(
-                      controller: _mgMl,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(labelText: tr('mg per ml')),
-                    ),
-                  ),
+                  const SizedBox(height: 12),
                 ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  const Icon(
-                    Icons.calculate_outlined,
-                    size: 18,
-                    color: Pal.blue,
+                if (t == EntryType.parasite && widget.entry == null && multi)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(tr('Applica a tutti gli animali')),
+                    value: _all,
+                    onChanged: widget.forAll
+                        ? null
+                        : (v) => setState(() => _all = v),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
+                if (t == EntryType.parasite) ...[
+                  Align(
+                    alignment: Alignment.centerLeft,
                     child: Text(
-                      _dogWeight == null
-                          ? tr(
-                              "Serve un peso dell'animale per calcolare la dose.",
-                            )
-                          : _dosePreview().isEmpty
-                          ? 'Peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg: inserisci mg/kg.'
-                          : 'Dose: ${_dosePreview()} · peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        height: 1.35,
-                        color: Colors.grey.shade700,
-                      ),
-                    ),
-                  ),
-                  if (_dosePreview().isNotEmpty)
-                    TextButton(
-                      onPressed: () => setState(
-                        () => _dosage.text =
-                            '${_dosePreview()} (${_mgKg.text.replaceAll(',', '.')} mg/kg)',
-                      ),
-                      child: Text(tr('Usa')),
-                    ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 12),
-            DateField(
-              label: t == EntryType.therapy ? 'Dal' : 'Data',
-              value: _date,
-              lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
-              onChanged: (d) => setState(() {
-                _date = d;
-                if (t == EntryType.vaccine) _next = addOneYear(d);
-                if (_repeat != null) _next = addMonths(d, _repeat!);
-              }),
-            ),
-            if (t == EntryType.therapy) ...[
-              const SizedBox(height: 12),
-              DateField(
-                label: tr('Al (opzionale)'),
-                value: _end,
-                onChanged: (d) => setState(() => _end = d),
-                onClear: () => setState(() => _end = null),
-              ),
-            ],
-            if (_appointment) ...[
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  const Icon(Icons.event_available_outlined, color: Pal.cyan),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      tr(
-                        'Visita programmata: sarà nel calendario con promemoria 7 giorni prima.',
-                      ),
+                      tr('Tipo'),
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.grey.shade700,
                       ),
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 0,
+                      children: [
+                        for (final k in parasiteKinds)
+                          ChoiceChip(
+                            label: Text(
+                              k,
+                              style: const TextStyle(color: Pal.navy),
+                            ),
+                            selected: _kind == k,
+                            onSelected: (s) => setState(() {
+                              _kind = s ? k : '';
+                              if (s && widget.entry == null) {
+                                _repeat = defaultRepeatMonths(k);
+                                _next = addMonths(_date, _repeat!);
+                              }
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                 ],
-              ),
-            ] else if (_hasNext) ...[
-              const SizedBox(height: 12),
-              DateField(
-                label: t == EntryType.vaccine
-                    ? 'Prossima vaccinazione'
-                    : t == EntryType.deworming
-                    ? 'Richiamo (opzionale)'
-                    : 'Prossima scadenza (opzionale)',
-                value: _next,
-                onChanged: (d) => setState(() {
-                  _next = d;
-                  _repeat = null;
-                }),
-                onClear: () => setState(() {
-                  _next = null;
-                  _repeat = null;
-                }),
-              ),
-              if (t == EntryType.parasite || t == EntryType.deworming) ...[
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Wrap(
-                    spacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                if (t == EntryType.weight)
+                  TextField(
+                    controller: _value,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: tr('Peso (kg)')),
+                  )
+                else
+                  TextField(
+                    controller: _title,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: _titleLabel,
+                      suffixIcon: MicButton(controller: _title),
+                    ),
+                  ),
+                if (t == EntryType.surgery) ...[
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final k in const [
+                          'Sterilizzazione',
+                          'Castrazione',
+                        ])
+                          ActionChip(
+                            label: Text(
+                              k,
+                              style: const TextStyle(color: Pal.navy),
+                            ),
+                            onPressed: () => setState(() => _title.text = k),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (t == EntryType.therapy) ...[
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _dosage,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: tr('Posologia (es. 1 compressa ogni 12 ore)'),
+                      suffixIcon: MicButton(controller: _dosage),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
                     children: [
-                      Text(
-                        tr('Ripeti tra'),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey.shade700,
+                      Expanded(
+                        child: TextField(
+                          controller: _mgKg,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          onChanged: (_) => setState(() {}),
+                          decoration: InputDecoration(
+                            labelText: tr('mg per kg'),
+                          ),
                         ),
                       ),
-                      for (final m in const [1, 3, 6, 12])
-                        ChoiceChip(
-                          label: Text(
-                            m == 12
-                                ? '1 anno'
-                                : '$m ${m == 1 ? 'mese' : 'mesi'}',
-                            style: const TextStyle(color: Pal.navy),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: TextField(
+                          controller: _mgMl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
                           ),
-                          selected: _repeat == m,
-                          onSelected: (s) => setState(() {
-                            _repeat = s ? m : null;
-                            if (s) _next = addMonths(_date, m);
-                          }),
+                          onChanged: (_) => setState(() {}),
+                          decoration: InputDecoration(
+                            labelText: tr('mg per ml'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.calculate_outlined,
+                        size: 18,
+                        color: Pal.blue,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _dogWeight == null
+                              ? tr(
+                                  "Serve un peso dell'animale per calcolare la dose.",
+                                )
+                              : _dosePreview().isEmpty
+                              ? 'Peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg: inserisci mg/kg.'
+                              : 'Dose: ${_dosePreview()} · peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.35,
+                            color: Colors.grey.shade700,
+                          ),
+                        ),
+                      ),
+                      if (_dosePreview().isNotEmpty)
+                        TextButton(
+                          onPressed: () => setState(
+                            () => _dosage.text =
+                                '${_dosePreview()} (${_mgKg.text.replaceAll(',', '.')} mg/kg)',
+                          ),
+                          child: Text(tr('Usa')),
                         ),
                     ],
                   ),
+                ],
+                const SizedBox(height: 12),
+                DateField(
+                  label: t == EntryType.therapy ? 'Dal' : 'Data',
+                  value: _date,
+                  lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
+                  onChanged: (d) => setState(() {
+                    _date = d;
+                    if (t == EntryType.vaccine) _next = addOneYear(d);
+                    if (_repeat != null) _next = addMonths(d, _repeat!);
+                  }),
                 ),
-              ],
-            ],
-            if (t != EntryType.weight) ...[
-              const SizedBox(height: 12),
-              TextField(
-                controller: _cost,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: tr('Costo in € (opzionale)'),
-                  prefixIcon: Icon(Icons.euro),
-                ),
-              ),
-            ],
-            const SizedBox(height: 12),
-            TextField(
-              controller: _notes,
-              maxLines: 2,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: tr('Note'),
-                suffixIcon: MicButton(controller: _notes),
-              ),
-            ),
-            if (t == EntryType.analysis)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(tr('Escludi questa analisi dal PDF')),
-                subtitle: Text(
-                  tr(
-                    'Non include la voce né i suoi allegati nel libretto PDF.',
+                if (t == EntryType.therapy) ...[
+                  const SizedBox(height: 12),
+                  DateField(
+                    label: tr('Al (opzionale)'),
+                    value: _end,
+                    onChanged: (d) => setState(() => _end = d),
+                    onClear: () => setState(() => _end = null),
                   ),
-                ),
-                value: _exclude,
-                onChanged: (v) => setState(() => _exclude = v ?? false),
-              ),
-            if (t == EntryType.therapy) ...[
-              const SizedBox(height: 12),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  tr('Promemoria'),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-              for (var i = 0; i < _reminders.length; i++)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.notifications_active_outlined),
-                  title: Text(
-                    'Ogni ${_reminders[i].everyDays} ${_reminders[i].everyDays == 1 ? 'giorno' : 'giorni'} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
-                  ),
-                  onTap: () => _editReminder(i),
-                  trailing: IconButton(
-                    tooltip: tr('Elimina promemoria'),
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => setState(() => _reminders.removeAt(i)),
-                  ),
-                ),
-              OutlinedButton.icon(
-                onPressed: () => _editReminder(null),
-                icon: const Icon(Icons.add_alarm),
-                label: Text(tr('Aggiungi promemoria')),
-              ),
-              Text(
-                tr(
-                  _end != null &&
-                          Entry.dayKey(_end!)
-                                  .compareTo(Entry.dayKey(DateTime.now())) <
-                              0
-                      ? 'Terapia conclusa: i promemoria sono disattivati.'
-                      : 'I promemoria terminano automaticamente alla data di fine terapia.',
-                ),
-              ),
-            ],
-            const SizedBox(height: 12),
-            for (final path in _attachments)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  isImagePath(path) ? Icons.image : Icons.attach_file,
-                ),
-                title: Text(
-                  path.split(Platform.pathSeparator).last,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (isImagePath(path) && File(path).existsSync())
-                      IconButton(
-                        tooltip: tr('Modifica immagine (ruota / ritaglia)'),
-                        icon: const Icon(Icons.crop_rotate),
-                        onPressed: () async {
-                          final store = context.read<AppStore>();
-                          final edited = await editAttachmentImage(
-                            context,
-                            path,
-                            store.persistFile,
-                          );
-                          if (edited != null && mounted) {
-                            final index = _attachments.indexOf(path);
-                            if (index >= 0)
-                              setState(() => _attachments[index] = edited);
-                          }
-                        },
+                ],
+                if (_appointment) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.event_available_outlined,
+                        color: Pal.cyan,
                       ),
-                    IconButton(
-                      tooltip: tr('Rimuovi allegato'),
-                      icon: const Icon(Icons.close),
-                      onPressed: () =>
-                          setState(() => _attachments.remove(path)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          tr(
+                            'Visita programmata: sarà nel calendario con promemoria 7 giorni prima.',
+                          ),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey.shade700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ] else if (_hasNext) ...[
+                  const SizedBox(height: 12),
+                  DateField(
+                    label: t == EntryType.vaccine
+                        ? 'Prossima vaccinazione'
+                        : t == EntryType.deworming
+                        ? 'Richiamo (opzionale)'
+                        : 'Prossima scadenza (opzionale)',
+                    value: _next,
+                    onChanged: (d) => setState(() {
+                      _next = d;
+                      _repeat = null;
+                    }),
+                    onClear: () => setState(() {
+                      _next = null;
+                      _repeat = null;
+                    }),
+                  ),
+                  if (t == EntryType.parasite || t == EntryType.deworming) ...[
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Wrap(
+                        spacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            tr('Ripeti tra'),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                          for (final m in const [1, 3, 6, 12])
+                            ChoiceChip(
+                              label: Text(
+                                m == 12
+                                    ? '1 anno'
+                                    : '$m ${m == 1 ? 'mese' : 'mesi'}',
+                                style: const TextStyle(color: Pal.navy),
+                              ),
+                              selected: _repeat == m,
+                              onSelected: (s) => setState(() {
+                                _repeat = s ? m : null;
+                                if (s) _next = addMonths(_date, m);
+                              }),
+                            ),
+                        ],
+                      ),
                     ),
                   ],
+                ],
+                if (t != EntryType.weight) ...[
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _cost,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      labelText: tr('Costo in € (opzionale)'),
+                      prefixIcon: Icon(Icons.euro),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _notes,
+                  maxLines: 2,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: tr('Note'),
+                    suffixIcon: MicButton(controller: _notes),
+                  ),
                 ),
-              ),
-            OutlinedButton.icon(
-              onPressed: _picking ? null : _pickAttachments,
-              icon: const Icon(Icons.attach_file),
-              label: Text(tr('Aggiungi allegati')),
+                if (t == EntryType.analysis)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(tr('Escludi questa analisi dal PDF')),
+                    subtitle: Text(
+                      tr(
+                        'Non include la voce né i suoi allegati nel libretto PDF.',
+                      ),
+                    ),
+                    value: _exclude,
+                    onChanged: (v) => setState(() => _exclude = v ?? false),
+                  ),
+                if (t == EntryType.therapy) ...[
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      tr('Promemoria'),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  for (var i = 0; i < _reminders.length; i++)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.notifications_active_outlined),
+                      title: Text(
+                        'Ogni ${_reminders[i].everyDays} ${_reminders[i].everyDays == 1 ? 'giorno' : 'giorni'} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
+                      ),
+                      onTap: () => _editReminder(i),
+                      trailing: IconButton(
+                        tooltip: tr('Elimina promemoria'),
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () => setState(() => _reminders.removeAt(i)),
+                      ),
+                    ),
+                  OutlinedButton.icon(
+                    onPressed: () => _editReminder(null),
+                    icon: const Icon(Icons.add_alarm),
+                    label: Text(tr('Aggiungi promemoria')),
+                  ),
+                  Text(
+                    tr(
+                      _end != null &&
+                              Entry.dayKey(_end!)
+                                      .compareTo(Entry.dayKey(DateTime.now())) <
+                                  0
+                          ? 'Terapia conclusa: i promemoria sono disattivati.'
+                          : 'I promemoria terminano automaticamente alla data di fine terapia.',
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                for (final path in _attachments)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      isImagePath(path) ? Icons.image : Icons.attach_file,
+                    ),
+                    title: Text(
+                      path.split(Platform.pathSeparator).last,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (isImagePath(path) && File(path).existsSync())
+                          IconButton(
+                            tooltip: tr('Modifica immagine (ruota / ritaglia)'),
+                            icon: const Icon(Icons.crop_rotate),
+                            onPressed: () async {
+                              final store = context.read<AppStore>();
+                              final edited = await editAttachmentImage(
+                                context,
+                                path,
+                                store.persistFile,
+                              );
+                              if (edited != null && mounted) {
+                                final index = _attachments.indexOf(path);
+                                if (index >= 0)
+                                  setState(() => _attachments[index] = edited);
+                              }
+                            },
+                          ),
+                        IconButton(
+                          tooltip: tr('Rimuovi allegato'),
+                          icon: const Icon(Icons.close),
+                          onPressed: () =>
+                              setState(() => _attachments.remove(path)),
+                        ),
+                      ],
+                    ),
+                  ),
+                OutlinedButton.icon(
+                  onPressed: _picking ? null : _pickAttachments,
+                  icon: const Icon(Icons.attach_file),
+                  label: Text(tr('Aggiungi allegati')),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _picking || _saving ? null : _save,
+                    child: BauSavingLabel(saving: _saving, label: tr('Salva')),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _picking ? null : _save,
-                child: Text(tr('Salva')),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

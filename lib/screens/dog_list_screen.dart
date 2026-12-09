@@ -1627,20 +1627,28 @@ class _ContactsScreenState extends State<_ContactsScreen> {
     ),
   );
   Future<void> save() async {
+    if (saving) return;
     setState(() => saving = true);
-    final values = fields.map((c) => c.text.trim()).toList();
-    // Se una sezione non è stata modificata, non sovrascrivere i dati individuali.
-    final ownerChanged = values[0] != initial[0] || values[1] != initial[1];
-    final vetChanged =
-        values[2] != initial[2] ||
-        values[3] != initial[3] ||
-        values[4] != initial[4];
-    await widget.store.setContactsForAll(
-      owner: ownerChanged ? (values[0], values[1]) : null,
-      vet: vetChanged ? (values[2], values[3], values[4]) : null,
-    );
-    if (!mounted) return;
-    Navigator.pop(context);
+    try {
+      final values = fields.map((c) => c.text.trim()).toList();
+      // Se una sezione non è stata modificata, non sovrascrivere i dati individuali.
+      final ownerChanged = values[0] != initial[0] || values[1] != initial[1];
+      final vetChanged =
+          values[2] != initial[2] ||
+          values[3] != initial[3] ||
+          values[4] != initial[4];
+      await widget.store.setContactsForAll(
+        owner: ownerChanged ? (values[0], values[1]) : null,
+        vet: vetChanged ? (values[2], values[3], values[4]) : null,
+      );
+      if (!mounted) return;
+      Navigator.pop(context);
+    } catch (error) {
+      if (mounted) {
+        showSaveError(context, error);
+        setState(() => saving = false);
+      }
+    }
   }
 
   @override
@@ -1682,7 +1690,10 @@ class _ContactsScreenState extends State<_ContactsScreen> {
                           width: double.infinity,
                           child: FilledButton(
                             onPressed: saving ? null : save,
-                            child: Text(tr('Applica a tutti')),
+                            child: BauSavingLabel(
+                              saving: saving,
+                              label: tr('Applica a tutti'),
+                            ),
                           ),
                         ),
                       ],

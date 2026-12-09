@@ -478,7 +478,12 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> addContact(UsefulContact c) async {
-    usefulContacts.add(c);
+    final i = usefulContacts.indexWhere((old) => old.id == c.id);
+    if (i < 0) {
+      usefulContacts.add(c);
+    } else {
+      usefulContacts[i] = c;
+    }
     await _saveContacts();
   }
 
@@ -872,9 +877,10 @@ class AppStore extends ChangeNotifier {
     Entry template, {
     Iterable<Dog>? dogsList,
   }) async {
+    final added = <(Dog, Entry)>[];
     for (final dog in dogsList ?? dogs) {
       final e = Entry(
-        id: '${newId()}${dog.id}',
+        id: '${template.id}:${dog.id}',
         type: template.type,
         date: template.date,
         title: template.title,
@@ -891,10 +897,18 @@ class AppStore extends ChangeNotifier {
         reminders: template.reminders,
       );
       _fillNextDate(e);
-      dog.entries.add(e);
-      await _schedule(dog, e, refresh: false);
+      final i = dog.entries.indexWhere((old) => old.id == e.id);
+      if (i < 0) {
+        dog.entries.add(e);
+      } else {
+        dog.entries[i] = e;
+      }
+      added.add((dog, e));
     }
     await _save();
+    for (final (dog, entry) in added) {
+      await _schedule(dog, entry, refresh: false);
+    }
     await refreshTherapyNotifications();
   }
 
@@ -916,7 +930,7 @@ class AppStore extends ChangeNotifier {
       Notifications.refreshTherapies(dogs);
 
   Future<void> _schedule(Dog dog, Entry e, {bool refresh = true}) async {
-    await Notifications.cancel(e.id);
+    if (e.type != EntryType.therapy) await Notifications.cancel(e.id);
     if (e.type != EntryType.therapy && e.nextDate != null) {
       await Notifications.schedule(
         e.id,
@@ -926,7 +940,9 @@ class AppStore extends ChangeNotifier {
         appointment: e.isAppointment,
       );
     }
-    if (refresh) await refreshTherapyNotifications();
+    if (refresh && (e.type == EntryType.therapy || e.nextDate != null)) {
+      await refreshTherapyNotifications();
+    }
   }
 
   /// Copia un file nella cartella documenti dell'app, così resta disponibile.

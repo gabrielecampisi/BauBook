@@ -264,51 +264,36 @@ Der Gesundheitspass für Ihren Hund oder Ihre Katze, bereit zum Teilen
 
 ---
 
-## Note di rilascio — versione 1.0.3 (500 caratteri per lingua)
+## Note di rilascio — versione 1.0.4 (500 caratteri per lingua)
 
 **Italiano**
 ```
-Novità della 1.0.3
-• Scheda animale adattata al nuovo template, con icone per telefono fisso e mobile.
-• Pagina Backup ridisegnata: copia automatica e backup su cloud più chiari, anche nel browser.
-• Nuova schermata di inserimento animale, con testi più leggibili.
-• Correzioni di carattere e spaziature.
+• Corretta la consegna delle notifiche dei promemoria delle terapie.
+• Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.
 ```
 
 **English**
 ```
-What's new in 1.0.3
-• Animal screen updated to the new template, with landline and mobile phone icons.
-• Backup page redesigned: automatic copy and cloud backup are clearer, also in the browser.
-• New add-animal screen with easier to read text.
-• Font and spacing fixes.
+• Fixed delivery of therapy reminder notifications.
+• Faster saves with a progress indicator and duplicate protection.
 ```
 
 **Français**
 ```
-Nouveautés de la 1.0.3
-• Fiche de l'animal adaptée au nouveau modèle, avec icônes téléphone fixe et mobile.
-• Page Sauvegarde repensée : copie automatique et sauvegarde cloud plus claires, aussi dans le navigateur.
-• Nouvel écran d'ajout d'animal, avec des textes plus lisibles.
-• Corrections de police et d'espacement.
+• Correction de la réception des notifications de rappel des traitements.
+• Enregistrements plus rapides avec indicateur de progression et protection contre les doublons.
 ```
 
 **Español**
 ```
-Novedades de la 1.0.3
-• Ficha del animal adaptada a la nueva plantilla, con iconos de teléfono fijo y móvil.
-• Página Copia de seguridad rediseñada: copia automática y copia en la nube más claras, también en el navegador.
-• Nueva pantalla para añadir animal, con textos más legibles.
-• Correcciones de tipografía y espacios.
+• Corregida la entrega de las notificaciones de recordatorio de tratamientos.
+• Guardados más rápidos con indicador de progreso y protección contra duplicados.
 ```
 
 **Deutsch**
 ```
-Neu in 1.0.3
-• Tierprofil an die neue Vorlage angepasst, mit Symbolen für Festnetz und Mobiltelefon.
-• Sicherungsseite neu gestaltet: automatische Kopie und Cloud-Sicherung klarer, auch im Browser.
-• Neuer Bildschirm zum Anlegen eines Tieres mit besser lesbaren Texten.
-• Korrekturen an Schrift und Abständen.
+• Zustellung der Therapie-Erinnerungen korrigiert.
+• Schnelleres Speichern mit Fortschrittsanzeige und Schutz vor Duplikaten.
 ```
 
 ---
@@ -320,5 +305,4 @@ Neu in 1.0.3
   al massimo 69. Tutte sotto i limiti della Console.
 - Nella Console le note di rilascio si inseriscono per ogni lingua nella pagina della versione.
 - La Console non importa file: i testi si incollano a mano, un campo per lingua.
-- La versione dell'app è `1.0.3+2017` in `pubspec.yaml`, mentre `lib/changelog.dart` dice ancora
-  `1.0.2`. Conviene allinearli prima della pubblicazione.
+- La versione dell'app è `1.0.4+2018` in `pubspec.yaml`, allineata a `lib/changelog.dart`.

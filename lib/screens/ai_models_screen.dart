@@ -19,6 +19,7 @@ class AiModelsScreen extends StatefulWidget {
 class _AiModelsScreenState extends State<AiModelsScreen> {
   late AiProvider _prov;
   bool _init = false;
+  bool _adding = false;
   final _ctrl = TextEditingController();
 
   @override
@@ -37,6 +38,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
   }
 
   Future<void> _add(String name) async {
+    if (_adding) return;
     final store = context.read<AppStore>();
     final list = List<String>.from(store.modelsFor(_prov));
     final v = name.trim();
@@ -46,43 +48,72 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
       return;
     }
     list.add(v);
-    await store.setAiModels(_prov, list);
-    _ctrl.clear();
+    setState(() => _adding = true);
+    try {
+      await store.setAiModels(_prov, list);
+      if (mounted) _ctrl.clear();
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => _adding = false);
+    }
   }
 
   Future<void> _edit(String old) async {
     final c = TextEditingController(text: old);
-    final v = await showDialog<String>(
+    final store = context.read<AppStore>();
+    final provider = _prov;
+    var saving = false;
+    await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(tr('Modifica modello')),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          decoration: InputDecoration(labelText: tr('ID modello')),
-          onSubmitted: (x) => Navigator.pop(ctx, x),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(tr('Annulla')),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, c.text),
-            child: Text(tr('Salva')),
-          ),
-        ],
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, update) {
+          Future<void> save() async {
+            if (saving) return;
+            final n = c.text.trim();
+            if (n.isEmpty) return;
+            final list = List<String>.from(store.modelsFor(provider));
+            final i = list.indexOf(old);
+            if (i < 0) return;
+            list[i] = n;
+            update(() => saving = true);
+            try {
+              await store.setAiModels(provider, list);
+              if (ctx.mounted) Navigator.pop(ctx);
+            } catch (error) {
+              if (ctx.mounted) {
+                showSaveError(ctx, error);
+                update(() => saving = false);
+              }
+            }
+          }
+
+          return PopScope(
+            canPop: !saving,
+            child: AlertDialog(
+              title: Text(tr('Modifica modello')),
+              content: TextField(
+                controller: c,
+                enabled: !saving,
+                autofocus: true,
+                decoration: InputDecoration(labelText: tr('ID modello')),
+                onSubmitted: (_) => save(),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: saving ? null : () => Navigator.pop(ctx),
+                  child: Text(tr('Annulla')),
+                ),
+                TextButton(
+                  onPressed: saving ? null : save,
+                  child: BauSavingLabel(saving: saving, label: tr('Salva')),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
-    if (v == null || !mounted) return;
-    final n = v.trim();
-    if (n.isEmpty) return;
-    final store = context.read<AppStore>();
-    final list = List<String>.from(store.modelsFor(_prov));
-    final i = list.indexOf(old);
-    if (i < 0) return;
-    list[i] = n;
-    await store.setAiModels(_prov, list);
   }
 
   Future<void> _remove(String m) async {
@@ -208,8 +239,8 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
               ),
               const SizedBox(width: 8),
               FilledButton(
-                onPressed: () => _add(_ctrl.text),
-                child: Text(tr('Aggiungi')),
+                onPressed: _adding ? null : () => _add(_ctrl.text),
+                child: BauSavingLabel(saving: _adding, label: tr('Aggiungi')),
               ),
             ],
           ),

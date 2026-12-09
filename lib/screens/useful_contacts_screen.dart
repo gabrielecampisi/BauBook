@@ -21,84 +21,106 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
     final phone = TextEditingController(text: existing?.phone ?? '');
     final email = TextEditingController(text: existing?.email ?? '');
     final notes = TextEditingController(text: existing?.notes ?? '');
-    final ok = await showDialog<bool>(
+    final store = context.read<AppStore>();
+    final draftId = existing?.id ?? store.newId();
+    var saving = false;
+    await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          existing == null ? tr('Nuovo contatto') : tr('Modifica contatto'),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: name,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(labelText: tr('Nome')),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: role,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: tr('Ruolo (es. Toelettatore)'),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, update) => PopScope(
+          canPop: !saving,
+          child: AlertDialog(
+            title: Text(
+              existing == null ? tr('Nuovo contatto') : tr('Modifica contatto'),
+            ),
+            content: AbsorbPointer(
+              absorbing: saving,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(
+                      controller: name,
+                      textCapitalization: TextCapitalization.words,
+                      decoration: InputDecoration(labelText: tr('Nome')),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: role,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: InputDecoration(
+                        labelText: tr('Ruolo (es. Toelettatore)'),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: phone,
+                      keyboardType: TextInputType.phone,
+                      decoration: InputDecoration(labelText: tr('Telefono')),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: email,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: InputDecoration(labelText: tr('Email')),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: notes,
+                      maxLines: 2,
+                      decoration: InputDecoration(labelText: tr('Note')),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: phone,
-                keyboardType: TextInputType.phone,
-                decoration: InputDecoration(labelText: tr('Telefono')),
+            ),
+            actions: [
+              TextButton(
+                onPressed: saving ? null : () => Navigator.pop(ctx, false),
+                child: Text(tr('Annulla')),
               ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: email,
-                keyboardType: TextInputType.emailAddress,
-                decoration: InputDecoration(labelText: tr('Email')),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: notes,
-                maxLines: 2,
-                decoration: InputDecoration(labelText: tr('Note')),
+              TextButton(
+                onPressed: saving
+                    ? null
+                    : () async {
+                        if (saving) return;
+                        update(() => saving = true);
+                        try {
+                          if (existing == null) {
+                            await store.addContact(
+                              UsefulContact(
+                                id: draftId,
+                                name: name.text.trim(),
+                                role: role.text.trim(),
+                                phone: phone.text.trim(),
+                                email: email.text.trim(),
+                                notes: notes.text.trim(),
+                              ),
+                            );
+                          } else {
+                            existing
+                              ..name = name.text.trim()
+                              ..role = role.text.trim()
+                              ..phone = phone.text.trim()
+                              ..email = email.text.trim()
+                              ..notes = notes.text.trim();
+                            await store.updateContact(existing);
+                          }
+                          if (ctx.mounted) Navigator.pop(ctx, true);
+                        } catch (error) {
+                          if (ctx.mounted) {
+                            showSaveError(ctx, error);
+                            update(() => saving = false);
+                          }
+                        }
+                      },
+                child: BauSavingLabel(saving: saving, label: tr('Salva')),
               ),
             ],
           ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(tr('Annulla')),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(tr('Salva')),
-          ),
-        ],
       ),
     );
-    if (ok != true || !mounted) return;
-    final store = context.read<AppStore>();
-    if (existing == null) {
-      await store.addContact(
-        UsefulContact(
-          id: store.newId(),
-          name: name.text.trim(),
-          role: role.text.trim(),
-          phone: phone.text.trim(),
-          email: email.text.trim(),
-          notes: notes.text.trim(),
-        ),
-      );
-    } else {
-      existing
-        ..name = name.text.trim()
-        ..role = role.text.trim()
-        ..phone = phone.text.trim()
-        ..email = email.text.trim()
-        ..notes = notes.text.trim();
-      await store.updateContact(existing);
-    }
   }
 
   Future<void> _delete(UsefulContact c) async {

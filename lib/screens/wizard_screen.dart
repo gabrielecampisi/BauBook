@@ -27,6 +27,20 @@ class _WizardScreenState extends State<WizardScreen> {
   final _vetPhone = TextEditingController();
   final _vetMobile = TextEditingController();
   final _aiKey = TextEditingController();
+  bool _saving = false;
+
+  Future<void> _guardSave(Future<void> Function() action) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await action();
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   bool _aiOn = false;
   bool _aiHide = true;
   AiProvider _aiProv = AiProvider.gemini;
@@ -63,16 +77,16 @@ class _WizardScreenState extends State<WizardScreen> {
     await store.setApiKey(_aiProv, key);
   }
 
-  Future<void> _finish() async {
+  Future<void> _finish() => _guardSave(() async {
     final store = context.read<AppStore>();
     await _saveAi();
     await store.completeWizard();
-  }
+  });
 
-  Future<void> _saveAiAndNext() async {
+  Future<void> _saveAiAndNext() => _guardSave(() async {
     await _saveAi();
     if (mounted) setState(() => _step = 5);
-  }
+  });
 
   Future<void> _scanVet() async {
     final v = await Navigator.push<String>(
@@ -104,22 +118,22 @@ class _WizardScreenState extends State<WizardScreen> {
     setState(() {});
   }
 
-  Future<void> _saveOwnerAndNext() async {
+  Future<void> _saveOwnerAndNext() => _guardSave(() async {
     await context.read<AppStore>().setDefaults(
       ownerName: _ownerName.text.trim(),
       ownerPhone: _ownerPhone.text.trim(),
     );
-    setState(() => _step = 3);
-  }
+    if (mounted) setState(() => _step = 3);
+  });
 
-  Future<void> _saveVetAndNext() async {
+  Future<void> _saveVetAndNext() => _guardSave(() async {
     await context.read<AppStore>().setDefaults(
       vetName: _vetName.text.trim(),
       vetPhone: _vetPhone.text.trim(),
       vetMobile: _vetMobile.text.trim(),
     );
-    setState(() => _step = 4);
-  }
+    if (mounted) setState(() => _step = 4);
+  });
 
   Future<void> _restore() async {
     await Navigator.push(
@@ -152,7 +166,9 @@ class _WizardScreenState extends State<WizardScreen> {
 
   static const _brown = BauDesign.brown;
 
-  void _go(int step) => setState(() => _step = step);
+  void _go(int step) {
+    if (!_saving) setState(() => _step = step);
+  }
 
   Widget _stepper() {
     return BauPanel(
@@ -262,12 +278,17 @@ class _WizardScreenState extends State<WizardScreen> {
   );
 
   Widget _pill(String label, VoidCallback onTap, {IconData? icon}) =>
-      BauSecondaryButton(label: label, onTap: onTap, icon: icon);
+      BauSecondaryButton(
+        label: label,
+        onTap: _saving ? null : onTap,
+        icon: icon,
+      );
 
   Widget _primaryButton(String label, VoidCallback onPressed) =>
       BauPrimaryButton(
         label: label,
         onTap: onPressed,
+        busy: _saving,
         trailing: Icons.arrow_forward,
       );
 

@@ -67,6 +67,8 @@ class _Msg {
   final String text;
   final List<ProposedAction> actions;
   bool resolved = false;
+  bool saving = false;
+  int applied = 0;
   _Msg(this.user, this.text, [this.actions = const []]);
 }
 
@@ -332,211 +334,252 @@ class _AssistantScreenState extends State<AssistantScreen> {
       text: customModels.isEmpty ? '' : customModels.first,
     );
     var err = '';
+    var saving = false;
     await showDialog(
       context: context,
       builder: (dialogCtx) => StatefulBuilder(
-        builder: (ctx, setD) => AlertDialog(
-          title: Row(
-            children: [
-              Expanded(child: Text(tr('Provider AI'))),
-              IconButton(
-                tooltip: tr('Aiuto provider e chiavi API'),
-                icon: const Icon(Icons.help_outline),
-                onPressed: () => _showProviderHelp(ctx),
-              ),
-            ],
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+        builder: (ctx, setD) => PopScope(
+          canPop: !saving,
+          child: AlertDialog(
+            title: Row(
               children: [
-                DropdownButtonFormField<AiProvider>(
-                  initialValue: prov,
-                  decoration: InputDecoration(labelText: tr('Provider')),
-                  items: [
-                    for (final p in AiProvider.values)
-                      DropdownMenuItem(value: p, child: Text(p.label)),
-                  ],
-                  onChanged: (p) => setD(() {
-                    if (p == null) return;
-                    prov = p;
-                    c.text = store.keyFor(p);
-                    err = '';
-                  }),
-                ),
-                if (prov == AiProvider.custom) ...[
-                  const SizedBox(height: 10),
-                  TextField(
-                    controller: base,
-                    keyboardType: TextInputType.url,
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: tr('URL endpoint *'),
-                      hintText: 'https://host/v1',
-                      helperText:
-                          'Base del servizio o endpoint …/chat/completions',
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  TextField(
-                    controller: modelCtrl,
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: tr('Modello *'),
-                      hintText: 'es. gpt-4o-mini',
-                      helperText:
-                          'Il primo della lista; altri da "Gestisci i modelli"',
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 14),
-                Text(
-                  prov == AiProvider.custom
-                      ? 'Qualsiasi servizio compatibile con l\'API OpenAI: URL e chiave restano solo su questo dispositivo.'
-                      : 'Crea la chiave gratis, resta salvata solo su questo dispositivo.',
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.4,
-                    color: Theme.of(ctx).hintColor,
-                  ),
-                ),
-                if (prov.keyUrl.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        minimumSize: const Size(0, 32),
-                      ),
-                      icon: const Icon(Icons.open_in_new, size: 16),
-                      label: Text(trp('Registrati su {u}', {'u': prov.keyUrl})),
-                      onPressed: () => launchUrl(
-                        Uri.parse('https://${prov.keyUrl}'),
-                        mode: LaunchMode.externalApplication,
-                      ),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                TextField(
-                  controller: c,
-                  obscureText: true,
-                  decoration: InputDecoration(
-                    labelText: prov == AiProvider.custom
-                        ? 'API key *'
-                        : 'API key',
-                  ),
-                ),
-                if (err.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Text(
-                      err,
-                      style: const TextStyle(fontSize: 12.5, color: Pal.red),
-                    ),
-                  ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(0, 32),
-                    ),
-                    icon: const Icon(Icons.memory, size: 16),
-                    label: Text(tr('Gestisci i modelli…')),
-                    onPressed: () {
-                      Navigator.pop(dialogCtx);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AiModelsScreen(),
-                        ),
-                      );
-                    },
-                  ),
+                Expanded(child: Text(tr('Provider AI'))),
+                IconButton(
+                  tooltip: tr('Aiuto provider e chiavi API'),
+                  icon: const Icon(Icons.help_outline),
+                  onPressed: saving ? null : () => _showProviderHelp(ctx),
                 ),
               ],
             ),
+            content: AbsorbPointer(
+              absorbing: saving,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    DropdownButtonFormField<AiProvider>(
+                      initialValue: prov,
+                      decoration: InputDecoration(labelText: tr('Provider')),
+                      items: [
+                        for (final p in AiProvider.values)
+                          DropdownMenuItem(value: p, child: Text(p.label)),
+                      ],
+                      onChanged: (p) => setD(() {
+                        if (p == null) return;
+                        prov = p;
+                        c.text = store.keyFor(p);
+                        err = '';
+                      }),
+                    ),
+                    if (prov == AiProvider.custom) ...[
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: base,
+                        keyboardType: TextInputType.url,
+                        autocorrect: false,
+                        decoration: InputDecoration(
+                          labelText: tr('URL endpoint *'),
+                          hintText: 'https://host/v1',
+                          helperText:
+                              'Base del servizio o endpoint …/chat/completions',
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: modelCtrl,
+                        autocorrect: false,
+                        decoration: InputDecoration(
+                          labelText: tr('Modello *'),
+                          hintText: 'es. gpt-4o-mini',
+                          helperText: 'Il primo della lista; altri da "Gestisci i modelli"',
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 14),
+                    Text(
+                      prov == AiProvider.custom
+                          ? 'Qualsiasi servizio compatibile con l\'API OpenAI: URL e chiave restano solo su questo dispositivo.'
+                          : 'Crea la chiave gratis, resta salvata solo su questo dispositivo.',
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.4,
+                        color: Theme.of(ctx).hintColor,
+                      ),
+                    ),
+                    if (prov.keyUrl.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(0, 32),
+                          ),
+                          icon: const Icon(Icons.open_in_new, size: 16),
+                          label: Text(
+                            trp('Registrati su {u}', {'u': prov.keyUrl}),
+                          ),
+                          onPressed: () => launchUrl(
+                            Uri.parse('https://${prov.keyUrl}'),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: c,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        labelText: prov == AiProvider.custom
+                            ? 'API key *'
+                            : 'API key',
+                      ),
+                    ),
+                    if (err.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(
+                          err,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: Pal.red,
+                          ),
+                        ),
+                      ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(0, 32),
+                        ),
+                        icon: const Icon(Icons.memory, size: 16),
+                        label: Text(tr('Gestisci i modelli…')),
+                        onPressed: () {
+                          Navigator.pop(dialogCtx);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const AiModelsScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: saving ? null : () => Navigator.pop(dialogCtx),
+                child: Text(tr('Annulla')),
+              ),
+              TextButton(
+                onPressed: saving
+                    ? null
+                    : () async {
+                        if (saving) return;
+                        final url = base.text.trim();
+                        final key = c.text.trim();
+                        final model = modelCtrl.text.trim();
+                        if (prov == AiProvider.custom) {
+                          final u = Uri.tryParse(url);
+                          final validUrl =
+                              u != null &&
+                              (u.isScheme('http') || u.isScheme('https')) &&
+                              u.host.isNotEmpty;
+                          if (url.isEmpty || !validUrl) {
+                            return setD(
+                              () => err = url.isEmpty
+                                  ? 'Inserisci l\'URL endpoint del provider.'
+                                  : 'URL non valido: serve http:// o https:// con un host.',
+                            );
+                          }
+                          if (key.isEmpty)
+                            return setD(
+                              () =>
+                                  err = 'Inserisci la chiave API del provider.',
+                            );
+                          if (model.isEmpty) {
+                            return setD(
+                              () => err = 'Indica almeno un modello da usare (es. gpt-4o-mini).',
+                            );
+                          }
+                        }
+                        setD(() {
+                          saving = true;
+                          err = '';
+                        });
+                        try {
+                          if (prov == AiProvider.custom) {
+                            await store.setCustomBaseUrl(url);
+                            final list = List<String>.from(
+                              store.modelsFor(AiProvider.custom),
+                            )..remove(model);
+                            list.insert(0, model);
+                            await store.setAiModels(AiProvider.custom, list);
+                          }
+                          await store.setApiKey(prov, c.text);
+                          await store.setProvider(prov);
+                          if (dialogCtx.mounted) Navigator.pop(dialogCtx);
+                        } catch (error) {
+                          if (ctx.mounted)
+                            setD(() {
+                              saving = false;
+                              err = tr(
+                                'Impossibile completare il salvataggio. Riprova.',
+                              );
+                            });
+                        }
+                      },
+                child: BauSavingLabel(saving: saving, label: tr('Salva')),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogCtx),
-              child: Text(tr('Annulla')),
-            ),
-            TextButton(
-              onPressed: () async {
-                final url = base.text.trim();
-                final key = c.text.trim();
-                final model = modelCtrl.text.trim();
-                if (prov == AiProvider.custom) {
-                  final u = Uri.tryParse(url);
-                  final validUrl =
-                      u != null &&
-                      (u.isScheme('http') || u.isScheme('https')) &&
-                      u.host.isNotEmpty;
-                  if (url.isEmpty || !validUrl) {
-                    return setD(
-                      () => err = url.isEmpty
-                          ? 'Inserisci l\'URL endpoint del provider.'
-                          : 'URL non valido: serve http:// o https:// con un host.',
-                    );
-                  }
-                  if (key.isEmpty)
-                    return setD(
-                      () => err = 'Inserisci la chiave API del provider.',
-                    );
-                  if (model.isEmpty) {
-                    return setD(
-                      () => err = 'Indica almeno un modello da usare (es. gpt-4o-mini).',
-                    );
-                  }
-                  await store.setCustomBaseUrl(url);
-                  final list = List<String>.from(
-                    store.modelsFor(AiProvider.custom),
-                  )..remove(model);
-                  list.insert(0, model);
-                  await store.setAiModels(AiProvider.custom, list);
-                }
-                await store.setApiKey(prov, c.text);
-                await store.setProvider(prov);
-                if (dialogCtx.mounted) Navigator.pop(dialogCtx);
-              },
-              child: Text(tr('Salva')),
-            ),
-          ],
         ),
       ),
     );
   }
 
   Future<void> _confirm(_Msg m) async {
-    final store = context.read<AppStore>();
-    for (final a in m.actions) {
-      switch (a.kind) {
-        case ActionKind.add:
-          final dogs = a.dogs;
-          if (dogs.length == 1) {
-            await store.saveEntry(dogs.first, a.template);
-          } else {
-            await store.saveEntryForAll(a.template, dogsList: dogs);
-          }
-        case ActionKind.update:
-          await store.updateEntry(a.dogs.first, a.target!, a.patch);
-        case ActionKind.delete:
-          await store.deleteEntry(a.dogs.first, a.target!);
+    if (m.saving || m.resolved) return;
+    setState(() => m.saving = true);
+    try {
+      final store = context.read<AppStore>();
+      for (final a in m.actions.skip(m.applied)) {
+        switch (a.kind) {
+          case ActionKind.add:
+            final dogs = a.dogs;
+            if (dogs.length == 1) {
+              await store.saveEntry(dogs.first, a.template);
+            } else {
+              await store.saveEntryForAll(a.template, dogsList: dogs);
+            }
+          case ActionKind.update:
+            await store.updateEntry(a.dogs.first, a.target!, a.patch);
+          case ActionKind.delete:
+            await store.deleteEntry(a.dogs.first, a.target!);
+        }
+        m.applied++;
       }
+      if (!mounted) return;
+      setState(() {
+        m.resolved = true;
+        final n = m.actions.length;
+        _msgs.add(
+          _Msg(
+            false,
+            'Fatto! Ho aggiornato il libretto ($n ${n == 1 ? 'modifica' : 'modifiche'}). ✅',
+          ),
+        );
+      });
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => m.saving = false);
     }
-    setState(() {
-      m.resolved = true;
-      final n = m.actions.length;
-      _msgs.add(
-        _Msg(
-          false,
-          'Fatto! Ho aggiornato il libretto ($n ${n == 1 ? 'modifica' : 'modifiche'}). ✅',
-        ),
-      );
-    });
   }
 
   @override
@@ -749,6 +792,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     Expanded(
                       child: BauPrimaryButton(
                         label: tr('Conferma'),
+                        busy: m.saving,
                         onTap: () => _confirm(m),
                       ),
                     ),
@@ -756,7 +800,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     Expanded(
                       child: BauSecondaryButton(
                         label: tr('Annulla'),
-                        onTap: () => setState(() => m.resolved = true),
+                        onTap: m.saving
+                            ? null
+                            : () => setState(() => m.resolved = true),
                       ),
                     ),
                   ],

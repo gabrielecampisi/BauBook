@@ -68,6 +68,8 @@ class DogFormScreen extends StatefulWidget {
 }
 
 class _DogFormScreenState extends State<DogFormScreen> {
+  bool _saving = false;
+  Dog? _draft;
   final _form = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.dog?.name);
   late final _breed = TextEditingController(text: widget.dog?.breed);
@@ -166,6 +168,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
   }
 
   Future<void> _save() async {
+    if (_saving) return;
     if (!_form.currentState!.validate()) return;
     if (_birth == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -173,39 +176,48 @@ class _DogFormScreenState extends State<DogFormScreen> {
       );
       return;
     }
-    final store = context.read<AppStore>();
-    final dog =
-        widget.dog ??
-        Dog(
-          id: store.newId(),
-          name: '',
-          breed: '',
-          microchip: '',
-          birthDate: _birth!,
-        );
-    dog
-      ..type = _type
-      ..name = _name.text.trim()
-      ..breed = _breed.text.trim()
-      ..microchip = _chip.text.trim()
-      ..birthDate = _birth!
-      ..photoPath = _photo
-      ..vetName = _vet.text.trim()
-      ..vetPhone = _vetPhone.text.trim()
-      ..vetMobile = _vetMobile.text.trim()
-      ..sex = _sex
-      ..neutered = _neutered
-      ..coat = _coat.text.trim()
-      ..tattoo = _tattoo.text.trim()
-      ..bloodType = _blood
-      ..allergies = _allergies.text.trim()
-      ..conditions = _conditions.text.trim()
-      ..chipDate = _chipDate
-      ..registryDate = _registryDate
-      ..ownerName = _owner.text.trim()
-      ..ownerPhone = _ownerPhone.text.trim();
-    await store.saveDog(dog);
-    if (mounted) Navigator.pop(context);
+    FocusScope.of(context).unfocus();
+    setState(() => _saving = true);
+    try {
+      final store = context.read<AppStore>();
+      final dog =
+          widget.dog ??
+          (_draft ??= Dog(
+            id: store.newId(),
+            name: '',
+            breed: '',
+            microchip: '',
+            birthDate: _birth!,
+          ));
+      dog
+        ..type = _type
+        ..name = _name.text.trim()
+        ..breed = _breed.text.trim()
+        ..microchip = _chip.text.trim()
+        ..birthDate = _birth!
+        ..photoPath = _photo
+        ..vetName = _vet.text.trim()
+        ..vetPhone = _vetPhone.text.trim()
+        ..vetMobile = _vetMobile.text.trim()
+        ..sex = _sex
+        ..neutered = _neutered
+        ..coat = _coat.text.trim()
+        ..tattoo = _tattoo.text.trim()
+        ..bloodType = _blood
+        ..allergies = _allergies.text.trim()
+        ..conditions = _conditions.text.trim()
+        ..chipDate = _chipDate
+        ..registryDate = _registryDate
+        ..ownerName = _owner.text.trim()
+        ..ownerPhone = _ownerPhone.text.trim();
+      await store.saveDog(dog);
+      if (mounted) Navigator.pop(context);
+    } catch (error) {
+      if (mounted) {
+        showSaveError(context, error);
+        setState(() => _saving = false);
+      }
+    }
   }
 
   @override
@@ -214,60 +226,66 @@ class _DogFormScreenState extends State<DogFormScreen> {
     final title = editing
         ? trp('Modifica {a}', {'a': _type.one})
         : trp('Inserimento {a}', {'a': _type.one});
-    return Theme(
-      data: _screenTheme(Theme.of(context)),
-      child: Scaffold(
-        backgroundColor: BauDesign.sky,
-        body: Stack(
-          children: [
-            const Positioned.fill(child: BauBackdrop()),
-            SafeArea(
-              bottom: false,
-              child: DefaultTextStyle(
-                style: const TextStyle(
-                  fontFamily: 'Baloo2',
-                  color: BauDesign.brown,
-                  height: 1.2,
-                ),
-                child: LayoutBuilder(
-                  builder: (context, page) {
-                    final pad = page.maxWidth >= 700 ? 24.0 : 10.0;
-                    return Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 760),
-                        child: Form(
-                          key: _form,
-                          child: ListView(
-                            padding: EdgeInsets.fromLTRB(pad, 8, pad, 20),
-                            children: [
-                              _TopBar(
-                                title: title,
-                                cat: _type == AnimalType.cat,
+    return PopScope(
+      canPop: !_saving,
+      child: Theme(
+        data: _screenTheme(Theme.of(context)),
+        child: Scaffold(
+          backgroundColor: BauDesign.sky,
+          body: AbsorbPointer(
+            absorbing: _saving,
+            child: Stack(
+              children: [
+                const Positioned.fill(child: BauBackdrop()),
+                SafeArea(
+                  bottom: false,
+                  child: DefaultTextStyle(
+                    style: const TextStyle(
+                      fontFamily: 'Baloo2',
+                      color: BauDesign.brown,
+                      height: 1.2,
+                    ),
+                    child: LayoutBuilder(
+                      builder: (context, page) {
+                        final pad = page.maxWidth >= 700 ? 24.0 : 10.0;
+                        return Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 760),
+                            child: Form(
+                              key: _form,
+                              child: ListView(
+                                padding: EdgeInsets.fromLTRB(pad, 8, pad, 20),
+                                children: [
+                                  _TopBar(
+                                    title: title,
+                                    cat: _type == AnimalType.cat,
+                                  ),
+                                  const SizedBox(height: 14),
+                                  _MuffinIntro(
+                                    panel: _anagraficaPanel(),
+                                    message: tr(
+                                      'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.',
+                                    ),
+                                  ),
+                                  _sanitaryPanel(),
+                                  _contactsPanel(),
+                                ],
                               ),
-                              const SizedBox(height: 14),
-                              _MuffinIntro(
-                                panel: _anagraficaPanel(),
-                                message: tr(
-                                  'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.',
-                                ),
-                              ),
-                              _sanitaryPanel(),
-                              _contactsPanel(),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
+                        );
+                      },
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
-        ),
-        bottomNavigationBar: SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(16, 6, 16, 12),
-          child: _saveButton(),
+          ),
+          bottomNavigationBar: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+            child: _saveButton(),
+          ),
         ),
       ),
     );
@@ -276,6 +294,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
   Widget _saveButton() => BauPrimaryButton(
     label: tr('Salva'),
     onTap: _save,
+    busy: _saving,
     trailing: Icons.check_rounded,
   );
 

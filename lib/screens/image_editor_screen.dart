@@ -146,21 +146,28 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
   }
 
   Future<void> _onCropped(CropResult result) async {
-    switch (result) {
-      case CropSuccess(:final croppedImage):
-        final png = widget.path.toLowerCase().endsWith('.png');
-        final data = await compute(_encode, (bytes: croppedImage, png: png));
-        await File(widget.path).writeAsBytes(data);
-        await FileImage(File(widget.path)).evict();
-        PaintingBinding.instance.imageCache.clear();
-        if (mounted) Navigator.pop(context, true);
-      case CropFailure():
-        if (mounted) {
-          setState(() => _busy = false);
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Impossibile salvare l\'immagine')),
-          );
-        }
+    try {
+      switch (result) {
+        case CropSuccess(:final croppedImage):
+          final png = widget.path.toLowerCase().endsWith('.png');
+          final data = await compute(_encode, (bytes: croppedImage, png: png));
+          await File(widget.path).writeAsBytes(data);
+          await FileImage(File(widget.path)).evict();
+          PaintingBinding.instance.imageCache.clear();
+          if (mounted) Navigator.pop(context, true);
+        case CropFailure():
+          if (mounted) {
+            setState(() => _busy = false);
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Impossibile salvare l\'immagine')),
+            );
+          }
+      }
+    } catch (error) {
+      if (mounted) {
+        showSaveError(context, error);
+        setState(() => _busy = false);
+      }
     }
   }
 
@@ -236,10 +243,14 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
                             minimumSize: const Size(0, 46),
                           ),
                           icon: const Icon(Icons.check, size: 20),
-                          label: Text(tr('Salva')),
+                          label: BauSavingLabel(
+                            saving: _busy,
+                            label: tr('Salva'),
+                          ),
                           onPressed: _busy
                               ? null
                               : () {
+                                  if (_busy) return;
                                   setState(() => _busy = true);
                                   _ctrl.crop();
                                 },

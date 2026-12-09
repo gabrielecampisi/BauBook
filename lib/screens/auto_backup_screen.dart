@@ -35,6 +35,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
 
   Future<void> _chooseFolder() async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       final uri = await FilePicker.pickDirectory(
@@ -73,6 +74,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
   }
 
   Future<void> _backupNow() async {
+    if (_busy) return;
     if (kIsWeb) return _downloadNow();
     setState(() => _busy = true);
     final ok = await context.read<AppStore>().autoBackupIfDue(force: true);
@@ -89,6 +91,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
   // Nel browser non esistono cartelle né attività in background: la copia
   // diventa un download, come il backup manuale.
   Future<void> _downloadNow() async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       final store = context.read<AppStore>();

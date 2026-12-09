@@ -539,6 +539,37 @@ class BauAppBar extends StatelessWidget implements PreferredSizeWidget {
   );
 }
 
+/// Indicatore compatto per un'azione di salvataggio asincrona.
+class BauSavingLabel extends StatelessWidget {
+  const BauSavingLabel({super.key, required this.saving, required this.label});
+  final bool saving;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => saving
+      ? Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            const SizedBox(width: 8),
+            Flexible(child: Text(tr('Salvataggio in corso…'))),
+          ],
+        )
+      : Text(label);
+}
+
+void showSaveError(BuildContext context, Object error) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(tr('Impossibile completare il salvataggio. Riprova.')),
+    ),
+  );
+}
+
 /// Pulsante primario: pillola a gradiente blu, bordo bianco, testo bianco.
 class BauPrimaryButton extends StatelessWidget {
   const BauPrimaryButton({
@@ -547,18 +578,20 @@ class BauPrimaryButton extends StatelessWidget {
     required this.onTap,
     this.leading,
     this.trailing,
+    this.busy = false,
   });
   final String label;
   final VoidCallback? onTap;
   final IconData? leading;
   final IconData? trailing;
+  final bool busy;
 
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
     child: InkWell(
       borderRadius: BorderRadius.circular(999),
-      onTap: onTap,
+      onTap: busy ? null : onTap,
       child: Ink(
         decoration: BoxDecoration(
           gradient: const LinearGradient(
@@ -578,13 +611,23 @@ class BauPrimaryButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (leading != null) ...[
+                if (busy) ...[
+                  const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ] else if (leading != null) ...[
                   Icon(leading, color: Colors.white, size: 24),
                   const SizedBox(width: 8),
                 ],
                 Flexible(
                   child: Text(
-                    label,
+                    busy ? tr('Salvataggio in corso…') : label,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontFamily: 'Baloo2',
@@ -595,7 +638,7 @@ class BauPrimaryButton extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (trailing != null) ...[
+                if (!busy && trailing != null) ...[
                   const SizedBox(width: 8),
                   Icon(trailing, color: Colors.white, size: 24),
                 ],

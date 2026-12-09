@@ -87,6 +87,7 @@ class _QrScreenState extends State<QrScreen> {
   Future<Uint8List> _bytes() => qrPngBytes(emergencyText(dog));
 
   Future<void> _share() async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       final bytes = await _bytes();
@@ -115,6 +116,7 @@ class _QrScreenState extends State<QrScreen> {
   }
 
   Future<void> _save() async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       final bytes = await _bytes();

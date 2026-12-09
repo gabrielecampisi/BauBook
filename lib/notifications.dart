@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/foundation.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
@@ -78,29 +81,47 @@ class Notifications {
     DateTime day, {
     bool exactTime = false,
     String? payload,
+    bool exactAlarm = false,
   }) async {
     if (!_ready) return;
     final at = exactTime ? day : DateTime(day.year, day.month, day.day, 9);
     if (at.isBefore(DateTime.now())) return;
-    try {
-      await _plugin.zonedSchedule(
-        id: payload == null ? _id(id) : _stableId(id),
-        payload: payload,
-        title: title,
-        body: body,
-        scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            'reminders',
-            tr('Promemoria'),
-            importance: Importance.high,
-            priority: Priority.high,
+    Future<void> scheduleWith(AndroidScheduleMode mode) =>
+        _plugin.zonedSchedule(
+          id: payload == null ? _id(id) : _stableId(id),
+          payload: payload,
+          title: title,
+          body: body,
+          scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              'reminders',
+              tr('Promemoria'),
+              importance: Importance.high,
+              priority: Priority.high,
+            ),
+            iOS: const DarwinNotificationDetails(),
           ),
-          iOS: const DarwinNotificationDetails(),
-        ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          androidScheduleMode: mode,
+        );
+    try {
+      await scheduleWith(
+        exactAlarm
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
       );
-    } catch (_) {}
+    } catch (error) {
+      debugPrint('Notification scheduling failed: ${error.runtimeType}');
+      if (exactAlarm) {
+        try {
+          await scheduleWith(AndroidScheduleMode.inexactAllowWhileIdle);
+        } catch (fallbackError) {
+          debugPrint(
+            'Notification fallback failed: ${fallbackError.runtimeType}',
+          );
+        }
+      }
+    }
   }
 
   static int _stableId(String value) {
@@ -109,6 +130,28 @@ class Notifications {
       hash = ((hash ^ c) * 0x01000193) & 0x7fffffff;
     }
     return hash;
+  }
+
+  static bool _askingExact = false;
+
+  static Future<void> _requestExactOnce(List<Dog> dogs) async {
+    if (_askingExact) return;
+    _askingExact = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('therapy_exact_alarm_requested') == true) return;
+      await prefs.setBool('therapy_exact_alarm_requested', true);
+      final granted = await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.requestExactAlarmsPermission();
+      if (granted == true) await refreshTherapies(dogs);
+    } catch (error) {
+      debugPrint('Exact alarm permission: ${error.runtimeType}');
+    } finally {
+      _askingExact = false;
+    }
   }
 
   static Future<void> _therapyQueue = Future.value();
@@ -135,10 +178,17 @@ class Notifications {
                 for (final at in therapyOccurrences(e, now, limit: available))
                   (e: e, dog: dog, at: at),
         ]..sort((a, b) => a.at.compareTo(b.at));
+        final android = _plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
+        final exact =
+            android != null &&
+            (await android.canScheduleExactNotifications() ?? false);
         final desired = <String, ({String title, String body, DateTime at})>{};
         for (final item in upcoming.take(available)) {
           final key =
-              'therapy:${item.e.id}:${item.at.toUtc().toIso8601String()}';
+              'therapy:${item.e.id}:${item.at.toUtc().toIso8601String()}:v2:${exact ? 'exact' : 'inexact'}';
           desired[key] = (
             title: trp('{n}: terapia', {'n': item.dog.name}),
             body: trp('{t} — da somministrare oggi', {
@@ -166,10 +216,16 @@ class Notifications {
             n.body,
             n.at,
             exactTime: true,
+            exactAlarm: exact,
             payload: item.key,
           );
         }
-      } catch (_) {}
+        if (android != null && !exact && upcoming.isNotEmpty) {
+          unawaited(_requestExactOnce(dogs));
+        }
+      } catch (error) {
+        debugPrint('Therapy notification refresh failed: ${error.runtimeType}');
+      }
     });
     _therapyQueue = work;
     return work;
@@ -180,16 +236,17 @@ class Notifications {
   static Future<void> cancel(String id) async {
     if (!_ready) return;
     try {
+      final ids = {
+        _id(id),
+        _id('${id}_pre'),
+        _id('${id}_wk'),
+        for (var i = 0; i < _maxDaily; i++) _id('${id}_t$i'),
+      };
       for (final pending in await _plugin.pendingNotificationRequests()) {
-        if (pending.payload?.startsWith('therapy:$id:') == true) {
+        if (ids.contains(pending.id) ||
+            pending.payload?.startsWith('therapy:$id:') == true) {
           await _plugin.cancel(id: pending.id);
         }
-      }
-      await _plugin.cancel(id: _id(id));
-      await _plugin.cancel(id: _id('${id}_pre'));
-      await _plugin.cancel(id: _id('${id}_wk'));
-      for (var i = 0; i < _maxDaily; i++) {
-        await _plugin.cancel(id: _id('${id}_t$i'));
       }
     } catch (_) {}
   }

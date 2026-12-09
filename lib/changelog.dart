@@ -1,7 +1,7 @@
 import 'l10n.dart';
 
 /// Versione mostrata in home. Tenerla allineata a `version:` in pubspec.yaml.
-const appVersion = '1.0.3';
+const appVersion = '1.0.4';
 
 class Release {
   final String version;
@@ -12,6 +12,12 @@ class Release {
 
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
 final changelog = <Release>[
+  Release('1.0.4', '9 dicembre 2026', [
+    tr('Corretta la consegna delle notifiche dei promemoria delle terapie.'),
+    tr(
+      'Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.',
+    ),
+  ]),
   Release('1.0.3', '9 dicembre 2026', [
     tr('Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.'),
     tr('Il QR di emergenza non include i dati del veterinario.'),
