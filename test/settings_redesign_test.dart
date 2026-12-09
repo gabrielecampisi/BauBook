@@ -119,18 +119,23 @@ void main() {
           expect(muffin, findsOneWidget);
           final mascotRect = t.getRect(muffin);
           final backRect = t.getRect(find.byTooltip(tr('Indietro')));
-          expect(mascotRect.left, greaterThanOrEqualTo(backRect.right));
           expect(mascotRect.overlaps(backRect), isFalse);
           expect(backRect.top, greaterThanOrEqualTo(statusTop));
+          final listRect = t.getRect(find.byType(ListView));
+          expect(
+            (mascotRect.center.dx - listRect.center.dx).abs(),
+            lessThan(2),
+          );
           final panel = t.getRect(
             find.byKey(const ValueKey('settings-first-panel')),
           );
+          expect(panel.top, greaterThan(mascotRect.bottom));
           expect(
-            (mascotRect.top + mascotRect.height * .991 - panel.top).abs(),
-            lessThan(3),
-          );
-          expect(
-            find.text(tr('Personalizza BauBook come preferisci!')),
+            find.text(
+              tr(
+                'Qui trovi altre funzionalità e le impostazioni per sfruttare al meglio BauBook',
+              ),
+            ),
             findsOneWidget,
           );
           if (capture && locale == 'it') {

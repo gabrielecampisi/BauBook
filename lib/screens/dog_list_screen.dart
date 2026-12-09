@@ -632,17 +632,17 @@ class _StatsStrip extends StatelessWidget {
       child: BauPanel(
         color: const Color(0xfff7ead4),
         radius: 26,
-        padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+        padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
         // Senza tessere il pannello resta una fascia slim su cui
         // appoggiano le zampe di Muffin.
         child: chips.isEmpty
             ? const SizedBox(height: 14)
             : LayoutBuilder(
                 builder: (context, c) {
-                  const gap = 10.0;
+                  const gap = 8.0;
                   final half = (c.maxWidth - gap) / 2;
                   final big = MediaQuery.textScalerOf(context).scale(10) > 15;
-                  final stacked = half < 150 || big;
+                  final stacked = half < 104 || big;
                   final odd = chips.length.isOdd;
                   return Wrap(
                     alignment: WrapAlignment.center,
@@ -686,8 +686,8 @@ class _StatChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: 62),
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+    constraints: const BoxConstraints(minHeight: 54),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
     decoration: BoxDecoration(
       color: background,
       borderRadius: BorderRadius.circular(18),
@@ -703,8 +703,8 @@ class _StatChip extends StatelessWidget {
     child: Row(
       children: [
         Container(
-          width: 40,
-          height: 40,
+          width: 38,
+          height: 38,
           alignment: Alignment.center,
           decoration: const BoxDecoration(
             color: Colors.white,
@@ -718,10 +718,10 @@ class _StatChip extends StatelessWidget {
             ],
           ),
           child: image != null
-              ? Image.asset(image!, width: 26, height: 26)
-              : Icon(icon, size: 24, color: iconColor),
+              ? Image.asset(image!, width: 24, height: 24)
+              : Icon(icon, size: 22, color: iconColor),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 8),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -732,7 +732,7 @@ class _StatChip extends StatelessWidget {
                 maxLines: 1,
                 style: const TextStyle(
                   fontFamily: 'Baloo2',
-                  fontSize: 26,
+                  fontSize: 23,
                   fontWeight: FontWeight.w800,
                   color: BauDesign.brown,
                   height: 1,

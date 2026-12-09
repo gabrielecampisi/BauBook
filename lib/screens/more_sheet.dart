@@ -530,68 +530,37 @@ class _MoreSheet extends StatelessWidget {
                     padding: EdgeInsets.fromLTRB(pad, 4, pad, 64),
                     children: [
                       _SettingsHeader(onBack: () => Navigator.pop(context)),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          // La sagoma rimane a destra del pulsante Indietro.
-                          const SizedBox(width: 50),
-                          SizedBox(
-                            width: heroSize,
-                            height: heroSize,
-                            child: Transform.translate(
-                              // Compensa il margine trasparente del PNG per
-                              // far poggiare le zampe sul primo pannello.
-                              offset: Offset(0, heroSize * .01),
-                              child: Image.asset(
-                                'assets/muffin_impostazioni.webp',
-                                fit: BoxFit.contain,
-                                excludeFromSemantics: true,
-                              ),
-                            ),
+                      Center(
+                        child: SizedBox(
+                          width: heroSize,
+                          height: heroSize,
+                          child: Image.asset(
+                            'assets/muffin_impostazioni.webp',
+                            fit: BoxFit.contain,
+                            excludeFromSemantics: true,
                           ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                bottom: 12,
-                                right: 6,
-                              ),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    tr('Personalizza BauBook come preferisci!'),
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: (width * .047).clamp(
-                                        16.0,
-                                        29.0,
-                                      ),
-                                      fontWeight: FontWeight.w800,
-                                      height: 1.15,
-                                      color: const Color(0xff0752ae),
-                                      shadows: const [
-                                        Shadow(
-                                          color: Colors.white,
-                                          offset: Offset(0, 1),
-                                          blurRadius: 2,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  const SizedBox(
-                                    height: 37,
-                                    width: double.infinity,
-                                    child: CustomPaint(
-                                      painter: _HeartFlourish(),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
+                      const SizedBox(height: 6),
+                      BauPanel(
+                        color: const Color(0xffdff2fd),
+                        stitch: const Color(0xff7fbbe0),
+                        radius: 23,
+                        padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+                        child: Text(
+                          tr(
+                            'Qui trovi altre funzionalità e le impostazioni per sfruttare al meglio BauBook',
+                          ),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: (width * .040).clamp(14.0, 19.0),
+                            fontWeight: FontWeight.w700,
+                            height: 1.25,
+                            color: const Color(0xff0752ae),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
                       _SettingsTile(
                         key: const ValueKey('settings-first-panel'),
                         icon: Icons.share,
@@ -816,43 +785,6 @@ class _SettingsTile extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// Cuore e tratto dorato sotto il messaggio, puramente decorativi.
-class _HeartFlourish extends CustomPainter {
-  const _HeartFlourish();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final p = Path()
-      ..moveTo(w * .05, h * .88)
-      ..cubicTo(w * .31, h * .42, w * .67, h * 1.03, w * .86, h * .69)
-      ..cubicTo(w * .70, h * .33, w * .77, 0, w * .86, h * .27)
-      ..cubicTo(w * .95, 0, w * 1.06, h * .31, w * .86, h * .69);
-    canvas.drawPath(
-      p,
-      Paint()
-        ..color = const Color(0xffd18c00)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-    canvas.drawPath(
-      p,
-      Paint()
-        ..color = const Color(0xffffd331)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Onda blu e cuore dorato del template, limitati alla pagina Impostazioni.

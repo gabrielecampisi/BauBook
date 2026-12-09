@@ -27,48 +27,43 @@ BauBook
 ## 2. Descrizione breve (max 80 caratteri)
 
 ```
-Vaccini, scadenze, terapie e PDF per cani e gatti. Offline, senza account.
+Vaccini, scadenze, terapie e PDF per cani e gatti. Tutto nella tua mano
 ```
 
-Lunghezza: 74 caratteri.
+Lunghezza: 71 caratteri.
 
 ---
 
 ## 3. Descrizione completa (max 4000 caratteri)
 
 ```
-BauBook è il libretto sanitario digitale per cani e gatti. Tiene in un solo posto vaccini, antiparassitari, terapie, peso, analisi e visite, calcola le prossime scadenze e ti avvisa con un promemoria.
+Nato dall'amore per gli animali, per gli amanti degli animali
 
-NIENTE ACCOUNT, NIENTE SERVER, NIENTE PUBBLICITÀ
-I dati del tuo animale restano nello spazio privato dell'app, sul tuo telefono. Non serve registrarsi. Non c'è tracciamento e non ci sono annunci. L'unica connessione è quella al fornitore AI che scegli tu, e solo quando usi l'assistente.
+BauBook è il libretto sanitario digitale per cani e gatti. Tiene in un solo posto vaccini, antiparassitari, terapie, peso, analisi e visite, calcola le prossime scadenze e ti ricorda quando è ora di agire. Tutto sul tuo telefono, senza account e senza pubblicità.
 
-COSA PUOI FARE
-• Anagrafica completa: razza, microchip, data di nascita, sesso, mantello, gruppo sanguigno, allergie, patologie, note e foto.
-• Otto tipi di voce: vaccinazioni, antiparassitari, sverminazione, peso, analisi, terapie, visite, sterilizzazione e interventi.
-• Scadenze calcolate da sole: 12 mesi per il vaccino, 3 mesi per la pasticca, 6 mesi per collare o iniezione. In home restano solo le scadenze passate e quelle entro 7 giorni.
-• Promemoria sul telefono il giorno stesso e il giorno prima, e una settimana prima per le visite programmate. Funzionano senza connessione.
-• Terapie con la dose calcolata: inserisci peso, mg per kg e concentrazione, e BauBook ricava millilitri e milligrammi.
-• Foto e PDF allegati a ogni voce, con editor per ruotare e ritagliare le immagini.
-• Libretto PDF completo, impaginato per essere letto o stampato e da condividere con il veterinario in un tocco.
-• QR di emergenza con nome, microchip, gruppo sanguigno, allergie e i telefoni di proprietario e veterinario: stampalo e mettilo sul collare o sul trasportino.
-• Spese: costo per voce e totale dell'anno in corso.
-• Contatti utili: veterinari, toelettatori, pensioni e numeri di emergenza.
-• Backup e ripristino con file JSON, cifratura AES-256 con password e copia automatica giornaliera delle ultime 7.
-• Assistente AI: fai una domanda sullo storico ("quando è stato l'ultimo vaccino?") e ricevi una risposta costruita sui dati veri. Sei fornitori pronti, chiave API tua, modifiche sempre confermate da te.
-• Cinque lingue: italiano, inglese, francese, spagnolo e tedesco. Sono tradotti anche PDF e notifiche.
+UN LIBRETTO CHE SI AGGIORNA DA SOLO
+Ogni animale ha la sua scheda completa: razza, microchip, data di nascita, sesso, mantello, gruppo sanguigno, allergie, patologie, note e foto. Aggiungi una voce in pochi tocchi — vaccinazione, antiparassitario, sverminazione, peso, analisi, terapia, visita, sterilizzazione o intervento — e allega referti, foto o PDF.
+BauBook calcola le scadenze al posto tuo: 12 mesi per un vaccino, 3 mesi per la pasticca, 6 mesi per collare o iniezione. In home restano solo le cose che contano davvero: ciò che è scaduto e ciò che scade entro una settimana. I promemoria arrivano il giorno stesso e il giorno prima, e una settimana prima delle visite programmate. Funzionano anche senza connessione.
+
+TERAPIE, PESO E SPESE SENZA CALCOLI
+Nelle terapie basta inserire il peso, i mg per kg e la concentrazione: BauBook ricava millilitri e milligrammi, così la dose è sempre quella giusta e sempre sotto gli occhi di tutti. Il peso si segue con un grafico che mostra l'andamento nel tempo, e la sezione Spese somma il costo di ogni voce e il totale dell'anno in corso. Hai anche i contatti utili — veterinari, toelettatori, pensioni, numeri di emergenza — a portata di mano.
+
+DAL TELEFONO ALL'AMBULATORIO
+Il punto forte di BauBook è la condivisione. Genera il libretto PDF completo, già impaginato per la lettura e per la stampa, e condividilo con il veterinario in un tocco: lo storico di vaccini, terapie, analisi e visite arriva in una sola volta, senza foto da cercare o fogli da ritrovare. In ambulatorio puoi mostrare la scheda sul telefono, oppure consegnare un documento ordinato e leggibile al posto di appunti e messaggi. Il QR di emergenza, con nome, microchip, gruppo sanguigno, allergie e i contatti di proprietario e veterinario, si stampa e si applica al collare o al trasportino: chi trova l'animale ha subito le informazioni che servono.
+
+SICURO, PRIVATO, TUO
+I dati restano nello spazio privato dell'app, sul telefono. Nessuna registrazione, nessun server, nessuna analytics, nessuna pubblicità. L'unica connessione è quella al fornitore AI che scegli tu, e solo quando usi l'assistente. Backup e ripristino con file JSON, cifratura AES-256 con password e copia automatica giornaliera delle ultime 7 versioni.
+
+UN ASSISTENTE CHE CONOSCE IL TUO ANIMALE
+Chiedi "quando è stato l'ultimo vaccino?" e ricevi una risposta costruita sui dati veri della scheda, non su ipotesi. Sei fornitori pronti, chiave API tua, e ogni modifica proposta dall'assistente passa sempre dalla tua conferma.
 
 PER CHI È
-Per chi ha un cane o un gatto e vuole smettere di cercare date e referti tra foto, fogli e messaggi. Utile anche in ambulatorio, per mostrare al veterinario lo storico in pochi secondi.
-
-Con più di un animale ogni scheda resta separata, con la zampa del cane o del gatto come icona.
-
-PRIVACY
-Nessun account, nessun cloud, nessun dato ai nostri server. Le chiavi API stanno nella memoria sicura del telefono e viaggiano cifrate anche nel backup. Nessuna analytics, nessuna pubblicità.
+Per chi ha un cane o un gatto e vuole smettere di cercare date e referti tra foto, fogli e messaggi. Con più animali ogni scheda resta separata, con la zampa del cane o del gatto come icona. Cinque lingue: italiano, inglese, francese, spagnolo e tedesco, con PDF e notifiche tradotti.
 
 Informativa sulla privacy: gabrielecampisi.github.io/BauBook/privacy/
 ```
 
-Lunghezza: 2.690 caratteri. Resta sotto il limite di 4.000.
+Lunghezza: 3.215 caratteri. Resta sotto il limite di 4.000.
 
 ---
 
@@ -92,7 +87,7 @@ Nota: "Medicina" non è adatta. L'app non fa diagnosi e non sostituisce il veter
 
 | Campo | Testo |
 | --- | --- |
-| Titolo promozionale (max 80) | Il libretto sanitario del tuo cane o gatto, sempre con te |
+| Titolo promozionale (max 80) | Il libretto sanitario del tuo cane o gatto, pronto da condividere |
 | Email di assistenza | **DA COMPILARE** (una casella che leggi davvero) |
 | Sito web | https://github.com/gabrielecampisi/BauBook (oppure la pagina di download) |
 | Informativa sulla privacy | **DA COMPILARE** — obbligatoria per la Console |
@@ -154,37 +149,34 @@ BauBook – Pet health record
 ### Short description (max 80)
 
 ```
-Vaccines, due dates, treatments and a PDF booklet for dogs and cats. Offline.
+Vaccines, due dates, treatments and PDFs for dogs and cats. All in your hand
 ```
 
 ### Full description (max 4000)
 
 ```
-BauBook is the digital health record for your dogs and cats. It keeps vaccines, parasite treatments, therapies, weight, lab tests and vet visits in one place, works out the next due date and reminds you in time.
+Born from love for animals, for animal lovers
 
-NO ACCOUNT, NO SERVER, NO ADS
-Your pet's data stays in the app's private storage on your phone. No sign-up, no tracking, no adverts. The only network use is the AI provider you pick, and only while you use the assistant.
+BauBook is the digital health record for dogs and cats. It keeps vaccines, parasite treatments, therapies, weight, lab tests and visits in one place, works out the next due dates, and reminds you when it is time to act. All on your phone, with no account and no ads.
 
-WHAT YOU CAN DO
-• Full profile: breed, microchip, birth date, sex, coat, blood type, allergies, conditions, notes and a photo.
-• Eight record types: vaccinations, parasite treatments, deworming, weight, lab tests, therapies, visits, neutering and surgery.
-• Automatic due dates: 12 months for a vaccine, 3 months for a tablet, 6 months for a collar or an injection. The home screen shows only overdue items and items due within 7 days.
-• Phone reminders on the day, the day before, and one week before planned visits. They work offline.
-• Calculated doses: enter weight, mg per kg and concentration, and BauBook gives millilitres and milligrams.
-• Photos and PDFs attached to any record, with a built-in rotate and crop editor.
-• Complete PDF booklet, laid out to read or print and shared with your vet in one tap.
-• Emergency QR code with name, microchip, blood type, allergies and phone numbers, ready to print for the collar or the carrier.
-• Costs: price per record and the total for the year.
-• Useful contacts: vets, groomers, boarding and emergency numbers.
-• Backup and restore with a JSON file, AES-256 encryption with a password, and a daily automatic copy.
-• AI assistant: ask about the history and get an answer built on your real data. Six providers ready, your own API key, and every change is confirmed by you.
-• Five languages: Italian, English, French, Spanish and German. PDFs and notifications are translated too.
+A HEALTH RECORD THAT KEEPS ITSELF UP TO DATE
+Every animal has a complete profile: breed, microchip, birth date, sex, coat, blood type, allergies, conditions, notes and a photo. Add a record in a few taps — vaccination, parasite treatment, deworming, weight, lab test, therapy, visit, neutering or surgery — and attach reports, photos or PDFs.
+BauBook works out the due dates for you: 12 months for a vaccine, 3 months for a tablet, 6 months for a collar or an injection. The home screen shows only what matters: what is overdue and what is due within a week. Reminders arrive on the day, the day before, and one week before planned visits. They work without a connection.
+
+THERAPIES, WEIGHT AND COSTS WITH NO MATH
+In therapies, just enter the weight, the mg per kg and the concentration: BauBook gives the millilitres and the milligrams, so the dose is always right and always in view. Weight comes with a chart that shows the trend over time, and the Costs section adds up the price of every record and the total for the current year. Your useful contacts — vets, groomers, boarding places, emergency numbers — are always at hand.
+
+FROM YOUR PHONE TO THE CLINIC
+Sharing is where BauBook stands out. Create the complete PDF booklet, already laid out for reading and for printing, and share it with your vet in one tap: the history of vaccines, therapies, lab tests and visits arrives in one go, with no photos to search for and no papers to find. At the clinic you can show the profile on your phone, or hand over a tidy, readable document instead of notes and messages. The emergency QR code, with name, microchip, blood type, allergies and the contacts of the owner and the vet, prints out and goes on the collar or the carrier: whoever finds the animal has the information they need at once.
+
+SAFE, PRIVATE, YOURS
+The data stays in the private space of the app, on your phone. No sign-up, no server, no analytics, no ads. The only connection is to the AI provider you choose, and only while you use the assistant. Backup and restore with a JSON file, AES-256 encryption with a password, and a daily automatic copy of the last 7 versions.
+
+AN ASSISTANT THAT KNOWS YOUR ANIMAL
+Ask "when was the last vaccine?" and get an answer built on the real data in the record, not on guesses. Six providers ready, your own API key, and every change the assistant suggests always waits for your confirmation.
 
 WHO IT IS FOR
-For anyone with a dog or a cat who is tired of hunting for dates and test results among photos, paper and messages. Useful at the vet too: the whole history in a few seconds.
-
-PRIVACY
-No account, no cloud, nothing sent to our servers. API keys stay in the phone's secure storage and travel encrypted in the backup.
+For anyone with a dog or a cat who wants to stop hunting for dates and reports among photos, papers and messages. With more animals, each profile stays separate, with the dog or cat paw as its icon. Five languages: Italian, English, French, Spanish and German, with PDFs and notifications translated too.
 
 Privacy policy: gabrielecampisi.github.io/BauBook/privacy/
 ```

@@ -133,7 +133,9 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
         value: value,
         isExpanded: true,
         borderRadius: BorderRadius.circular(14),
-        items: values
+        // Un valore salvato fuori elenco (versioni precedenti) deve restare
+        // selezionabile: altrimenti il Dropdown solleva un'asserzione.
+        items: [if (!values.contains(value)) value, ...values]
             .map((v) => DropdownMenuItem<T>(value: v, child: Text(label(v))))
             .toList(),
         onChanged: _busy

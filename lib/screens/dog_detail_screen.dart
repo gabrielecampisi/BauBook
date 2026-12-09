@@ -139,13 +139,13 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: const BauBackButton(),
+        leading: const Center(child: BauBackButton()),
         title: Padding(
           padding: EdgeInsets.only(
             left:
                 (_muffinGeometry(MediaQuery.sizeOf(context).width - 32, 0).m -
-                        12)
-                    .clamp(0.0, 90.0),
+                        2)
+                    .clamp(0.0, 104.0),
           ),
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.0,
@@ -246,7 +246,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
                 builder: (_, _) => Stack(
                   children: [
                     Positioned(
-                      left: 40,
+                      left: 54,
                       top:
                           g.gap -
                           (_scrolls[_tab].hasClients
@@ -434,7 +434,7 @@ Widget _healthEntryTop(EntryType type, String subtitle, double inset) =>
               ),
             ),
             Positioned(
-              left: 24,
+              left: 38,
               top: g.gap,
               width: g.m,
               height: g.m,
@@ -1493,7 +1493,7 @@ class _HealthPage extends StatelessWidget {
                         backgroundColor: Colors.transparent,
                         elevation: 0,
                         scrolledUnderElevation: 0,
-                        leading: const BauBackButton(),
+                        leading: const Center(child: BauBackButton()),
                         title: Padding(
                           padding: EdgeInsets.only(
                             left:
@@ -1501,8 +1501,8 @@ class _HealthPage extends StatelessWidget {
                                           MediaQuery.sizeOf(context).width - 32,
                                           0,
                                         ).m -
-                                        12)
-                                    .clamp(0.0, 90.0),
+                                        2)
+                                    .clamp(0.0, 104.0),
                           ),
                           child: MediaQuery.withClampedTextScaling(
                             maxScaleFactor: 1.0,
