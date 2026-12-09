@@ -25,7 +25,7 @@ class _BarcodeScanPageState extends State<BarcodeScanPage> {
   bool _done = false;
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(tr('Scansiona microchip'))),
+    appBar: BauAppBar(title: tr('Scansiona microchip')),
     body: Stack(
       children: [
         MobileScanner(
@@ -273,47 +273,10 @@ class _DogFormScreenState extends State<DogFormScreen> {
     );
   }
 
-  Widget _saveButton() => Material(
-    color: Colors.transparent,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(999),
-      onTap: _save,
-      child: Ink(
-        decoration: BoxDecoration(
-          gradient: Pal.gradient,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: Colors.white, width: 3),
-          boxShadow: const [BauDesign.shadow],
-        ),
-        child: Container(
-          height: 56,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    tr('Salva'),
-                    maxLines: 1,
-                    style: const TextStyle(
-                      fontFamily: 'Baloo2',
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              const Icon(Icons.check_rounded, color: Colors.white, size: 28),
-            ],
-          ),
-        ),
-      ),
-    ),
+  Widget _saveButton() => BauPrimaryButton(
+    label: tr('Salva'),
+    onTap: _save,
+    trailing: Icons.check_rounded,
   );
 
   Widget _anagraficaPanel() {
@@ -666,90 +629,14 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 52,
-    child: Stack(
-      alignment: Alignment.center,
+    height: 58,
+    child: Row(
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(999),
-              onTap: () => Navigator.maybePop(context),
-              child: Ink(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: BauDesign.shell,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
-                  boxShadow: const [BauDesign.shadow],
-                ),
-                child: const Icon(
-                  Icons.arrow_back,
-                  color: BauDesign.action,
-                  size: 26,
-                ),
-              ),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 58),
-          child: _TitlePill(title: title, cat: cat),
-        ),
+        const BauBackButton(),
+        const SizedBox(width: 8),
+        Expanded(child: BauTitle(title)),
+        const SizedBox(width: 52),
       ],
-    ),
-  );
-}
-
-class _TitlePill extends StatelessWidget {
-  final String title;
-  final bool cat;
-  const _TitlePill({required this.title, required this.cat});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-    decoration: BoxDecoration(
-      color: BauDesign.shell,
-      borderRadius: BorderRadius.circular(999),
-      border: Border.all(color: Colors.white, width: 2),
-      boxShadow: const [BauDesign.shadow],
-    ),
-    child: CustomPaint(
-      painter: const BauStitchPainter(radius: 20, inset: 4),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              cat ? 'assets/paw_cat.png' : 'assets/paw_dog.png',
-              width: 26,
-              height: 26,
-              excludeFromSemantics: true,
-            ),
-            const SizedBox(width: 8),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  style: const TextStyle(
-                    fontSize: 23,
-                    fontWeight: FontWeight.w800,
-                    color: BauDesign.brown,
-                    height: 1.1,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     ),
   );
 }
@@ -791,7 +678,7 @@ class _MuffinIntro extends StatelessWidget {
             child: IgnorePointer(
               child: Center(
                 child: Image.asset(
-                  'visuals/muffin/nuovo_animale.png',
+                  'assets/muffin_nuovo_animale.webp',
                   height: muffin,
                   fit: BoxFit.contain,
                   excludeFromSemantics: true,
@@ -814,7 +701,7 @@ class _IntroBubble extends StatelessWidget {
   Widget build(BuildContext context) => CustomPaint(
     painter: const _IntroBubblePainter(),
     child: Padding(
-      padding: EdgeInsets.fromLTRB(14, top, 14, 14),
+      padding: EdgeInsets.fromLTRB(20, top, 20, 22),
       child: Row(
         children: [
           const Icon(Icons.pets, size: 30, color: Color(0xff3f97d3)),
@@ -893,7 +780,7 @@ class _IntroBubblePainter extends CustomPainter {
     );
     final seam = Path()
       ..addRRect(
-        RRect.fromRectAndRadius(rect.deflate(9), const Radius.circular(19)),
+        RRect.fromRectAndRadius(rect.deflate(11), const Radius.circular(18)),
       );
     final thread = Paint()
       ..color = BauDesign.stitch

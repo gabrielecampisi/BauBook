@@ -109,28 +109,81 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     final list = store.modelsFor(_prov);
     final custom = (store.aiModels[_prov] ?? const []).isNotEmpty;
     return Scaffold(
-      appBar: AppBar(
-        leading: const BackButton(),
-        title: BauTitle(tr('Modelli AI')),
-      ),
+      appBar: BauAppBar(title: tr('Modelli AI')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
         children: [
           MuffinPerch(
-            message: tr('Scegli i modelli AI che preferisci!'),
-            child: DropdownButtonFormField<AiProvider>(
-              isExpanded: true,
-              initialValue: _prov,
-              decoration: InputDecoration(labelText: tr('Provider')),
-              items: [
-                for (final p in AiProvider.values)
-                  DropdownMenuItem(value: p, child: Text(p.label)),
-              ],
-              onChanged: (p) {
-                if (p == null) return;
-                setState(() => _prov = p);
-              },
+            asset: 'assets/muffin_impostazioni.webp',
+            centered: true,
+            child: BauPanel(
+              color: const Color(0xFFDFF2FD),
+              stitch: const Color(0xFF7FBBE0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    tr('Scegli i modelli AI che preferisci'),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.title.copyWith(
+                      fontSize: 18,
+                      color: BauDesign.brown,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    tr(
+                      "I modelli sono i motori AI che l'assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.",
+                    ),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.body.copyWith(
+                      fontSize: 13,
+                      height: 1.4,
+                      color: BauDesign.brown,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.warning_amber_rounded,
+                        size: 20,
+                        color: Color(0xFFB26A00),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          tr(
+                            "Attenzione: modificarli è un'operazione critica che potrebbe compromettere il funzionamento dell'agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.",
+                          ),
+                          style: BauDesign.body.copyWith(
+                            fontSize: 12.5,
+                            height: 1.4,
+                            fontWeight: FontWeight.w700,
+                            color: BauDesign.brown,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
+          ),
+          const SizedBox(height: 14),
+          DropdownButtonFormField<AiProvider>(
+            isExpanded: true,
+            initialValue: _prov,
+            decoration: InputDecoration(labelText: tr('Provider')),
+            items: [
+              for (final p in AiProvider.values)
+                DropdownMenuItem(value: p, child: Text(p.label)),
+            ],
+            onChanged: (p) {
+              if (p == null) return;
+              setState(() => _prov = p);
+            },
           ),
           const SizedBox(height: 10),
           Text(

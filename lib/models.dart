@@ -66,6 +66,47 @@ const catBloodTypes = ['A', 'B', 'AB', 'Mik', 'Non noto'];
 List<String> bloodTypesFor(AnimalType t) =>
     t == AnimalType.cat ? catBloodTypes : dogBloodTypes;
 
+class TherapyReminder {
+  final int everyDays, hour, minute;
+  const TherapyReminder({this.everyDays = 1, this.hour = 9, this.minute = 0});
+  Map<String, dynamic> toJson() => {
+    'everyDays': everyDays,
+    'hour': hour,
+    'minute': minute,
+  };
+  factory TherapyReminder.fromJson(Map j) => TherapyReminder(
+    everyDays: (int.tryParse('${j['everyDays']}') ?? 1).clamp(1, 3650),
+    hour: (int.tryParse('${j['hour']}') ?? 9).clamp(0, 23),
+    minute: (int.tryParse('${j['minute']}') ?? 0).clamp(0, 59),
+  );
+}
+
+/// Prossime occorrenze, ancorate al giorno d'inizio e all'ora locale.
+List<DateTime> therapyOccurrences(Entry e, DateTime now, {int limit = 48}) {
+  if (e.type != EntryType.therapy || limit <= 0) return [];
+  final start = DateTime(e.date.year, e.date.month, e.date.day);
+  final today = DateTime(now.year, now.month, now.day);
+  final end = e.endDate;
+  final last = end == null ? null : DateTime(end.year, end.month, end.day);
+  final elapsed = DateTime.utc(
+    today.year,
+    today.month,
+    today.day,
+  ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+  final times = <DateTime>{};
+  for (final r in e.reminders) {
+    final period = r.everyDays.clamp(1, 3650);
+    var offset = elapsed <= 0 ? 0 : (elapsed ~/ period) * period;
+    for (var i = 0; i <= limit; i++, offset += period) {
+      final day = DateTime(start.year, start.month, start.day + offset);
+      if (last != null && day.isAfter(last)) break;
+      final at = DateTime(day.year, day.month, day.day, r.hour, r.minute);
+      if (at.isAfter(now)) times.add(at);
+    }
+  }
+  return (times.toList()..sort()).take(limit).toList();
+}
+
 class Entry {
   final String id;
   final EntryType type;
@@ -78,6 +119,10 @@ class Entry {
   String kind;
   String notes;
   String? path;
+  List<String> extraPaths;
+  bool excludeFromPdf;
+  List<TherapyReminder> reminders;
+  List<String> get attachments => [if (path != null) path!, ...extraPaths];
   double? cost;
   List<String> doneDays;
 
@@ -93,9 +138,17 @@ class Entry {
     this.kind = '',
     this.notes = '',
     this.path,
+    List<String>? extraPaths,
+    this.excludeFromPdf = false,
+    List<TherapyReminder>? reminders,
     this.cost,
     List<String>? doneDays,
-  }) : doneDays = doneDays ?? [];
+  }) : doneDays = doneDays ?? [],
+       extraPaths = List.of(extraPaths ?? []),
+       reminders = List.of(
+         reminders ??
+             (type == EntryType.therapy ? [const TherapyReminder()] : []),
+       );
 
   static String dayKey(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -124,6 +177,9 @@ class Entry {
     'kind': kind,
     'notes': notes,
     'path': path,
+    'extraPaths': extraPaths,
+    'excludeFromPdf': excludeFromPdf,
+    'reminders': reminders.map((r) => r.toJson()).toList(),
     'cost': cost,
     'doneDays': doneDays,
   };
@@ -151,6 +207,14 @@ class Entry {
       kind: (j['kind'] ?? '').toString(),
       notes: (j['notes'] ?? '').toString(),
       path: path is String && path.isNotEmpty ? path : null,
+      extraPaths: (j['extraPaths'] as List? ?? []).whereType<String>().toList(),
+      excludeFromPdf: j['excludeFromPdf'] == true,
+      reminders: j['reminders'] is List
+          ? (j['reminders'] as List)
+                .whereType<Map>()
+                .map(TherapyReminder.fromJson)
+                .toList()
+          : null,
       cost: num.tryParse('${j['cost'] ?? ''}')?.toDouble(),
       doneDays: (j['doneDays'] as List? ?? const [])
           .whereType<String>()

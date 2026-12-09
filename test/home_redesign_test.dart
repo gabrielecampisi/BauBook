@@ -1,3 +1,5 @@
+import 'package:intl/date_symbol_data_local.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -13,6 +15,7 @@ import 'package:baubook/l10n.dart';
 import 'package:baubook/screens/dog_list_screen.dart';
 
 void main() {
+  setUpAll(() => initializeDateFormatting('it'));
   testWidgets('Home adapts to records, languages and text sizes', (t) async {
     final capture = Platform.environment['BAU_HOME'];
     if (capture != null) {
@@ -117,9 +120,8 @@ void main() {
                   'assets/paw_dog.png',
                   'assets/assistant.png',
                   'assets/app_icon.png',
-                  'visuals/muffin/home.png',
+                  'assets/muffin_home.webp',
                   'assets/logo_baubook.png',
-                  'visuals/muffin_master/1000076334.png',
                 ]) {
                   await precacheImage(AssetImage(path), c);
                 }
@@ -186,10 +188,9 @@ void main() {
                 await t.tap(find.text('Dati proprietario e veterinario'));
                 await t.pumpAndSettle();
                 expect(find.text('Dati veterinario'), findsOneWidget);
-                await t.tap(find.text('Dati proprietario'));
-                await t.pumpAndSettle();
-                expect(find.byType(TextField), findsNWidgets(2));
-                await t.tap(find.text('Annulla'));
+                expect(find.text('Dati proprietario'), findsOneWidget);
+                expect(find.byType(TextField), findsNWidgets(5));
+                await t.tap(find.byTooltip('Indietro'));
                 await t.pumpAndSettle();
                 await t.ensureVisible(find.text('Spese'));
                 await t.tap(find.text('Spese'));
@@ -199,7 +200,7 @@ void main() {
                   await t.pumpAndSettle();
                 }
                 expect(
-                  t.widget<ExpensesScreen>(find.byType(ExpensesScreen)).dog.id,
+                  t.widget<ExpensesScreen>(find.byType(ExpensesScreen)).dog!.id,
                   count == 1 ? '0' : '1',
                 );
               }

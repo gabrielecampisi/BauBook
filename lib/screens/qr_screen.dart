@@ -144,89 +144,159 @@ class _QrScreenState extends State<QrScreen> {
   @override
   Widget build(BuildContext context) {
     final text = emergencyText(dog);
+    const blue = Color(0xFFDFF2FD);
+    const blueStitch = Color(0xFF7FBBE0);
+    Widget dash(double w) => Container(
+      width: w,
+      height: 5,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF6C84C),
+        borderRadius: BorderRadius.circular(3),
+      ),
+    );
+    Widget dashes() => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [dash(18), const SizedBox(height: 7), dash(12)],
+    );
     return Scaffold(
-      appBar: AppBar(title: BauTitle('QR di emergenza · ${dog.name}')),
+      appBar: BauAppBar(title: '${tr('QR di emergenza')} · ${dog.name}'),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           MuffinPerch(
-            message: tr(
-              'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!',
-            ),
-            child: Center(
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: Pal.line),
-                  boxShadow: cardShadow,
+            asset: 'assets/muffin_wizard_3.webp',
+            centered: true,
+            child: BauPanel(
+              color: blue,
+              stitch: blueStitch,
+              child: Text(
+                tr(
+                  'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!',
                 ),
-                child: Column(
-                  children: [
-                    QrImageView(
-                      data: text,
-                      size: 220,
-                      backgroundColor: Colors.white,
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.pets, size: 15, color: Pal.blue),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            'BauBook · ${dog.name}',
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: Pal.navy,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                textAlign: TextAlign.center,
+                style: BauDesign.body.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: BauDesign.brown,
                 ),
               ),
             ),
           ),
           const SizedBox(height: 16),
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (!kIsWeb) ...[
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _busy ? null : _share,
-                    icon: const Icon(Icons.ios_share, size: 19),
-                    label: Text(tr('Condividi')),
+              dashes(),
+              const SizedBox(width: 10),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 280),
+                  child: BauPanel(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: LayoutBuilder(
+                            builder: (context, box) => QrImageView(
+                              data: text,
+                              size: box.maxWidth.clamp(120.0, 220.0),
+                              backgroundColor: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'BauBook',
+                          style: BauDesign.title.copyWith(
+                            fontSize: 17,
+                            color: BauDesign.brown,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.pets,
+                              size: 14,
+                              color: BauDesign.brown,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                dog.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: BauDesign.body.copyWith(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: BauDesign.brown,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                const SizedBox(width: 10),
-              ],
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _busy ? null : _save,
-                  icon: const Icon(Icons.download_outlined, size: 19),
-                  label: Text(kIsWeb ? 'Scarica PNG' : 'Salva PNG'),
-                ),
               ),
+              const SizedBox(width: 10),
+              dashes(),
             ],
           ),
+          const SizedBox(height: 16),
+          BauPrimaryButton(
+            label: kIsWeb ? tr('Scarica PNG') : tr('Salva PNG'),
+            leading: Icons.download_rounded,
+            onTap: _busy ? null : _save,
+          ),
+          if (!kIsWeb) ...[
+            const SizedBox(height: 10),
+            Align(
+              child: BauSecondaryButton(
+                label: tr('Condividi'),
+                icon: Icons.ios_share,
+                onTap: _busy ? null : _share,
+              ),
+            ),
+          ],
           if (_busy)
             const Padding(
               padding: EdgeInsets.only(top: 12),
               child: LinearProgressIndicator(minHeight: 3),
             ),
           const SizedBox(height: 22),
-          const SectionHeader(
-            'Cosa vede chi lo inquadra',
-            subtitle: 'Dati essenziali, leggibili senza app',
-            padding: EdgeInsets.only(bottom: 10),
+          BauPanel(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Column(
+              children: [
+                Text(
+                  tr('Cosa vede chi lo inquadra'),
+                  textAlign: TextAlign.center,
+                  style: BauDesign.title.copyWith(
+                    fontSize: 19,
+                    color: BauDesign.brown,
+                  ),
+                ),
+                Text(
+                  tr('Dati essenziali, leggibili senza app'),
+                  textAlign: TextAlign.center,
+                  style: BauDesign.body.copyWith(
+                    fontSize: 12.5,
+                    color: BauDesign.brown,
+                  ),
+                ),
+              ],
+            ),
           ),
-          SurfaceCard(
+          const SizedBox(height: 12),
+          BauPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -237,21 +307,21 @@ class _QrScreenState extends State<QrScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          margin: const EdgeInsets.only(top: 6, right: 9),
-                          width: 5,
-                          height: 5,
+                          margin: const EdgeInsets.only(top: 7, right: 10),
+                          width: 7,
+                          height: 7,
                           decoration: const BoxDecoration(
-                            color: Pal.cyan,
+                            color: BauDesign.action,
                             shape: BoxShape.circle,
                           ),
                         ),
                         Expanded(
                           child: Text(
                             line,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              height: 1.45,
-                              color: Pal.ink,
+                            style: BauDesign.body.copyWith(
+                              fontSize: 13.5,
+                              height: 1.4,
+                              color: BauDesign.brown,
                             ),
                           ),
                         ),
@@ -261,9 +331,10 @@ class _QrScreenState extends State<QrScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          SurfaceCard(
-            color: Pal.tint,
+          const SizedBox(height: 12),
+          BauPanel(
+            color: blue,
+            stitch: blueStitch,
             child: Row(
               children: [
                 const IconBadge(Icons.print_outlined, Pal.blue, size: 38),
@@ -273,10 +344,10 @@ class _QrScreenState extends State<QrScreen> {
                     tr(
                       "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.",
                     ),
-                    style: const TextStyle(
+                    style: BauDesign.body.copyWith(
                       fontSize: 12.5,
                       height: 1.4,
-                      color: Pal.ink,
+                      color: BauDesign.brown,
                     ),
                   ),
                 ),

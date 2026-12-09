@@ -129,129 +129,134 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
     await launchUrl(Uri(scheme: 'tel', path: phone));
   }
 
+  Widget _line(IconData icon, String text, {double size = 13}) => Padding(
+    padding: const EdgeInsets.only(top: 3),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 16, color: BauDesign.brown.withValues(alpha: .7)),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: BauDesign.body.copyWith(fontSize: size, height: 1.25),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _card(UsefulContact c) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: BauPanel(
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: () => _edit(existing: c),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const IconBadge(Icons.contacts_outlined, Pal.blue, size: 38),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          c.name.isEmpty ? tr('Senza nome') : c.name,
+                          style: BauDesign.title.copyWith(fontSize: 18),
+                        ),
+                        if (c.role.isNotEmpty)
+                          Text(
+                            c.role,
+                            style: BauDesign.body.copyWith(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: BauDesign.action,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Elimina'),
+                    icon: const Icon(Icons.delete_outline, color: Pal.red),
+                    onPressed: () => _delete(c),
+                  ),
+                ],
+              ),
+              if (c.phone.isNotEmpty) _line(Icons.phone_outlined, c.phone),
+              if (c.email.isNotEmpty) _line(Icons.mail_outline, c.email),
+              if (c.notes.isNotEmpty) _line(Icons.notes_rounded, c.notes),
+              if (c.phone.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10, right: 8),
+                  child: BauSecondaryButton(
+                    label: tr('Chiama'),
+                    icon: Icons.call_rounded,
+                    onTap: () => _call(c.phone),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
     return Scaffold(
-      appBar: AppBar(
-        leading: const BackButton(),
-        title: BauTitle(tr('Contatti Utili')),
-      ),
+      appBar: BauAppBar(title: tr('Contatti Utili')),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _edit(),
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: MuffinPerch(
-              message: tr('Qui trovi i contatti utili per il tuo animale!'),
-              child: const SizedBox(height: 4),
-            ),
-          ),
-          Expanded(
-            child: store.usefulContacts.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Text(
-                        tr('Nessun contatto salvato.'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey.shade600),
-                      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: BauDesign.maxWidth),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            children: [
+              MuffinPerch(
+                asset: 'assets/muffin_contatti.webp',
+                message: tr('Qui trovi i contatti utili per il tuo animale!'),
+                child: BauPanel(
+                  color: const Color(0xffdff2fd),
+                  stitch: const Color(0xff7fbbe0),
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    tr(
+                      'Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.',
                     ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-                    itemCount: store.usefulContacts.length,
-                    itemBuilder: (ctx, i) {
-                      final c = store.usefulContacts[i];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: SurfaceCard(
-                          padding: const EdgeInsets.all(14),
-                          onTap: () => _edit(existing: c),
-                          child: Row(
-                            children: [
-                              const IconBadge(
-                                Icons.contacts_outlined,
-                                Pal.blue,
-                                size: 38,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      c.name.isEmpty
-                                          ? tr('Senza nome')
-                                          : c.name,
-                                      style: const TextStyle(
-                                        fontSize: 14.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: Pal.navy,
-                                      ),
-                                    ),
-                                    if (c.role.isNotEmpty)
-                                      Text(
-                                        c.role,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey.shade700,
-                                        ),
-                                      ),
-                                    if (c.phone.isNotEmpty)
-                                      Text(
-                                        c.phone,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey.shade700,
-                                        ),
-                                      ),
-                                    if (c.email.isNotEmpty)
-                                      Text(
-                                        c.email,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey.shade700,
-                                        ),
-                                      ),
-                                    if (c.notes.isNotEmpty)
-                                      Text(
-                                        c.notes,
-                                        style: TextStyle(
-                                          fontSize: 11.5,
-                                          color: Colors.grey.shade600,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              if (c.phone.isNotEmpty)
-                                IconButton(
-                                  icon: const Icon(
-                                    Icons.call_outlined,
-                                    color: Pal.blue,
-                                  ),
-                                  onPressed: () => _call(c.phone),
-                                ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.delete_outline,
-                                  color: Pal.red,
-                                ),
-                                onPressed: () => _delete(c),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                    textAlign: TextAlign.center,
+                    style: BauDesign.body.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: BauDesign.brown,
+                    ),
                   ),
+                ),
+              ),
+              if (store.usefulContacts.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    tr('Nessun contatto salvato.'),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.body.copyWith(color: Colors.grey.shade600),
+                  ),
+                )
+              else
+                for (final c in store.usefulContacts) _card(c),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:open_filex/open_filex.dart';
@@ -204,8 +205,8 @@ pw.Widget _weightChart(List<Entry> items) {
   );
 }
 
-/// Genera il libretto sanitario in PDF (layout "Libretto sanitario personale") e lo apre.
-Future<void> exportDogPdf(Dog dog) async {
+/// Genera il libretto sanitario in PDF, senza aprire o condividere il file.
+Future<Uint8List> buildDogPdf(Dog dog) async {
   final doc = pw.Document();
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -246,7 +247,10 @@ Future<void> exportDogPdf(Dog dog) async {
   };
 
   final weights = dog.of(EntryType.weight);
-  final analyses = dog.of(EntryType.analysis);
+  final analyses = dog
+      .of(EntryType.analysis)
+      .where((e) => !e.excludeFromPdf)
+      .toList();
 
   doc.addPage(
     pw.MultiPage(
@@ -576,7 +580,7 @@ Future<void> exportDogPdf(Dog dog) async {
               [
                 fmtDate(e.date),
                 e.title.isEmpty ? 'Analisi' : e.title,
-                e.path == null ? '' : tr('Allegato, pagina dedicata'),
+                e.attachments.isEmpty ? '' : tr('Allegato, pagina dedicata'),
               ],
           ],
           widths: const {
@@ -590,63 +594,14 @@ Future<void> exportDogPdf(Dog dog) async {
   );
 
   for (final e in analyses) {
-    final img = _image(e.path);
-    final pdfPages = img == null
-        ? await _pdfPages(e.path)
-        : const <pw.MemoryImage>[];
-    doc.addPage(
-      pw.Page(
-        pageFormat: PdfPageFormat.a4,
-        margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
-        build: (_) => pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Text(
-              tr(tr('Libretto sanitario personale')),
-              style: pw.TextStyle(
-                fontSize: 14,
-                fontWeight: pw.FontWeight.bold,
-                color: _ink,
-              ),
-            ),
-            pw.SizedBox(height: 5),
-            pw.Text(
-              'Nome dell\'animale: ${dog.name}',
-              style: const pw.TextStyle(fontSize: 9, color: _gray),
-            ),
-            _h(tr('Esame o documento')),
-            pw.Text(
-              [
-                fmtDate(e.date),
-                if (e.title.isEmpty) 'Analisi' else e.title,
-              ].join('  -  '),
-              style: pw.TextStyle(
-                fontSize: 12,
-                fontWeight: pw.FontWeight.bold,
-                color: _ink,
-              ),
-            ),
-            if (e.notes.isNotEmpty)
-              pw.Padding(
-                padding: const pw.EdgeInsets.only(top: 4),
-                child: pw.Text(e.notes),
-              ),
-            pw.SizedBox(height: 10),
-            if (img != null)
-              pw.Expanded(
-                child: pw.Center(child: pw.Image(img, fit: pw.BoxFit.contain)),
-              )
-            else if (pdfPages.isEmpty && e.path != null)
-              pw.Text(
-                'Allegato: ${e.path!.split(RegExp(r'[\\/]')).last}',
-                style: const pw.TextStyle(fontSize: 10),
-              ),
-          ],
-        ),
-      ),
-    );
-    // Allegato PDF: le sue pagine entrano nel libretto, una per pagina.
-    for (var i = 0; i < pdfPages.length; i++) {
+    for (final path in <String?>[
+      if (e.attachments.isEmpty) null,
+      ...e.attachments,
+    ]) {
+      final img = _image(path);
+      final pdfPages = img == null
+          ? await _pdfPages(path)
+          : const <pw.MemoryImage>[];
       doc.addPage(
         pw.Page(
           pageFormat: PdfPageFormat.a4,
@@ -654,45 +609,105 @@ Future<void> exportDogPdf(Dog dog) async {
           build: (_) => pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Text(
-                    tr(tr('Libretto sanitario personale')),
-                    style: pw.TextStyle(
-                      fontSize: 14,
-                      fontWeight: pw.FontWeight.bold,
-                      color: _ink,
-                    ),
-                  ),
-                  pw.Text(
-                    trp('Allegato {n} di {t}', {
-                      'n': '${i + 1}',
-                      't': '${pdfPages.length}',
-                    }),
-                    style: const pw.TextStyle(fontSize: 8, color: _gray),
-                  ),
-                ],
+              pw.Text(
+                tr(tr('Libretto sanitario personale')),
+                style: pw.TextStyle(
+                  fontSize: 14,
+                  fontWeight: pw.FontWeight.bold,
+                  color: _ink,
+                ),
               ),
               pw.SizedBox(height: 5),
               pw.Text(
-                'Nome dell\'animale: ${dog.name}  ·  ${[fmtDate(e.date), if (e.title.isEmpty) 'Analisi' else e.title].join('  -  ')}',
+                'Nome dell\'animale: ${dog.name}',
                 style: const pw.TextStyle(fontSize: 9, color: _gray),
               ),
-              pw.SizedBox(height: 8),
-              pw.Expanded(
-                child: pw.Center(
-                  child: pw.Image(pdfPages[i], fit: pw.BoxFit.contain),
+              _h(tr('Esame o documento')),
+              pw.Text(
+                [
+                  fmtDate(e.date),
+                  if (e.title.isEmpty) 'Analisi' else e.title,
+                ].join('  -  '),
+                style: pw.TextStyle(
+                  fontSize: 12,
+                  fontWeight: pw.FontWeight.bold,
+                  color: _ink,
                 ),
               ),
+              if (e.notes.isNotEmpty)
+                pw.Padding(
+                  padding: const pw.EdgeInsets.only(top: 4),
+                  child: pw.Text(e.notes),
+                ),
+              pw.SizedBox(height: 10),
+              if (img != null)
+                pw.Expanded(
+                  child: pw.Center(
+                    child: pw.Image(img, fit: pw.BoxFit.contain),
+                  ),
+                )
+              else if (pdfPages.isEmpty && path != null)
+                pw.Text(
+                  'Allegato: ${path.split(RegExp(r'[\\/]')).last}',
+                  style: const pw.TextStyle(fontSize: 10),
+                ),
             ],
           ),
         ),
       );
+      // Allegato PDF: le sue pagine entrano nel libretto, una per pagina.
+      for (var i = 0; i < pdfPages.length; i++) {
+        doc.addPage(
+          pw.Page(
+            pageFormat: PdfPageFormat.a4,
+            margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
+            build: (_) => pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      tr(tr('Libretto sanitario personale')),
+                      style: pw.TextStyle(
+                        fontSize: 14,
+                        fontWeight: pw.FontWeight.bold,
+                        color: _ink,
+                      ),
+                    ),
+                    pw.Text(
+                      trp('Allegato {n} di {t}', {
+                        'n': '${i + 1}',
+                        't': '${pdfPages.length}',
+                      }),
+                      style: const pw.TextStyle(fontSize: 8, color: _gray),
+                    ),
+                  ],
+                ),
+                pw.SizedBox(height: 5),
+                pw.Text(
+                  'Nome dell\'animale: ${dog.name}  ·  ${[fmtDate(e.date), if (e.title.isEmpty) 'Analisi' else e.title].join('  -  ')}',
+                  style: const pw.TextStyle(fontSize: 9, color: _gray),
+                ),
+                pw.SizedBox(height: 8),
+                pw.Expanded(
+                  child: pw.Center(
+                    child: pw.Image(pdfPages[i], fit: pw.BoxFit.contain),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
     }
   }
 
-  final bytes = await doc.save();
+  return doc.save();
+}
+
+Future<void> exportDogPdf(Dog dog) async {
+  final bytes = await buildDogPdf(dog);
   final name = 'baubook_${dog.name}.pdf';
   if (kIsWeb) {
     await Printing.sharePdf(bytes: bytes, filename: name);

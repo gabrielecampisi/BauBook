@@ -4,6 +4,9 @@ import 'package:android_file_picker/android_file_picker.dart'
         AndroidSAFGrant,
         AndroidSAFOptions,
         FilePickerAndroidOptions;
+
+import 'dart:typed_data' show Uint8List;
+
 import 'package:file_picker/file_picker.dart' show FilePicker;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
@@ -70,6 +73,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
   }
 
   Future<void> _backupNow() async {
+    if (kIsWeb) return _downloadNow();
     setState(() => _busy = true);
     final ok = await context.read<AppStore>().autoBackupIfDue(force: true);
     if (mounted) {
@@ -82,46 +86,39 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
     }
   }
 
-  Widget _rowCard(
-    IconData icon,
-    String title,
-    String sub,
-    VoidCallback onTap, {
-    Color? color,
-  }) => SurfaceCard(
-    padding: const EdgeInsets.all(14),
-    onTap: _busy ? null : onTap,
-    child: Row(
-      children: [
-        IconBadge(icon, color ?? Pal.blue, size: 42),
-        const SizedBox(width: 13),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                  color: Pal.ink,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                sub,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  height: 1.35,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Icon(Icons.chevron_right, color: Pal.blue.withValues(alpha: .6)),
-      ],
-    ),
+  // Nel browser non esistono cartelle né attività in background: la copia
+  // diventa un download, come il backup manuale.
+  Future<void> _downloadNow() async {
+    setState(() => _busy = true);
+    try {
+      final store = context.read<AppStore>();
+      final Uint8List bytes = await store.createBackupBytes();
+      final uri = await FilePicker.saveFile(
+        fileName: store.backupFileName,
+        bytes: bytes,
+        mimeType: 'application/json',
+        dialogTitle: tr('Salva backup'),
+      );
+      if (uri != null) {
+        await store.markBackup();
+        if (mounted) _msg(tr('Backup scaricato'));
+      }
+    } catch (_) {
+      if (mounted) _msg(tr('Non riesco a scrivere nella cartella scelta.'));
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  static const _blue = Color(0xFFDFF2FD);
+  static const _blueStitch = Color(0xFF7FBBE0);
+
+  TextStyle get _label =>
+      BauDesign.title.copyWith(fontSize: 16, color: BauDesign.brown);
+
+  TextStyle get _small => BauDesign.body.copyWith(
+    fontSize: 12.5,
+    height: 1.4,
+    color: BauDesign.brown,
   );
 
   Widget _choice<T>({
@@ -129,7 +126,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
     required List<T> values,
     required String Function(T) label,
     required Future<void> Function(T) onChanged,
-  }) => SurfaceCard(
+  }) => BauPanel(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
     child: DropdownButtonHideUnderline(
       child: DropdownButton<T>(
@@ -156,6 +153,11 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
     _ => trp('Ogni {n} giorni', {'n': '$d'}),
   };
 
+  Widget _title(String t) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+    child: Text(t, style: _label),
+  );
+
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
@@ -163,19 +165,57 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
     // cartella dell'app, visibile in File perché Info.plist abilita la
     // condivisione dei documenti.
     final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    final last = store.lastAutoBackup == null
+        ? tr('Nessuna copia automatica finora')
+        : trp('Ultima: {d}', {'d': fmtDate(store.lastAutoBackup!)});
     return Scaffold(
-      appBar: AppBar(
-        leading: const BackButton(),
-        title: BauTitle(tr('Copia automatica')),
-      ),
+      appBar: BauAppBar(title: tr('Copia automatica')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
           MuffinPerch(
-            message: tr(
-              'Metti al sicuro i dati dei tuoi animali con un backup!',
+            asset: 'assets/muffin_backup.webp',
+            centered: true,
+            child: BauPanel(
+              color: _blue,
+              stitch: _blueStitch,
+              child: Text(
+                tr('Metti al sicuro i dati dei tuoi animali con un backup!'),
+                textAlign: TextAlign.center,
+                style: BauDesign.body.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: BauDesign.brown,
+                ),
+              ),
             ),
-            child: SurfaceCard(
+          ),
+          if (_busy)
+            const Padding(
+              padding: EdgeInsets.only(top: 12),
+              child: LinearProgressIndicator(),
+            ),
+          const SizedBox(height: 16),
+          if (kIsWeb) ...[
+            BauPanel(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const IconBadge(Icons.language, Pal.blue, size: 42),
+                  const SizedBox(width: 13),
+                  Expanded(
+                    child: Text(
+                      tr(
+                        'Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.',
+                      ),
+                      style: _small,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ] else ...[
+            BauPanel(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,23 +232,9 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              tr('Dove vengono salvate'),
-                              style: const TextStyle(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w700,
-                                color: Pal.ink,
-                              ),
-                            ),
+                            Text(tr('Dove vengono salvate'), style: _label),
                             const SizedBox(height: 3),
-                            Text(
-                              store.autoBackupDirLabel,
-                              style: const TextStyle(
-                                fontSize: 12.5,
-                                height: 1.35,
-                                color: Pal.muted,
-                              ),
-                            ),
+                            Text(store.autoBackupDirLabel, style: _small),
                           ],
                         ),
                       ),
@@ -230,98 +256,115 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                         : tr(
                             "Nella cartella scelta le copie restano anche se disinstalli l'app.",
                           ),
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.45,
-                      color: Colors.grey.shade800,
-                    ),
+                    style: _small,
                   ),
-                  const SizedBox(height: 14),
-                  if (!isIOS)
-                    Row(
+                  if (!isIOS) ...[
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Expanded(
-                          child: FilledButton.icon(
-                            onPressed: _busy ? null : _chooseFolder,
-                            icon: const Icon(Icons.folder_open, size: 19),
-                            label: Text(tr('Scegli cartella')),
-                          ),
+                        BauSecondaryButton(
+                          label: tr('Scegli cartella'),
+                          icon: Icons.folder_open,
+                          onTap: _busy ? null : _chooseFolder,
                         ),
-                        if (store.autoBackupDir.isNotEmpty) ...[
-                          const SizedBox(width: 10),
-                          OutlinedButton(
-                            onPressed: _busy ? null : _useAppFolder,
-                            child: Text(tr("Cartella dell'app")),
+                        if (store.autoBackupDir.isNotEmpty)
+                          BauSecondaryButton(
+                            label: tr("Cartella dell'app"),
+                            onTap: _busy ? null : _useAppFolder,
                           ),
-                        ],
                       ],
                     ),
+                  ],
                 ],
               ),
             ),
-          ),
-          if (_busy)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 16),
-              child: LinearProgressIndicator(),
-            ),
-          const SizedBox(height: 18),
-          SurfaceCard(
-            padding: const EdgeInsets.fromLTRB(14, 4, 8, 4),
-            child: Row(
-              children: [
-                const Icon(Icons.autorenew, color: Pal.green, size: 22),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    tr('Attiva la copia automatica'),
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w700,
-                      color: Pal.ink,
+            const SizedBox(height: 14),
+            BauPanel(
+              padding: const EdgeInsets.fromLTRB(14, 4, 8, 4),
+              child: Row(
+                children: [
+                  const Icon(Icons.autorenew, color: Pal.green, size: 22),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      tr('Attiva la copia automatica'),
+                      style: _label,
                     ),
                   ),
+                  Switch(
+                    value: store.autoBackupEnabled,
+                    onChanged: _busy
+                        ? null
+                        : (v) => store.setAutoBackup(enabled: v),
+                  ),
+                ],
+              ),
+            ),
+            _title(tr('Ogni quanto')),
+            _choice<int>(
+              value: store.autoBackupDays,
+              values: const [1, 3, 7, 14, 30],
+              label: _daysLabel,
+              onChanged: (v) => context.read<AppStore>().setAutoBackup(days: v),
+            ),
+            _title(tr('Quante copie conservare')),
+            _choice<int>(
+              value: store.autoBackupKeep,
+              values: const [3, 5, 7, 10, 20],
+              label: (k) => trp('{n} copie', {'n': '$k'}),
+              onChanged: (v) => context.read<AppStore>().setAutoBackup(keep: v),
+            ),
+          ],
+          const SizedBox(height: 14),
+          BauPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    const IconBadge(
+                      Icons.settings_backup_restore,
+                      Pal.green,
+                      size: 42,
+                    ),
+                    const SizedBox(width: 13),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            kIsWeb
+                                ? tr('Scarica una copia ora')
+                                : tr('Fai una copia ora'),
+                            style: _label,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            kIsWeb
+                                ? tr('Salva il file .json sul computer')
+                                : last,
+                            style: _small,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                Switch(
-                  value: store.autoBackupEnabled,
-                  onChanged: _busy
-                      ? null
-                      : (v) => store.setAutoBackup(enabled: v),
+                const SizedBox(height: 12),
+                BauPrimaryButton(
+                  label: kIsWeb
+                      ? tr('Scarica una copia ora')
+                      : tr('Fai una copia ora'),
+                  leading: kIsWeb
+                      ? Icons.download_rounded
+                      : Icons.settings_backup_restore,
+                  onTap: _busy ? null : _backupNow,
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 18),
-          SectionHeader(
-            tr('Ogni quanto'),
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
-          ),
-          _choice<int>(
-            value: store.autoBackupDays,
-            values: const [1, 3, 7, 14, 30],
-            label: _daysLabel,
-            onChanged: (v) => context.read<AppStore>().setAutoBackup(days: v),
-          ),
-          const SizedBox(height: 18),
-          SectionHeader(
-            tr('Quante copie conservare'),
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
-          ),
-          _choice<int>(
-            value: store.autoBackupKeep,
-            values: const [3, 5, 7, 10, 20],
-            label: (k) => trp('{n} copie', {'n': '$k'}),
-            onChanged: (v) => context.read<AppStore>().setAutoBackup(keep: v),
-          ),
-          const SizedBox(height: 18),
-          _rowCard(
-            Icons.settings_backup_restore,
-            tr('Fai una copia ora'),
-            store.lastAutoBackup == null
-                ? tr('Nessuna copia automatica finora')
-                : trp('Ultima: {d}', {'d': fmtDate(store.lastAutoBackup!)}),
-            _backupNow,
-            color: Pal.green,
           ),
         ],
       ),

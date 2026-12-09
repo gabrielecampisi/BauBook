@@ -142,12 +142,12 @@ class _WizardScreenState extends State<WizardScreen> {
   /// Un solo punto in cui collegare l'immagine di Muffin di ogni passo.
   /// Passi senza immagine (null) non mostrano nulla.
   static const _stepMuffin = <int, String>{
-    0: 'assets/muffin_wizard_1.png',
-    1: 'assets/muffin_wizard_2.png',
-    2: 'assets/muffin_wizard_3.png',
-    3: 'assets/muffin_wizard_4.png',
-    4: 'assets/muffin_wizard_5.png',
-    5: 'assets/muffin_wizard_6.png',
+    0: 'assets/muffin_wizard_1.webp',
+    1: 'assets/muffin_wizard_2.webp',
+    2: 'assets/muffin_wizard_3.webp',
+    3: 'assets/muffin_wizard_4.webp',
+    4: 'assets/muffin_wizard_5.webp',
+    5: 'assets/muffin_wizard_6.webp',
   };
 
   static const _brown = BauDesign.brown;
@@ -261,94 +261,15 @@ class _WizardScreenState extends State<WizardScreen> {
     child: SizedBox(width: double.infinity, child: child),
   );
 
-  Widget _pill(String label, VoidCallback onTap, {IconData? icon}) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Ink(
-          decoration: BoxDecoration(
-            color: const Color(0xfffbf1dd),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: Colors.white, width: 2),
-            boxShadow: const [BauDesign.shadow],
-          ),
-          child: CustomPaint(
-            painter: const BauStitchPainter(radius: 22, inset: 4),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 50),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (icon != null) ...[
-                      Icon(icon, size: 18, color: BauDesign.action),
-                      const SizedBox(width: 6),
-                    ],
-                    Text(
-                      label,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: BauDesign.action,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _pill(String label, VoidCallback onTap, {IconData? icon}) =>
+      BauSecondaryButton(label: label, onTap: onTap, icon: icon);
 
-  Widget _primaryButton(String label, VoidCallback onPressed) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
+  Widget _primaryButton(String label, VoidCallback onPressed) =>
+      BauPrimaryButton(
+        label: label,
         onTap: onPressed,
-        child: Ink(
-          decoration: BoxDecoration(
-            gradient: Pal.gradient,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: Colors.white, width: 3),
-            boxShadow: const [BauDesign.shadow],
-          ),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 52),
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            alignment: Alignment.center,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    maxLines: 1,
-                    style: const TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.arrow_forward, color: Colors.white),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+        trailing: Icons.arrow_forward,
+      );
 
   Widget _buttons() {
     if (_step == 0) {
@@ -382,13 +303,20 @@ class _WizardScreenState extends State<WizardScreen> {
     };
     return Row(
       children: [
-        Flexible(
-          child: _pill(
-            tr('Indietro'),
-            () => _go(_step - 1),
+        if (_step < _steps - 1)
+          BauRoundButton(
             icon: Icons.arrow_back,
+            tooltip: tr('Indietro'),
+            onTap: () => _go(_step - 1),
+          )
+        else
+          Flexible(
+            child: _pill(
+              tr('Indietro'),
+              () => _go(_step - 1),
+              icon: Icons.arrow_back,
+            ),
           ),
-        ),
         const SizedBox(width: 8),
         if (_step < _steps - 1) ...[
           Flexible(child: _pill(tr('Salta'), _finish)),
@@ -481,7 +409,7 @@ class _WizardScreenState extends State<WizardScreen> {
         builder: (context, box) {
           final narrow = box.maxWidth < 300;
           final art = Image.asset(
-            'assets/muffin_wizard_1.png',
+            'assets/muffin_wizard_1.webp',
             fit: BoxFit.contain,
             excludeFromSemantics: true,
           );
@@ -620,44 +548,7 @@ class _WizardScreenState extends State<WizardScreen> {
     String label,
     IconData icon,
     VoidCallback onTap,
-  ) => Material(
-    color: Colors.transparent,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(999),
-      onTap: onTap,
-      child: Ink(
-        decoration: BoxDecoration(
-          gradient: Pal.gradient,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: Colors.white, width: 3),
-          boxShadow: const [BauDesign.shadow],
-        ),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 50),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 22, color: Colors.white),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
+  ) => BauPrimaryButton(label: label, leading: icon, onTap: onTap);
 
   Widget _infoRow(Widget icon, String text, {bool highlight = false}) {
     final row = Row(
@@ -716,7 +607,7 @@ class _WizardScreenState extends State<WizardScreen> {
         builder: (context, box) {
           final narrow = box.maxWidth < 300;
           final art = Image.asset(
-            'assets/muffin_wizard_3.png',
+            'assets/muffin_wizard_3.webp',
             fit: BoxFit.contain,
             excludeFromSemantics: true,
           );
@@ -810,7 +701,7 @@ class _WizardScreenState extends State<WizardScreen> {
           final narrow = box.maxWidth < 300;
           final wide = box.maxWidth >= 440;
           final art = Image.asset(
-            'assets/muffin_wizard_4.png',
+            'assets/muffin_wizard_4.webp',
             fit: BoxFit.contain,
             excludeFromSemantics: true,
           );
@@ -922,7 +813,7 @@ class _WizardScreenState extends State<WizardScreen> {
         builder: (context, box) {
           final narrow = box.maxWidth < 300;
           final art = Image.asset(
-            'assets/muffin_wizard_5.png',
+            'assets/muffin_wizard_5.webp',
             fit: BoxFit.contain,
             excludeFromSemantics: true,
           );
@@ -1261,7 +1152,7 @@ class _WizardScreenState extends State<WizardScreen> {
         builder: (context, box) {
           final narrow = box.maxWidth < 300;
           final art = Image.asset(
-            'assets/muffin_wizard_2.png',
+            'assets/muffin_wizard_2.webp',
             fit: BoxFit.contain,
             excludeFromSemantics: true,
           );

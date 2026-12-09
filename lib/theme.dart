@@ -52,7 +52,7 @@ class Pal {
   };
 }
 
-const _radiusCard = 18.0;
+const _radiusCard = 26.0;
 
 const cardShadow = [
   BoxShadow(color: Color(0x12102A56), blurRadius: 20, offset: Offset(0, 8)),
@@ -128,7 +128,9 @@ ThemeData buildTheme(bool dark) {
           fontWeight: FontWeight.w600,
           letterSpacing: .2,
         ),
-      );
+      )
+      // copyWith sostituisce gli stili e perde la famiglia: la rimetto a tutti.
+      .apply(fontFamily: 'Baloo2');
 
   final fieldBorder = OutlineInputBorder(
     borderRadius: BorderRadius.circular(13),
@@ -273,11 +275,17 @@ ThemeData buildTheme(bool dark) {
     listTileTheme: ListTileThemeData(
       iconColor: Pal.blue,
       titleTextStyle: const TextStyle(
+        fontFamily: 'Baloo2',
         fontSize: 14.5,
         fontWeight: FontWeight.w600,
         color: Pal.ink,
       ),
-      subtitleTextStyle: TextStyle(fontSize: 12.5, height: 1.35, color: muted),
+      subtitleTextStyle: TextStyle(
+        fontFamily: 'Baloo2',
+        fontSize: 12.5,
+        height: 1.35,
+        color: muted,
+      ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -443,8 +451,10 @@ class SectionHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(fontSize: 19),
+                  style: BauDesign.title.copyWith(
+                    fontFamily: 'Baloo2',
+                    fontSize: 19,
+                  ),
                 ),
                 if (subtitle != null)
                   Padding(
@@ -482,7 +492,7 @@ class SurfaceCard extends StatelessWidget {
   const SurfaceCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(14),
     this.margin,
     this.accent,
     this.color,
@@ -526,8 +536,7 @@ class SurfaceCard extends StatelessWidget {
               child: IgnorePointer(
                 child: CustomPaint(
                   painter: BauStitchPainter(
-                    radius: radius > 8 ? radius - 6 : 2,
-                    inset: 4,
+                    radius: radius > 8 ? radius - 2 : 2,
                   ),
                 ),
               ),

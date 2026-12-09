@@ -23,12 +23,12 @@ const _types = [
 ];
 
 const _muffinAssets = [
-  'visuals/muffin/vaccini.png',
-  'visuals/muffin/antiparassitari.png',
-  'visuals/muffin/sverminazione.png',
-  'visuals/muffin/terapie.png',
-  'visuals/muffin/visite.png',
-  'visuals/muffin/chirurgia.png',
+  'assets/muffin_vaccini.webp',
+  'assets/muffin_antiparassitari.webp',
+  'assets/muffin_sverminazione.webp',
+  'assets/muffin_terapie.webp',
+  'assets/muffin_visite.webp',
+  'assets/muffin_chirurgia.webp',
 ];
 
 Finder _muffin(String asset) => find.byWidgetPredicate(
@@ -65,14 +65,18 @@ void main() {
       await t.pumpWidget(const MaterialApp(home: SizedBox()));
       final c = t.element(find.byType(SizedBox).first);
       await t.runAsync(() async {
-        for (final asset in ['assets/muffin_salute.png', ..._muffinAssets]) {
+        for (final asset in ['assets/muffin_salute.webp', ..._muffinAssets]) {
           await rootBundle.load(asset);
           await precacheImage(AssetImage(asset), c);
         }
       });
     }
     final key = GlobalKey();
-    addTearDown(() => t.binding.setSurfaceSize(null));
+    addTearDown(() {
+      t.view.resetPadding();
+      t.view.resetViewPadding();
+      return t.binding.setSurfaceSize(null);
+    });
     final now = DateTime.now();
     final titles = [
       'Vaccino annuale',
@@ -84,6 +88,11 @@ void main() {
     ];
     for (final width in [430.0, 360.0, 800.0]) {
       await t.binding.setSurfaceSize(Size(width, 844));
+      final statusTop = width == 360 ? 60.0 : 24.0;
+      t.view.viewPadding = FakeViewPadding(
+        top: statusTop * t.view.devicePixelRatio,
+      );
+      t.view.padding = t.view.viewPadding;
       for (final populated in [true, false]) {
         final dog = Dog(
           id: 'health-demo',
@@ -123,7 +132,7 @@ void main() {
                 builder: (_, child) => Stack(
                   children: [
                     const Positioned.fill(child: BauBackdrop()),
-                    Positioned.fill(child: child!),
+                    Positioned.fill(child: BauStatusBarSafeArea(child: child!)),
                   ],
                 ),
                 home: DogDetailScreen(dogId: dog.id),
@@ -134,8 +143,13 @@ void main() {
         await t.pumpAndSettle();
         await t.tap(find.text('Salute').last);
         await t.pumpAndSettle();
-        final muffin = _muffin('assets/muffin_salute.png');
+        final muffin = _muffin('assets/muffin_salute.webp');
         final healthMuffinTop = t.getTopLeft(muffin);
+        expect(healthMuffinTop.dy, greaterThanOrEqualTo(statusTop));
+        expect(
+          t.getTopLeft(find.byType(AppBar)).dy,
+          greaterThanOrEqualTo(statusTop),
+        );
         final healthPanelTop = t.getTopLeft(find.byType(BauPanel).first);
         final healthGap =
             t.getTopLeft(find.byType(ServiceCard).first).dy -

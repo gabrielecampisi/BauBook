@@ -210,8 +210,11 @@ class AppStore extends ChangeNotifier {
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     _loadedPrefs = true;
-    for (final p in AiProvider.values) {
-      apiKeys[p] = await _readKey(_keyName(p));
+    final keys = await Future.wait([
+      for (final p in AiProvider.values) _readKey(_keyName(p)),
+    ]);
+    for (var i = 0; i < AiProvider.values.length; i++) {
+      apiKeys[AiProvider.values[i]] = keys[i];
     }
     customBaseUrl = _prefs.getString(_aiBaseUrlKey) ?? '';
     aiModels.clear();
@@ -266,9 +269,10 @@ class AppStore extends ChangeNotifier {
     defaultVetMobile = _prefs.getString(_defaultVetMobileKey) ?? '';
     for (final d in dogs) {
       for (final e in d.entries) {
-        await _schedule(d, e);
+        await _schedule(d, e, refresh: false);
       }
     }
+    await refreshTherapyNotifications();
     // Copia di sicurezza giornaliera in background, non blocca l'avvio.
     unawaited(autoBackupIfDue());
   }
@@ -514,7 +518,9 @@ class AppStore extends ChangeNotifier {
       for (final d in dogs) {
         await add(d.photoPath);
         for (final e in d.entries) {
-          await add(e.path);
+          for (final path in e.attachments) {
+            await add(path);
+          }
         }
       }
     }
@@ -621,12 +627,13 @@ class AppStore extends ChangeNotifier {
         (s, d) =>
             s +
             (d.photoPath != null ? 1 : 0) +
-            d.entries.where((e) => e.path != null).length,
+            d.entries.fold<int>(0, (n, e) => n + e.attachments.length),
       );
       for (final d in restored) {
         d.photoPath = null;
         for (final e in d.entries) {
           e.path = null;
+          e.extraPaths = [];
         }
       }
     } else {
@@ -651,6 +658,7 @@ class AppStore extends ChangeNotifier {
         d.photoPath = fix(d.photoPath);
         for (final e in d.entries) {
           e.path = fix(e.path);
+          e.extraPaths = e.extraPaths.map((path) => fix(path)!).toList();
         }
       }
     }
@@ -666,9 +674,10 @@ class AppStore extends ChangeNotifier {
     await _save();
     for (final d in dogs) {
       for (final e in d.entries) {
-        await _schedule(d, e);
+        await _schedule(d, e, refresh: false);
       }
     }
+    await refreshTherapyNotifications();
     var restoredKeys = 0;
     try {
       final rawC = data['contacts'];
@@ -765,6 +774,24 @@ class AppStore extends ChangeNotifier {
     await _save();
   }
 
+  Future<void> setContactsForAll({
+    (String, String)? owner,
+    (String, String, String)? vet,
+  }) async {
+    for (final dog in dogs) {
+      if (owner != null) {
+        dog.ownerName = owner.$1;
+        dog.ownerPhone = owner.$2;
+      }
+      if (vet != null) {
+        dog.vetName = vet.$1;
+        dog.vetPhone = vet.$2;
+        dog.vetMobile = vet.$3;
+      }
+    }
+    await _save();
+  }
+
   Future<void> setOwnerForAll(String name, String phone) async {
     for (final d in dogs) {
       d.ownerName = name;
@@ -788,6 +815,7 @@ class AppStore extends ChangeNotifier {
     }
     dogs.removeWhere((d) => d.id == dog.id);
     await _save();
+    await refreshTherapyNotifications();
   }
 
   Future<void> saveEntry(Dog dog, Entry entry) async {
@@ -857,18 +885,24 @@ class AppStore extends ChangeNotifier {
         kind: template.kind,
         notes: template.notes,
         cost: template.cost,
+        path: template.path,
+        extraPaths: template.extraPaths,
+        excludeFromPdf: template.excludeFromPdf,
+        reminders: template.reminders,
       );
       _fillNextDate(e);
       dog.entries.add(e);
-      await _schedule(dog, e);
+      await _schedule(dog, e, refresh: false);
     }
     await _save();
+    await refreshTherapyNotifications();
   }
 
   Future<void> deleteEntry(Dog dog, Entry entry) async {
     dog.entries.removeWhere((e) => e.id == entry.id);
     await Notifications.cancel(entry.id);
     await _save();
+    await refreshTherapyNotifications();
   }
 
   Future<void> setDone(Dog dog, Entry e, DateTime day, bool done) async {
@@ -878,21 +912,12 @@ class AppStore extends ChangeNotifier {
     await _save();
   }
 
-  Future<void> _schedule(Dog dog, Entry e) async {
+  Future<void> refreshTherapyNotifications() =>
+      Notifications.refreshTherapies(dogs);
+
+  Future<void> _schedule(Dog dog, Entry e, {bool refresh = true}) async {
     await Notifications.cancel(e.id);
-    if (e.type == EntryType.therapy) {
-      await Notifications.scheduleDaily(
-        e.id,
-        trp('{n}: terapia', {'n': dog.name}),
-        trp('{t} — da somministrare oggi', {
-          't': '${e.title}${e.dosage.isEmpty ? '' : ' · ${e.dosage}'}',
-        }),
-        e.date,
-        e.endDate,
-      );
-      return;
-    }
-    if (e.nextDate != null) {
+    if (e.type != EntryType.therapy && e.nextDate != null) {
       await Notifications.schedule(
         e.id,
         trp('{n}: {t}', {'n': dog.name, 't': e.type.singular}),
@@ -901,6 +926,7 @@ class AppStore extends ChangeNotifier {
         appointment: e.isAppointment,
       );
     }
+    if (refresh) await refreshTherapyNotifications();
   }
 
   /// Copia un file nella cartella documenti dell'app, così resta disponibile.

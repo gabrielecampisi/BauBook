@@ -99,26 +99,22 @@ flutter:
   assets:
     - assets/logo_baubook.png
     - assets/assistant.png
-    - visuals/muffin_master/1000076334.png
-    - assets/muffin_home.png
-    - assets/muffin_wizard_1.png
-    - assets/muffin_wizard_2.png
-    - assets/muffin_salute.png
-    - visuals/muffin/vaccini.png
-    - visuals/muffin/antiparassitari.png
-    - visuals/muffin/sverminazione.png
-    - visuals/muffin/terapie.png
-    - visuals/muffin/visite.png
-    - visuals/muffin/chirurgia.png
-    - assets/muffin_peso.png
-    - assets/muffin_analisi.png
-    - assets/muffin_wizard_3.png
-    - assets/muffin_wizard_4.png
-    - assets/muffin_wizard_5.png
-    - assets/muffin_wizard_6.png
-    - visuals/muffin/home.png
-    - visuals/muffin/nuovo_animale.png
-    - visuals/muffin/wizard_2.png
+    - assets/muffin_home.webp
+    - assets/muffin_promemoria.webp
+    - assets/muffin_wizard_1.webp
+    - assets/muffin_wizard_2.webp
+    - assets/muffin_salute.webp
+    - assets/
+    - assets/muffin_peso.webp
+    - assets/muffin_analisi.webp
+    - assets/muffin_wizard_3.webp
+    - assets/muffin_wizard_4.webp
+    - assets/muffin_wizard_5.webp
+    - assets/muffin_wizard_6.webp
+    - assets/muffin_donazioni.webp
+    - assets/donation_cookie_one.webp
+    - assets/donation_cookie_two.webp
+    - assets/donation_cookie_box.webp
     - assets/app_icon.png
     - assets/paw_dog.png
     - assets/paw_cat.png

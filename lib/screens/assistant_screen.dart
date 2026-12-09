@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../bau_design.dart';
 import '../gemini_service.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -39,23 +41,18 @@ void openAssistant(BuildContext context) {
       builder: (_) => ChangeNotifierProvider.value(
         value: store,
         child: Scaffold(
-          appBar: AppBar(
-            leading: const BackButton(),
-            title: Text(tr('Assistente')),
+          appBar: BauAppBar(
+            title: tr('Assistente'),
             actions: [
-              IconButton(
+              BauRoundButton(
                 tooltip: tr('Modelli AI'),
-                icon: const Icon(Icons.memory),
-                onPressed: () => Navigator.push(
+                icon: Icons.settings_outlined,
+                onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const AiModelsScreen()),
                 ),
               ),
             ],
-            bottom: const PreferredSize(
-              preferredSize: Size.fromHeight(3),
-              child: AccentLine(),
-            ),
           ),
           body: const AssistantScreen(),
         ),
@@ -81,15 +78,129 @@ class AssistantScreen extends StatefulWidget {
 class _AssistantScreenState extends State<AssistantScreen> {
   final _ctrl = TextEditingController();
   final _scroll = ScrollController();
-  final _msgs = <_Msg>[
-    _Msg(
-      false,
-      'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti gli animali ieri".',
-    ),
-  ];
+  final _msgs = <_Msg>[];
   bool _busy = false;
   final _speech = stt.SpeechToText();
   bool _listening = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final prefs = await SharedPreferences.getInstance();
+      if (mounted && !(prefs.getBool('ai_disclaimer_seen_v1') ?? false)) {
+        await _showDisclaimer(first: true);
+      }
+    });
+  }
+
+  Future<void> _showDisclaimer({bool first = false}) async {
+    final accepted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: !first,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Disclaimer — Assistente AI')),
+        scrollable: true,
+        content: Text(
+          tr(
+            'BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.\n\n'
+            'BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.\n\n'
+            'Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(tr('Ho capito')),
+          ),
+        ],
+      ),
+    );
+    if (accepted == true) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('ai_disclaimer_seen_v1', true);
+    }
+  }
+
+  Future<void> _showProviderHelp(BuildContext context) => showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(tr('Guida ai provider AI e alle chiavi API')),
+      scrollable: true,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            tr('1. Cosa sono i provider AI?'),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Text(
+            tr(
+              'Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.',
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            tr('2. Cos’è una chiave API?'),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Text(
+            tr(
+              'È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.',
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            tr('3. Come ottenerla e configurarla'),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Text(
+            tr(
+              'Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.',
+            ),
+          ),
+          for (final p in AiProvider.values)
+            if (p.keyUrl.isNotEmpty)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(p.label),
+                subtitle: Text(p.keyUrl, style: const TextStyle(fontSize: 12)),
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () => launchUrl(
+                  Uri.parse('https://${p.keyUrl}'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+          Text(
+            tr('4. Altro provider (compatibile OpenAI)'),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Text(
+            tr(
+              'Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.',
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            tr('5. Se non funziona'),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Text(
+            tr(
+              'Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.',
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: Text(tr('Chiudi')),
+        ),
+      ],
+    ),
+  );
 
   Future<void> _toggleMic() async {
     if (_listening) {
@@ -133,6 +244,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
   @override
   void dispose() {
     _speech.cancel();
+    _ctrl.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -140,6 +253,18 @@ class _AssistantScreenState extends State<AssistantScreen> {
     final text = _ctrl.text.trim();
     if (text.isEmpty || _busy) return;
     final store = context.read<AppStore>();
+    if (!GeminiService.recognisesPrompt(text, store.dogs)) {
+      setState(() {
+        _msgs.add(_Msg(true, text));
+        _msgs.add(_Msg(false, GeminiService.supportedCapabilities));
+        _ctrl.clear();
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients)
+          _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      });
+      return;
+    }
     if (store.activeKey.isEmpty) {
       await _askKey();
       if (store.activeKey.isEmpty || !mounted) return;
@@ -164,7 +289,19 @@ class _AssistantScreenState extends State<AssistantScreen> {
         store.newId,
         customModels: store.modelsFor(store.provider),
         customBaseUrl: store.customBaseUrl,
-        history: GeminiService.historyDigest(store.dogs),
+        privateValues: [
+          store.defaultOwnerName,
+          store.defaultOwnerPhone,
+          store.defaultVetName,
+          store.defaultVetPhone,
+          store.defaultVetMobile,
+          for (final c in store.usefulContacts) ...[
+            c.name,
+            c.phone,
+            c.email,
+            c.notes,
+          ],
+        ],
       );
       _msgs.add(_Msg(false, r.text, r.actions));
     } catch (e) {
@@ -190,7 +327,16 @@ class _AssistantScreenState extends State<AssistantScreen> {
       context: context,
       builder: (dialogCtx) => StatefulBuilder(
         builder: (ctx, setD) => AlertDialog(
-          title: Text(tr('Provider AI')),
+          title: Row(
+            children: [
+              Expanded(child: Text(tr('Provider AI'))),
+              IconButton(
+                tooltip: tr('Aiuto provider e chiavi API'),
+                icon: const Icon(Icons.help_outline),
+                onPressed: () => _showProviderHelp(ctx),
+              ),
+            ],
+          ),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -386,31 +532,70 @@ class _AssistantScreenState extends State<AssistantScreen> {
 
   @override
   Widget build(BuildContext context) {
+    const blue = Color(0xFFDFF2FD);
+    const blueStitch = Color(0xFF7FBBE0);
     return Column(
       children: [
         Expanded(
           child: ListView(
             controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
-            children: [for (final m in _msgs) _bubble(m)],
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            children: [
+              MuffinPerch(
+                asset: 'assets/muffin_wizard_5.webp',
+                centered: true,
+                child: BauPanel(
+                  color: blue,
+                  stitch: blueStitch,
+                  child: Text(
+                    tr(
+                      'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti gli animali ieri".',
+                    ),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.body.copyWith(
+                      fontSize: 14.5,
+                      height: 1.4,
+                      fontWeight: FontWeight.w700,
+                      color: BauDesign.brown,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              for (final m in _msgs) _bubble(m),
+            ],
           ),
         ),
         if (_busy) const LinearProgressIndicator(minHeight: 2),
+        TextButton(
+          onPressed: () => _showDisclaimer(),
+          style: TextButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+          ),
+          child: Text(
+            tr('Disclaimer'),
+            style: BauDesign.body.copyWith(
+              fontSize: 12,
+              color: BauDesign.action,
+              decoration: TextDecoration.underline,
+            ),
+          ),
+        ),
         SafeArea(
           top: false,
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+          child: BauPanel(
+            margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
             padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardTheme.color,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: Theme.of(context).dividerColor),
-              boxShadow: cardShadow,
-            ),
+            radius: 30,
             child: Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.key_outlined, size: 21),
+                  icon: const Icon(
+                    Icons.key_outlined,
+                    size: 21,
+                    color: BauDesign.brown,
+                  ),
                   tooltip: tr('Chiave API'),
                   onPressed: _askKey,
                 ),
@@ -426,7 +611,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(
+                      contentPadding: const EdgeInsets.symmetric(
                         horizontal: 4,
                         vertical: 12,
                       ),
@@ -437,7 +622,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   icon: Icon(
                     _listening ? Icons.stop_circle : Icons.mic_none,
                     size: 22,
-                    color: _listening ? Pal.red : Pal.cyan,
+                    color: _listening ? Pal.red : BauDesign.action,
                   ),
                   tooltip: tr('Input vocale'),
                   onPressed: _busy ? null : _toggleMic,
@@ -445,7 +630,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 const SizedBox(width: 2),
                 IconButton.filled(
                   style: IconButton.styleFrom(
-                    backgroundColor: Pal.blue,
+                    backgroundColor: BauDesign.action,
                     minimumSize: const Size(44, 44),
                   ),
                   icon: const Icon(Icons.arrow_upward_rounded, size: 22),
@@ -471,10 +656,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
         ),
         decoration: BoxDecoration(
           gradient: user ? Pal.gradient : null,
-          color: user ? null : Theme.of(context).cardTheme.color,
-          border: user
-              ? null
-              : Border.all(color: Theme.of(context).dividerColor),
+          color: user ? null : BauDesign.cream,
+          border: user ? null : Border.all(color: BauDesign.stitch),
           boxShadow: user ? null : cardShadow,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(user ? 18 : 6),
@@ -490,7 +673,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
               Text(
                 m.text,
                 style: TextStyle(
-                  color: user ? Colors.white : Pal.ink,
+                  color: user ? Colors.white : BauDesign.brown,
                   fontSize: 14,
                   height: 1.45,
                 ),
@@ -538,24 +721,16 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(0, 42),
-                          padding: EdgeInsets.zero,
-                        ),
-                        onPressed: () => _confirm(m),
-                        child: Text(tr('Conferma')),
+                      child: BauPrimaryButton(
+                        label: tr('Conferma'),
+                        onTap: () => _confirm(m),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 42),
-                          padding: EdgeInsets.zero,
-                        ),
-                        onPressed: () => setState(() => m.resolved = true),
-                        child: Text(tr('Annulla')),
+                      child: BauSecondaryButton(
+                        label: tr('Annulla'),
+                        onTap: () => setState(() => m.resolved = true),
                       ),
                     ),
                   ],

@@ -15,6 +15,7 @@ import 'dog_detail_screen.dart';
 import 'dog_form_screen.dart';
 import 'wizard_screen.dart';
 import 'more_sheet.dart';
+import 'home_boxes.dart';
 import '../l10n.dart';
 
 class DogListScreen extends StatelessWidget {
@@ -98,6 +99,16 @@ class DogListScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                      HomeBoxes(
+                        store: store,
+                        wide: page.maxWidth >= 760,
+                        onExpenses: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ExpensesScreen(),
+                          ),
+                        ),
+                      ),
                       if (store.dogs.isNotEmpty)
                         _QuickActions(
                           onParasite: () => showEntrySheet(
@@ -179,7 +190,7 @@ class BauHeaderBlock extends StatelessWidget {
             height: muffin,
             child: IgnorePointer(
               child: Image.asset(
-                'visuals/muffin/home.png',
+                'assets/muffin_home.webp',
                 fit: BoxFit.contain,
                 excludeFromSemantics: true,
               ),
@@ -590,14 +601,14 @@ class _StatsStrip extends StatelessWidget {
           image: 'assets/paw_dog.png',
           value: _dogs,
           label: tr(_dogs == 1 ? 'cane' : 'cani'),
-          background: const Color(0xffe3effc),
+          background: const Color(0xffdff2fd),
         ),
       if (_cats > 0)
         _StatChip(
           image: 'assets/paw_cat.png',
           value: _cats,
           label: tr(_cats == 1 ? 'gatto' : 'gatti'),
-          background: const Color(0xfffce6ef),
+          background: const Color(0xffffe3ee),
         ),
       if (soon > 0)
         _StatChip(
@@ -605,7 +616,7 @@ class _StatsStrip extends StatelessWidget {
           iconColor: BauDesign.action,
           value: soon,
           label: tr(soon == 1 ? 'scadenza' : 'scadenze'),
-          background: const Color(0xffdff4f3),
+          background: const Color(0xffd8f3ee),
         ),
       if (overdue > 0)
         _StatChip(
@@ -613,7 +624,7 @@ class _StatsStrip extends StatelessWidget {
           iconColor: const Color(0xffe8960c),
           value: overdue,
           label: tr(overdue == 1 ? 'scaduta' : 'scadute'),
-          background: const Color(0xfffff0d2),
+          background: const Color(0xffffeccb),
         ),
     ];
     return SizedBox(
@@ -621,18 +632,37 @@ class _StatsStrip extends StatelessWidget {
       child: BauPanel(
         color: const Color(0xfff7ead4),
         radius: 26,
-        padding: const EdgeInsets.fromLTRB(10, 16, 10, 12),
-        child: Center(
-          child: Wrap(
-            alignment: WrapAlignment.spaceEvenly,
-            runAlignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            // Senza pillole il pannello resta una fascia slim su cui
-            // appoggiano le zampe di Muffin.
-            children: chips.isEmpty ? const [SizedBox(height: 14)] : chips,
-          ),
-        ),
+        padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+        // Senza tessere il pannello resta una fascia slim su cui
+        // appoggiano le zampe di Muffin.
+        child: chips.isEmpty
+            ? const SizedBox(height: 14)
+            : LayoutBuilder(
+                builder: (context, c) {
+                  const gap = 10.0;
+                  final half = (c.maxWidth - gap) / 2;
+                  final big = MediaQuery.textScalerOf(context).scale(10) > 15;
+                  final stacked = half < 150 || big;
+                  final odd = chips.length.isOdd;
+                  return Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (var i = 0; i < chips.length; i++)
+                        SizedBox(
+                          width:
+                              stacked ||
+                                  chips.length == 1 ||
+                                  (odd && i == chips.length - 1)
+                              ? c.maxWidth
+                              : half,
+                          child: chips[i],
+                        ),
+                    ],
+                  );
+                },
+              ),
       ),
     );
   }
@@ -656,10 +686,12 @@ class _StatChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+    constraints: const BoxConstraints(minHeight: 62),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     decoration: BoxDecoration(
       color: background,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: Colors.white, width: 2),
       boxShadow: const [
         BoxShadow(
           color: Color(0x14000000),
@@ -669,35 +701,55 @@ class _StatChip extends StatelessWidget {
       ],
     ),
     child: Row(
-      mainAxisSize: MainAxisSize.min,
       children: [
-        image != null
-            ? Image.asset(image!, width: 24, height: 24)
-            : Icon(icon, size: 24, color: iconColor),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '$value ',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                  ),
+        Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Color(0x1f000000),
+                blurRadius: 4,
+                offset: Offset(0, 2),
+              ),
+            ],
+          ),
+          child: image != null
+              ? Image.asset(image!, width: 26, height: 26)
+              : Icon(icon, size: 24, color: iconColor),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '$value',
+                maxLines: 1,
+                style: const TextStyle(
+                  fontFamily: 'Baloo2',
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: BauDesign.brown,
+                  height: 1,
                 ),
-                TextSpan(
-                  text: label,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
+              ),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xff3e2a1c),
+                  height: 1.1,
                 ),
-              ],
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Color(0xff3e2a1c), height: 1.1),
+              ),
+            ],
           ),
         ),
       ],
@@ -1055,7 +1107,12 @@ class _FriendCard extends StatelessWidget {
                           padding: const EdgeInsets.fromLTRB(9, 9, 10, 9),
                           child: Align(
                             alignment: Alignment.centerLeft,
-                            child: DogAvatar(dog, radius: 26),
+                            child: DogAvatar(
+                              dog,
+                              radius: box.maxWidth < 290 || scale > 20
+                                  ? 30
+                                  : 36,
+                            ),
                           ),
                         ),
                         Expanded(
@@ -1071,11 +1128,7 @@ class _FriendCard extends StatelessWidget {
                           ),
                         const Padding(
                           padding: EdgeInsets.only(right: 4, left: 2),
-                          child: Icon(
-                            Icons.chevron_right,
-                            color: BauDesign.action,
-                            size: 28,
-                          ),
+                          child: BauChevron(),
                         ),
                       ],
                     ),
@@ -1273,7 +1326,7 @@ class _BackupCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: Pal.orange),
+          BauChevron(),
         ],
       ),
     ),
@@ -1529,25 +1582,120 @@ class _AgentButton extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 Future<void> _contacts(BuildContext context) async {
-  final owner = await showModalBottomSheet<bool>(
-    context: context,
-    useSafeArea: true,
-    builder: (c) => SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          for (final value in [true, false])
-            ListTile(
-              title: Text(tr(value ? 'Dati proprietario' : 'Dati veterinario')),
-              onTap: () => Navigator.pop(c, value),
-            ),
-        ],
-      ),
+  final store = context.read<AppStore>();
+  await Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => _ContactsScreen(store: store)),
+  );
+}
+
+class _ContactsScreen extends StatefulWidget {
+  final AppStore store;
+  const _ContactsScreen({required this.store});
+  @override
+  State<_ContactsScreen> createState() => _ContactsScreenState();
+}
+
+class _ContactsScreenState extends State<_ContactsScreen> {
+  Dog? get last => widget.store.dogs.lastOrNull;
+  late final initial = [
+    last?.ownerName ?? widget.store.defaultOwnerName,
+    last?.ownerPhone ?? widget.store.defaultOwnerPhone,
+    last?.vetName ?? widget.store.defaultVetName,
+    last?.vetPhone ?? widget.store.defaultVetPhone,
+    last?.vetMobile ?? widget.store.defaultVetMobile,
+  ];
+  late final fields = initial
+      .map((v) => TextEditingController(text: v))
+      .toList();
+  bool saving = false;
+  @override
+  void dispose() {
+    for (final c in fields) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Widget field(int i, String label) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: TextField(
+      controller: fields[i],
+      keyboardType: i == 0 || i == 2 ? TextInputType.name : TextInputType.phone,
+      textCapitalization: TextCapitalization.words,
+      decoration: InputDecoration(labelText: tr(label)),
     ),
   );
-  if (context.mounted && owner != null) {
-    await _contactDialog(context, owner: owner);
+  Future<void> save() async {
+    setState(() => saving = true);
+    final values = fields.map((c) => c.text.trim()).toList();
+    // Se una sezione non è stata modificata, non sovrascrivere i dati individuali.
+    final ownerChanged = values[0] != initial[0] || values[1] != initial[1];
+    final vetChanged =
+        values[2] != initial[2] ||
+        values[3] != initial[3] ||
+        values[4] != initial[4];
+    await widget.store.setContactsForAll(
+      owner: ownerChanged ? (values[0], values[1]) : null,
+      vet: vetChanged ? (values[2], values[3], values[4]) : null,
+    );
+    if (!mounted) return;
+    Navigator.pop(context);
   }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: BauAppBar(title: tr('Dati proprietario e veterinario')),
+    body: Stack(
+      children: [
+        const Positioned.fill(child: BauBackdrop()),
+        SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: BauDesign.maxWidth),
+              child: ListView(
+                padding: const EdgeInsets.all(14),
+                children: [
+                  BauPanel(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(tr('Dati proprietario'), style: BauDesign.title),
+                        field(0, 'Proprietario'),
+                        field(1, 'Telefono (fisso)'),
+                        const SizedBox(height: 20),
+                        const Divider(),
+                        const SizedBox(height: 10),
+                        Text(tr('Dati veterinario'), style: BauDesign.title),
+                        field(2, 'Veterinario'),
+                        field(3, 'Telefono (fisso)'),
+                        field(4, 'Telefono (mobile)'),
+                        const SizedBox(height: 16),
+                        Text(
+                          tr(
+                            'Le sezioni modificate saranno aggiornate per tutti gli animali.',
+                          ),
+                          style: BauDesign.body.copyWith(fontSize: 13),
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: saving ? null : save,
+                            child: Text(tr('Applica a tutti')),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 Future<void> _expenses(BuildContext context) async {
@@ -1578,81 +1726,6 @@ Future<void> _expenses(BuildContext context) async {
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => ExpensesScreen(dog: dog)),
-    );
-  }
-}
-
-Future<void> _contactDialog(BuildContext context, {required bool owner}) async {
-  final store = context.read<AppStore>();
-  final last = store.dogs.isEmpty ? null : store.dogs.last;
-  final name = TextEditingController(
-    text: owner ? last?.ownerName : last?.vetName,
-  );
-  final phone = TextEditingController(
-    text: owner ? last?.ownerPhone : last?.vetPhone,
-  );
-  final mobile = TextEditingController(
-    text: owner ? '' : (last?.vetMobile ?? ''),
-  );
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      scrollable: true,
-      title: Text(tr(owner ? 'Dati proprietario' : 'Dati veterinario')),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: name,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(
-              labelText: tr(owner ? 'Proprietario' : 'Veterinario'),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: phone,
-            keyboardType: TextInputType.phone,
-            decoration: InputDecoration(labelText: tr('Telefono (fisso)')),
-          ),
-          if (!owner) ...[
-            const SizedBox(height: 12),
-            TextField(
-              controller: mobile,
-              keyboardType: TextInputType.phone,
-              decoration: InputDecoration(
-                labelText: tr('Telefono (mobile/WhatsApp)'),
-                helperText: tr('Il numero mobile è quello usato per WhatsApp.'),
-              ),
-            ),
-          ],
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: Text(tr('Annulla')),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(tr('Applica a tutti')),
-        ),
-      ],
-    ),
-  );
-  if (ok != true) return;
-  if (owner) {
-    await store.setOwnerForAll(name.text.trim(), phone.text.trim());
-  } else {
-    await store.setVetForAll(
-      name.text.trim(),
-      phone.text.trim(),
-      mobile.text.trim(),
-    );
-  }
-  if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr('Dati aggiornati per tutti gli animali'))),
     );
   }
 }

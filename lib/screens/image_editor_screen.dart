@@ -1,14 +1,86 @@
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:crop_your_image/crop_your_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image/image.dart' as img;
 
+import '../bau_design.dart';
 import '../l10n.dart';
 
 bool isImagePath(String? p) =>
-    p != null && RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(p);
+    p != null &&
+    RegExp(
+      r'\.(jpe?g|png|gif|webp|heic|heif|bmp|tiff?|avif)$',
+      caseSensitive: false,
+    ).hasMatch(p);
+
+/// Lavora su una copia: il file originale (anche se condiviso da più voci)
+/// non viene sovrascritto. I formati non JPEG/PNG diventano PNG solo dopo
+/// un editing confermato dall'utente.
+Future<String?> editAttachmentImage(
+  BuildContext context,
+  String source,
+  Future<String> Function(String) persist,
+) async {
+  Directory? temp;
+  try {
+    temp = await Directory.systemTemp.createTemp('bau_attachment_');
+    final bytes = await File(source).readAsBytes();
+    final ext =
+        source.toLowerCase().endsWith('.jpg') ||
+            source.toLowerCase().endsWith('.jpeg')
+        ? 'jpg'
+        : 'png';
+    final staging = File('${temp.path}/image.$ext');
+    if (RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(source)) {
+      await staging.writeAsBytes(bytes);
+    } else {
+      Uint8List? converted;
+      try {
+        final codec = await ui.instantiateImageCodec(bytes);
+        try {
+          final frame = await codec.getNextFrame();
+          try {
+            final data = await frame.image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            converted = data?.buffer.asUint8List(
+              data.offsetInBytes,
+              data.lengthInBytes,
+            );
+          } finally {
+            frame.image.dispose();
+          }
+        } finally {
+          codec.dispose();
+        }
+      } catch (_) {
+        final decoded = img.decodeImage(bytes);
+        if (decoded != null) converted = img.encodePng(decoded);
+      }
+      if (converted == null)
+        throw StateError('Formato immagine non supportato');
+      await staging.writeAsBytes(converted);
+    }
+    if (!context.mounted) return null;
+    if (!await editImage(context, staging.path)) return null;
+    return await persist(staging.path);
+  } catch (_) {
+    if (context.mounted)
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tr('Impossibile modificare questa immagine'))),
+      );
+    return null;
+  } finally {
+    if (temp != null) {
+      try {
+        await temp.delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+}
 
 Uint8List _rotate(({Uint8List bytes, int angle}) a) {
   final src = img.decodeImage(a.bytes)!;
@@ -95,10 +167,8 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine',
-        ),
+      appBar: BauAppBar(
+        title: widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine',
       ),
       body: _bytes == null
           ? const Center(child: CircularProgressIndicator())

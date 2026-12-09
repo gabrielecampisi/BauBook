@@ -1,4 +1,39 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
+
+import 'l10n.dart';
+
+/// Riserva la barra di stato una sola volta, prima del Navigator: anche le
+/// testate disegnate a mano e le route edge-to-edge restano sotto di essa.
+class BauStatusBarSafeArea extends StatelessWidget {
+  const BauStatusBarSafeArea({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final view = View.of(context);
+    final top = math.max(
+      math.max(media.padding.top, media.viewPadding.top),
+      view.viewPadding.top / view.devicePixelRatio,
+    );
+    return Padding(
+      padding: EdgeInsets.only(top: top),
+      child: ClipRect(
+        child: MediaQuery(
+          // Non sommare lo stesso inset nelle SafeArea e AppBar delle route.
+          data: media.copyWith(
+            padding: media.padding.copyWith(top: 0),
+            viewPadding: media.viewPadding.copyWith(top: 0),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
 
 /// Opt-in palette sampled from the approved Home. No global theme overrides.
 abstract final class BauDesign {
@@ -38,7 +73,7 @@ class BauPanel extends StatelessWidget {
   const BauPanel({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(12),
+    this.padding = const EdgeInsets.all(14),
     this.margin,
     this.color = BauDesign.cream,
     this.stitch = BauDesign.stitch,
@@ -372,41 +407,275 @@ class _Bubble extends CustomPainter {
   bool shouldRepaint(_Bubble oldDelegate) => false;
 }
 
-/// Titolo "a pillola" per le AppBar, come nei riferimenti approvati.
+/// Titolo "a pillola" con zampe, identico in tutte le AppBar dell'app.
 class BauTitle extends StatelessWidget {
-  const BauTitle(this.text, {super.key, this.icon});
+  const BauTitle(this.text, {super.key, this.paws = true});
   final String text;
-  final IconData? icon;
+  final bool paws;
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-    decoration: BoxDecoration(
-      color: BauDesign.cream,
-      borderRadius: BorderRadius.circular(999),
-      border: Border.all(color: Colors.white, width: 2),
-      boxShadow: const [BauDesign.shadow],
+  Widget build(BuildContext context) => Center(
+    child: MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.2,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final showPaws = paws && box.maxWidth >= 150;
+          const paw = Icon(Icons.pets, color: BauDesign.brown, size: 16);
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: BauDesign.cream,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: Colors.white, width: 2),
+              boxShadow: const [BauDesign.shadow],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (showPaws) ...[paw, const SizedBox(width: 6)],
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      text,
+                      maxLines: 1,
+                      style: BauDesign.title.copyWith(
+                        fontFamily: 'Baloo2',
+                        fontSize: 22,
+                        height: 1.15,
+                      ),
+                    ),
+                  ),
+                ),
+                if (showPaws) ...[const SizedBox(width: 6), paw],
+              ],
+            ),
+          );
+        },
+      ),
     ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (icon != null) ...[
-          Icon(icon, size: 20, color: BauDesign.action),
-          const SizedBox(width: 6),
-        ],
-        Flexible(
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: BauDesign.brown,
-              fontSize: 19,
-              fontWeight: FontWeight.w800,
-              height: 1.15,
+  );
+}
+
+/// Pulsante rotondo cream (44px): base di indietro e azioni delle AppBar.
+class BauRoundButton extends StatelessWidget {
+  const BauRoundButton({
+    super.key,
+    this.icon,
+    this.image,
+    this.tooltip,
+    this.onTap,
+    this.color = BauDesign.brown,
+  }) : assert(icon != null || image != null);
+  final IconData? icon;
+  final String? image;
+  final String? tooltip;
+  final VoidCallback? onTap;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final btn = Container(
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: BauDesign.cream,
+        border: Border.all(color: Colors.white, width: 2),
+        boxShadow: const [BauDesign.shadow],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: image != null
+              ? Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: Image.asset(image!, fit: BoxFit.contain),
+                )
+              : Icon(icon, color: color, size: 24),
+        ),
+      ),
+    );
+    return tooltip == null ? btn : Tooltip(message: tooltip!, child: btn);
+  }
+}
+
+/// Freccia indietro rotonda, uguale ovunque.
+class BauBackButton extends StatelessWidget {
+  const BauBackButton({super.key, this.onTap});
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) => BauRoundButton(
+    icon: Icons.arrow_back_rounded,
+    tooltip: tr('Indietro'),
+    color: BauDesign.action,
+    onTap: onTap ?? () => Navigator.maybePop(context),
+  );
+}
+
+/// AppBar standard: indietro rotondo, pillola titolo con zampe, azioni rotonde.
+class BauAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const BauAppBar({super.key, required this.title, this.actions});
+  final String title;
+  final List<Widget>? actions;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(58);
+
+  @override
+  Widget build(BuildContext context) => AppBar(
+    automaticallyImplyLeading: false,
+    leadingWidth: 60,
+    leading: Navigator.canPop(context)
+        ? const Center(child: BauBackButton())
+        : null,
+    title: BauTitle(title),
+    actions: [
+      ...?actions?.expand((a) => [a, const SizedBox(width: 6)]),
+      const SizedBox(width: 6),
+    ],
+  );
+}
+
+/// Pulsante primario: pillola a gradiente blu, bordo bianco, testo bianco.
+class BauPrimaryButton extends StatelessWidget {
+  const BauPrimaryButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.leading,
+    this.trailing,
+  });
+  final String label;
+  final VoidCallback? onTap;
+  final IconData? leading;
+  final IconData? trailing;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(999),
+      onTap: onTap,
+      child: Ink(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF176ABB), Color(0xFF2F86D6)],
+          ),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: Colors.white, width: 3),
+          boxShadow: const [BauDesign.shadow],
+        ),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+          child: Center(
+            heightFactor: 1,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (leading != null) ...[
+                  Icon(leading, color: Colors.white, size: 24),
+                  const SizedBox(width: 8),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Baloo2',
+                      fontSize: 19,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      height: 1.15,
+                    ),
+                  ),
+                ),
+                if (trailing != null) ...[
+                  const SizedBox(width: 8),
+                  Icon(trailing, color: Colors.white, size: 24),
+                ],
+              ],
             ),
           ),
         ),
-      ],
+      ),
+    ),
+  );
+}
+
+/// Freccia standard delle righe-lista.
+class BauChevron extends StatelessWidget {
+  const BauChevron({super.key, this.size = 28});
+  final double size;
+  @override
+  Widget build(BuildContext context) =>
+      Icon(Icons.chevron_right_rounded, color: BauDesign.action, size: size);
+}
+
+/// Pulsante secondario: pillola crema cucita con icona e testo.
+class BauSecondaryButton extends StatelessWidget {
+  const BauSecondaryButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.icon,
+    this.color = BauDesign.action,
+  });
+  final String label;
+  final VoidCallback? onTap;
+  final IconData? icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(999),
+      onTap: onTap,
+      child: Ink(
+        decoration: BoxDecoration(
+          color: BauDesign.cream,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: Colors.white, width: 2),
+          boxShadow: const [BauDesign.shadow],
+        ),
+        child: CustomPaint(
+          painter: const BauStitchPainter(radius: 22, inset: 4),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            alignment: Alignment.center,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, color: color, size: 20),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: 'Baloo2',
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: color,
+                      height: 1.15,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -418,13 +687,15 @@ class MuffinPerch extends StatelessWidget {
     super.key,
     required this.child,
     this.message,
-    this.asset = 'assets/muffin_home.png',
+    this.asset = 'assets/muffin_home.webp',
     this.size = 124,
+    this.centered = false,
   });
   final Widget child;
   final String? message;
   final String asset;
   final double size;
+  final bool centered;
 
   static const _visible = .96;
   static const _overlap = .045;
@@ -435,7 +706,7 @@ class MuffinPerch extends StatelessWidget {
       final m = box.maxWidth < 360 ? size * .85 : size;
       final scale = MediaQuery.textScalerOf(context).scale(13) / 13;
       final h = m * (_visible - _overlap);
-      final textH = message == null ? 0.0 : 70.0 * scale.clamp(1.0, 1.8);
+      final textH = message == null ? 0.0 : 78.0 * scale.clamp(1.0, 1.8);
       final head = h > textH ? h : textH;
       return Stack(
         clipBehavior: Clip.none,
@@ -467,7 +738,7 @@ class MuffinPerch extends StatelessWidget {
             ],
           ),
           Positioned(
-            left: 0,
+            left: centered ? (box.maxWidth - m) / 2 : 0,
             top: head - h,
             width: m,
             height: m,

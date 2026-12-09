@@ -1,0 +1,200 @@
+import 'models.dart';
+
+/// Confine dei dati in uscita: solo vocabolario funzionale, date, misure e
+/// identificativi temporanei. Qualsiasi altro testo resta in una mappa locale
+/// per la durata della richiesta; non viene inviato al provider.
+class AiPrivacy {
+  final Map<String, String> _aliases = {};
+  final Map<String, String> _local = {};
+  final Map<String, String> _private = {};
+  final Map<String, Dog> animals = {};
+  final Map<String, Entry> entries = {};
+
+  AiPrivacy(List<Dog> dogs, Iterable<String> additionalPrivate) {
+    final values = <String>[
+      ...additionalPrivate,
+      for (final d in dogs) ...[
+        d.ownerName,
+        d.ownerPhone,
+        d.vetName,
+        d.vetPhone,
+        d.vetMobile,
+        d.microchip,
+        d.tattoo,
+        d.photoPath ?? '',
+        d.id,
+      ],
+    ];
+    for (final value in values) {
+      final clean = value.trim();
+      if (clean.isEmpty) continue;
+      _private[clean.toLowerCase()] = clean;
+      for (final word in clean.split(RegExp(r'\s+'))) {
+        if (word.length >= 2 &&
+            RegExp(r'^[\p{L}]+$', unicode: true).hasMatch(word)) {
+          _private[word.toLowerCase()] = word;
+        }
+      }
+    }
+    for (final dog in dogs) {
+      final alias = 'ANIMALE_${animals.length + 1}';
+      animals[alias] = dog;
+      _aliases[dog.name.toLowerCase()] = alias;
+      _local[alias] = dog.name;
+      for (final entry in dog.entries) {
+        entries['VOCE_${entries.length + 1}'] = entry;
+      }
+    }
+  }
+
+  static final _words =
+      '''
+a al alla alle allo agli ad anche ancora anno anni aprile agosto aggiungi aggiungere
+aggiunto applica appuntamento appuntamenti assurdo antiparassitario antiparassitari
+analisi animale animali cane cani gatto gatti cat dog castrazione cerca che chi
+chiedere ci come completa compressa compresse consultare consulta correggi
+correggere costo da dal dalla dalle dei del della delle di dicembre dimmi
+dimenticato dose dosi dosaggio dosage dovuta due durata e ed elimina eliminare
+eliminato elenco esame esami eseguito è era fa fatto fai febbraio farmaco farmaci
+felv fiv fiv/felv fine fino fra giorno giorni giornaliero gennaio giovedì giugno
+gli goccia gocce grammi ha ho i il in indica inserisci inserire intervento interventi
+ieri kg g mg ml mcg ui l la le li lo loro luglio lunedì ma maggio marzo martedì
+mercoledì mese mesi metti modifica modificare mostra NEL nel nella nelle no non
+note novembre nuovo nuova ogni oggi ottobre ora ore orario passato dal per
+peso pesi pesava pesato pillola pillole posologia precedente prenota prima prossimo
+prossima quali quale quando quanto quanti record registra registrare registrato
+richiamo richiami rinnova ripeti ripetere risulta sabato scadenza scadenze scaduto
+scaduta settembre settimana settimane si sì sono somministra somministrare
+somministrato spot on spot-on collare pasticca spray shampoo iniezione altro
+sverminare sverminazione vermifugo sterilizzazione storico storia subito sul
+sulla terapia terapie termine test tra tutti tutte ultima ultimo ultime ultimi un
+una uno vaccina vaccino vaccini vaccinazione vaccinazioni valore valori venerdì
+visita visite voglio vorrei puoi posso puoi avuto rispetto dopo prima senza
+rispondi sposta cambia sostituisci risultato positivo negativo esito data date
+inizio iniziata finita terminata manca mancano quale quali quanti quante conoscere
+informazioni salute controllo controlli elenco ricordami ricorda promemoria riepilogo riassunto età razza sesso nato nata nascita
+quello quella questo questa mio mia miei tuo tua suoi suo sua
+allergia allergie condizioni patologia patologie maschio femmina specie
+the a an add update delete last next today yesterday tomorrow all weight
+vaccine vaccination visit surgery therapy parasite deworming analysis date
+when what show list medication dose every day days week months start end
+and for of to in on is was has have with from until please
+zero uno due tre quattro cinque sei sette otto nove dieci undici dodici
+tredici quattordici quindici sedici diciassette diciotto diciannove venti
+domenica mattina sera mezzogiorno notte minuti
+'''
+          .toLowerCase()
+          .split(RegExp(r'\s+'))
+          .where((w) => w.isNotEmpty)
+          .toSet();
+  static final _phone = RegExp(
+    r'(?<!\d)(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4})(?!\d)|(?<!\d)(?:\+|00)?\d(?:[\s().,/;‐-―-]*\d){5,}(?!\d)',
+  );
+  static final _date = RegExp(r'^\d{4}-\d{2}-\d{2}$|^\d{1,2}/\d{1,2}/\d{2,4}$');
+  static final _tokens = RegExp(
+    r'\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4}|[\p{L}\p{M}\d_]+(?:[.,]\d+)?|[^\s]',
+    unicode: true,
+  );
+  static final _number = RegExp(r'^\d{1,4}(?:[.,]\d{1,3})?$');
+
+  bool _isDate(String value) {
+    if (!_date.hasMatch(value)) return false;
+    final parts = value.split(RegExp('[-/]')).map(int.parse).toList();
+    final y = value.contains('-') ? parts[0] : parts[2];
+    final m = parts[1];
+    final d = value.contains('-') ? parts[2] : parts[0];
+    return y >= 0 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31;
+  }
+
+  String _opaque(String value) {
+    final k = value.toLowerCase();
+    return _aliases.putIfAbsent(k, () {
+      final token = 'TESTO_${_local.length + 1}';
+      _local[token] = value;
+      return token;
+    });
+  }
+
+  String encode(String original) {
+    var text = original;
+    // Prima i dati noti, anche se contengono parole del vocabolario.
+    final secrets = _private.values.toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    for (final secret in secrets) {
+      text = text.replaceAll(
+        RegExp(
+          '(?<![\\p{L}\\d])${RegExp.escape(secret)}(?![\\p{L}\\d])',
+          caseSensitive: false,
+          unicode: true,
+        ),
+        ' RISERVATO ',
+      );
+    }
+    text = text.replaceAll(
+      RegExp(r'[\w.+%-]+@[\w.-]+\.[\p{L}]{2,}', unicode: true),
+      ' RISERVATO ',
+    );
+    text = text.replaceAllMapped(
+      _phone,
+      (m) => _isDate(m[0]!) ? m[0]! : ' RISERVATO ',
+    );
+    // Nomi animali e nomi composti: alias, mai il nome reale.
+    for (final a in animals.entries) {
+      if (a.value.name.trim().isEmpty) continue;
+      text = text.replaceAll(
+        RegExp(
+          '(?<![\\p{L}\\d])${RegExp.escape(a.value.name)}(?![\\p{L}\\d])',
+          caseSensitive: false,
+          unicode: true,
+        ),
+        ' ${a.key} ',
+      );
+    }
+    return text.replaceAllMapped(_tokens, (m) {
+      final v = m[0]!;
+      if (animals.containsKey(v) || v == 'RISERVATO') return v;
+      // Anche una parola uguale ad un alias immesso dall'utente non può
+      // trasportare dati: gli alias sono risolti soltanto localmente.
+      if (_isDate(v) || _number.hasMatch(v) || _words.contains(v.toLowerCase()))
+        return v.toLowerCase();
+      if (RegExp(r'^[.,!?;:()/-]$').hasMatch(v)) return v;
+      return _opaque(v);
+    });
+  }
+
+  String decode(String value) => value.replaceAllMapped(
+    RegExp(r'\b(?:ANIMALE|TESTO)_\d+\b', caseSensitive: false),
+    (m) => _local[m[0]!.toUpperCase()] ?? m[0]!,
+  );
+
+  String history() {
+    final b = StringBuffer();
+    for (final a in animals.entries) {
+      final d = a.value;
+      b.writeln(
+        '${a.key} (${d.isCat ? 'gatto' : 'cane'}'
+        '${d.breed.isEmpty ? '' : ', razza: ${encode(d.breed)}'}'
+        '${d.sex.isEmpty ? '' : ', sesso: ${encode(d.sex)}'}'
+        ')',
+      );
+      if (d.allergies.isNotEmpty) b.writeln('allergie: ${encode(d.allergies)}');
+      if (d.conditions.isNotEmpty)
+        b.writeln('patologie: ${encode(d.conditions)}');
+      final list = List<Entry>.of(d.entries)
+        ..sort((a, b) => b.date.compareTo(a.date));
+      for (final e in list.take(40)) {
+        final id = entries.entries.firstWhere((a) => identical(a.value, e)).key;
+        b.writeln(
+          '[$id] ${Entry.dayKey(e.date)} — ${e.type.name}'
+          ' · ${encode(e.title)}'
+          '${e.type == EntryType.weight && e.value != null && e.value!.isFinite && e.value! > 0 && e.value! <= 5000 ? ' · ${e.value}' : ''}'
+          '${e.dosage.isNotEmpty ? ' · ${encode(e.dosage)}' : ''}'
+          '${e.endDate != null ? ' · fino al ${Entry.dayKey(e.endDate!)}' : ''}'
+          '${e.nextDate != null ? ' · richiamo ${Entry.dayKey(e.nextDate!)}' : ''}'
+          '${e.notes.isNotEmpty ? ' · note: ${_opaque(e.notes)}' : ''}',
+        );
+      }
+    }
+    return b.toString();
+  }
+}

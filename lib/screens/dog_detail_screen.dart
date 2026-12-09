@@ -42,7 +42,11 @@ ButtonStyle _entryActionStyle([Color? color]) => TextButton.styleFrom(
   minimumSize: const Size(0, 40),
   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   visualDensity: VisualDensity.compact,
-  textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+  textStyle: const TextStyle(
+    fontFamily: 'Baloo2',
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+  ),
 );
 
 /// Apre il calendario di sistema (Android/iOS) sull'evento da confermare.
@@ -135,11 +139,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: _RoundAction(
-          icon: Icons.arrow_back,
-          tooltip: tr('Indietro'),
-          onTap: () => Navigator.maybePop(context),
-        ),
+        leading: const BauBackButton(),
         title: Padding(
           padding: EdgeInsets.only(
             left:
@@ -149,11 +149,11 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
           ),
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.0,
-            child: _NamePill(dog.name),
+            child: BauTitle(dog.name),
           ),
         ),
         actions: [
-          _RoundAction(
+          BauRoundButton(
             icon: Icons.picture_as_pdf_outlined,
             tooltip: tr('Esporta libretto PDF'),
             onTap: () => exportDogPdf(dog),
@@ -187,7 +187,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
                   child: Text(trp('Elimina {a}', {'a': dog.type.one})),
                 ),
               ],
-              child: _RoundAction(icon: Icons.more_horiz),
+              child: BauRoundButton(icon: Icons.more_horiz),
             ),
           ),
         ],
@@ -257,10 +257,10 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
                       child: IgnorePointer(
                         child: Image.asset(
                           const [
-                            'assets/muffin_wizard_2.png',
-                            'assets/muffin_salute.png',
-                            'assets/muffin_peso.png',
-                            'assets/muffin_analisi.png',
+                            'assets/muffin_wizard_2.webp',
+                            'assets/muffin_salute.webp',
+                            'assets/muffin_peso.webp',
+                            'assets/muffin_analisi.webp',
                           ][_tab],
                           fit: BoxFit.contain,
                           excludeFromSemantics: true,
@@ -441,13 +441,13 @@ Widget _healthEntryTop(EntryType type, String subtitle, double inset) =>
               child: IgnorePointer(
                 child: Image.asset(
                   switch (type) {
-                    EntryType.vaccine => 'visuals/muffin/vaccini.png',
-                    EntryType.parasite => 'visuals/muffin/antiparassitari.png',
-                    EntryType.deworming => 'visuals/muffin/sverminazione.png',
-                    EntryType.therapy => 'visuals/muffin/terapie.png',
-                    EntryType.visit => 'visuals/muffin/visite.png',
-                    EntryType.surgery => 'visuals/muffin/chirurgia.png',
-                    _ => 'assets/muffin_salute.png',
+                    EntryType.vaccine => 'assets/muffin_vaccini.webp',
+                    EntryType.parasite => 'assets/muffin_antiparassitari.webp',
+                    EntryType.deworming => 'assets/muffin_sverminazione.webp',
+                    EntryType.therapy => 'assets/muffin_terapie.webp',
+                    EntryType.visit => 'assets/muffin_visite.webp',
+                    EntryType.surgery => 'assets/muffin_chirurgia.webp',
+                    _ => 'assets/muffin_salute.webp',
                   },
                   fit: BoxFit.contain,
                   excludeFromSemantics: true,
@@ -536,22 +536,97 @@ class _SummaryState extends State<_Summary> {
         dog.vetName.isNotEmpty ||
         dog.vetPhone.isNotEmpty ||
         dog.vetMobile.isNotEmpty;
-    Widget phone(IconData icon, String v) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: white, size: 18),
-        const SizedBox(width: 5),
-        Flexible(
-          child: Text(
-            _mask(v),
-            style: BauDesign.body.copyWith(
-              color: white,
-              fontWeight: FontWeight.w800,
-              fontSize: 14,
+    Future<void> launchContact(Uri? uri) async {
+      bool ok = false;
+      if (uri != null) {
+        try {
+          ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } catch (_) {}
+      }
+      if (!ok && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr('Impossibile aprire il contatto'))),
+        );
+      }
+    }
+
+    Widget phone(String number, {bool mobile = false}) => Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          const gap = 8.0;
+          final big = MediaQuery.textScalerOf(context).scale(10) > 11.5;
+          final buttons = mobile ? 2 : 1;
+          final narrow = big || box.maxWidth < 2 * 140 + gap;
+          final stacked = buttons == 2 && narrow;
+          final w = stacked ? box.maxWidth : (narrow ? box.maxWidth : 140.0);
+          final call = SizedBox(
+            width: w,
+            child: Tooltip(
+              message: tr(mobile ? 'Chiama cellulare' : 'Chiama fisso'),
+              child: BauSecondaryButton(
+                label: tr('Chiama'),
+                icon: Icons.call,
+                onTap: () => launchContact(Uri(scheme: 'tel', path: number)),
+              ),
             ),
-          ),
-        ),
-      ],
+          );
+          final wa = SizedBox(
+            width: w,
+            child: Tooltip(
+              message: 'WhatsApp',
+              child: BauSecondaryButton(
+                label: 'WhatsApp',
+                icon: Icons.chat_outlined,
+                onTap: () => launchContact(whatsappUri(number)),
+              ),
+            ),
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    mobile
+                        ? Icons.phone_android_outlined
+                        : Icons.phone_outlined,
+                    color: white,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _mask(number),
+                      style: BauDesign.body.copyWith(
+                        color: white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              if (stacked)
+                Column(
+                  children: [
+                    call,
+                    const SizedBox(height: gap),
+                    wa,
+                  ],
+                )
+              else
+                Row(
+                  children: [
+                    call,
+                    if (mobile) ...[const SizedBox(width: gap), wa],
+                  ],
+                ),
+            ],
+          );
+        },
+      ),
     );
 
     return Container(
@@ -635,93 +710,30 @@ class _SummaryState extends State<_Summary> {
                 const Icon(
                   Icons.local_hospital_outlined,
                   color: white,
-                  size: 34,
+                  size: 26,
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (dog.vetName.isNotEmpty)
-                        Text.rich(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: tr('Veterinario')),
+                        if (dog.vetName.isNotEmpty) ...[
+                          const TextSpan(text: ': '),
                           TextSpan(
-                            children: [
-                              const TextSpan(text: 'Veterinario: '),
-                              TextSpan(
-                                text: _mask(dog.vetName),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ],
+                            text: _mask(dog.vetName),
+                            style: const TextStyle(fontWeight: FontWeight.w800),
                           ),
-                          style: BauDesign.body.copyWith(
-                            color: white,
-                            fontSize: 15,
-                          ),
-                        ),
-                      if (dog.vetPhone.isNotEmpty || dog.vetMobile.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Wrap(
-                            spacing: 18,
-                            runSpacing: 4,
-                            children: [
-                              if (dog.vetPhone.isNotEmpty)
-                                phone(Icons.call, dog.vetPhone),
-                              if (dog.vetMobile.isNotEmpty)
-                                phone(Icons.phone_iphone, dog.vetMobile),
-                            ],
-                          ),
-                        ),
-                    ],
+                        ],
+                      ],
+                    ),
+                    style: BauDesign.body.copyWith(color: white, fontSize: 16),
                   ),
                 ),
               ],
             ),
-            if (dog.vetPhone.isNotEmpty || dog.vetMobile.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _VetAction(
-                        icon: Icons.call,
-                        label: 'Chiama',
-                        enabled: dog.vetPhone.isNotEmpty,
-                        onTap: () =>
-                            launchUrl(Uri(scheme: 'tel', path: dog.vetPhone)),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _VetAction(
-                        icon: Icons.chat_outlined,
-                        label: 'WhatsApp',
-                        enabled: dog.vetMobile.isNotEmpty,
-                        green: true,
-                        onTap: () async {
-                          final uri = whatsappUri(dog.vetMobile);
-                          if (uri == null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  tr('Numero non valido per WhatsApp'),
-                                ),
-                              ),
-                            );
-                            return;
-                          }
-                          await launchUrl(
-                            uri,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            if (dog.vetPhone.isNotEmpty) phone(dog.vetPhone),
+            if (dog.vetMobile.isNotEmpty) phone(dog.vetMobile, mobile: true),
           ],
         ],
       ),
@@ -815,7 +827,7 @@ class _SummaryState extends State<_Summary> {
                           ),
                         ),
                       ),
-                      _RoundAction(
+                      BauRoundButton(
                         icon: Icons.edit_outlined,
                         tooltip: tr('Modifica dati'),
                         onTap: widget.onEdit,
@@ -1266,115 +1278,6 @@ class _PetPhoto extends StatelessWidget {
 }
 
 /// Pulsante tondo crema per la barra superiore e per le matite.
-class _RoundAction extends StatelessWidget {
-  final IconData icon;
-  final String? tooltip;
-  final VoidCallback? onTap;
-  const _RoundAction({required this.icon, this.tooltip, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final btn = Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: BauDesign.cream,
-        border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BauDesign.shadow],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: Icon(icon, color: BauDesign.brown, size: 22),
-        ),
-      ),
-    );
-    return tooltip == null ? btn : Tooltip(message: tooltip!, child: btn);
-  }
-}
-
-/// Pillola con il nome dell'animale, tra due impronte.
-class _NamePill extends StatelessWidget {
-  final String text;
-  const _NamePill(this.text);
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: LayoutBuilder(
-      builder: (context, box) {
-        final paws = box.maxWidth >= 150;
-        const paw = Icon(Icons.pets, color: BauDesign.brown, size: 16);
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: BauDesign.cream,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: Colors.white, width: 2),
-            boxShadow: const [BauDesign.shadow],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (paws) ...[paw, const SizedBox(width: 6)],
-              Flexible(
-                child: Text(
-                  text,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: BauDesign.title.copyWith(
-                    fontFamily: 'Baloo2',
-                    fontSize: 22,
-                    height: 1.15,
-                  ),
-                ),
-              ),
-              if (paws) ...[const SizedBox(width: 6), paw],
-            ],
-          ),
-        );
-      },
-    ),
-  );
-}
-
-class _VetAction extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final bool enabled;
-  final bool green;
-  const _VetAction({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.enabled = true,
-    this.green = false,
-  });
-  @override
-  Widget build(BuildContext context) => TextButton.icon(
-    style: TextButton.styleFrom(
-      foregroundColor: green ? const Color(0xff22a45b) : Pal.blue,
-      backgroundColor: BauDesign.cream,
-      disabledForegroundColor: Colors.grey,
-      side: const BorderSide(color: Color(0xff9ad4f7), width: 1.6),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
-      shape: const StadiumBorder(),
-    ),
-    onPressed: enabled ? onTap : null,
-    icon: Icon(icon, size: 19),
-    label: Text(
-      label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
-    ),
-  );
-}
-
 class _LinkCard extends StatelessWidget {
   final String title, subtitle;
   final IconData icon;
@@ -1418,7 +1321,7 @@ class _LinkCard extends StatelessWidget {
             ],
           ),
         ),
-        Icon(Icons.chevron_right, color: Pal.blue.withValues(alpha: .6)),
+        BauChevron(),
       ],
     ),
   );
@@ -1489,13 +1392,7 @@ class ServiceCard extends StatelessWidget {
               ],
             ),
           ),
-          trailing ??
-              (onTap != null
-                  ? Icon(
-                      Icons.chevron_right,
-                      color: Pal.blue.withValues(alpha: .6),
-                    )
-                  : const SizedBox()),
+          trailing ?? (onTap != null ? BauChevron() : const SizedBox()),
         ],
       ),
     );
@@ -1589,55 +1486,37 @@ class _HealthPage extends StatelessWidget {
                   builder: (_) => ChangeNotifierProvider.value(
                     value: context.read<AppStore>(),
                     child: Scaffold(
-                      extendBodyBehindAppBar: t != EntryType.fivfelv,
-                      appBar: t == EntryType.fivfelv
-                          ? AppBar(
-                              title: Text(
-                                trp('{n} · {t}', {'n': dog.name, 't': t.label}),
-                              ),
-                              bottom: const PreferredSize(
-                                preferredSize: Size.fromHeight(3),
-                                child: AccentLine(),
-                              ),
-                            )
-                          : AppBar(
-                              backgroundColor: Colors.transparent,
-                              elevation: 0,
-                              scrolledUnderElevation: 0,
-                              leading: _RoundAction(
-                                icon: Icons.arrow_back,
-                                tooltip: tr('Indietro'),
-                                onTap: () => Navigator.maybePop(context),
-                              ),
-                              title: Padding(
-                                padding: EdgeInsets.only(
-                                  left:
-                                      (_muffinGeometry(
-                                                MediaQuery.sizeOf(context)
-                                                        .width -
-                                                    32,
-                                                0,
-                                              ).m -
-                                              12)
-                                          .clamp(0.0, 90.0),
-                                ),
-                                child: MediaQuery.withClampedTextScaling(
-                                  maxScaleFactor: 1.0,
-                                  child: _NamePill(dog.name),
-                                ),
-                              ),
-                              centerTitle: true,
-                            ),
+                      extendBodyBehindAppBar: true,
+                      appBar: AppBar(
+                        backgroundColor: Colors.transparent,
+                        elevation: 0,
+                        scrolledUnderElevation: 0,
+                        leading: const BauBackButton(),
+                        title: Padding(
+                          padding: EdgeInsets.only(
+                            left:
+                                (_muffinGeometry(
+                                          MediaQuery.sizeOf(context).width - 32,
+                                          0,
+                                        ).m -
+                                        12)
+                                    .clamp(0.0, 90.0),
+                          ),
+                          child: MediaQuery.withClampedTextScaling(
+                            maxScaleFactor: 1.0,
+                            child: BauTitle(dog.name),
+                          ),
+                        ),
+                        centerTitle: true,
+                      ),
                       body: Consumer<AppStore>(
                         builder: (_, s, _) {
                           final d = s.dogs.firstWhere((x) => x.id == dog.id);
                           return EntryList(
                             dog: d,
                             type: t,
-                            inset: t == EntryType.fivfelv ? null : inset,
-                            healthSubtitle: t == EntryType.fivfelv
-                                ? null
-                                : desc[t],
+                            inset: inset,
+                            healthSubtitle: desc[t],
                           );
                         },
                       ),
@@ -1682,7 +1561,7 @@ class _EntryListState extends State<EntryList> {
 
   List<Entry> get _withFile => dog
       .of(type)
-      .where((e) => e.path != null && File(e.path!).existsSync())
+      .where((e) => e.attachments.any((p) => File(p).existsSync()))
       .toList();
 
   void _exit() => setState(() {
@@ -1693,7 +1572,9 @@ class _EntryListState extends State<EntryList> {
   Future<void> _share() async {
     final files = [
       for (final e in _withFile)
-        if (_sel.contains(e.id)) XFile(e.path!),
+        if (_sel.contains(e.id))
+          for (final path in e.attachments)
+            if (File(path).existsSync()) XFile(path),
     ];
     if (files.isEmpty) return;
     await SharePlus.instance.share(
@@ -1775,7 +1656,7 @@ class _EntryListState extends State<EntryList> {
             )
           else
             MuffinPerch(
-              asset: 'assets/muffin_wizard_2.png',
+              asset: 'assets/muffin_wizard_2.webp',
               message: tr(
                 type == EntryType.analysis
                     ? 'Qui puoi registrare e consultare le analisi del tuo animale!'
@@ -1999,12 +1880,31 @@ class _EntryCard extends StatelessWidget {
     return fmtDate(e.date);
   }
 
-  void _openAttachment(BuildContext context) {
-    final p = entry.path!;
-    final isImg = RegExp(
-      r'\.(jpe?g|png|gif|webp|heic)$',
-      caseSensitive: false,
-    ).hasMatch(p);
+  Future<void> _openAttachment(BuildContext context) async {
+    final files = entry.attachments;
+    if (files.isEmpty) return;
+    final p = files.length == 1
+        ? files.first
+        : await showModalBottomSheet<String>(
+            context: context,
+            builder: (ctx) => SafeArea(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final file in files)
+                    ListTile(
+                      leading: Icon(
+                        isImagePath(file) ? Icons.image : Icons.attach_file,
+                      ),
+                      title: Text(file.split(Platform.pathSeparator).last),
+                      onTap: () => Navigator.pop(ctx, file),
+                    ),
+                ],
+              ),
+            ),
+          );
+    if (p == null || !context.mounted) return;
+    final isImg = isImagePath(p);
     if (isImg && File(p).existsSync()) {
       showDialog(
         context: context,
@@ -2012,14 +1912,35 @@ class _EntryCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Flexible(child: InteractiveViewer(child: Image.file(File(p)))),
+              Flexible(
+                child: InteractiveViewer(
+                  child: Image.file(
+                    File(p),
+                    errorBuilder: (_, _, _) =>
+                        Center(child: Text(tr('Anteprima non disponibile'))),
+                  ),
+                ),
+              ),
               if (isImagePath(p))
                 TextButton.icon(
                   icon: const Icon(Icons.crop_rotate),
                   label: Text(tr('Modifica (ruota / ritaglia)')),
                   onPressed: () async {
                     Navigator.pop(ctx);
-                    await editImage(context, p);
+                    final store = context.read<AppStore>();
+                    final edited = await editAttachmentImage(
+                      context,
+                      p,
+                      store.persistFile,
+                    );
+                    if (edited == null) return;
+                    if (entry.path == p) {
+                      entry.path = edited;
+                    } else {
+                      final index = entry.extraPaths.indexOf(p);
+                      if (index >= 0) entry.extraPaths[index] = edited;
+                    }
+                    await store.saveEntry(dog, entry);
                   },
                 ),
             ],
@@ -2049,7 +1970,8 @@ class _EntryCard extends StatelessWidget {
               children: [
                 IconBadge(typeIcon(e.type), color, size: 34),
                 NavyBadge(e.type.singular),
-                if (e.path != null) const Icon(Icons.attach_file, size: 18),
+                if (e.attachments.isNotEmpty)
+                  const Icon(Icons.attach_file, size: 18),
                 Text(
                   _dates,
                   style: BauDesign.body.copyWith(
@@ -2064,7 +1986,7 @@ class _EntryCard extends StatelessWidget {
               children: [
                 NavyBadge(e.type.singular),
                 const Spacer(),
-                if (e.path != null)
+                if (e.attachments.isNotEmpty)
                   const Padding(
                     padding: EdgeInsets.only(right: 8),
                     child: Icon(Icons.attach_file, size: 18),
@@ -2083,7 +2005,9 @@ class _EntryCard extends StatelessWidget {
             ),
           const SizedBox(height: 8),
           InkWell(
-            onTap: e.path != null ? () => _openAttachment(context) : null,
+            onTap: e.attachments.isNotEmpty
+                ? () => _openAttachment(context)
+                : null,
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
@@ -2132,6 +2056,11 @@ class _EntryCard extends StatelessWidget {
               ),
             ),
           ),
+          if (e.type == EntryType.analysis && e.excludeFromPdf)
+            Text(
+              tr('Esclusa dal PDF'),
+              style: const TextStyle(fontSize: 12, color: Pal.blue),
+            ),
           if (e.type == EntryType.therapy) _TherapyTracker(dog: dog, entry: e),
           // Wrap: se lo spazio non basta i pulsanti vanno a capo invece di uscire dal bordo.
           Row(
@@ -2452,6 +2381,133 @@ class EntrySheet extends StatefulWidget {
 }
 
 class _EntrySheetState extends State<EntrySheet> {
+  late final _attachments = <String>[
+    ...?widget.entry?.attachments,
+    if (widget.attachment != null) widget.attachment!,
+  ];
+  late bool _exclude = widget.entry?.excludeFromPdf ?? false;
+  late final _reminders = List<TherapyReminder>.of(
+    widget.entry?.reminders ?? [const TherapyReminder()],
+  );
+  bool _picking = false;
+
+  Future<void> _pickAttachments() async {
+    final source = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final item in [
+              ('camera', Icons.camera_alt, 'Fotocamera'),
+              ('gallery', Icons.photo_library, 'Galleria'),
+              ('file', Icons.attach_file, 'File'),
+            ])
+              ListTile(
+                leading: Icon(item.$2),
+                title: Text(tr(item.$3)),
+                onTap: () => Navigator.pop(ctx, item.$1),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+    final store = context.read<AppStore>();
+    setState(() => _picking = true);
+    try {
+      final paths = <String>[];
+      if (source == 'camera') {
+        final image = await ImagePicker().pickImage(source: ImageSource.camera);
+        if (image != null) paths.add(image.path);
+      } else if (source == 'gallery') {
+        paths.addAll((await ImagePicker().pickMultiImage()).map((x) => x.path));
+      } else {
+        final files = await FilePicker.pickFiles();
+        paths.addAll(files.map((f) => f.path).whereType<String>());
+      }
+      for (final path in paths) {
+        final saved = await store.persistFile(path);
+        if (mounted) setState(() => _attachments.add(saved));
+      }
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr('Impossibile allegare il file'))),
+        );
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
+  }
+
+  Future<void> _editReminder(int? index) async {
+    final old = index == null ? const TherapyReminder() : _reminders[index];
+    final days = TextEditingController(text: '${old.everyDays}');
+    var time = TimeOfDay(hour: old.hour, minute: old.minute);
+    final result = await showDialog<TherapyReminder>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, update) => AlertDialog(
+          title: Text(tr('Promemoria terapia')),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: days,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: tr('Ripeti ogni quanti giorni'),
+                ),
+                onChanged: (_) => update(() {}),
+              ),
+              ListTile(
+                title: Text(tr('Orario')),
+                trailing: Text(time.format(ctx)),
+                onTap: () async {
+                  final picked = await showTimePicker(
+                    context: ctx,
+                    initialTime: time,
+                  );
+                  if (picked != null && ctx.mounted)
+                    update(() => time = picked);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(tr('Annulla')),
+            ),
+            TextButton(
+              onPressed:
+                  (int.tryParse(days.text) ?? 0) < 1 ||
+                      (int.tryParse(days.text) ?? 0) > 3650
+                  ? null
+                  : () => Navigator.pop(
+                      ctx,
+                      TherapyReminder(
+                        everyDays: int.parse(days.text),
+                        hour: time.hour,
+                        minute: time.minute,
+                      ),
+                    ),
+              child: Text(tr('Salva')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result != null && mounted)
+      setState(() {
+        if (index == null) {
+          _reminders.add(result);
+        } else {
+          _reminders[index] = result;
+        }
+      });
+  }
+
   late final _title = TextEditingController(text: widget.entry?.title);
   late final _notes = TextEditingController(text: widget.entry?.notes);
   late final _dosage = TextEditingController(text: widget.entry?.dosage);
@@ -2557,7 +2613,8 @@ class _EntrySheetState extends State<EntrySheet> {
             .showSnackBar(SnackBar(content: Text(tr('Inserisci il farmaco'))));
         return;
       }
-      if (_end != null && _end!.isBefore(_date)) {
+      if (_end != null &&
+          Entry.dayKey(_end!).compareTo(Entry.dayKey(_date)) < 0) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('La data di fine precede quella di inizio')),
@@ -2586,7 +2643,11 @@ class _EntrySheetState extends State<EntrySheet> {
       ..cost = widget.type == EntryType.weight
           ? null
           : double.tryParse(_cost.text.replaceAll(',', '.'))
-      ..notes = _notes.text.trim();
+      ..notes = _notes.text.trim()
+      ..path = _attachments.firstOrNull
+      ..extraPaths = _attachments.skip(1).toList()
+      ..excludeFromPdf = widget.type == EntryType.analysis && _exclude
+      ..reminders = widget.type == EntryType.therapy ? List.of(_reminders) : [];
     if (_all && widget.entry == null) {
       await store.saveEntryForAll(e);
     } else {
@@ -2596,7 +2657,8 @@ class _EntrySheetState extends State<EntrySheet> {
             Entry(id: store.newId(), type: e.type, date: e.date, path: extra)
               ..title = e.title
               ..notes = e.notes
-              ..cost = null;
+              ..cost = null
+              ..excludeFromPdf = e.excludeFromPdf;
         await store.saveEntry(widget.dog!, c);
       }
     }
@@ -2932,26 +2994,111 @@ class _EntrySheetState extends State<EntrySheet> {
                 suffixIcon: MicButton(controller: _notes),
               ),
             ),
-            if (isImagePath(widget.entry?.path ?? widget.attachment) &&
-                File((widget.entry?.path ?? widget.attachment)!)
-                    .existsSync()) ...[
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  icon: const Icon(Icons.crop_rotate),
-                  label: Text(tr('Modifica immagine (ruota / ritaglia)')),
-                  onPressed: () => editImage(
-                    context,
-                    (widget.entry?.path ?? widget.attachment)!,
+            if (t == EntryType.analysis)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(tr('Escludi questa analisi dal PDF')),
+                subtitle: Text(
+                  tr(
+                    'Non include la voce né i suoi allegati nel libretto PDF.',
                   ),
+                ),
+                value: _exclude,
+                onChanged: (v) => setState(() => _exclude = v ?? false),
+              ),
+            if (t == EntryType.therapy) ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  tr('Promemoria'),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              for (var i = 0; i < _reminders.length; i++)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.notifications_active_outlined),
+                  title: Text(
+                    'Ogni ${_reminders[i].everyDays} ${_reminders[i].everyDays == 1 ? 'giorno' : 'giorni'} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
+                  ),
+                  onTap: () => _editReminder(i),
+                  trailing: IconButton(
+                    tooltip: tr('Elimina promemoria'),
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => setState(() => _reminders.removeAt(i)),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => _editReminder(null),
+                icon: const Icon(Icons.add_alarm),
+                label: Text(tr('Aggiungi promemoria')),
+              ),
+              Text(
+                tr(
+                  _end != null &&
+                          Entry.dayKey(_end!)
+                                  .compareTo(Entry.dayKey(DateTime.now())) <
+                              0
+                      ? 'Terapia conclusa: i promemoria sono disattivati.'
+                      : 'I promemoria terminano automaticamente alla data di fine terapia.',
                 ),
               ),
             ],
+            const SizedBox(height: 12),
+            for (final path in _attachments)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  isImagePath(path) ? Icons.image : Icons.attach_file,
+                ),
+                title: Text(
+                  path.split(Platform.pathSeparator).last,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (isImagePath(path) && File(path).existsSync())
+                      IconButton(
+                        tooltip: tr('Modifica immagine (ruota / ritaglia)'),
+                        icon: const Icon(Icons.crop_rotate),
+                        onPressed: () async {
+                          final store = context.read<AppStore>();
+                          final edited = await editAttachmentImage(
+                            context,
+                            path,
+                            store.persistFile,
+                          );
+                          if (edited != null && mounted) {
+                            final index = _attachments.indexOf(path);
+                            if (index >= 0)
+                              setState(() => _attachments[index] = edited);
+                          }
+                        },
+                      ),
+                    IconButton(
+                      tooltip: tr('Rimuovi allegato'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () =>
+                          setState(() => _attachments.remove(path)),
+                    ),
+                  ],
+                ),
+              ),
+            OutlinedButton.icon(
+              onPressed: _picking ? null : _pickAttachments,
+              icon: const Icon(Icons.attach_file),
+              label: Text(tr('Aggiungi allegati')),
+            ),
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,
-              child: FilledButton(onPressed: _save, child: Text(tr('Salva'))),
+              child: FilledButton(
+                onPressed: _picking ? null : _save,
+                child: Text(tr('Salva')),
+              ),
             ),
           ],
         ),

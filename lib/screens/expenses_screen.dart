@@ -10,16 +10,22 @@ import 'dog_detail_screen.dart' show typeIcon;
 import '../l10n.dart';
 
 class ExpensesScreen extends StatelessWidget {
-  final Dog dog;
-  const ExpensesScreen({super.key, required this.dog});
+  /// Se null mostra il totale di tutti gli animali.
+  final Dog? dog;
+  const ExpensesScreen({super.key, this.dog});
 
   @override
   Widget build(BuildContext context) {
-    final d = context.watch<AppStore>().dogs.firstWhere(
-      (x) => x.id == dog.id,
-      orElse: () => dog,
-    );
-    final items = d.entries.where((e) => e.cost != null && e.cost! > 0).toList()
+    final store = context.watch<AppStore>();
+    final d = dog == null
+        ? null
+        : store.dogs.firstWhere((x) => x.id == dog!.id, orElse: () => dog!);
+    final owners = <Entry, Dog>{
+      for (final o in d == null ? store.dogs : [d])
+        for (final e in o.entries)
+          if (e.cost != null && e.cost! > 0) e: o,
+    };
+    final items = owners.keys.toList()
       ..sort((a, b) => b.date.compareTo(a.date));
     final byYear = <int, double>{};
     for (final e in items) {
@@ -27,88 +33,121 @@ class ExpensesScreen extends StatelessWidget {
     }
     final total = items.fold<double>(0, (s, e) => s + e.cost!);
     final years = byYear.keys.toList()..sort((a, b) => b.compareTo(a));
+    final wide =
+        MediaQuery.sizeOf(context).width >= 330 &&
+        MediaQuery.textScalerOf(context).scale(10) <= 13;
     return Scaffold(
-      appBar: AppBar(title: BauTitle('Spese · ${d.name}')),
+      appBar: BauAppBar(
+        title: d == null ? tr('Le mie spese') : '${tr('Spese')} · ${d.name}',
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           MuffinPerch(
+            asset: 'assets/muffin_spese.webp',
             message: tr('Tieni sotto controllo le spese del tuo animale!'),
             child: Container(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+              padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
               decoration: BoxDecoration(
                 gradient: Pal.gradient,
-                borderRadius: BorderRadius.circular(22),
-                boxShadow: cardShadow,
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(color: const Color(0xffbfe3fb), width: 2.5),
+                boxShadow: const [BauDesign.shadow],
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.account_balance_wallet_outlined,
-                        size: 18,
-                        color: Colors.white.withValues(alpha: .8),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          tr('Totale speso'),
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: .8),
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: .2,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    fmtEuro(total),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -.6,
-                    ),
-                  ),
-                  if (years.isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    Divider(
-                      color: Colors.white.withValues(alpha: .18),
-                      height: 1,
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final y in years)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 11,
-                              vertical: 7,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: .14),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Text(
-                              '$y · ${fmtEuro(byYear[y]!)}',
-                              style: const TextStyle(
+              child: IntrinsicHeight(
+                child: Flex(
+                  direction: wide ? Axis.horizontal : Axis.vertical,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Side(
+                      wide: wide,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.account_balance_wallet_outlined,
+                                size: 22,
                                 color: Colors.white,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  tr('Totale speso'),
+                                  style: BauDesign.title.copyWith(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              fmtEuro(total),
+                              style: BauDesign.title.copyWith(
+                                color: Colors.white,
+                                fontSize: 34,
+                                height: 1.1,
                               ),
                             ),
                           ),
-                      ],
+                        ],
+                      ),
                     ),
+                    if (years.isNotEmpty) ...[
+                      Container(
+                        width: wide ? 1.5 : null,
+                        height: wide ? null : 1.5,
+                        margin: EdgeInsets.symmetric(
+                          horizontal: wide ? 12 : 0,
+                          vertical: wide ? 0 : 10,
+                        ),
+                        color: Colors.white.withValues(alpha: .35),
+                      ),
+                      _Side(
+                        wide: wide,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final y in years)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 3,
+                                ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xffdff2fd),
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '$y · ${fmtEuro(byYear[y]!)}',
+                                      style: BauDesign.title.copyWith(
+                                        color: BauDesign.action,
+                                        fontSize: 15,
+                                        height: 1.15,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -125,58 +164,100 @@ class ExpensesScreen extends StatelessWidget {
             )
           else
             for (final y in years) ...[
-              SectionHeader(
-                '$y',
-                subtitle:
-                    '${items.where((e) => e.date.year == y).length} voci · ${fmtEuro(byYear[y]!)}',
-                padding: const EdgeInsets.only(top: 22, bottom: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 20, bottom: 10),
+                child: Wrap(
+                  spacing: 10,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    BauPanel(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 2,
+                      ),
+                      radius: 20,
+                      child: Text(
+                        '$y',
+                        style: BauDesign.title.copyWith(fontSize: 22),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xffdff2fd),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: Colors.white, width: 1.5),
+                      ),
+                      child: Text(
+                        '${items.where((e) => e.date.year == y).length} voci · ${fmtEuro(byYear[y]!)}',
+                        style: BauDesign.title.copyWith(
+                          color: BauDesign.action,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               for (final e in items.where((e) => e.date.year == y))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: SurfaceCard(
-                    padding: const EdgeInsets.fromLTRB(13, 12, 14, 12),
-                    child: Row(
-                      children: [
-                        IconBadge(
-                          typeIcon(e.type),
-                          Pal.of(e.type.name),
-                          size: 38,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                e.title.isEmpty ? e.type.singular : e.title,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: Pal.ink,
-                                ),
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                '${e.type.singular} · ${fmtDate(e.date)}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey.shade700,
-                                ),
-                              ),
-                            ],
+                  child: BauPanel(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 46,
+                            height: 46,
+                            decoration: BoxDecoration(
+                              color: Pal.of(e.type.name).withValues(alpha: .18),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Icon(
+                              typeIcon(e.type),
+                              color: Pal.of(e.type.name),
+                              size: 26,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          fmtEuro(e.cost!),
-                          style: const TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                            color: Pal.blue,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  e.title.isEmpty ? e.type.singular : e.title,
+                                  style: BauDesign.title.copyWith(fontSize: 17),
+                                ),
+                                Text(
+                                  '${e.type.singular} · ${fmtDate(e.date)}${d == null ? ' · ${owners[e]!.name}' : ''}',
+                                  style: BauDesign.body.copyWith(fontSize: 13),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          Container(
+                            width: 1.5,
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
+                            color: BauDesign.stitch.withValues(alpha: .6),
+                          ),
+                          Center(
+                            child: Text(
+                              fmtEuro(e.cost!),
+                              style: BauDesign.title.copyWith(
+                                color: BauDesign.action,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -185,4 +266,14 @@ class ExpensesScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Side extends StatelessWidget {
+  const _Side({required this.wide, required this.child});
+  final bool wide;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      wide ? Expanded(flex: 5, child: child) : child;
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'models.dart';
+import 'ai_privacy.dart';
 import 'utils.dart';
 
 enum ActionKind { add, update, delete }
@@ -226,18 +227,6 @@ class GeminiService {
     ],
   };
 
-  /// Cerca una voce per id (accetta anche la coda dell'id mostrata allo storico).
-  static ({Dog dog, Entry entry})? _findEntry(List<Dog> dogs, String id) {
-    final needle = id.trim();
-    if (needle.isEmpty) return null;
-    for (final d in dogs) {
-      for (final e in d.entries) {
-        if (e.id == needle || e.id.endsWith(needle)) return (dog: d, entry: e);
-      }
-    }
-    return null;
-  }
-
   static DateTime? _d(dynamic v) => v is String ? DateTime.tryParse(v) : null;
 
   /// Tipo di voce: accetta il nome dell'enum e qualche sinonimo (i modelli a volte
@@ -345,55 +334,29 @@ class GeminiService {
     }
   }
 
-  static String _fmtDate(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
+  static const supportedCapabilities = """Non ho riconosciuto la richiesta. Ecco cosa posso fare con il libretto di BauBook:
 
-  /// Riepilogo compatto di tutti i cani con le voci più recenti, da passare
-  /// al modello nel system prompt: così l'assistente può rispondere alle
-  /// domande sullo storico, non solo aggiungere voci.
-  static String historyDigest(List<Dog> dogs) {
-    final b = StringBuffer();
-    for (final d in dogs) {
-      final bits = <String>[
-        if (d.breed.isNotEmpty) d.breed,
-        'nato il ${_fmtDate(d.birthDate)}',
-      ];
-      if (d.sex.isNotEmpty) bits.add(d.sex);
-      b.write('\n## ${d.name} (${bits.join(', ')})\n');
-      if (d.allergies.isNotEmpty) b.write('- allergie: ${d.allergies}\n');
-      if (d.conditions.isNotEmpty) b.write('- patologie: ${d.conditions}\n');
-      final entries = List<Entry>.from(d.entries)
-        ..sort((a, b2) => b2.date.compareTo(a.date));
-      if (entries.isEmpty) {
-        b.write('- nessuna voce registrata\n');
-        continue;
-      }
-      for (final e in entries.take(40)) {
-        final shortId = e.id.length > 8
-            ? e.id.substring(e.id.length - 8)
-            : e.id;
-        final parts = <String>[
-          '[$shortId] ${_fmtDate(e.date)} — ${e.type.singular}',
-        ];
-        if (e.title.isNotEmpty) parts.add(e.title);
-        if (e.value != null) {
-          parts.add(
-            e.type == EntryType.weight ? '${e.value} kg' : '${e.value}',
-          );
-        }
-        if (e.dosage.isNotEmpty) parts.add(e.dosage);
-        if (e.endDate != null) parts.add('fino al ${_fmtDate(e.endDate!)}');
-        if (e.nextDate != null) parts.add('richiamo ${_fmtDate(e.nextDate!)}');
-        if (e.notes.isNotEmpty) {
-          parts.add(
-            e.notes.length > 90 ? '${e.notes.substring(0, 90)}…' : e.notes,
-          );
-        }
-        b.write('- ${parts.join(' · ')}\n');
-      }
-    }
-    return b.toString().trim();
+• Registrare vaccinazioni e richiami, antiparassitari (tipo e scadenza), sverminazioni e richiami.
+• Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, appuntamenti, farmaci, sterilizzazioni e interventi chirurgici, test FIV/FeLV.
+• Consultare lo storico di ciascuna categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.
+• Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).
+• Registrare per un animale, più animali o tutti, usando date relative come oggi, ieri e domani.
+
+Esempi: «Registra il peso di 12 kg per il mio cane oggi», «Quando scade l'ultima vaccinazione?», «Sposta la visita a domani».
+
+Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.""";
+
+  static bool recognisesPrompt(String message, List<Dog> dogs) {
+    final m = message.toLowerCase();
+    return RegExp(
+          r'vaccin|antiparass|svermin|vermifug|pes[oaie]|terap|farmac|medic|visita|appuntament|analisi|esam|intervent|steril|castr|fiv|felv|scadenz|scadut|richiam|storico|riepilog|riassunt|allerg|patolog|promemori|somministr|libretto|registr|aggiung|inserisc|elimin|modific|corregg|cancell|sposta|aggiorn|vaccine|weight|therapy|visit|deworm|parasite|surgery|analysis|record|delete|update',
+          caseSensitive: false,
+        ).hasMatch(m) ||
+        dogs.any((d) => d.name.isNotEmpty && m.contains(d.name.toLowerCase()));
   }
+
+  // Compatibilità con eventuali chiamanti: il riepilogo è già pseudonimizzato.
+  static String historyDigest(List<Dog> dogs) => AiPrivacy(dogs, []).history();
 
   static Future<AssistantReply> ask(
     AiProvider provider,
@@ -404,27 +367,35 @@ class GeminiService {
     List<String>? customModels,
     String customBaseUrl = '',
     String history = '',
+    Iterable<String> privateValues = const [],
   }) async {
+    if (!recognisesPrompt(message, dogs))
+      return AssistantReply(supportedCapabilities, []);
+    final privacy = AiPrivacy(dogs, privateValues);
+    final safeMessage = privacy.encode(message);
+    final safeHistory = privacy.history();
     final now = DateTime.now();
     final today =
         '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     final system =
         'Sei l\'assistente di un libretto sanitario per cani e gatti. Oggi è $today. '
-        'Animali disponibili: ${dogs.map((d) => d.name).join(', ')}. '
+        'Animali disponibili: ${privacy.animals.keys.join(', ')}. '
         'Quando l\'utente chiede di registrare qualcosa, chiama add_entry. '
         'Sverminazione (sverminare, vermifugo, sverminazione) va registrata con type="deworming": '
         'NON usare type="parasite", che è riservato ad antiparassitari esterni (spot-on, collari, spray). '
         'Risolvi date relative (oggi, ieri, domani) rispetto a oggi. '
         'Se mancano informazioni essenziali (quale animale, quale dato) chiedile con una breve domanda. '
         'Puoi anche CONSULTARE lo storico riportato in fondo e rispondere a domande su date, vaccinazioni, '
-        'richiami, pesi, terapie e interventi (es. "quando è stata l\'ultima vaccinazione di Remì"). '
+        'richiami, pesi, terapie e interventi (es. "quando è stata l\'ultima vaccinazione"). '
         'Per correggere o eliminare una voce esistente usa update_entry o delete_entry con l\'id '
         'indicato tra parentesi quadre nello storico; non aggiungere una voce nuova per correggerne una. '
         'Usa solo i dati dello storico, non inventare; se un dato non c\'è, dillo chiaramente. '
+        'I nomi ANIMALE_n, VOCE_n e TESTO_n sono alias locali: restituiscili esattamente come appaiono, senza interpretarli o cambiarli. '
+        'Se il comando non è pertinente o non riconoscibile rispondi soltanto BAUBOOK_UNSUPPORTED. '
         'Rispondi sempre in italiano, in modo breve.';
-    final fullSystem = history.trim().isEmpty
+    final fullSystem = safeHistory.trim().isEmpty
         ? system
-        : '$system\n\nSTORICO DEL LIBRETTO (dal più recente):\n$history';
+        : '$system\n\nSTORICO DEL LIBRETTO (dal più recente):\n$safeHistory';
 
     final texts = <String>[];
     final calls = <({String name, Map<String, dynamic> args})>[];
@@ -460,7 +431,7 @@ class GeminiService {
         'model': model,
         'messages': [
           {'role': 'system', 'content': fullSystem},
-          {'role': 'user', 'content': message},
+          {'role': 'user', 'content': safeMessage},
         ],
         'tools': _openAiTools,
         'tool_choice': 'auto',
@@ -534,7 +505,7 @@ class GeminiService {
               {
                 'role': 'user',
                 'parts': [
-                  {'text': message},
+                  {'text': safeMessage},
                 ],
               },
             ],
@@ -585,7 +556,14 @@ class GeminiService {
 
       // Modifica / eliminazione di una voce esistente, indicata per id.
       if (call.name == 'update_entry' || call.name == 'delete_entry') {
-        final hit = _findEntry(dogs, (a['entry_id'] ?? '').toString());
+        final target =
+            privacy.entries[(a['entry_id'] ?? '').toString().toUpperCase()];
+        final owner = dogs
+            .where((dog) => dog.entries.any((e) => identical(e, target)))
+            .firstOrNull;
+        final hit = target == null || owner == null
+            ? null
+            : (dog: owner, entry: target);
         if (hit == null) {
           notFound.add((a['entry_id'] ?? '?').toString());
           continue;
@@ -606,11 +584,11 @@ class GeminiService {
           if (_d(a['next_date']) != null) 'nextDate': _d(a['next_date']),
           if (_d(a['end_date']) != null) 'endDate': _d(a['end_date']),
           if ((a['title'] ?? '').toString().trim().isNotEmpty)
-            'title': a['title'].toString().trim(),
+            'title': privacy.decode(a['title'].toString().trim()),
           if ((a['dosage'] ?? '').toString().trim().isNotEmpty)
-            'dosage': a['dosage'].toString().trim(),
+            'dosage': privacy.decode(a['dosage'].toString().trim()),
           if ((a['notes'] ?? '').toString().trim().isNotEmpty)
-            'notes': a['notes'].toString().trim(),
+            'notes': privacy.decode(a['notes'].toString().trim()),
           if (a['weight_kg'] is num)
             'value': (a['weight_kg'] as num).toDouble(),
         };
@@ -634,9 +612,13 @@ class GeminiService {
           names.isEmpty || names.contains('*') || names.contains('tutti');
       final selected = all
           ? List<Dog>.from(dogs)
-          : dogs.where((d) => names.contains(d.name.toLowerCase())).toList();
+          : privacy.animals.entries
+                .where((a) => names.contains(a.key.toLowerCase()))
+                .map((a) => a.value)
+                .toList();
       for (final n in names) {
-        if (!all && !dogs.any((d) => d.name.toLowerCase() == n)) misses.add(n);
+        if (!all && !privacy.animals.keys.any((key) => key.toLowerCase() == n))
+          misses.add(n);
       }
       final type = _parseType(a['type']);
       final date = _d(a['date']);
@@ -654,23 +636,23 @@ class GeminiService {
             id: newId(),
             type: type,
             date: date,
-            title: (a['title'] ?? '').toString(),
+            title: privacy.decode((a['title'] ?? '').toString()),
             value: num.tryParse('${a['weight_kg'] ?? ''}')?.toDouble(),
             nextDate: next,
             endDate: _d(a['end_date']),
-            dosage: (a['dosage'] ?? '').toString(),
+            dosage: privacy.decode((a['dosage'] ?? '').toString()),
             kind:
                 type == EntryType.parasite &&
                     parasiteKinds.contains(a['parasite_kind'])
                 ? a['parasite_kind'] as String
                 : '',
-            notes: (a['notes'] ?? '').toString(),
+            notes: privacy.decode((a['notes'] ?? '').toString()),
           ),
         ),
       );
     }
 
-    var text = texts.join('\n').trim();
+    var text = privacy.decode(texts.join('\n').trim());
     if (misses.isNotEmpty) {
       text =
           '${text.isEmpty ? '' : '$text\n'}Non trovo questi animali: ${misses.join(', ')}.';
@@ -679,8 +661,15 @@ class GeminiService {
       text =
           '${text.isEmpty ? '' : '$text\n'}Non trovo queste voci: ${notFound.join(', ')}.';
     }
-    if (text.isEmpty && actions.isEmpty)
-      text = 'Non ho capito la richiesta, puoi riformularla?';
+    if (actions.isEmpty &&
+        (text.isEmpty ||
+            text.contains('BAUBOOK_UNSUPPORTED') ||
+            RegExp(
+              r'non (ho capito|posso aiutarti|riconosco|è pertinente)',
+              caseSensitive: false,
+            ).hasMatch(text))) {
+      text = supportedCapabilities;
+    }
     return AssistantReply(text, actions);
   }
 }

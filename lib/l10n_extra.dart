@@ -2,6 +2,43 @@
 /// del PDF e del changelog. Chiave = testo italiano del codice.
 const extraTranslations = <String, Map<String, String>>{
   'en': {
+    "Le mie spese": "My expenses",
+    "Tutti gli animali": "All animals",
+    "Muffin ti ricorda!": "Muffin reminds you!",
+    "Oggi è previsto: {what} per {name}": "Today: {what} for {name}",
+    "Domani è previsto: {what} per {name}": "Tomorrow: {what} for {name}",
+    "Scaduto ieri: {what} per {name}":
+        "Overdue since yesterday: {what} for {name}",
+    "Scaduto da {n} giorni: {what} per {name}":
+        "Overdue for {n} days: {what} for {name}",
+    "Tra {n} giorni è previsto: {what} per {name}":
+        "In {n} days: {what} for {name}",
+    "Prossime attività": "Upcoming activities",
+    "Spese recenti": "Recent expenses",
+    "Dettaglio": "Details",
+    "Questo mese": "This month",
+    "Ultimi 12 mesi": "Last 12 months",
+    "Test FIV/FeLV con data ed esito": "FIV/FeLV test with date and result",
+    "Scegli i modelli AI che preferisci": "Choose the AI models you prefer",
+    "I modelli sono i motori AI che l'assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.": "Models are the AI engines the assistant uses to understand and carry out your commands. For each provider you can choose your preferred model.",
+    "Attenzione: modificarli è un'operazione critica che potrebbe compromettere il funzionamento dell'agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.": "Warning: changing them is a critical operation that could break the agent. Only change them if you know what you are doing: the defaults are the safest.",
+    "Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.": "In the browser copies don't run on their own and can't be saved to a folder: download a copy whenever you like and keep it on your computer or in the cloud.",
+    "Nel browser puoi scaricare una copia quando vuoi":
+        "In the browser you can download a copy whenever you like",
+    "Scarica una copia ora": "Download a copy now",
+    "Ciao! Dimmi cosa registrare, ad esempio: \"Aggiungi una vaccinazione a Remì per oggi\" oppure \"Antiparassitario per tutti gli animali ieri\".": "Hi! Tell me what to record, for example: \"Add a vaccination to Remì for today\" or \"Flea treatment for all the animals yesterday\".",
+    "Chiama": "Call",
+    "Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.": "Save vets, groomers, boarding places and other important numbers: always at your fingertips.",
+    "Sostieni BauBook": "Support BauBook",
+    "Scegli il tuo biscotto per Muffin": "Choose a cookie for Muffin",
+    "1 biscotto": "1 cookie",
+    "2 biscotti": "2 cookies",
+    "Impostazioni": "Settings",
+    "Personalizza BauBook come preferisci!": "Personalize BauBook as you like!",
+    "Condividi l'app": "Share the app",
+    "Consiglia BauBook ai tuoi amici": "Recommend BauBook to your friends",
+    "Regala un biscotto a Muffin": "Give Muffin a cookie",
+    "Sostieni lo sviluppo di BauBook": "Support BauBook development",
     'Cane': 'Dog',
     'Gatto': 'Cat',
     'gatto': 'cat',
@@ -179,6 +216,10 @@ const extraTranslations = <String, Map<String, String>>{
     'Nessuna copia automatica finora': 'No automatic copies yet',
     'Ultima: {d}': 'Last: {d}',
     'Copia automatica creata': 'Automatic copy created',
+    'Nel browser la copia automatica non è disponibile':
+        'In the browser the automatic copy is not available',
+    'Scarica il file e caricalo su Drive, OneDrive o iCloud.':
+        'Download the file and upload it to Drive, OneDrive or iCloud.',
     'Non riesco a scrivere nella cartella scelta.':
         'I can\'t write to the chosen folder.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Copies in the private folder are not visible in the file manager and are deleted when the app is uninstalled: choose a folder to keep them outside the app.',
@@ -186,6 +227,45 @@ const extraTranslations = <String, Map<String, String>>{
         'In the chosen folder copies stay even if you uninstall the app.',
   },
   'fr': {
+    "Le mie spese": "Mes dépenses",
+    "Tutti gli animali": "Tous les animaux",
+    "Muffin ti ricorda!": "Muffin te rappelle !",
+    "Oggi è previsto: {what} per {name}": "Aujourd'hui : {what} pour {name}",
+    "Domani è previsto: {what} per {name}": "Demain : {what} pour {name}",
+    "Scaduto ieri: {what} per {name}":
+        "En retard depuis hier : {what} pour {name}",
+    "Scaduto da {n} giorni: {what} per {name}":
+        "En retard de {n} jours : {what} pour {name}",
+    "Tra {n} giorni è previsto: {what} per {name}":
+        "Dans {n} jours : {what} pour {name}",
+    "Prossime attività": "Prochaines activités",
+    "Spese recenti": "Dépenses récentes",
+    "Dettaglio": "Détail",
+    "Questo mese": "Ce mois-ci",
+    "Ultimi 12 mesi": "12 derniers mois",
+    "Test FIV/FeLV con data ed esito": "Test FIV/FeLV avec date et résultat",
+    "Scegli i modelli AI che preferisci":
+        "Choisis les modèles IA que tu préfères",
+    "I modelli sono i motori AI che l'assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.": "Les modèles sont les moteurs IA que l'assistant utilise pour comprendre et exécuter tes commandes. Pour chaque fournisseur, tu peux choisir le modèle que tu préfères.",
+    "Attenzione: modificarli è un'operazione critica che potrebbe compromettere il funzionamento dell'agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.": "Attention : les modifier est une opération critique qui pourrait compromettre le fonctionnement de l'agent. Ne les change que si tu sais ce que tu fais : les valeurs par défaut sont les plus sûres.",
+    "Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.": "Dans le navigateur, les copies ne se font pas toutes seules et ne s'enregistrent pas dans un dossier : télécharge une copie quand tu veux et garde-la sur ton ordinateur ou dans le cloud.",
+    "Nel browser puoi scaricare una copia quando vuoi":
+        "Dans le navigateur, tu peux télécharger une copie quand tu veux",
+    "Scarica una copia ora": "Télécharger une copie maintenant",
+    "Ciao! Dimmi cosa registrare, ad esempio: \"Aggiungi una vaccinazione a Remì per oggi\" oppure \"Antiparassitario per tutti gli animali ieri\".": "Salut ! Dis-moi quoi enregistrer, par exemple : « Ajoute un vaccin à Remì pour aujourd'hui » ou « Antiparasitaire pour tous les animaux hier ».",
+    "Chiama": "Appeler",
+    "Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.": "Enregistre vétérinaires, toiletteurs, pensions et autres numéros importants : toujours à portée de main.",
+    "Sostieni BauBook": "Soutenez BauBook",
+    "Scegli il tuo biscotto per Muffin": "Choisissez un biscuit pour Muffin",
+    "1 biscotto": "1 biscuit",
+    "2 biscotti": "2 biscuits",
+    "Impostazioni": "Paramètres",
+    "Personalizza BauBook come preferisci!":
+        "Personnalisez BauBook à votre guise !",
+    "Condividi l'app": "Partager l’application",
+    "Consiglia BauBook ai tuoi amici": "Recommandez BauBook à vos amis",
+    "Regala un biscotto a Muffin": "Offrez un biscuit à Muffin",
+    "Sostieni lo sviluppo di BauBook": "Soutenez le développement de BauBook",
     'Cane': 'Chien',
     'Gatto': 'Chat',
     'gatto': 'chat',
@@ -363,12 +443,53 @@ const extraTranslations = <String, Map<String, String>>{
         'Aucune copie automatique pour le moment',
     'Ultima: {d}': 'Dernière : {d}',
     'Copia automatica creata': 'Copie automatique créée',
+    'Nel browser la copia automatica non è disponibile':
+        "Dans le navigateur, la copie automatique n'est pas disponible",
+    'Scarica il file e caricalo su Drive, OneDrive o iCloud.':
+        'Télécharge le fichier et charge-le sur Drive, OneDrive ou iCloud.',
     'Non riesco a scrivere nella cartella scelta.':
         'Impossible d’écrire dans le dossier choisi.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Les copies du dossier privé ne sont pas visibles dans le gestionnaire de fichiers et sont supprimées à la désinstallation : choisissez un dossier pour les garder hors de l’app.',
     'Nella cartella scelta le copie restano anche se disinstalli l\'app.': 'Dans le dossier choisi, les copies restent même après désinstallation.',
   },
   'es': {
+    "Le mie spese": "Mis gastos",
+    "Tutti gli animali": "Todos los animales",
+    "Muffin ti ricorda!": "¡Muffin te recuerda!",
+    "Oggi è previsto: {what} per {name}": "Hoy: {what} para {name}",
+    "Domani è previsto: {what} per {name}": "Mañana: {what} para {name}",
+    "Scaduto ieri: {what} per {name}": "Vencido desde ayer: {what} para {name}",
+    "Scaduto da {n} giorni: {what} per {name}":
+        "Vencido hace {n} días: {what} para {name}",
+    "Tra {n} giorni è previsto: {what} per {name}":
+        "En {n} días: {what} para {name}",
+    "Prossime attività": "Próximas actividades",
+    "Spese recenti": "Gastos recientes",
+    "Dettaglio": "Detalle",
+    "Questo mese": "Este mes",
+    "Ultimi 12 mesi": "Últimos 12 meses",
+    "Test FIV/FeLV con data ed esito": "Prueba FIV/FeLV con fecha y resultado",
+    "Scegli i modelli AI che preferisci":
+        "Elige los modelos de IA que prefieras",
+    "I modelli sono i motori AI che l'assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.": "Los modelos son los motores de IA que el asistente usa para entender y ejecutar tus comandos. Para cada proveedor puedes elegir el modelo que prefieras.",
+    "Attenzione: modificarli è un'operazione critica che potrebbe compromettere il funzionamento dell'agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.": "Atención: modificarlos es una operación crítica que podría comprometer el funcionamiento del agente. Cámbialos solo si sabes lo que haces: los valores predeterminados son los más seguros.",
+    "Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.": "En el navegador las copias no se hacen solas ni se guardan en una carpeta: descarga una copia cuando quieras y guárdala en tu ordenador o en la nube.",
+    "Nel browser puoi scaricare una copia quando vuoi":
+        "En el navegador puedes descargar una copia cuando quieras",
+    "Scarica una copia ora": "Descargar una copia ahora",
+    "Ciao! Dimmi cosa registrare, ad esempio: \"Aggiungi una vaccinazione a Remì per oggi\" oppure \"Antiparassitario per tutti gli animali ieri\".": "¡Hola! Dime qué registrar, por ejemplo: «Añade una vacuna a Remì para hoy» o «Antiparasitario para todos los animales ayer».",
+    "Chiama": "Llamar",
+    "Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.": "Guarda veterinarios, peluqueros, residencias y otros números importantes: siempre a mano.",
+    "Sostieni BauBook": "Apoya BauBook",
+    "Scegli il tuo biscotto per Muffin": "Elige una galleta para Muffin",
+    "1 biscotto": "1 galleta",
+    "2 biscotti": "2 galletas",
+    "Impostazioni": "Ajustes",
+    "Personalizza BauBook come preferisci!": "¡Personaliza BauBook a tu gusto!",
+    "Condividi l'app": "Compartir la aplicación",
+    "Consiglia BauBook ai tuoi amici": "Recomienda BauBook a tus amigos",
+    "Regala un biscotto a Muffin": "Regala una galleta a Muffin",
+    "Sostieni lo sviluppo di BauBook": "Apoya el desarrollo de BauBook",
     'Cane': 'Perro',
     'Gatto': 'Gato',
     'gatto': 'gato',
@@ -547,6 +668,10 @@ const extraTranslations = <String, Map<String, String>>{
     'Nessuna copia automatica finora': 'Todavía no hay copias automáticas',
     'Ultima: {d}': 'Última: {d}',
     'Copia automatica creata': 'Copia automática creada',
+    'Nel browser la copia automatica non è disponibile':
+        'En el navegador la copia automática no está disponible',
+    'Scarica il file e caricalo su Drive, OneDrive o iCloud.':
+        'Descarga el archivo y súbelo a Drive, OneDrive o iCloud.',
     'Non riesco a scrivere nella cartella scelta.':
         'No puedo escribir en la carpeta elegida.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Las copias de la carpeta privada no se ven en el gestor de archivos y se borran al desinstalar: elige una carpeta para guardarlas fuera de la app.',
@@ -554,6 +679,46 @@ const extraTranslations = <String, Map<String, String>>{
         'En la carpeta elegida las copias se quedan aunque desinstales la app.',
   },
   'de': {
+    "Le mie spese": "Meine Ausgaben",
+    "Tutti gli animali": "Alle Tiere",
+    "Muffin ti ricorda!": "Muffin erinnert dich!",
+    "Oggi è previsto: {what} per {name}": "Heute fällig: {what} für {name}",
+    "Domani è previsto: {what} per {name}": "Morgen fällig: {what} für {name}",
+    "Scaduto ieri: {what} per {name}":
+        "Seit gestern überfällig: {what} für {name}",
+    "Scaduto da {n} giorni: {what} per {name}":
+        "Seit {n} Tagen überfällig: {what} für {name}",
+    "Tra {n} giorni è previsto: {what} per {name}":
+        "In {n} Tagen fällig: {what} für {name}",
+    "Prossime attività": "Nächste Aktivitäten",
+    "Spese recenti": "Letzte Ausgaben",
+    "Dettaglio": "Details",
+    "Questo mese": "Diesen Monat",
+    "Ultimi 12 mesi": "Letzte 12 Monate",
+    "Test FIV/FeLV con data ed esito": "FIV/FeLV-Test mit Datum und Ergebnis",
+    "Scegli i modelli AI che preferisci":
+        "Wähle die KI-Modelle, die du bevorzugst",
+    "I modelli sono i motori AI che l'assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.": "Modelle sind die KI-Motoren, mit denen der Assistent deine Befehle versteht und ausführt. Für jeden Anbieter kannst du das bevorzugte Modell wählen.",
+    "Attenzione: modificarli è un'operazione critica che potrebbe compromettere il funzionamento dell'agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.": "Achtung: Sie zu ändern ist ein kritischer Vorgang, der die Funktion des Agenten beeinträchtigen kann. Ändere sie nur, wenn du weißt, was du tust: Die Standardwerte sind am sichersten.",
+    "Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.": "Im Browser laufen Kopien nicht automatisch und lassen sich nicht in einem Ordner speichern: Lade bei Bedarf eine Kopie herunter und bewahre sie auf dem Computer oder in der Cloud auf.",
+    "Nel browser puoi scaricare una copia quando vuoi":
+        "Im Browser kannst du jederzeit eine Kopie herunterladen",
+    "Scarica una copia ora": "Jetzt eine Kopie herunterladen",
+    "Ciao! Dimmi cosa registrare, ad esempio: \"Aggiungi una vaccinazione a Remì per oggi\" oppure \"Antiparassitario per tutti gli animali ieri\".": "Hallo! Sag mir, was ich eintragen soll, zum Beispiel: „Füge Remì eine Impfung für heute hinzu“ oder „Antiparasitikum für alle Tiere gestern“.",
+    "Chiama": "Anrufen",
+    "Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.": "Speichere Tierärzte, Hundefriseure, Pensionen und andere wichtige Nummern: immer griffbereit.",
+    "Sostieni BauBook": "Unterstütze BauBook",
+    "Scegli il tuo biscotto per Muffin": "Wähle einen Keks für Muffin",
+    "1 biscotto": "1 Keks",
+    "2 biscotti": "2 Kekse",
+    "Impostazioni": "Einstellungen",
+    "Personalizza BauBook come preferisci!":
+        "Gestalte BauBook nach deinen Wünschen!",
+    "Condividi l'app": "App teilen",
+    "Consiglia BauBook ai tuoi amici": "Empfiehl BauBook deinen Freunden",
+    "Regala un biscotto a Muffin": "Schenke Muffin einen Keks",
+    "Sostieni lo sviluppo di BauBook":
+        "Unterstütze die Entwicklung von BauBook",
     'Cane': 'Hund',
     'Gatto': 'Katze',
     'gatto': 'Katze',
@@ -728,6 +893,9 @@ const extraTranslations = <String, Map<String, String>>{
     'Nessuna copia automatica finora': 'Noch keine automatische Kopie',
     'Ultima: {d}': 'Letzte: {d}',
     'Copia automatica creata': 'Automatische Kopie erstellt',
+    'Nel browser la copia automatica non è disponibile':
+        'Im Browser ist die automatische Kopie nicht verfügbar',
+    'Scarica il file e caricalo su Drive, OneDrive o iCloud.': 'Lade die Datei herunter und lade sie zu Drive, OneDrive oder iCloud hoch.',
     'Non riesco a scrivere nella cartella scelta.':
         'Ich kann nicht in den gewählten Ordner schreiben.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Kopien im privaten Ordner sind im Dateimanager nicht sichtbar und werden beim Deinstallieren gelöscht: wähle einen Ordner, um sie außerhalb der App zu behalten.',
