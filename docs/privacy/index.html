@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BauBook — Informativa sulla privacy</title>
+<meta name="description" content="Informativa sulla privacy di BauBook: dati sul telefono, nessun account, nessun server.">
+<style>
+  :root {
+    --sky: #9ad8fb;
+    --cream: #fbf6ea;
+    --ink: #542719;
+    --brown: #6b3410;
+    --action: #176abb;
+    --muted: #7a6a63;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 16px 56px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #cfeeff 0%, #9ad8fb 55%, #7fc6f2 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  header img { width: min(320px, 78%); height: auto; }
+  h1 { font-size: 22px; margin: 16px 0 4px; }
+  .sub { color: var(--brown); font-size: 14px; margin: 0; }
+  .card {
+    background: var(--cream);
+    border: 2px solid #fff;
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 8px 20px rgba(16, 42, 86, .12);
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 17px; margin: 22px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  p, li { font-size: 15px; }
+  p { margin: 6px 0 10px; }
+  .pill + p { margin-top: 2px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--action); }
+  .pill {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid rgba(107, 52, 16, .15);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    color: var(--brown);
+    margin-bottom: 14px;
+  }
+  .note { font-size: 13.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 4px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(107, 52, 16, .12); vertical-align: top; }
+  th { color: var(--brown); font-weight: 600; }
+  footer { text-align: center; font-size: 13px; color: var(--brown); }
+  .lang { text-align: center; margin: 6px 0 18px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../store/logo-baubook.png" alt="BauBook">
+    <h1>Informativa sulla privacy</h1>
+    <p class="sub">Ultimo aggiornamento: 9 dicembre 2026</p>
+  </header>
+
+  <p class="lang"><a href="#english">Read this page in English</a></p>
+
+  <div class="card">
+    <span class="pill">In breve</span>
+    <p>
+      BauBook non ha account, non ha server e non ha pubblicità. I dati del tuo animale
+      restano nella memoria privata dell'app, sul tuo telefono. L'unica connessione a
+      internet è quella con il fornitore di intelligenza artificiale che scegli tu, e solo
+      quando usi l'assistente.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1. Chi tratta i dati</h2>
+    <p>
+      Titolare del trattamento: <strong>Gabriele Campisi</strong>, sviluppatore di BauBook.
+      Contatto: <a href="mailto:tua-email@esempio.it">baubook@outlook.com</a>.
+    </p>
+
+    <h2>2. Quali dati usa l'app</h2>
+    <ul>
+      <li>Dati dell'animale: nome, razza, microchip, data di nascita, sesso, mantello, gruppo sanguigno, allergie, patologie, note.</li>
+      <li>Voci sanitarie: vaccini, antiparassitari, sverminazione, peso, analisi, terapie, visite, interventi, con date, costi e note.</li>
+      <li>Foto e allegati PDF che alleghi alle voci.</li>
+      <li>Contatti: nome e telefono di proprietario, veterinario e contatti utili.</li>
+      <li>Impostazioni dell'app: lingua, tema, promemoria, provider AI e relativi modelli.</li>
+      <li>Chiavi API dei provider AI, se scegli di usare l'assistente.</li>
+    </ul>
+    <p class="note">
+      Questi dati sono salvati solo nella memoria privata dell'app sul dispositivo. Non
+      vengono inviati a BauBook e non esistono su nessun server dello sviluppatore.
+    </p>
+
+    <h2>3. Backup</h2>
+    <p>
+      Il backup è un file JSON che l'app crea su richiesta del telefono. Puoi salvarlo dove
+      vuoi: memoria del telefono, Drive, OneDrive, iCloud, email. Se scegli una password, il
+      file è cifrato con AES-256-GCM e la chiave è derivata con PBKDF2-HMAC-SHA256. Quando
+      salvi il file su un servizio di terze parti, quel servizio tratta il file secondo la
+      propria informativa privacy.
+    </p>
+
+    <h2>4. Assistente AI (facoltativo)</h2>
+    <p>
+      L'assistente è spento finché non inserisci una chiave API tua. Quando fai una domanda,
+      il testo della domanda e i dati delle voci dell'animale necessari alla risposta vengono
+      inviati via HTTPS al fornitore che hai scelto, con la tua chiave. BauBook non riceve,
+      non salva e non conserva queste richieste. Il fornitore le tratta secondo la propria
+      informativa.
+    </p>
+    <p class="note">
+      Provider supportati: Google Gemini, Groq, OpenRouter, Z.ai (GLM), NVIDIA NIM,
+      TokenHarbor e qualsiasi endpoint compatibile OpenAI che indichi a mano.
+    </p>
+
+    <h2>5. Autorizzazioni del telefono</h2>
+    <table>
+      <tr><th>Autorizzazione</th><th>Perché</th></tr>
+      <tr><td>Notifiche</td><td>Promemoria delle scadenze e delle terapie.</td></tr>
+      <tr><td>Foto e file</td><td>Solo per allegare una foto o un PDF a una voce.</td></tr>
+      <tr><td>Fotocamera</td><td>Solo quando scatti la foto dell'animale o di un referto.</td></tr>
+      <tr><td>Calendario</td><td>Solo quando tocchi "Aggiungi al calendario".</td></tr>
+      <tr><td>Telefono e app di messaggistica</td><td>Solo quando tocchi il numero per chiamare o scrivere su WhatsApp.</td></tr>
+    </table>
+
+    <h2>6. Cosa l'app non fa</h2>
+    <ul>
+      <li>Non crea account e non chiede email o password per funzionare.</li>
+      <li>Non usa analytics, tracciamento, profilazione o pubblicità.</li>
+      <li>Non vende e non cede dati a terzi.</li>
+      <li>Non carica i tuoi dati su server dello sviluppatore.</li>
+    </ul>
+
+    <h2>7. Per quanto tempo restano i dati</h2>
+    <p>
+      I dati restano sul dispositivo finché l'app è installata. Puoi cancellarli in ogni
+      momento eliminando le singole voci, oppure disinstallando l'app: la disinstallazione
+      rimuove tutto. I file di backup sono tuoi e restano dove li hai salvati.
+    </p>
+
+    <h2>8. I tuoi diritti</h2>
+    <p>
+      Poiché i dati sono sul tuo dispositivo, puoi esercitare i diritti del GDPR
+      (accesso, rettifica, cancellazione, portabilità) direttamente dall'app: vedi i dati,
+      li modifichi, li elimini e li esporti quando vuoi. Per domande puoi scrivere al
+      contatto indicato sopra. Puoi anche rivolgerti al Garante per la protezione dei dati
+      personali.
+    </p>
+
+    <h2>9. Sicurezza</h2>
+    <p>
+      I dati stanno nello spazio privato dell'app. Le chiavi API sono nel portachiavi sicuro
+      del telefono e viaggiano cifrate anche nel backup. Le richieste all'assistente usano
+      HTTPS. Il backup può essere cifrato con una password che solo tu conosci.
+    </p>
+
+    <h2>10. Minori</h2>
+    <p>
+      BauBook non è rivolta a bambini e non raccoglie dati di minori. I dati inseriti
+      riguardano gli animali e il loro proprietario, che usa l'app.
+    </p>
+
+    <h2>11. Modifiche a questa informativa</h2>
+    <p>
+      Se l'app cambia il modo in cui tratta i dati, questa pagina viene aggiornata e la data
+      in alto cambia. Le modifiche importanti saranno indicate anche nelle note di rilascio
+      dell'app.
+    </p>
+  </div>
+
+  <div class="card" id="english">
+    <h2>English</h2>
+    <p>
+      BauBook has no account, no server and no advertising. Your pet's data stays in the
+      app's private storage on your phone. The only internet connection is the AI provider
+      you choose, and only while you use the assistant.
+    </p>
+    <ul>
+      <li><strong>Data controller:</strong> Gabriele Campisi, developer of BauBook. Contact: <a href="mailto:tua-email@esempio.it">tua-email@esempio.it</a>.</li>
+      <li><strong>Data used by the app:</strong> pet profile, health records, photos and PDF attachments, contacts, app settings, and your own AI API keys if you enable the assistant. All of it is stored only in the app's private storage on the device.</li>
+      <li><strong>Backup:</strong> a JSON file the app creates on your request. You choose where to save it. You can encrypt it with a password (AES-256-GCM, PBKDF2-HMAC-SHA256). Third-party storage services apply their own privacy policy.</li>
+      <li><strong>AI assistant:</strong> optional. When you ask a question, the question text and the records needed for the answer are sent over HTTPS to the provider you chose, with your key. BauBook does not receive or keep these requests. Supported providers: Google Gemini, Groq, OpenRouter, Z.ai (GLM), NVIDIA NIM, TokenHarbor and any OpenAI-compatible endpoint you enter.</li>
+      <li><strong>Permissions:</strong> notifications for reminders; photos and files only when you attach one; camera only when you take a photo; calendar only when you tap "Add to calendar"; phone and messaging apps only when you tap a number.</li>
+      <li><strong>No tracking:</strong> no analytics, no profiling, no advertising, no sale of data.</li>
+      <li><strong>Retention:</strong> data stays on the device until you delete the entries or uninstall the app. Uninstalling removes everything. Backup files stay where you saved them.</li>
+      <li><strong>Your rights:</strong> you can access, correct, delete and export your data directly in the app. For questions, use the contact above.</li>
+      <li><strong>Children:</strong> the app is not directed to children and does not collect children's data.</li>
+      <li><strong>Changes:</strong> if the app changes how it handles data, this page is updated and the date at the top changes.</li>
+    </ul>
+  </div>
+
+  <footer>
+    BauBook · <a href="https://github.com/gabrielecampisi/BauBook">github.com/gabrielecampisi/BauBook</a>
+  </footer>
+
+</div>
+</body>
+</html>
