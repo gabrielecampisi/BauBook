@@ -65,7 +65,7 @@ Con più di un animale ogni scheda resta separata, con la zampa del cane o del g
 PRIVACY
 Nessun account, nessun cloud, nessun dato ai nostri server. Le chiavi API stanno nella memoria sicura del telefono e viaggiano cifrate anche nel backup. Nessuna analytics, nessuna pubblicità.
 
-Informativa sulla privacy: gabrielecampisi.github.io/baubook-privacy/
+Informativa sulla privacy: gabrielecampisi.github.io/BauBook/privacy/
 ```
 
 Lunghezza: 2.690 caratteri. Resta sotto il limite di 4.000.
@@ -186,5 +186,5 @@ For anyone with a dog or a cat who is tired of hunting for dates and test result
 PRIVACY
 No account, no cloud, nothing sent to our servers. API keys stay in the phone's secure storage and travel encrypted in the backup.
 
-Privacy policy: gabrielecampisi.github.io/baubook-privacy/
+Privacy policy: gabrielecampisi.github.io/BauBook/privacy/
 ```
