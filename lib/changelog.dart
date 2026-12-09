@@ -13,10 +13,13 @@ class Release {
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
 final changelog = <Release>[
   Release('1.0.4', '9 dicembre 2026', [
-    tr('Corretta la consegna delle notifiche dei promemoria delle terapie.'),
-    tr(
-      'Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.',
-    ),
+    tr('Salvataggi più rapidi e affidabili, con protezione dai duplicati.'),
+    tr('Migliorata la gestione dei promemoria e delle notifiche.'),
+    tr('Backup automatici e ripristino dei dati più sicuri.'),
+    tr('Migliorate la privacy e la precisione dell\'Assistente AI.'),
+    tr('Corretti il calcolo delle posologie e la gestione delle scadenze.'),
+    tr('Migliorata la gestione di immagini, allegati e PDF.'),
+    tr('Correzioni di errori e ottimizzazioni delle prestazioni.'),
   ]),
   Release('1.0.3', '9 dicembre 2026', [
     tr('Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.'),
