@@ -1,5 +1,17 @@
 import 'l10n.dart';
 
+/// Numeri serializzabili in JSON: NaN e infinito non sono dati validi.
+double? finiteNumber(Object? value) {
+  final number = double.tryParse('${value ?? ''}');
+  return number != null && number.isFinite ? number : null;
+}
+
+int calendarDaysBetween(DateTime start, DateTime end) => DateTime.utc(
+  end.year,
+  end.month,
+  end.day,
+).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+
 enum EntryType {
   vaccine,
   parasite,
@@ -114,6 +126,8 @@ class Entry {
   String title;
   double? value;
   DateTime? nextDate;
+  bool nextDateExplicit;
+  int? repeatMonths;
   DateTime? endDate;
   String dosage;
   String kind;
@@ -122,7 +136,7 @@ class Entry {
   List<String> extraPaths;
   bool excludeFromPdf;
   List<TherapyReminder> reminders;
-  List<String> get attachments => [if (path != null) path!, ...extraPaths];
+  List<String> get attachments => [?path, ...extraPaths];
   double? cost;
   List<String> doneDays;
 
@@ -133,6 +147,8 @@ class Entry {
     this.title = '',
     this.value,
     this.nextDate,
+    this.nextDateExplicit = false,
+    this.repeatMonths,
     this.endDate,
     this.dosage = '',
     this.kind = '',
@@ -150,6 +166,25 @@ class Entry {
              (type == EntryType.therapy ? [const TherapyReminder()] : []),
        );
 
+  void restoreFrom(Entry saved) {
+    date = saved.date;
+    title = saved.title;
+    value = saved.value;
+    nextDate = saved.nextDate;
+    nextDateExplicit = saved.nextDateExplicit;
+    repeatMonths = saved.repeatMonths;
+    endDate = saved.endDate;
+    dosage = saved.dosage;
+    kind = saved.kind;
+    notes = saved.notes;
+    path = saved.path;
+    extraPaths = List.of(saved.extraPaths);
+    excludeFromPdf = saved.excludeFromPdf;
+    reminders = List.of(saved.reminders);
+    cost = saved.cost;
+    doneDays = List.of(saved.doneDays);
+  }
+
   static String dayKey(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -163,7 +198,7 @@ class Entry {
 
   /// Giorni totali della terapia, se ha una data di fine.
   int? get totalDays =>
-      endDate == null ? null : endDate!.difference(date).inDays + 1;
+      endDate == null ? null : calendarDaysBetween(date, endDate!) + 1;
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -172,6 +207,8 @@ class Entry {
     'title': title,
     'value': value,
     'nextDate': nextDate?.toIso8601String(),
+    if (nextDateExplicit) 'nextDateExplicit': true,
+    if (repeatMonths != null) 'repeatMonths': repeatMonths,
     'endDate': endDate?.toIso8601String(),
     'dosage': dosage,
     'kind': kind,
@@ -200,8 +237,10 @@ class Entry {
           EntryType.visit,
       date: d(j['date']) ?? DateTime.now(),
       title: (j['title'] ?? '').toString(),
-      value: num.tryParse('${j['value'] ?? ''}')?.toDouble(),
+      value: finiteNumber(j['value']),
       nextDate: d(j['nextDate']),
+      nextDateExplicit: j['nextDateExplicit'] == true,
+      repeatMonths: int.tryParse('${j['repeatMonths']}'),
       endDate: d(j['endDate']),
       dosage: (j['dosage'] ?? '').toString(),
       kind: (j['kind'] ?? '').toString(),
@@ -215,7 +254,7 @@ class Entry {
                 .map(TherapyReminder.fromJson)
                 .toList()
           : null,
-      cost: num.tryParse('${j['cost'] ?? ''}')?.toDouble(),
+      cost: finiteNumber(j['cost']),
       doneDays: (j['doneDays'] as List? ?? const [])
           .whereType<String>()
           .toList(),
@@ -315,6 +354,34 @@ class Dog {
     this.ownerPhone = '',
     List<Entry>? entries,
   }) : entries = entries ?? [];
+
+  void restoreFrom(Dog saved) {
+    name = saved.name;
+    breed = saved.breed;
+    type = saved.type;
+    microchip = saved.microchip;
+    birthDate = saved.birthDate;
+    photoPath = saved.photoPath;
+    vetName = saved.vetName;
+    vetPhone = saved.vetPhone;
+    vetMobile = saved.vetMobile;
+    sex = saved.sex;
+    neutered = saved.neutered;
+    coat = saved.coat;
+    tattoo = saved.tattoo;
+    bloodType = saved.bloodType;
+    allergies = saved.allergies;
+    conditions = saved.conditions;
+    chipDate = saved.chipDate;
+    registryDate = saved.registryDate;
+    ownerName = saved.ownerName;
+    ownerPhone = saved.ownerPhone;
+    final existing = {for (final e in entries) e.id: e};
+    entries = [
+      for (final e in saved.entries)
+        existing[e.id] == null ? e : (existing[e.id]!..restoreFrom(e)),
+    ];
+  }
 
   List<Entry> of(EntryType t) =>
       entries.where((e) => e.type == t).toList()

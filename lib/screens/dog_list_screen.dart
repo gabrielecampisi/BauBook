@@ -1597,17 +1597,23 @@ class _ContactsScreen extends StatefulWidget {
 }
 
 class _ContactsScreenState extends State<_ContactsScreen> {
-  Dog? get last => widget.store.dogs.lastOrNull;
-  late final initial = [
-    last?.ownerName ?? widget.store.defaultOwnerName,
-    last?.ownerPhone ?? widget.store.defaultOwnerPhone,
-    last?.vetName ?? widget.store.defaultVetName,
-    last?.vetPhone ?? widget.store.defaultVetPhone,
-    last?.vetMobile ?? widget.store.defaultVetMobile,
-  ];
-  late final fields = initial
-      .map((v) => TextEditingController(text: v))
-      .toList();
+  late final List<String> initial;
+  late final List<TextEditingController> fields;
+
+  @override
+  void initState() {
+    super.initState();
+    final last = widget.store.dogs.lastOrNull;
+    initial = [
+      last?.ownerName ?? widget.store.defaultOwnerName,
+      last?.ownerPhone ?? widget.store.defaultOwnerPhone,
+      last?.vetName ?? widget.store.defaultVetName,
+      last?.vetPhone ?? widget.store.defaultVetPhone,
+      last?.vetMobile ?? widget.store.defaultVetMobile,
+    ];
+    fields = initial.map((v) => TextEditingController(text: v)).toList();
+  }
+
   bool saving = false;
   @override
   void dispose() {

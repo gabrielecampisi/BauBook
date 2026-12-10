@@ -1,7 +1,7 @@
 import 'l10n.dart';
 
 /// Versione mostrata in home. Tenerla allineata a `version:` in pubspec.yaml.
-const appVersion = '1.0.4';
+const appVersion = '1.0.5';
 
 class Release {
   final String version;
@@ -12,6 +12,12 @@ class Release {
 
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
 final changelog = <Release>[
+  Release('1.0.5', '10 dicembre 2026', [
+    tr(
+      'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.',
+    ),
+    tr('Impostazioni e sottopagine adattive su smartphone, tablet e browser.'),
+  ]),
   Release('1.0.4', '9 dicembre 2026', [
     tr('Salvataggi più rapidi e affidabili, con protezione dai duplicati.'),
     tr('Migliorata la gestione dei promemoria e delle notifiche.'),

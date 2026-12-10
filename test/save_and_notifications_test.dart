@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SlowStore extends AppStore {
   int calls = 0;
@@ -93,6 +94,10 @@ void main() {
             return true;
           case 'pendingNotificationRequests':
             return pending.values.toList();
+          case 'cancelAll':
+            cancelled.addAll(pending.keys);
+            pending.clear();
+            return null;
           case 'cancel':
             final id = args['id'] as int;
             cancelled.add(id);
@@ -107,6 +112,7 @@ void main() {
             throw MissingPluginException(call.method);
         }
       });
+      SharedPreferences.setMockInitialValues({'notification_ids_v2': true});
       try {
         await Notifications.init();
         await Notifications.refreshTherapies([dog]);

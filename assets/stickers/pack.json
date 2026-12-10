@@ -1,0 +1,219 @@
+{
+  "identifier": "baubook_muffin_01",
+  "name": "Muffin - BauBook",
+  "publisher": "BauBook",
+  "tray_image_file": "tray.png",
+  "image_data_version": "1",
+  "stickers": [
+    {
+      "image_file": "muffin_01.webp",
+      "emojis": [
+        "🎉"
+      ],
+      "accessibility_text": "Muffin 1"
+    },
+    {
+      "image_file": "muffin_02.webp",
+      "emojis": [
+        "🙏"
+      ],
+      "accessibility_text": "Muffin 2"
+    },
+    {
+      "image_file": "muffin_03.webp",
+      "emojis": [
+        "🤗"
+      ],
+      "accessibility_text": "Muffin 3"
+    },
+    {
+      "image_file": "muffin_04.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 4"
+    },
+    {
+      "image_file": "muffin_05.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 5"
+    },
+    {
+      "image_file": "muffin_06.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 6"
+    },
+    {
+      "image_file": "muffin_07.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 7"
+    },
+    {
+      "image_file": "muffin_08.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 8"
+    },
+    {
+      "image_file": "muffin_09.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 9"
+    },
+    {
+      "image_file": "muffin_10.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 10"
+    },
+    {
+      "image_file": "muffin_11.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 11"
+    },
+    {
+      "image_file": "muffin_12.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 12"
+    },
+    {
+      "image_file": "muffin_13.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 13"
+    },
+    {
+      "image_file": "muffin_14.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 14"
+    },
+    {
+      "image_file": "muffin_15.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 15"
+    },
+    {
+      "image_file": "muffin_16.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 16"
+    },
+    {
+      "image_file": "muffin_17.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 17"
+    },
+    {
+      "image_file": "muffin_18.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 18"
+    },
+    {
+      "image_file": "muffin_19.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 19"
+    },
+    {
+      "image_file": "muffin_20.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 20"
+    },
+    {
+      "image_file": "muffin_21.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 21"
+    },
+    {
+      "image_file": "muffin_22.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 22"
+    },
+    {
+      "image_file": "muffin_23.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 23"
+    },
+    {
+      "image_file": "muffin_24.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 24"
+    },
+    {
+      "image_file": "muffin_25.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 25"
+    },
+    {
+      "image_file": "muffin_26.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 26"
+    },
+    {
+      "image_file": "muffin_27.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 27"
+    },
+    {
+      "image_file": "muffin_28.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 28"
+    },
+    {
+      "image_file": "muffin_29.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 29"
+    },
+    {
+      "image_file": "muffin_30.webp",
+      "emojis": [
+        "🐾"
+      ],
+      "accessibility_text": "Muffin 30"
+    }
+  ]
+}

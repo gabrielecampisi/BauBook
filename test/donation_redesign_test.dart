@@ -168,11 +168,9 @@ void main() {
         await t.pumpAndSettle();
         expect(launches.last, 'https://www.paypal.me/gabrielecampisi74');
         expect(t.takeException(), isNull);
-        await t.scrollUntilVisible(
-          find.byTooltip(tr('Indietro')),
-          -200,
-          scrollable: find.byType(Scrollable),
-        );
+        final scroll = t.state<ScrollableState>(find.byType(Scrollable));
+        scroll.position.jumpTo(scroll.position.minScrollExtent);
+        await t.pumpAndSettle();
         await t.tap(find.byTooltip(tr('Indietro')));
         await t.pumpAndSettle();
         expect(find.text('OPEN'), findsOneWidget);

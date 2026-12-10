@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
@@ -132,9 +133,7 @@ pw.Widget _table(
 }
 
 pw.ImageProvider? _image(String? path) {
-  if (path == null ||
-      !RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(path))
-    return null;
+  if (kIsWeb || path == null || _pdfRe.hasMatch(path)) return null;
   try {
     final f = File(path);
     return f.existsSync() ? pw.MemoryImage(f.readAsBytesSync()) : null;
@@ -207,7 +206,16 @@ pw.Widget _weightChart(List<Entry> items) {
 
 /// Genera il libretto sanitario in PDF, senza aprire o condividere il file.
 Future<Uint8List> buildDogPdf(Dog dog) async {
-  final doc = pw.Document();
+  // Mantieni Helvetica per i caratteri già supportati; usa un font incluso
+  // nell'app esclusivamente per i glifi mancanti, senza cambiare il layout.
+  pw.ThemeData? theme;
+  try {
+    final fallback = pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Baloo2-Regular.ttf'),
+    );
+    theme = pw.ThemeData.withFont(fontFallback: [fallback]);
+  } catch (_) {}
+  final doc = pw.Document(theme: theme);
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final photo = _image(dog.photoPath);
@@ -708,7 +716,8 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
 
 Future<void> exportDogPdf(Dog dog) async {
   final bytes = await buildDogPdf(dog);
-  final name = 'baubook_${dog.name}.pdf';
+  final safeName = dog.name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_');
+  final name = 'baubook_$safeName.pdf';
   if (kIsWeb) {
     await Printing.sharePdf(bytes: bytes, filename: name);
     return;
@@ -718,6 +727,7 @@ Future<void> exportDogPdf(Dog dog) async {
   );
   await file.writeAsBytes(bytes, flush: true);
   final r = await OpenFilex.open(file.path, type: 'application/pdf');
-  if (r.type != ResultType.done)
+  if (r.type != ResultType.done) {
     await Printing.sharePdf(bytes: bytes, filename: name);
+  }
 }

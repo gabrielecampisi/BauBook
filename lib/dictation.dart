@@ -31,6 +31,7 @@ class _MicButtonState extends State<MicButton> {
       },
       onError: (_) => _active?._stopped(),
     );
+    if (!mounted) return;
     if (!ok) {
       msg.showSnackBar(
         SnackBar(
@@ -52,6 +53,7 @@ class _MicButtonState extends State<MicButton> {
         partialResults: true,
       ),
       onResult: (r) {
+        if (!mounted || _active != this) return;
         final words = r.recognizedWords;
         final text = base.isEmpty ? words : '$base $words';
         widget.controller.value = TextEditingValue(

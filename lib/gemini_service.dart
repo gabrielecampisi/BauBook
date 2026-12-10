@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'l10n.dart';
 import 'models.dart';
 import 'ai_privacy.dart';
 import 'utils.dart';
@@ -227,7 +229,14 @@ class GeminiService {
     ],
   };
 
-  static DateTime? _d(dynamic v) => v is String ? DateTime.tryParse(v) : null;
+  static DateTime? _d(dynamic v) {
+    if (v is! String) return null;
+    final parsed = DateTime.tryParse(v);
+    if (parsed == null) return null;
+    final match = RegExp(r'^\d{4}-\d{2}-\d{2}').firstMatch(v);
+    if (match != null && Entry.dayKey(parsed) != match[0]) return null;
+    return parsed;
+  }
 
   /// Tipo di voce: accetta il nome dell'enum e qualche sinonimo (i modelli a volte
   /// restituiscono "sverminazione" invece del valore esatto "deworming").
@@ -367,6 +376,16 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
         dogs.any((d) => d.name.isNotEmpty && m.contains(d.name.toLowerCase()));
   }
 
+  /// Risposte brevi a una domanda di chiarimento, non prompt generici.
+  static bool canClarify(String message, List<Dog> dogs) {
+    final answer = message.trim().toLowerCase();
+    if (answer.length > 100) return false;
+    if (dogs.any((d) => d.name.trim().toLowerCase() == answer)) return true;
+    return RegExp(
+      r'^(oggi|ieri|domani|tutti|tutte|all|today|yesterday|tomorrow|sì|si|no|yes|\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2}|\d+(?:[.,]\d+)?(?:\s*(?:mg|kg|ml|g))?)$',
+    ).hasMatch(answer);
+  }
+
   // Compatibilità con eventuali chiamanti: il riepilogo è già pseudonimizzato.
   static String historyDigest(List<Dog> dogs) => AiPrivacy(dogs, []).history();
 
@@ -379,13 +398,70 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
     List<String>? customModels,
     String customBaseUrl = '',
     String history = '',
+    String previousRequest = '',
     Iterable<String> privateValues = const [],
   }) async {
-    if (!recognisesPrompt(message, dogs))
+    try {
+      return await _ask(
+        provider,
+        apiKey,
+        message,
+        dogs,
+        newId,
+        customModels: customModels,
+        customBaseUrl: customBaseUrl,
+        history: history,
+        previousRequest: previousRequest,
+        privateValues: privateValues,
+      ).timeout(const Duration(seconds: 60));
+    } on TimeoutException {
+      throw Exception(
+        tr("L'assistente non ha risposto in tempo. Riprova tra poco."),
+      );
+    }
+  }
+
+  static Future<AssistantReply> _ask(
+    AiProvider provider,
+    String apiKey,
+    String message,
+    List<Dog> dogs,
+    String Function() newId, {
+    List<String>? customModels,
+    String customBaseUrl = '',
+    String history = '',
+    String previousRequest = '',
+    Iterable<String> privateValues = const [],
+  }) async {
+    final clarifying =
+        previousRequest.isNotEmpty &&
+        recognisesPrompt(previousRequest, dogs) &&
+        canClarify(message, dogs);
+    if (!recognisesPrompt(message, dogs) && !clarifying) {
       return AssistantReply(supportedCapabilities, []);
+    }
     final privacy = AiPrivacy(dogs, privateValues);
     final safeMessage = privacy.encode(message);
-    final safeHistory = privacy.history();
+    final safePrevious = clarifying ? privacy.encode(previousRequest) : '';
+    final combined = '$safePrevious $safeMessage';
+    final selected = privacy.animals.keys
+        .where((alias) => RegExp('\\b$alias\\b').hasMatch(combined))
+        .toSet();
+    // Per un inserimento esplicito limita lo storico agli animali richiesti;
+    // per consultazioni e richieste generali mantieni il contesto completo.
+    final onlySelected =
+        selected.isNotEmpty &&
+        RegExp(
+          r'\b(registra|aggiungi|inserisci|add|record)\b',
+          caseSensitive: false,
+        ).hasMatch(combined) &&
+        !RegExp(
+          r'\b(tutti|tutte|all|altri|altre)\b',
+          caseSensitive: false,
+        ).hasMatch(combined);
+    final safeHistory = privacy.history(
+      onlyAnimals: onlySelected ? selected : null,
+    );
     final now = DateTime.now();
     final today =
         '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
@@ -405,9 +481,8 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
         'I nomi ANIMALE_n, VOCE_n e TESTO_n sono alias locali: restituiscili esattamente come appaiono, senza interpretarli o cambiarli. '
         'Se il comando non è pertinente o non riconoscibile rispondi soltanto BAUBOOK_UNSUPPORTED. '
         'Rispondi sempre in italiano, in modo breve.';
-    final fullSystem = safeHistory.trim().isEmpty
-        ? system
-        : '$system\n\nSTORICO DEL LIBRETTO (dal più recente):\n$safeHistory';
+    final fullSystem =
+        '$system${safeHistory.trim().isEmpty ? '' : '\n\nSTORICO DEL LIBRETTO (dal più recente):\n$safeHistory'}${safePrevious.isEmpty ? '' : '\n\nRICHIESTA PRECEDENTE DA CHIARIRE (pseudonimizzata):\n$safePrevious'}';
 
     final texts = <String>[];
     final calls = <({String name, Map<String, dynamic> args})>[];
@@ -604,6 +679,18 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
           if (a['weight_kg'] is num)
             'value': (a['weight_kg'] as num).toDouble(),
         };
+        final proposedWeight = patch['value'];
+        if (proposedWeight is double &&
+            (!proposedWeight.isFinite || proposedWeight <= 0)) {
+          continue;
+        }
+        final proposedStart = patch['date'] as DateTime? ?? hit.entry.date;
+        final proposedEnd = patch['endDate'] as DateTime? ?? hit.entry.endDate;
+        if (hit.entry.type == EntryType.therapy &&
+            proposedEnd != null &&
+            calendarDaysBetween(proposedStart, proposedEnd) < 0) {
+          continue;
+        }
         if (patch.isEmpty) continue;
         actions.add(
           ProposedAction(
@@ -617,11 +704,15 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
         continue;
       }
 
-      final names = ((a['dogs'] as List?) ?? [])
+      if (call.name != 'add_entry') continue;
+      final names = (a['dogs'] is List ? a['dogs'] as List : const [])
           .map((e) => e.toString().toLowerCase().trim())
           .toList();
+      if (names.isEmpty && dogs.length != 1) continue;
       final all =
-          names.isEmpty || names.contains('*') || names.contains('tutti');
+          names.contains('*') ||
+          names.contains('tutti') ||
+          (names.isEmpty && dogs.length == 1);
       final selected = all
           ? List<Dog>.from(dogs)
           : privacy.animals.entries
@@ -629,18 +720,30 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
                 .map((a) => a.value)
                 .toList();
       for (final n in names) {
-        if (!all && !privacy.animals.keys.any((key) => key.toLowerCase() == n))
+        if (!all &&
+            !privacy.animals.keys.any((key) => key.toLowerCase() == n)) {
           misses.add(n);
+        }
       }
       final type = _parseType(a['type']);
       final date = _d(a['date']);
       if (selected.isEmpty || type == null || date == null) continue;
+      final weight = finiteNumber(a['weight_kg']);
+      final title = privacy.decode((a['title'] ?? '').toString());
+      final end = _d(a['end_date']);
+      if (type == EntryType.weight && (weight == null || weight <= 0)) continue;
+      if (type == EntryType.therapy &&
+          (title.trim().isEmpty ||
+              (end != null && calendarDaysBetween(date, end) < 0))) {
+        continue;
+      }
       var next = _d(a['next_date']);
       if (type == EntryType.vaccine && next == null) next = addOneYear(date);
       final now = DateTime.now();
       if (type == EntryType.visit &&
-          !date.isBefore(DateTime(now.year, now.month, now.day)))
+          !date.isBefore(DateTime(now.year, now.month, now.day))) {
         next = date;
+      }
       actions.add(
         ProposedAction(
           selected,
@@ -648,10 +751,10 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
             id: newId(),
             type: type,
             date: date,
-            title: privacy.decode((a['title'] ?? '').toString()),
-            value: num.tryParse('${a['weight_kg'] ?? ''}')?.toDouble(),
+            title: title,
+            value: weight,
             nextDate: next,
-            endDate: _d(a['end_date']),
+            endDate: end,
             dosage: privacy.decode((a['dosage'] ?? '').toString()),
             kind:
                 type == EntryType.parasite &&

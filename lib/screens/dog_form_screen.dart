@@ -140,16 +140,20 @@ class _DogFormScreenState extends State<DogFormScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final x = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
-      maxWidth: 1400,
-    );
-    if (x == null || !mounted) return;
-    final saved = await context.read<AppStore>().persistFile(x.path);
-    if (!mounted) return;
-    // Editor con riquadro quadrato fisso: si sposta e si ingrandisce la foto.
-    await editImage(context, saved, square: true);
-    if (mounted) setState(() => _photo = saved);
+    try {
+      final x = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1400,
+      );
+      if (x == null || !mounted) return;
+      final saved = await context.read<AppStore>().persistFile(x.path);
+      if (!mounted) return;
+      // Editor con riquadro quadrato fisso: si sposta e si ingrandisce la foto.
+      await editImage(context, saved, square: true);
+      if (mounted) setState(() => _photo = saved);
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    }
   }
 
   Future<void> _adjustPhoto() async {
@@ -164,7 +168,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
       context,
       MaterialPageRoute(builder: (_) => const BarcodeScanPage()),
     );
-    if (v != null) setState(() => _chip.text = v);
+    if (v != null && mounted) setState(() => _chip.text = v);
   }
 
   Future<void> _save() async {
@@ -218,6 +222,27 @@ class _DogFormScreenState extends State<DogFormScreen> {
         setState(() => _saving = false);
       }
     }
+  }
+
+  @override
+  void dispose() {
+    for (final controller in [
+      _name,
+      _breed,
+      _chip,
+      _vet,
+      _vetPhone,
+      _vetMobile,
+      _owner,
+      _ownerPhone,
+      _coat,
+      _tattoo,
+      _allergies,
+      _conditions,
+    ]) {
+      controller.dispose();
+    }
+    super.dispose();
   }
 
   @override

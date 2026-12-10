@@ -30,11 +30,15 @@ class RestoreResult {
   final int skippedEntries;
   final int skippedFiles;
   final int restoredKeys;
+  final bool preservedCustomProvider;
+  final bool settingsRestoreFailed;
   const RestoreResult(
     this.dogs, {
     this.skippedEntries = 0,
     this.skippedFiles = 0,
     this.restoredKeys = 0,
+    this.preservedCustomProvider = false,
+    this.settingsRestoreFailed = false,
   });
 
   String get message {
@@ -58,6 +62,14 @@ class RestoreResult {
         ', $restoredKeys ${restoredKeys == 1 ? tr('chiave API') : tr('chiavi API')} '
         '${tr('ripristinate')}',
       );
+    }
+    if (preservedCustomProvider) {
+      b.write(
+        '. ${tr('Provider AI personalizzato mantenuto: verifica URL e chiave nelle impostazioni')}',
+      );
+    }
+    if (settingsRestoreFailed) {
+      b.write('. ${tr('Alcune impostazioni non sono state ripristinate')}');
     }
     return '$b.';
   }
@@ -121,6 +133,59 @@ class AppStore extends ChangeNotifier {
   int autoBackupKeep = 7;
 
   late SharedPreferences _prefs;
+  Future<void> _writeQueue = Future.value();
+  String? _lastGoodDogs;
+  int _saveRevision = 0;
+  bool _unreadableArchive = false;
+  int _contactRevision = 0;
+  Future<void> _notificationQueue = Future.value();
+  Future<bool>? _autoBackupWork;
+
+  Future<T> _serialWrite<T>(Future<T> Function() action) {
+    final result = _writeQueue.then((_) => action());
+    _writeQueue = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
+
+  Future<void> _writeString(String key, String value) async {
+    if (!await _prefs.setString(key, value)) {
+      throw StateError(tr('Impossibile completare il salvataggio. Riprova.'));
+    }
+  }
+
+  Future<void> _writePreference(String key, Object? value) async {
+    final ok = switch (value) {
+      null => await _prefs.remove(key),
+      String v => await _prefs.setString(key, v),
+      bool v => await _prefs.setBool(key, v),
+      int v => await _prefs.setInt(key, v),
+      _ => throw ArgumentError('Unsupported preference type'),
+    };
+    if (!ok) {
+      throw StateError(tr('Impossibile completare il salvataggio. Riprova.'));
+    }
+  }
+
+  Future<void> _persistSettings(Map<String, Object> values) =>
+      _serialWrite(() async {
+        final previous = {for (final key in values.keys) key: _prefs.get(key)};
+        try {
+          for (final e in values.entries) {
+            await _writePreference(e.key, e.value);
+          }
+        } catch (_) {
+          for (final e in previous.entries) {
+            try {
+              await _writePreference(e.key, e.value);
+            } catch (_) {}
+          }
+          rethrow;
+        }
+      });
+
   static const _secure = FlutterSecureStorage();
 
   static String _keyName(AiProvider p) => '${p.name}_api_key';
@@ -136,8 +201,9 @@ class AppStore extends ChangeNotifier {
   String customBaseUrl = '';
 
   Future<void> setCustomBaseUrl(String url) async {
-    customBaseUrl = url.trim();
-    if (_loadedPrefs) await _prefs.setString(_aiBaseUrlKey, customBaseUrl);
+    final value = url.trim();
+    if (_loadedPrefs) await _persistSettings({_aiBaseUrlKey: value});
+    customBaseUrl = value;
     notifyListeners();
   }
 
@@ -152,12 +218,22 @@ class AppStore extends ChangeNotifier {
       for (final m in list)
         if (m.trim().isNotEmpty) m.trim(),
     ];
+    final old = aiModels[p];
     if (clean.isEmpty) {
       aiModels.remove(p);
     } else {
       aiModels[p] = clean;
     }
-    await _persistAiModels();
+    try {
+      await _persistAiModels();
+    } catch (_) {
+      if (old == null) {
+        aiModels.remove(p);
+      } else {
+        aiModels[p] = old;
+      }
+      rethrow;
+    }
     notifyListeners();
   }
 
@@ -165,28 +241,27 @@ class AppStore extends ChangeNotifier {
 
   Future<void> _persistAiModels() async {
     if (!_loadedPrefs) return;
-    await _prefs.setString(
-      _aiModelsKey,
-      jsonEncode({for (final e in aiModels.entries) e.key.name: e.value}),
-    );
+    await _persistSettings({
+      _aiModelsKey: jsonEncode({
+        for (final e in aiModels.entries) e.key.name: e.value,
+      }),
+    });
   }
 
   Future<void> setProvider(AiProvider p) async {
+    await _persistSettings({_providerKey: p.name});
     provider = p;
-    await _prefs.setString(_providerKey, p.name);
     notifyListeners();
   }
 
   Future<void> setApiKey(AiProvider p, String k) async {
     final v = k.trim();
+    await _secure.write(key: _keyName(p), value: v);
     if (v.isEmpty) {
       apiKeys.remove(p);
     } else {
       apiKeys[p] = v;
     }
-    try {
-      await _secure.write(key: _keyName(p), value: v);
-    } catch (_) {}
     notifyListeners();
   }
 
@@ -239,13 +314,27 @@ class AppStore extends ChangeNotifier {
         AiProvider.gemini;
     final raw = _prefs.getString(_key);
     final bak = _prefs.getString('${_key}_bak');
+    List<Dog>? partial;
     for (final src in [raw, bak]) {
       if (src == null) continue;
       try {
-        dogs = (jsonDecode(src) as List).map((e) => Dog.fromJson(e)).toList();
+        final decoded = jsonDecode(src) as List;
+        final parsed = decoded.map((e) => Dog.fromJson(e)).toList();
+        partial ??= parsed;
+        // Non promuovere una copia nella quale il parser tollerante ha perso voci.
+        for (var i = 0; i < decoded.length; i++) {
+          final entries = decoded[i]['entries'];
+          if (entries is List && entries.length != parsed[i].entries.length) {
+            throw const FormatException('Incomplete archive');
+          }
+        }
+        dogs = parsed;
+        _lastGoodDogs = src;
         break;
       } catch (_) {}
     }
+    _unreadableArchive = (raw != null || bak != null) && _lastGoodDogs == null;
+    if (_unreadableArchive && partial != null) dogs = partial;
     lastBackup = DateTime.tryParse(_prefs.getString(_lastBackupKey) ?? '');
     try {
       final rawC = _prefs.getString(_contactsKey);
@@ -267,12 +356,7 @@ class AppStore extends ChangeNotifier {
     defaultVetName = _prefs.getString(_defaultVetNameKey) ?? '';
     defaultVetPhone = _prefs.getString(_defaultVetPhoneKey) ?? '';
     defaultVetMobile = _prefs.getString(_defaultVetMobileKey) ?? '';
-    for (final d in dogs) {
-      for (final e in d.entries) {
-        await _schedule(d, e, refresh: false);
-      }
-    }
-    await refreshTherapyNotifications();
+    // Il servizio notifiche viene inizializzato dopo load(), da main().
     // Copia di sicurezza giornaliera in background, non blocca l'avvio.
     unawaited(autoBackupIfDue());
   }
@@ -327,30 +411,39 @@ class AppStore extends ChangeNotifier {
     int? days,
     int? keep,
   }) async {
-    if (enabled != null) {
-      autoBackupEnabled = enabled;
-      await _prefs.setBool(_autoBackupEnabledKey, enabled);
-    }
-    if (dir != null) {
-      autoBackupDir = dir;
-      await _prefs.setString(_autoBackupDirKey, dir);
-    }
-    if (days != null) {
-      autoBackupDays = days;
-      await _prefs.setInt(_autoBackupDaysKey, days);
-    }
-    if (keep != null) {
-      autoBackupKeep = keep;
-      await _prefs.setInt(_autoBackupKeepKey, keep);
-    }
+    await _persistSettings({
+      _autoBackupEnabledKey: ?enabled,
+      _autoBackupDirKey: ?dir,
+      _autoBackupDaysKey: ?days,
+      _autoBackupKeepKey: ?keep,
+    });
+    autoBackupEnabled = enabled ?? autoBackupEnabled;
+    autoBackupDir = dir ?? autoBackupDir;
+    autoBackupDays = days ?? autoBackupDays;
+    autoBackupKeep = keep ?? autoBackupKeep;
     notifyListeners();
   }
 
   /// Copia automatica del libretto nella cartella scelta, ogni
   /// [autoBackupDays] giorni e con le ultime [autoBackupKeep] conservate.
   /// Restituisce true se la copia è stata scritta.
-  Future<bool> autoBackupIfDue({bool force = false}) async {
-    if (kIsWeb || dogs.isEmpty) return false;
+  Future<bool> autoBackupIfDue({bool force = false}) {
+    final active = _autoBackupWork;
+    if (active != null) {
+      return force
+          ? active.then((ok) => ok ? true : autoBackupIfDue(force: true))
+          : active;
+    }
+    final work = _autoBackupIfDue(force: force);
+    _autoBackupWork = work;
+    unawaited(work.whenComplete(() => _autoBackupWork = null));
+    return work;
+  }
+
+  Future<bool> _autoBackupIfDue({required bool force}) async {
+    if (!_loadedPrefs || _unreadableArchive || kIsWeb || dogs.isEmpty) {
+      return false;
+    }
     if (!force && !autoBackupEnabled) return false;
     final every = autoBackupDays < 1 ? 1 : autoBackupDays;
     final last = lastAutoBackup;
@@ -364,7 +457,7 @@ class AppStore extends ChangeNotifier {
       final n = DateTime.now();
       String two(int v) => v.toString().padLeft(2, '0');
       final name =
-          'baubook_auto_${n.year}${two(n.month)}${two(n.day)}_${two(n.hour)}${two(n.minute)}.json';
+          'baubook_auto_${n.year}${two(n.month)}${two(n.day)}_${two(n.hour)}${two(n.minute)}${two(n.second)}_${n.microsecondsSinceEpoch}.json';
       if (!_isIOS && autoBackupDir.startsWith('content://')) {
         // Canale nativo Android (Storage Access Framework).
         await _safChannel.invokeMethod<void>('write', {
@@ -386,11 +479,18 @@ class AppStore extends ChangeNotifier {
           target = Directory(autoBackupDir);
           if (!await target.exists()) await target.create(recursive: true);
         }
-        await File(p.join(target.path, name)).writeAsBytes(bytes, flush: true);
+        final destination = p.join(target.path, name);
+        final temporary = File('$destination.tmp');
+        try {
+          await temporary.writeAsBytes(bytes, flush: true);
+          await temporary.rename(destination);
+        } finally {
+          if (await temporary.exists()) await temporary.delete();
+        }
         await _pruneAutoBackups(target);
       }
+      await _persistSettings({_autoBackupKey: n.toIso8601String()});
       lastAutoBackup = n;
-      await _prefs.setString(_autoBackupKey, n.toIso8601String());
       notifyListeners();
       return true;
     } catch (_) {
@@ -403,7 +503,11 @@ class AppStore extends ChangeNotifier {
       final files =
           (await dir.list().toList())
               .whereType<File>()
-              .where((f) => p.basename(f.path).startsWith('baubook_auto_'))
+              .where(
+                (f) =>
+                    RegExp(r'^baubook_auto_\d{8}_(?:\d{4}|\d{6}_\d+)\.json$')
+                        .hasMatch(p.basename(f.path)),
+              )
               .toList()
             ..sort((a, b) => b.path.compareTo(a.path));
       for (final f in files.skip(autoBackupKeep < 1 ? 1 : autoBackupKeep)) {
@@ -413,15 +517,16 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> markBackup() async {
-    lastBackup = DateTime.now();
-    await _prefs.setString(_lastBackupKey, lastBackup!.toIso8601String());
+    final now = DateTime.now();
+    await _persistSettings({_lastBackupKey: now.toIso8601String()});
+    lastBackup = now;
     notifyListeners();
   }
 
   Future<void> completeWizard() async {
+    await _persistSettings({_wizardDoneKey: true});
     wizardInProgress = false;
     wizardCompleted = true;
-    await _prefs.setBool(_wizardDoneKey, true);
     notifyListeners();
   }
 
@@ -432,26 +537,18 @@ class AppStore extends ChangeNotifier {
     String? vetPhone,
     String? vetMobile,
   }) async {
-    if (ownerName != null) {
-      defaultOwnerName = ownerName;
-      await _prefs.setString(_defaultOwnerNameKey, ownerName);
-    }
-    if (ownerPhone != null) {
-      defaultOwnerPhone = ownerPhone;
-      await _prefs.setString(_defaultOwnerPhoneKey, ownerPhone);
-    }
-    if (vetName != null) {
-      defaultVetName = vetName;
-      await _prefs.setString(_defaultVetNameKey, vetName);
-    }
-    if (vetPhone != null) {
-      defaultVetPhone = vetPhone;
-      await _prefs.setString(_defaultVetPhoneKey, vetPhone);
-    }
-    if (vetMobile != null) {
-      defaultVetMobile = vetMobile;
-      await _prefs.setString(_defaultVetMobileKey, vetMobile);
-    }
+    await _persistSettings({
+      _defaultOwnerNameKey: ?ownerName,
+      _defaultOwnerPhoneKey: ?ownerPhone,
+      _defaultVetNameKey: ?vetName,
+      _defaultVetPhoneKey: ?vetPhone,
+      _defaultVetMobileKey: ?vetMobile,
+    });
+    defaultOwnerName = ownerName ?? defaultOwnerName;
+    defaultOwnerPhone = ownerPhone ?? defaultOwnerPhone;
+    defaultVetName = vetName ?? defaultVetName;
+    defaultVetPhone = vetPhone ?? defaultVetPhone;
+    defaultVetMobile = vetMobile ?? defaultVetMobile;
     notifyListeners();
   }
 
@@ -461,19 +558,89 @@ class AppStore extends ChangeNotifier {
       (lastBackup == null ||
           DateTime.now().difference(lastBackup!).inDays >= 14);
 
+  Future<void> _persistDogs(String data, {bool restoring = false}) async {
+    if (_unreadableArchive && !restoring) {
+      throw BackupException(
+        tr(
+          'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.',
+        ),
+      );
+    }
+    final previous = _lastGoodDogs;
+    if (previous != null) await _writeString('${_key}_bak', previous);
+    // SharedPreferences aggiorna anche la cache in caso di esito false.
+    try {
+      await _writeString(_key, data);
+    } catch (_) {
+      try {
+        if (previous != null) {
+          await _writeString(_key, previous);
+        } else if (!_unreadableArchive) {
+          await _prefs.remove(_key);
+        }
+      } catch (_) {}
+      rethrow;
+    }
+    _lastGoodDogs = data;
+    _unreadableArchive = false;
+  }
+
   Future<void> _save() async {
-    final data = jsonEncode(dogs.map((d) => d.toJson()).toList());
-    final previous = _prefs.getString(_key);
-    if (previous != null) await _prefs.setString('${_key}_bak', previous);
-    await _prefs.setString(_key, data);
-    notifyListeners();
+    final revision = ++_saveRevision;
+    try {
+      final data = jsonEncode(dogs.map((d) => d.toJson()).toList());
+      await _serialWrite(() => _persistDogs(data));
+      notifyListeners();
+      unawaited(autoBackupIfDue());
+    } catch (_) {
+      await _writeQueue;
+      if (revision == _saveRevision && !_unreadableArchive) {
+        final raw = _lastGoodDogs;
+        final saved = raw == null
+            ? <Dog>[]
+            : (jsonDecode(raw) as List).map((e) => Dog.fromJson(e)).toList();
+        // Mantieni l'identità di animali e voci già aperti nelle schermate.
+        for (final d in saved) {
+          final live = dogs.where((x) => x.id == d.id).firstOrNull;
+          if (live != null) live.restoreFrom(d);
+        }
+        dogs = [
+          for (final d in saved)
+            dogs.where((x) => x.id == d.id).firstOrNull ?? d,
+        ];
+        notifyListeners();
+      }
+      rethrow;
+    }
   }
 
   Future<void> _saveContacts() async {
-    await _prefs.setString(
-      _contactsKey,
-      jsonEncode(usefulContacts.map((c) => c.toJson()).toList()),
-    );
+    final revision = ++_contactRevision;
+    final data = jsonEncode(usefulContacts.map((c) => c.toJson()).toList());
+    await _serialWrite(() async {
+      final previous = _prefs.getString(_contactsKey);
+      try {
+        await _writeString(_contactsKey, data);
+      } catch (_) {
+        if (previous != null) {
+          try {
+            await _writeString(_contactsKey, previous);
+          } catch (_) {}
+        }
+        if (revision == _contactRevision) {
+          usefulContacts = previous == null
+              ? []
+              : (jsonDecode(previous) as List)
+                    .map(
+                      (e) =>
+                          UsefulContact.fromJson(Map<String, dynamic>.from(e)),
+                    )
+                    .toList();
+          notifyListeners();
+        }
+        rethrow;
+      }
+    });
     notifyListeners();
   }
 
@@ -509,18 +676,21 @@ class AppStore extends ChangeNotifier {
 
   /// Contenuto del backup: dati + foto e allegati (dove il file system esiste).
   Future<Map<String, dynamic>> _backupData() async {
+    final snapshot = dogs.map((d) => Dog.fromJson(d.toJson())).toList();
+    final contacts = usefulContacts.map((c) => c.toJson()).toList();
     final files = <String, String>{};
     if (!kIsWeb) {
       Future<void> add(String? path) async {
         if (path == null || path.isEmpty) return;
         try {
           final f = File(path);
-          if (await f.exists())
+          if (await f.exists()) {
             files[p.basename(path)] = base64Encode(await f.readAsBytes());
+          }
         } catch (_) {}
       }
 
-      for (final d in dogs) {
+      for (final d in snapshot) {
         await add(d.photoPath);
         for (final e in d.entries) {
           for (final path in e.attachments) {
@@ -538,8 +708,21 @@ class AppStore extends ChangeNotifier {
     return {
       'app': 'baubook',
       'version': 1,
-      'dogs': dogs.map((d) => d.toJson()).toList(),
-      'contacts': usefulContacts.map((c) => c.toJson()).toList(),
+      'dogs': snapshot.map((d) => d.toJson()).toList(),
+      'contacts': contacts,
+      'preferences': {
+        'provider': provider.name,
+        'autoBackupEnabled': autoBackupEnabled,
+        'autoBackupDays': autoBackupDays,
+        'autoBackupKeep': autoBackupKeep,
+      },
+      'defaults': {
+        'ownerName': defaultOwnerName,
+        'ownerPhone': defaultOwnerPhone,
+        'vetName': defaultVetName,
+        'vetPhone': defaultVetPhone,
+        'vetMobile': defaultVetMobile,
+      },
       'files': files,
       'ai': {
         if (customBaseUrl.isNotEmpty) 'baseUrl': customBaseUrl,
@@ -596,7 +779,7 @@ class AppStore extends ChangeNotifier {
       data = clear;
     }
     final rawDogs = data['dogs'];
-    if (rawDogs is! List || rawDogs.isEmpty) {
+    if (rawDogs is! List) {
       throw BackupException(
         tr('Il backup non contiene nessun animale da ripristinare.'),
       );
@@ -614,7 +797,7 @@ class AppStore extends ChangeNotifier {
         restored.add(Dog.fromJson(map));
       } catch (_) {}
     }
-    if (restored.isEmpty) {
+    if (restored.isEmpty && rawDogs.isNotEmpty) {
       throw BackupException(
         tr(
           'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.',
@@ -624,7 +807,50 @@ class AppStore extends ChangeNotifier {
     final skippedEntries =
         declaredEntries - restored.fold<int>(0, (s, d) => s + d.entries.length);
 
+    final rawContacts = data['contacts'];
+    final restoredContacts = rawContacts is List
+        ? rawContacts
+              .whereType<Map>()
+              .map((e) => UsefulContact.fromJson(Map<String, dynamic>.from(e)))
+              .toList()
+        : null;
+    final defaults = data['defaults'];
+    final restoredDefaults = <String, String>{
+      if (defaults is Map) ...{
+        for (final (source, key) in [
+          ('ownerName', _defaultOwnerNameKey),
+          ('ownerPhone', _defaultOwnerPhoneKey),
+          ('vetName', _defaultVetNameKey),
+          ('vetPhone', _defaultVetPhoneKey),
+          ('vetMobile', _defaultVetMobileKey),
+        ])
+          if (defaults[source] is String) key: defaults[source] as String,
+      },
+    };
     var skippedFiles = 0;
+    Directory? staging;
+    // Reject invalid names before writing anything, including unused files.
+    final rawFiles = data['files'];
+    if (rawFiles != null && rawFiles is! Map) {
+      throw BackupException(
+        tr('Il file non è leggibile: non sembra un backup di BauBook.'),
+      );
+    }
+    final files = (rawFiles as Map?) ?? {};
+    for (final key in files.keys) {
+      if (key is! String ||
+          key.isEmpty ||
+          key == '.' ||
+          key == '..' ||
+          key.contains('/') ||
+          key.contains(r'\') ||
+          key.contains(':') ||
+          key.contains('\u0000')) {
+        throw BackupException(
+          tr('Il file non è leggibile: non sembra un backup di BauBook.'),
+        );
+      }
+    }
     if (kIsWeb) {
       // Nel browser non esiste un file system dell'app: restano solo i dati.
       skippedFiles = restored.fold<int>(
@@ -643,78 +869,191 @@ class AppStore extends ChangeNotifier {
       }
     } else {
       final dir = await getApplicationDocumentsDirectory();
+      staging = await dir.createTemp('baubook_restore_');
       final stored = <String, String>{};
-      final files = (data['files'] as Map? ?? {}).cast<String, String>();
       for (final entry in files.entries) {
         try {
-          final target = File(p.join(dir.path, entry.key));
-          await target.writeAsBytes(base64Decode(entry.value));
+          final target = File(p.join(staging.path, entry.key as String));
+          await target.writeAsBytes(
+            base64Decode(entry.value as String),
+            flush: true,
+          );
           stored[entry.key] = target.path;
         } catch (_) {
-          skippedFiles++;
+          // Il riferimento mancante viene contato sotto, senza toccare file esistenti.
         }
       }
+      final knownPaths = <String>{
+        for (final dog in dogs) ...[
+          if (dog.photoPath != null) dog.photoPath!,
+          for (final e in dog.entries) ...e.attachments,
+        ],
+      };
       String? fix(String? old) {
         if (old == null) return null;
-        return stored[p.basename(old)] ?? p.join(dir.path, p.basename(old));
+        final name = p.basename(old.replaceAll(r'\', '/'));
+        final found = stored[name];
+        if (found != null) return found;
+        if (knownPaths.contains(old) && File(old).existsSync()) return old;
+        skippedFiles++;
+        return null;
       }
 
       for (final d in restored) {
         d.photoPath = fix(d.photoPath);
         for (final e in d.entries) {
-          e.path = fix(e.path);
-          e.extraPaths = e.extraPaths.map((path) => fix(path)!).toList();
+          final attachments = e.attachments
+              .map(fix)
+              .whereType<String>()
+              .toList();
+          e.path = attachments.firstOrNull;
+          e.extraPaths = attachments.skip(1).toList();
         }
       }
     }
 
-    for (final d in dogs) {
-      for (final e in d.entries) {
+    late List<Dog> previousDogs;
+    try {
+      final encoded = jsonEncode(restored.map((d) => d.toJson()).toList());
+      await _serialWrite(() async {
+        previousDogs = List<Dog>.of(dogs);
+        final before = <String, String?>{
+          for (final key in [
+            _key,
+            '${_key}_bak',
+            if (restoredContacts != null) _contactsKey,
+            ...restoredDefaults.keys,
+          ])
+            key: _prefs.getString(key),
+        };
+        final lastGood = _lastGoodDogs;
+        final wasUnreadable = _unreadableArchive;
         try {
-          await Notifications.cancel(e.id);
+          await _persistDogs(encoded, restoring: true);
+          if (restoredContacts != null) {
+            await _writeString(
+              _contactsKey,
+              jsonEncode(restoredContacts.map((c) => c.toJson()).toList()),
+            );
+          }
+          for (final e in restoredDefaults.entries) {
+            await _writeString(e.key, e.value);
+          }
+        } catch (_) {
+          // Nessun riferimento agli allegati nuovi viene pubblicato se la scrittura fallisce.
+          for (final old in before.entries) {
+            try {
+              if (old.value == null) {
+                await _prefs.remove(old.key);
+              } else {
+                await _writeString(old.key, old.value!);
+              }
+            } catch (_) {}
+          }
+          _lastGoodDogs = lastGood;
+          _unreadableArchive = wasUnreadable;
+          rethrow;
+        }
+        dogs = restored;
+        if (restoredContacts != null) usefulContacts = restoredContacts;
+        defaultOwnerName =
+            restoredDefaults[_defaultOwnerNameKey] ?? defaultOwnerName;
+        defaultOwnerPhone =
+            restoredDefaults[_defaultOwnerPhoneKey] ?? defaultOwnerPhone;
+        defaultVetName = restoredDefaults[_defaultVetNameKey] ?? defaultVetName;
+        defaultVetPhone =
+            restoredDefaults[_defaultVetPhoneKey] ?? defaultVetPhone;
+        defaultVetMobile =
+            restoredDefaults[_defaultVetMobileKey] ?? defaultVetMobile;
+        notifyListeners();
+      });
+    } catch (_) {
+      if (staging != null) {
+        try {
+          await staging.delete(recursive: true);
         } catch (_) {}
       }
+      rethrow;
     }
-    dogs = restored;
-    await _save();
-    for (final d in dogs) {
-      for (final e in d.entries) {
-        await _schedule(d, e, refresh: false);
-      }
-    }
-    await refreshTherapyNotifications();
+    // Annulla le vecchie notifiche solo dopo la persistenza riuscita.
+    unawaited(
+      _queueNotification(() async {
+        for (final d in previousDogs) {
+          for (final e in d.entries) {
+            await Notifications.cancel(e.id);
+          }
+        }
+        for (final d in dogs) {
+          for (final e in d.entries) {
+            await _schedule(d, e, refresh: false);
+          }
+        }
+        await refreshTherapyNotifications();
+      }),
+    );
     var restoredKeys = 0;
+    var preservedCustomProvider = false;
+    var settingsRestoreFailed = false;
     try {
-      final rawC = data['contacts'];
-      if (rawC is List) {
-        usefulContacts = rawC
-            .whereType<Map>()
-            .map((e) => UsefulContact.fromJson(Map<String, dynamic>.from(e)))
-            .toList();
-        await _saveContacts();
+      final result = await _restoreAi(data['ai']);
+      restoredKeys = result.$1;
+      preservedCustomProvider = result.$2;
+      final preferences = data['preferences'];
+      if (preferences is Map) {
+        final restoredProvider = AiProvider.values
+            .where((p) => p.name == preferences['provider'])
+            .firstOrNull;
+        if (restoredProvider != null &&
+            !(preservedCustomProvider &&
+                restoredProvider == AiProvider.custom)) {
+          await setProvider(restoredProvider);
+        }
+        int? positive(dynamic n) => n is int && n > 0 ? n : null;
+        await setAutoBackup(
+          enabled: preferences['autoBackupEnabled'] is bool
+              ? preferences['autoBackupEnabled'] as bool
+              : null,
+          days: positive(preferences['autoBackupDays']),
+          keep: positive(preferences['autoBackupKeep']),
+        );
       }
-    } catch (_) {}
-    try {
-      restoredKeys = await _restoreAi(data['ai']);
-    } catch (_) {}
+    } catch (_) {
+      settingsRestoreFailed = true;
+    }
     // I dati appena ripristinati vengono da un backup: niente promemoria "Fai un backup".
-    await markBackup();
+    try {
+      await markBackup();
+    } catch (_) {
+      settingsRestoreFailed = true;
+    }
 
     return RestoreResult(
       dogs.length,
       skippedEntries: skippedEntries,
       skippedFiles: skippedFiles,
       restoredKeys: restoredKeys,
+      preservedCustomProvider: preservedCustomProvider,
+      settingsRestoreFailed: settingsRestoreFailed,
     );
   }
 
   /// Ripristina i modelli personalizzati e le chiavi API cifrate del backup.
   /// Best effort: se il blocco manca o non si decifra, i dati restano validi.
-  Future<int> _restoreAi(dynamic raw) async {
-    if (raw is! Map) return 0;
+  Future<(int, bool)> _restoreAi(dynamic raw) async {
+    if (raw is! Map) return (0, false);
     final baseUrl = raw['baseUrl'];
-    if (baseUrl is String && baseUrl.trim().isNotEmpty)
-      await setCustomBaseUrl(baseUrl);
+    final incomingUrl = baseUrl is String ? baseUrl.trim() : '';
+    final uri = Uri.tryParse(incomingUrl);
+    final validUrl =
+        uri != null &&
+        (uri.scheme == 'https' || uri.scheme == 'http') &&
+        uri.host.isNotEmpty &&
+        uri.userInfo.isEmpty;
+    final preserveCustom =
+        keyFor(AiProvider.custom).isNotEmpty && incomingUrl != customBaseUrl;
+    if (validUrl && !preserveCustom) {
+      await setCustomBaseUrl(incomingUrl);
+    }
     final models = raw['models'];
     if (models is Map) {
       aiModels.clear();
@@ -739,13 +1078,14 @@ class AppStore extends ChangeNotifier {
           final p = AiProvider.values.where((x) => x.name == e.key).firstOrNull;
           final v = e.value;
           if (p == null || v is! String || v.isEmpty) continue;
+          if (p == AiProvider.custom && (preserveCustom || !validUrl)) continue;
           await setApiKey(p, v);
           restored++;
         }
       }
     }
     notifyListeners();
-    return restored;
+    return (restored, preserveCustom);
   }
 
   /// Decodifica e valida il file, con messaggi che dicono cosa non va.
@@ -775,7 +1115,12 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> saveDog(Dog dog) async {
-    if (!dogs.any((d) => d.id == dog.id)) dogs.add(dog);
+    final existing = dogs.where((d) => d.id == dog.id).firstOrNull;
+    if (existing == null) {
+      dogs.add(dog);
+    } else if (!identical(existing, dog)) {
+      existing.restoreFrom(dog);
+    }
     await _save();
   }
 
@@ -815,19 +1160,28 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> deleteDog(Dog dog) async {
-    for (final e in dog.entries) {
-      await Notifications.cancel(e.id);
-    }
     dogs.removeWhere((d) => d.id == dog.id);
     await _save();
-    await refreshTherapyNotifications();
+    await _queueNotification(() async {
+      for (final e in dog.entries) {
+        await Notifications.cancel(e.id);
+      }
+      await refreshTherapyNotifications();
+    });
   }
 
   Future<void> saveEntry(Dog dog, Entry entry) async {
-    if (!dog.entries.any((e) => e.id == entry.id)) dog.entries.add(entry);
-    _fillNextDate(entry);
+    final target = dogs.where((d) => d.id == dog.id).firstOrNull ?? dog;
+    final existing = target.entries.where((e) => e.id == entry.id).firstOrNull;
+    if (existing == null) {
+      target.entries.add(entry);
+    } else if (!identical(existing, entry)) {
+      existing.restoreFrom(entry);
+    }
+    final saved = existing ?? entry;
+    if (!saved.nextDateExplicit) _fillNextDate(saved);
     await _save();
-    await _schedule(dog, entry);
+    unawaited(_queueNotification(() => _schedule(target, saved)));
   }
 
   /// Se la voce è ricorrente e non ha una prossima scadenza, la calcola dal
@@ -847,7 +1201,7 @@ class AppStore extends ChangeNotifier {
     final today = DateTime(now.year, now.month, now.day);
     e.nextDate = addMonths(today, months);
     await _save();
-    await _schedule(dog, e);
+    unawaited(_queueNotification(() => _schedule(dog, e)));
     return e.nextDate;
   }
 
@@ -870,7 +1224,7 @@ class AppStore extends ChangeNotifier {
     final value = patch['value'];
     if (value is num) e.value = value.toDouble();
     await _save();
-    await _schedule(dog, e);
+    unawaited(_queueNotification(() => _schedule(dog, e)));
   }
 
   Future<void> saveEntryForAll(
@@ -896,7 +1250,9 @@ class AppStore extends ChangeNotifier {
         excludeFromPdf: template.excludeFromPdf,
         reminders: template.reminders,
       );
-      _fillNextDate(e);
+      e.nextDateExplicit = template.nextDateExplicit;
+      e.repeatMonths = template.repeatMonths;
+      if (!e.nextDateExplicit) _fillNextDate(e);
       final i = dog.entries.indexWhere((old) => old.id == e.id);
       if (i < 0) {
         dog.entries.add(e);
@@ -906,17 +1262,23 @@ class AppStore extends ChangeNotifier {
       added.add((dog, e));
     }
     await _save();
-    for (final (dog, entry) in added) {
-      await _schedule(dog, entry, refresh: false);
-    }
-    await refreshTherapyNotifications();
+    unawaited(
+      _queueNotification(() async {
+        for (final (dog, entry) in added) {
+          await _schedule(dog, entry, refresh: false);
+        }
+        await refreshTherapyNotifications();
+      }),
+    );
   }
 
   Future<void> deleteEntry(Dog dog, Entry entry) async {
     dog.entries.removeWhere((e) => e.id == entry.id);
-    await Notifications.cancel(entry.id);
     await _save();
-    await refreshTherapyNotifications();
+    await _queueNotification(() async {
+      await Notifications.cancel(entry.id);
+      await refreshTherapyNotifications();
+    });
   }
 
   Future<void> setDone(Dog dog, Entry e, DateTime day, bool done) async {
@@ -926,10 +1288,36 @@ class AppStore extends ChangeNotifier {
     await _save();
   }
 
-  Future<void> refreshTherapyNotifications() =>
-      Notifications.refreshTherapies(dogs);
+  Future<void> refreshTherapyNotifications() async {
+    await Notifications.refreshTherapies(dogs);
+    await Notifications.syncReopenReminder(dogs);
+  }
+
+  Future<void> _queueNotification(Future<void> Function() action) {
+    final work = _notificationQueue.then((_) => action());
+    _notificationQueue = work.catchError((Object error) {
+      debugPrint('Notification update: ${error.runtimeType}');
+    });
+    return _notificationQueue;
+  }
+
+  Future<void> refreshNotifications() => _queueNotification(() async {
+    for (final dog in List<Dog>.of(dogs)) {
+      for (final entry in List<Entry>.of(dog.entries)) {
+        if (entry.type != EntryType.therapy) {
+          await _schedule(dog, entry, refresh: false);
+        }
+      }
+    }
+    await refreshTherapyNotifications();
+  });
 
   Future<void> _schedule(Dog dog, Entry e, {bool refresh = true}) async {
+    if (!dogs.any(
+      (d) => identical(d, dog) && d.entries.any((x) => identical(x, e)),
+    )) {
+      return;
+    }
     if (e.type != EntryType.therapy) await Notifications.cancel(e.id);
     if (e.type != EntryType.therapy && e.nextDate != null) {
       await Notifications.schedule(

@@ -751,20 +751,22 @@ class _SummaryState extends State<_Summary> {
     final out = <({Entry e, String label})>[];
     for (final e in widget.dog.entries) {
       if (e.isAppointment) {
-        if (same(e.date))
+        if (same(e.date)) {
           out.add((
             e: e,
             label: day.isBefore(DateTime.now())
                 ? 'Eseguito'
                 : 'Visita programmata',
           ));
+        }
         continue;
       }
-      if (same(e.date))
+      if (same(e.date)) {
         out.add((
           e: e,
           label: e.type == EntryType.therapy ? 'Inizio terapia' : 'Eseguito',
         ));
+      }
       if (same(e.nextDate)) out.add((e: e, label: 'Scadenza'));
       if (same(e.endDate)) out.add((e: e, label: 'Fine terapia'));
     }
@@ -2435,10 +2437,11 @@ class _EntrySheetState extends State<EntrySheet> {
         if (mounted) setState(() => _attachments.add(saved));
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(tr('Impossibile allegare il file'))),
         );
+      }
     } finally {
       if (mounted) setState(() => _picking = false);
     }
@@ -2473,8 +2476,9 @@ class _EntrySheetState extends State<EntrySheet> {
                     context: ctx,
                     initialTime: time,
                   );
-                  if (picked != null && ctx.mounted)
+                  if (picked != null && ctx.mounted) {
                     update(() => time = picked);
+                  }
                 },
               ),
             ],
@@ -2507,7 +2511,8 @@ class _EntrySheetState extends State<EntrySheet> {
         ),
       ),
     );
-    if (result != null && mounted)
+    disposeLater([days]);
+    if (result != null && mounted) {
       setState(() {
         if (index == null) {
           _reminders.add(result);
@@ -2515,6 +2520,7 @@ class _EntrySheetState extends State<EntrySheet> {
           _reminders[index] = result;
         }
       });
+    }
   }
 
   late final _title = TextEditingController(text: widget.entry?.title);
@@ -2529,18 +2535,27 @@ class _EntrySheetState extends State<EntrySheet> {
     text: widget.entry?.value?.toString().replaceAll('.', ','),
   );
   late String _kind = widget.entry?.kind ?? '';
-  int? _repeat;
+  late bool _nextCleared =
+      widget.entry?.nextDateExplicit == true && widget.entry?.nextDate == null;
+  late int? _repeat =
+      widget.entry?.repeatMonths ??
+      (widget.entry == null
+          ? switch (widget.type) {
+              EntryType.vaccine => 12,
+              EntryType.deworming => 3,
+              _ => null,
+            }
+          : null);
   late DateTime _date = widget.entry?.date ?? DateTime.now();
   late DateTime? _end = widget.entry?.endDate;
   late bool _all = widget.forAll;
-  late DateTime? _next = (widget.entry?.isAppointment ?? false)
-      ? null
-      : widget.entry?.nextDate ??
-            switch (widget.type) {
-              EntryType.vaccine => addOneYear(DateTime.now()),
-              EntryType.deworming => addMonths(DateTime.now(), 3),
-              _ => null,
-            };
+  late DateTime? _next = widget.entry != null
+      ? (widget.entry!.isAppointment ? null : widget.entry!.nextDate)
+      : switch (widget.type) {
+          EntryType.vaccine => addOneYear(_date),
+          EntryType.deworming => addMonths(_date, 3),
+          _ => null,
+        };
 
   bool get _future {
     final n = DateTime.now();
@@ -2561,7 +2576,10 @@ class _EntrySheetState extends State<EntrySheet> {
         (widget.dog?.entries ?? const <Entry>[])
             .where(
               (e) =>
-                  e.type == EntryType.weight && e.value != null && e.value! > 0,
+                  e.type == EntryType.weight &&
+                  e.value != null &&
+                  e.value!.isFinite &&
+                  e.value! > 0,
             )
             .toList()
           ..sort((a, b) => b.date.compareTo(a.date));
@@ -2571,19 +2589,22 @@ class _EntrySheetState extends State<EntrySheet> {
   /// Posologia calcolata da mg/kg e dal peso; se c'è la concentrazione, in ml.
   String _dosePreview() {
     final w = _dogWeight;
-    final perKg = double.tryParse(_mgKg.text.replaceAll(',', '.'));
-    final conc = double.tryParse(_mgMl.text.replaceAll(',', '.'));
+    final perKg = finiteNumber(_mgKg.text.replaceAll(',', '.'));
+    final conc = finiteNumber(_mgMl.text.replaceAll(',', '.'));
     if (w == null || perKg == null || perKg <= 0) return '';
     final mg = perKg * w;
-    final mgTxt = mg >= 10
-        ? mg.toStringAsFixed(0)
-        : mg.toStringAsFixed(1).replaceAll('.', ',');
-    if (conc != null && conc > 0) {
+    if (!mg.isFinite || mg <= 0) return '';
+    String format(double value) => value
+        .toStringAsPrecision(8)
+        .replaceFirst(RegExp(r'\.0+(?=e|$)'), '')
+        .replaceAllMapped(RegExp(r'(\.\d*?[1-9])0+(?=e|$)'), (m) => m[1]!)
+        .replaceAll('.', ',');
+    final mgTxt = format(mg);
+    if (_mgMl.text.trim().isNotEmpty) {
+      if (conc == null || conc <= 0) return '';
       final ml = mg / conc;
-      final mlTxt = ml >= 10
-          ? ml.toStringAsFixed(0)
-          : ml.toStringAsFixed(1).replaceAll('.', ',');
-      return '$mgTxt mg ($mlTxt ml)';
+      if (!ml.isFinite || ml <= 0) return '';
+      return '$mgTxt mg (${format(ml)} ml)';
     }
     return '$mgTxt mg';
   }
@@ -2603,7 +2624,7 @@ class _EntrySheetState extends State<EntrySheet> {
     if (_saving || _picking) return;
     double? v;
     if (widget.type == EntryType.weight) {
-      v = double.tryParse(_value.text.replaceAll(',', '.'));
+      v = finiteNumber(_value.text.replaceAll(',', '.'));
       if (v == null || v <= 0) {
         ScaffoldMessenger.of(
           context,
@@ -2611,11 +2632,21 @@ class _EntrySheetState extends State<EntrySheet> {
         return;
       }
     }
+    final cost = finiteNumber(_cost.text.replaceAll(',', '.'));
+    if (widget.type != EntryType.weight &&
+        _cost.text.trim().isNotEmpty &&
+        (cost == null || cost < 0)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(tr('Inserisci un costo valido'))));
+      return;
+    }
     if (widget.type == EntryType.therapy && _dosage.text.trim().isEmpty) {
       final calc = _dosePreview();
-      if (calc.isNotEmpty)
+      if (calc.isNotEmpty) {
         _dosage.text =
             '${calc.replaceAll('.', ',')} (${_mgKg.text.replaceAll(',', '.')} mg/kg)';
+      }
     }
     if (widget.type == EntryType.therapy) {
       if (_title.text.trim().isEmpty) {
@@ -2650,12 +2681,12 @@ class _EntrySheetState extends State<EntrySheet> {
         ..title = _title.text.trim()
         ..value = v
         ..nextDate = _appointment ? _date : (_hasNext ? _next : null)
+        ..nextDateExplicit = _hasNext && (_next != null || _nextCleared)
+        ..repeatMonths = _repeat
         ..endDate = widget.type == EntryType.therapy ? _end : null
         ..dosage = widget.type == EntryType.therapy ? _dosage.text.trim() : ''
         ..kind = widget.type == EntryType.parasite ? _kind : ''
-        ..cost = widget.type == EntryType.weight
-            ? null
-            : double.tryParse(_cost.text.replaceAll(',', '.'))
+        ..cost = widget.type == EntryType.weight ? null : cost
         ..notes = _notes.text.trim()
         ..path = _attachments.firstOrNull
         ..extraPaths = _attachments.skip(1).toList()
@@ -2689,6 +2720,22 @@ class _EntrySheetState extends State<EntrySheet> {
         setState(() => _saving = false);
       }
     }
+  }
+
+  @override
+  void dispose() {
+    for (final controller in [
+      _title,
+      _notes,
+      _dosage,
+      _mgKg,
+      _mgMl,
+      _cost,
+      _value,
+    ]) {
+      controller.dispose();
+    }
+    super.dispose();
   }
 
   @override
@@ -2935,7 +2982,6 @@ class _EntrySheetState extends State<EntrySheet> {
                   lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
                   onChanged: (d) => setState(() {
                     _date = d;
-                    if (t == EntryType.vaccine) _next = addOneYear(d);
                     if (_repeat != null) _next = addMonths(d, _repeat!);
                   }),
                 ),
@@ -2981,10 +3027,12 @@ class _EntrySheetState extends State<EntrySheet> {
                     value: _next,
                     onChanged: (d) => setState(() {
                       _next = d;
+                      _nextCleared = false;
                       _repeat = null;
                     }),
                     onClear: () => setState(() {
                       _next = null;
+                      _nextCleared = true;
                       _repeat = null;
                     }),
                   ),
@@ -3014,7 +3062,10 @@ class _EntrySheetState extends State<EntrySheet> {
                               selected: _repeat == m,
                               onSelected: (s) => setState(() {
                                 _repeat = s ? m : null;
-                                if (s) _next = addMonths(_date, m);
+                                if (s) {
+                                  _next = addMonths(_date, m);
+                                  _nextCleared = false;
+                                }
                               }),
                             ),
                         ],
@@ -3124,8 +3175,9 @@ class _EntrySheetState extends State<EntrySheet> {
                               );
                               if (edited != null && mounted) {
                                 final index = _attachments.indexOf(path);
-                                if (index >= 0)
+                                if (index >= 0) {
                                   setState(() => _attachments[index] = edited);
+                                }
                               }
                             },
                           ),

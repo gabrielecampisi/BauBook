@@ -8,6 +8,8 @@ import '../changelog.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'backup_screen.dart';
+import 'settings_layout.dart';
+import 'stickers_screen.dart';
 import 'useful_contacts_screen.dart';
 
 /// Pagina di download: la Release lascia scegliere la variante adatta al telefono.
@@ -58,162 +60,111 @@ class _DonationScreenState extends State<_DonationScreen> {
   int? _selected;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: BauDesign.sky,
-    body: Stack(
-      children: [
-        const Positioned.fill(child: BauBackdrop()),
-        SafeArea(
-          child: LayoutBuilder(
-            builder: (context, viewport) {
-              final width = viewport.maxWidth.clamp(0.0, 620.0);
-              final scale = (width / 390).clamp(.85, 1.45);
-              final pad = 10.0 * scale;
-              final heroSize = (width * .34).clamp(110.0, 204.0);
-              final stacked =
-                  width < 300 ||
-                  MediaQuery.textScalerOf(context).scale(14) > 20;
-              return Center(
-                child: SizedBox(
-                  width: width,
-                  child: ListView(
-                    padding: EdgeInsets.fromLTRB(pad, 8, pad, 30),
+  Widget build(BuildContext context) => SettingsPageLayout(
+    title: tr('Sostieni BauBook'),
+    children: (width, scale) {
+      final heroSize = (width * .34).clamp(110.0, 204.0);
+      final stacked =
+          width < 330 || MediaQuery.textScalerOf(context).scale(14) > 18;
+      return [
+        SettingsHero(
+          asset: 'assets/muffin_donazioni.webp',
+          size: heroSize,
+          visibleBottom: .989,
+          child: BauPanel(
+            key: const ValueKey('donation-message-panel'),
+            color: const Color(0xffc2edff),
+            stitch: const Color(0xff279ddc),
+            radius: 27 * scale,
+            padding: EdgeInsets.fromLTRB(
+              17 * scale,
+              16 * scale,
+              17 * scale,
+              14 * scale,
+            ),
+            child: Text(
+              tr(
+                'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!',
+              ),
+              textAlign: TextAlign.center,
+              style: BauDesign.body.copyWith(
+                fontSize: 16 * scale,
+                color: BauDesign.ink,
+                fontWeight: FontWeight.w600,
+                height: 1.25,
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: 8 * scale),
+        BauPanel(
+          color: const Color(0xffffefd3),
+          stitch: const Color(0xffed971f),
+          radius: 26 * scale,
+          padding: EdgeInsets.all(10 * scale),
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 4 * scale),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.auto_awesome_rounded,
+                      color: const Color(0xfff6ad00),
+                      size: 23 * scale,
+                    ),
+                    Expanded(
+                      child: Text(
+                        tr('Scegli il tuo biscotto per Muffin'),
+                        textAlign: TextAlign.center,
+                        style: BauDesign.title.copyWith(
+                          fontSize: 17.5 * scale,
+                          fontWeight: FontWeight.w800,
+                          height: 1.12,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.auto_awesome_rounded,
+                      color: const Color(0xfff6ad00),
+                      size: 23 * scale,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 7 * scale),
+              if (stacked)
+                for (var i = 0; i < _gifts.length; i++)
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 6 * scale),
+                    child: _giftCard(i, scale, compact: true),
+                  )
+              else
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
-                        children: [
-                          const BauBackButton(),
-                          const SizedBox(width: 8),
-                          Expanded(child: BauTitle(tr('Sostieni BauBook'))),
-                          const SizedBox(width: 52),
-                        ],
-                      ),
-                      SizedBox(height: 5 * scale),
-                      Stack(
-                        alignment: Alignment.topCenter,
-                        clipBehavior: Clip.none,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(top: heroSize * .97),
-                            child: BauPanel(
-                              key: const ValueKey('donation-message-panel'),
-                              color: const Color(0xffc2edff),
-                              stitch: const Color(0xff279ddc),
-                              radius: 27 * scale,
-                              padding: EdgeInsets.fromLTRB(
-                                17 * scale,
-                                16 * scale,
-                                17 * scale,
-                                14 * scale,
-                              ),
-                              child: Text(
-                                tr(
-                                  'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!',
-                                ),
-                                textAlign: TextAlign.center,
-                                style: BauDesign.body.copyWith(
-                                  fontSize: 16 * scale,
-                                  color: BauDesign.ink,
-                                  fontWeight: FontWeight.w600,
-                                  height: 1.25,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            top: 0,
-                            child: IgnorePointer(
-                              child: Image.asset(
-                                'assets/muffin_donazioni.webp',
-                                width: heroSize,
-                                height: heroSize,
-                                fit: BoxFit.contain,
-                                excludeFromSemantics: true,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8 * scale),
-                      BauPanel(
-                        color: const Color(0xffffefd3),
-                        stitch: const Color(0xffed971f),
-                        radius: 26 * scale,
-                        padding: EdgeInsets.all(10 * scale),
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: 4 * scale,
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.auto_awesome_rounded,
-                                    color: const Color(0xfff6ad00),
-                                    size: 23 * scale,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      tr('Scegli il tuo biscotto per Muffin'),
-                                      textAlign: TextAlign.center,
-                                      style: BauDesign.title.copyWith(
-                                        fontSize: 17.5 * scale,
-                                        fontWeight: FontWeight.w800,
-                                        height: 1.12,
-                                      ),
-                                    ),
-                                  ),
-                                  Icon(
-                                    Icons.auto_awesome_rounded,
-                                    color: const Color(0xfff6ad00),
-                                    size: 23 * scale,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: 7 * scale),
-                            if (stacked)
-                              for (var i = 0; i < _gifts.length; i++)
-                                Padding(
-                                  padding: EdgeInsets.only(bottom: 6 * scale),
-                                  child: _giftCard(i, scale, compact: true),
-                                )
-                            else
-                              IntrinsicHeight(
-                                child: Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    for (var i = 0; i < _gifts.length; i++) ...[
-                                      if (i > 0) SizedBox(width: 6 * scale),
-                                      Expanded(child: _giftCard(i, scale)),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: 10 * scale),
-                      BauPrimaryButton(
-                        key: const ValueKey('donation-paypal'),
-                        label: tr('Regala un biscotto a Muffin'),
-                        leading: Icons.card_giftcard_rounded,
-                        trailing: Icons.arrow_forward_rounded,
-                        onTap: () => _payPal(
-                          context,
-                          _selected == null ? '' : _gifts[_selected!].$2,
-                        ),
-                      ),
+                      for (var i = 0; i < _gifts.length; i++) ...[
+                        if (i > 0) SizedBox(width: 6 * scale),
+                        Expanded(child: _giftCard(i, scale)),
+                      ],
                     ],
                   ),
                 ),
-              );
-            },
+            ],
           ),
         ),
-      ],
-    ),
+        SizedBox(height: 10 * scale),
+        BauPrimaryButton(
+          key: const ValueKey('donation-paypal'),
+          label: tr('Regala un biscotto a Muffin'),
+          leading: Icons.card_giftcard_rounded,
+          trailing: Icons.arrow_forward_rounded,
+          onTap: () =>
+              _payPal(context, _selected == null ? '' : _gifts[_selected!].$2),
+        ),
+      ];
+    },
   );
 
   Widget _giftCard(int index, double scale, {bool compact = false}) {
@@ -321,9 +272,18 @@ class _DonationScreenState extends State<_DonationScreen> {
                       SizedBox(width: 65 * scale, child: picture),
                       SizedBox(width: 5 * scale),
                       Expanded(child: title),
-                      radio,
-                      SizedBox(width: 4 * scale),
-                      price,
+                      SizedBox(width: 6 * scale),
+                      SizedBox(
+                        width: 82 * scale,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            radio,
+                            SizedBox(height: 4 * scale),
+                            price,
+                          ],
+                        ),
+                      ),
                     ],
                   )
                 : Column(
@@ -356,7 +316,7 @@ Future<void> showChangelogDialog(BuildContext context) => showDialog(
       ],
     ),
     content: SizedBox(
-      width: double.maxFinite,
+      width: BauDesign.maxWidth,
       child: ListView(
         shrinkWrap: true,
         children: [
@@ -373,9 +333,15 @@ Future<void> showChangelogDialog(BuildContext context) => showDialog(
                     ),
                   ),
                 ),
-                Text(
-                  r.date,
-                  style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600),
+                Flexible(
+                  child: Text(
+                    r.date,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -467,25 +433,39 @@ class _MoreSheet extends StatelessWidget {
                 border: Border.all(color: Pal.line),
               ),
               child: SizedBox(
-                width: 176,
-                height: 176,
+                width: (MediaQuery.sizeOf(context).width - 164).clamp(
+                  72.0,
+                  176.0,
+                ),
+                height: (MediaQuery.sizeOf(context).width - 164).clamp(
+                  72.0,
+                  176.0,
+                ),
                 child: QrImageView(
                   data: appDownloadUrl,
-                  size: 176,
                   backgroundColor: Colors.white,
                 ),
               ),
             ),
             const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: () => _shareLink(context),
-              icon: const Icon(Icons.ios_share, size: 19),
-              label: Text(tr('Condividi link')),
-            ),
-            OutlinedButton.icon(
-              onPressed: () => _openPage(context),
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: Text(tr('Apri pagina')),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _shareLink(context),
+                    icon: const Icon(Icons.ios_share, size: 19),
+                    label: Text(tr('Condividi link')),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _openPage(context),
+                    icon: const Icon(Icons.open_in_new, size: 18),
+                    label: Text(tr('Apri pagina')),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -507,131 +487,96 @@ class _MoreSheet extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: BauDesign.sky,
-    body: Stack(
-      children: [
-        const Positioned.fill(child: BauBackdrop()),
-        const Positioned.fill(
-          child: IgnorePointer(
-            child: CustomPaint(painter: _SettingsDecoration()),
+  Widget build(BuildContext context) => SettingsPageLayout(
+    title: tr('Impostazioni'),
+    children: (width, scale) => [
+      SettingsHero(
+        asset: 'assets/muffin_impostazioni.webp',
+        size: 138 * scale,
+        visibleBottom: .99,
+        child: BauPanel(
+          key: const ValueKey('settings-hero-panel'),
+          color: const Color(0xffdff2fd),
+          stitch: const Color(0xff7fbbe0),
+          radius: 23 * scale,
+          padding: EdgeInsets.all(14 * scale),
+          child: Text(
+            tr(
+              'Qui trovi altre funzionalità e le impostazioni per sfruttare al meglio BauBook',
+            ),
+            textAlign: TextAlign.center,
+            style: BauDesign.body.copyWith(
+              fontSize: 15 * scale,
+              fontWeight: FontWeight.w700,
+              height: 1.25,
+              color: BauDesign.brown,
+            ),
           ),
         ),
-        SafeArea(
-          child: LayoutBuilder(
-            builder: (context, viewport) {
-              final width = viewport.maxWidth.clamp(0.0, 620.0).toDouble();
-              final pad = width < 390 ? 10.0 : 13.0;
-              final heroSize = (width * .40).clamp(112.0, 242.0);
-              return Center(
-                child: SizedBox(
-                  width: width,
-                  child: ListView(
-                    padding: EdgeInsets.fromLTRB(pad, 4, pad, 64),
-                    children: [
-                      _SettingsHeader(onBack: () => Navigator.pop(context)),
-                      Center(
-                        child: SizedBox(
-                          width: heroSize,
-                          height: heroSize,
-                          child: Image.asset(
-                            'assets/muffin_impostazioni.webp',
-                            fit: BoxFit.contain,
-                            excludeFromSemantics: true,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      BauPanel(
-                        color: const Color(0xffdff2fd),
-                        stitch: const Color(0xff7fbbe0),
-                        radius: 23,
-                        padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-                        child: Text(
-                          tr(
-                            'Qui trovi altre funzionalità e le impostazioni per sfruttare al meglio BauBook',
-                          ),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: (width * .040).clamp(14.0, 19.0),
-                            fontWeight: FontWeight.w700,
-                            height: 1.25,
-                            color: const Color(0xff0752ae),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      _SettingsTile(
-                        key: const ValueKey('settings-first-panel'),
-                        icon: Icons.share,
-                        colors: const [Color(0xff33d3ff), Color(0xff0070d5)],
-                        title: tr("Condividi l'app"),
-                        subtitle: tr('Consiglia BauBook ai tuoi amici'),
-                        onTap: () => _showShare(context),
-                      ),
-                      _SettingsTile(
-                        icon: Icons.cloud_sync,
-                        colors: const [Color(0xff75e58a), Color(0xff009b70)],
-                        title: tr('Backup e ripristino'),
-                        subtitle: tr('Salva o ripristina dati e foto.'),
-                        onTap: () => _openScreen(context, const BackupScreen()),
-                      ),
-                      _SettingsTile(
-                        icon: Icons.cookie,
-                        colors: const [Color(0xffffdf54), Color(0xffefa307)],
-                        iconColor: const Color(0xff93500c),
-                        title: tr('Regala un biscotto a Muffin'),
-                        subtitle: tr('Sostieni lo sviluppo di BauBook'),
-                        heart: true,
-                        onTap: () =>
-                            _openScreen(context, const _DonationScreen()),
-                      ),
-                      _SettingsTile(
-                        icon: Icons.contacts_outlined,
-                        colors: const [Color(0xffaa8df9), Color(0xff6542b7)],
-                        title: tr('Contatti Utili'),
-                        subtitle: tr(
-                          'Veterinari, toelettatori, pensioni e numeri di emergenza.',
-                        ),
-                        onTap: () =>
-                            _openScreen(context, const UsefulContactsScreen()),
-                      ),
-                      _SettingsTile(
-                        icon: Icons.new_releases_outlined,
-                        colors: const [Color(0xff38c7ff), Color(0xff1178d0)],
-                        title: tr('Novità'),
-                        subtitle: tr('Versioni e cambiamenti di BauBook'),
-                        version: 'v$appVersion',
-                        onTap: () {
-                          final nav = Navigator.of(context);
-                          nav.pop();
-                          showChangelogDialog(nav.context);
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              );
+      ),
+      SizedBox(height: 10 * scale),
+      SettingsAdaptiveRows(
+        children: [
+          _SettingsTile(
+            scale: scale,
+            key: const ValueKey('settings-first-panel'),
+            icon: Icons.share,
+            colors: const [Color(0xff33d3ff), Color(0xff0070d5)],
+            title: tr("Condividi l'app"),
+            subtitle: tr('Consiglia BauBook ai tuoi amici'),
+            onTap: () => _showShare(context),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.cloud_sync,
+            colors: const [Color(0xff75e58a), Color(0xff009b70)],
+            title: tr('Backup e ripristino'),
+            subtitle: tr('Salva o ripristina dati e foto.'),
+            onTap: () => _openScreen(context, const BackupScreen()),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.cookie,
+            colors: const [Color(0xffffdf54), Color(0xffefa307)],
+            iconColor: const Color(0xff93500c),
+            title: tr('Regala un biscotto a Muffin'),
+            subtitle: tr('Sostieni lo sviluppo di BauBook'),
+            heart: true,
+            onTap: () => _openScreen(context, const _DonationScreen()),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.contacts_outlined,
+            colors: const [Color(0xffaa8df9), Color(0xff6542b7)],
+            title: tr('Contatti Utili'),
+            subtitle: tr(
+              'Veterinari, toelettatori, pensioni e numeri di emergenza.',
+            ),
+            onTap: () => _openScreen(context, const UsefulContactsScreen()),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.emoji_emotions_outlined,
+            colors: const [Color(0xff75e58a), Color(0xff009b70)],
+            title: tr('Sticker di Muffin'),
+            subtitle: tr('Porta Muffin nelle tue conversazioni!'),
+            onTap: () => _openScreen(context, const StickersScreen()),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.new_releases_outlined,
+            colors: const [Color(0xff38c7ff), Color(0xff1178d0)],
+            title: tr('Novità'),
+            subtitle: tr('Versioni e cambiamenti di BauBook'),
+            version: 'v$appVersion',
+            onTap: () {
+              final nav = Navigator.of(context);
+              nav.pop();
+              showChangelogDialog(nav.context);
             },
           ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// Titolo crema trapuntato e ritorno tondo, come nel riferimento.
-class _SettingsHeader extends StatelessWidget {
-  const _SettingsHeader({required this.onBack});
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      BauBackButton(onTap: onBack),
-      const SizedBox(width: 8),
-      Expanded(child: BauTitle(tr('Impostazioni'))),
-      const SizedBox(width: 52),
+        ],
+      ),
     ],
   );
 }
@@ -639,6 +584,7 @@ class _SettingsHeader extends StatelessWidget {
 class _SettingsTile extends StatelessWidget {
   const _SettingsTile({
     super.key,
+    required this.scale,
     required this.icon,
     required this.colors,
     required this.title,
@@ -649,6 +595,7 @@ class _SettingsTile extends StatelessWidget {
     this.version,
   });
 
+  final double scale;
   final IconData icon;
   final List<Color> colors;
   final String title;
@@ -660,11 +607,11 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 7),
+    padding: EdgeInsets.only(bottom: 7 * scale),
     child: BauPanel(
       color: const Color(0xfffff1d8),
       stitch: const Color(0xffd5a267),
-      radius: 23,
+      radius: 23 * scale,
       padding: EdgeInsets.zero,
       child: Material(
         color: Colors.transparent,
@@ -672,12 +619,17 @@ class _SettingsTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(21),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(13, 9, 12, 9),
+            padding: EdgeInsets.fromLTRB(
+              13 * scale,
+              9 * scale,
+              10 * scale,
+              9 * scale,
+            ),
             child: Row(
               children: [
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: 50 * scale,
+                  height: 50 * scale,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
                     gradient: LinearGradient(
@@ -714,7 +666,7 @@ class _SettingsTile extends StatelessWidget {
                       ),
                       Icon(
                         icon,
-                        size: 32,
+                        size: 30 * scale,
                         color: iconColor,
                         shadows: const [
                           Shadow(
@@ -724,43 +676,37 @@ class _SettingsTile extends StatelessWidget {
                           ),
                         ],
                       ),
+                      if (heart)
+                        Positioned(
+                          right: 2,
+                          bottom: 2,
+                          child: Icon(
+                            Icons.favorite,
+                            color: const Color(0xffe63040),
+                            size: 15 * scale,
+                          ),
+                        ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 10 * scale),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text.rich(
-                        TextSpan(
-                          text: title,
-                          children: [
-                            if (heart)
-                              const WidgetSpan(
-                                alignment: PlaceholderAlignment.middle,
-                                child: Padding(
-                                  padding: EdgeInsets.only(left: 4),
-                                  child: Icon(
-                                    Icons.favorite_border,
-                                    color: Color(0xffe63040),
-                                    size: 20,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
+                      Text(
+                        title,
                         style: BauDesign.title.copyWith(
-                          fontSize: 19,
+                          fontSize: 19 * scale,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         subtitle,
-                        style: const TextStyle(
-                          color: Color(0xff4a5262),
-                          fontSize: 13,
+                        style: TextStyle(
+                          color: const Color(0xff4a5262),
+                          fontSize: 13.5 * scale,
                           fontWeight: FontWeight.w600,
                           height: 1.2,
                         ),
@@ -768,8 +714,8 @@ class _SettingsTile extends StatelessWidget {
                       if (version != null)
                         Text(
                           version!,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          style: TextStyle(
+                            fontSize: 11 * scale,
                             color: Pal.muted,
                           ),
                         ),
@@ -777,7 +723,7 @@ class _SettingsTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                BauChevron(),
+                BauChevron(size: 26 * scale),
               ],
             ),
           ),
@@ -785,126 +731,4 @@ class _SettingsTile extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// Onda blu e cuore dorato del template, limitati alla pagina Impostazioni.
-class _SettingsDecoration extends CustomPainter {
-  const _SettingsDecoration();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0x5032b5ff), Color(0x0044c4fc), Color(0x6041c5ff)],
-        ).createShader(rect),
-    );
-    // Sostituisce l'onda standard in fondo alla sola pagina Impostazioni.
-    // La sfumatura evita una seconda cresta e un secondo cuore sovrapposti.
-    final footer = Rect.fromLTRB(0, h * .79, w, h);
-    canvas.drawRect(
-      footer,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0x008ed5f6), Color(0xff8ed5f6), Color(0xff8ed5f6)],
-          stops: [0, .22, 1],
-        ).createShader(footer),
-    );
-    final crest = Path()
-      ..moveTo(0, h * .932)
-      ..cubicTo(w * .18, h * .855, w * .27, h * .963, w * .50, h * .943)
-      ..cubicTo(w * .73, h * .89, w * .78, h * .86, w, h * .936);
-    final wave = Path.from(crest)
-      ..lineTo(w, h)
-      ..lineTo(0, h)
-      ..close();
-    canvas.drawPath(
-      wave,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xff27a8f4), Color(0xff0872ce)],
-        ).createShader(Rect.fromLTRB(0, h * .86, w, h)),
-    );
-    canvas.drawPath(
-      crest,
-      Paint()
-        ..color = const Color(0xffe4faff)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3,
-    );
-    for (final m in crest.computeMetrics()) {
-      for (double d = 0; d < m.length; d += 11) {
-        canvas.drawPath(
-          m.extractPath(d, d + 6),
-          Paint()
-            ..color = const Color(0xff91dcff)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.5,
-        );
-      }
-    }
-    final cx = w / 2;
-    final cy = h * .932;
-    final heart = Path()
-      ..moveTo(w * .29, h * .933)
-      ..quadraticBezierTo(w * .43, h * .971, cx, cy)
-      ..cubicTo(cx - 36, cy - 22, cx - 18, cy - 49, cx, cy - 31)
-      ..cubicTo(cx + 18, cy - 49, cx + 36, cy - 22, cx, cy)
-      ..quadraticBezierTo(w * .57, h * .956, w * .71, h * .918);
-    canvas.drawPath(
-      heart,
-      Paint()
-        ..color = const Color(0xffd18c00)
-        ..strokeWidth = 5
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-    canvas.drawPath(
-      heart,
-      Paint()
-        ..color = const Color(0xffffd331)
-        ..strokeWidth = 3
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-    // Impronte decorative sul bordo inferiore.
-    for (final x in [.12, .29, .70, .83, .95]) {
-      final center = Offset(w * x, h * .973);
-      final paint = Paint()..color = const Color(0xffa5e1ff);
-      canvas.drawOval(
-        Rect.fromCenter(center: center, width: 17, height: 13),
-        paint,
-      );
-      for (final toe in [
-        (-10.0, -9.0),
-        (-4.0, -14.0),
-        (4.0, -14.0),
-        (10.0, -9.0),
-      ]) {
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: center + Offset(toe.$1, toe.$2),
-            width: 5.5,
-            height: 8,
-          ),
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

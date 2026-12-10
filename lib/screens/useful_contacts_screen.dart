@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../utils.dart';
 import '../bau_design.dart';
 import '../l10n.dart';
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
+import 'settings_layout.dart';
 
 class UsefulContactsScreen extends StatefulWidget {
   const UsefulContactsScreen({super.key});
@@ -121,6 +123,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
         ),
       ),
     );
+    disposeLater([name, role, phone, email, notes]);
   }
 
   Future<void> _delete(UsefulContact c) async {
@@ -233,53 +236,62 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    return Scaffold(
-      appBar: BauAppBar(title: tr('Contatti Utili')),
+    return SettingsPageLayout(
+      title: tr('Contatti Utili'),
+      bottomPadding: 96,
       floatingActionButton: FloatingActionButton(
         onPressed: () => _edit(),
         child: const Icon(Icons.add),
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: BauDesign.maxWidth),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-            children: [
-              MuffinPerch(
-                asset: 'assets/muffin_contatti.webp',
-                message: tr('Qui trovi i contatti utili per il tuo animale!'),
-                child: BauPanel(
-                  color: const Color(0xffdff2fd),
-                  stitch: const Color(0xff7fbbe0),
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    tr(
-                      'Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.',
-                    ),
-                    textAlign: TextAlign.center,
-                    style: BauDesign.body.copyWith(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: BauDesign.brown,
-                    ),
+      children: (width, scale) => [
+        SettingsHero(
+          asset: 'assets/muffin_contatti.webp',
+          size: 138 * scale,
+          visibleBottom: .9875,
+          child: BauPanel(
+            color: const Color(0xffdff2fd),
+            stitch: const Color(0xff7fbbe0),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Text(
+                  tr('Qui trovi i contatti utili per il tuo animale!'),
+                  textAlign: TextAlign.center,
+                  style: BauDesign.title.copyWith(fontSize: 16 * scale),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  tr(
+                    'Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.',
+                  ),
+                  textAlign: TextAlign.center,
+                  style: BauDesign.body.copyWith(
+                    fontSize: 14 * scale,
+                    fontWeight: FontWeight.w700,
+                    color: BauDesign.brown,
                   ),
                 ),
-              ),
-              if (store.usefulContacts.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    tr('Nessun contatto salvato.'),
-                    textAlign: TextAlign.center,
-                    style: BauDesign.body.copyWith(color: Colors.grey.shade600),
-                  ),
-                )
-              else
-                for (final c in store.usefulContacts) _card(c),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
+        if (store.usefulContacts.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: BauPanel(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                tr('Nessun contatto salvato.'),
+                textAlign: TextAlign.center,
+                style: BauDesign.body.copyWith(color: Colors.grey.shade600),
+              ),
+            ),
+          )
+        else
+          SettingsAdaptiveRows(
+            children: [for (final c in store.usefulContacts) _card(c)],
+          ),
+      ],
     );
   }
 }

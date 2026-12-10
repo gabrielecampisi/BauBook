@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../utils.dart';
 import '../bau_design.dart';
 import '../gemini_service.dart';
 import '../store.dart';
@@ -85,6 +86,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
   final _scroll = ScrollController();
   final _msgs = <_Msg>[];
   bool _busy = false;
+  String _pendingClarification = '';
   final _speech = stt.SpeechToText();
   bool _listening = false;
 
@@ -212,19 +214,21 @@ class _AssistantScreenState extends State<AssistantScreen> {
   Future<void> _toggleMic() async {
     if (_listening) {
       await _speech.stop();
-      setState(() => _listening = false);
+      if (mounted) setState(() => _listening = false);
       return;
     }
     final msg = ScaffoldMessenger.of(context);
     final ok = await _speech.initialize(
       onStatus: (s) {
-        if ((s == 'done' || s == 'notListening') && mounted)
+        if ((s == 'done' || s == 'notListening') && mounted) {
           setState(() => _listening = false);
+        }
       },
       onError: (_) {
         if (mounted) setState(() => _listening = false);
       },
     );
+    if (!mounted) return;
     if (!ok) {
       msg.showSnackBar(
         SnackBar(
@@ -242,6 +246,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         partialResults: true,
       ),
       onResult: (r) {
+        if (!mounted) return;
         _ctrl.text = r.recognizedWords;
         _ctrl.selection = TextSelection.collapsed(offset: _ctrl.text.length);
       },
@@ -271,13 +276,23 @@ class _AssistantScreenState extends State<AssistantScreen> {
     final text = _ctrl.text.trim();
     if (text.isEmpty || _busy) return;
     final store = context.read<AppStore>();
+    final clarification = GeminiService.canClarify(text, store.dogs)
+        ? _pendingClarification
+        : '';
     if (GeminiService.asksCapabilities(text) ||
-        !GeminiService.recognisesPrompt(text, store.dogs)) {
+        (!GeminiService.recognisesPrompt(text, store.dogs) &&
+            clarification.isEmpty)) {
+      _pendingClarification = '';
       _showCapabilities(text);
       return;
     }
     if (store.activeKey.isEmpty) {
-      await _askKey();
+      setState(() => _busy = true);
+      try {
+        await _askKey();
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
       if (store.activeKey.isEmpty || !mounted) return;
     }
     if (store.dogs.isEmpty) {
@@ -300,6 +315,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         store.newId,
         customModels: store.modelsFor(store.provider),
         customBaseUrl: store.customBaseUrl,
+        previousRequest: clarification,
         privateValues: [
           store.defaultOwnerName,
           store.defaultOwnerPhone,
@@ -314,6 +330,12 @@ class _AssistantScreenState extends State<AssistantScreen> {
           ],
         ],
       );
+      _pendingClarification =
+          r.actions.isEmpty &&
+              r.text.trim().endsWith('?') &&
+              r.text != GeminiService.supportedCapabilities
+          ? (clarification.isEmpty ? text : '$clarification $text')
+          : '';
       _msgs.add(_Msg(false, r.text, r.actions));
     } catch (e) {
       _msgs.add(_Msg(false, e.toString().replaceFirst('Exception: ', '')));
@@ -497,11 +519,12 @@ class _AssistantScreenState extends State<AssistantScreen> {
                                   : 'URL non valido: serve http:// o https:// con un host.',
                             );
                           }
-                          if (key.isEmpty)
+                          if (key.isEmpty) {
                             return setD(
                               () =>
                                   err = 'Inserisci la chiave API del provider.',
                             );
+                          }
                           if (model.isEmpty) {
                             return setD(
                               () => err = 'Indica almeno un modello da usare (es. gpt-4o-mini).',
@@ -525,13 +548,14 @@ class _AssistantScreenState extends State<AssistantScreen> {
                           await store.setProvider(prov);
                           if (dialogCtx.mounted) Navigator.pop(dialogCtx);
                         } catch (error) {
-                          if (ctx.mounted)
+                          if (ctx.mounted) {
                             setD(() {
                               saving = false;
                               err = tr(
                                 'Impossibile completare il salvataggio. Riprova.',
                               );
                             });
+                          }
                         }
                       },
                 child: BauSavingLabel(saving: saving, label: tr('Salva')),
@@ -541,6 +565,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         ),
       ),
     );
+    disposeLater([c, base, modelCtrl]);
   }
 
   Future<void> _confirm(_Msg m) async {

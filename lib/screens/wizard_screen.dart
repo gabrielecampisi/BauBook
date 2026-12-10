@@ -140,8 +140,8 @@ class _WizardScreenState extends State<WizardScreen> {
       context,
       MaterialPageRoute(builder: (_) => const BackupScreen()),
     );
-    if (!mounted) return;
-    await context.read<AppStore>().completeWizard();
+    // Il ripristino riuscito completa il wizard dalla schermata Backup.
+    // Tornare indietro o annullare non deve completare la configurazione.
   }
 
   static const _labels = [

@@ -305,4 +305,4 @@ Der Gesundheitspass für Ihren Hund oder Ihre Katze, bereit zum Teilen
   al massimo 69. Tutte sotto i limiti della Console.
 - Nella Console le note di rilascio si inseriscono per ogni lingua nella pagina della versione.
 - La Console non importa file: i testi si incollano a mano, un campo per lingua.
-- La versione dell'app è `1.0.4+2018` in `pubspec.yaml`, allineata a `lib/changelog.dart`.
+- La versione dell'app è `1.0.5+2019` in `pubspec.yaml`, allineata a `lib/changelog.dart`.

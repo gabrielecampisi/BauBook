@@ -7,6 +7,7 @@ class AiPrivacy {
   final Map<String, String> _aliases = {};
   final Map<String, String> _local = {};
   final Map<String, String> _private = {};
+  final Set<String> _privateNumbers = {};
   final Map<String, Dog> animals = {};
   final Map<String, Entry> entries = {};
 
@@ -29,6 +30,10 @@ class AiPrivacy {
       final clean = value.trim();
       if (clean.isEmpty) continue;
       _private[clean.toLowerCase()] = clean;
+      if (RegExp(r'^\+?[\d\s()./‐-―-]+$').hasMatch(clean)) {
+        final digits = clean.replaceAll(RegExp(r'\D'), '');
+        if (digits.length >= 5) _privateNumbers.add(digits);
+      }
       for (final word in clean.split(RegExp(r'\s+'))) {
         if (word.length >= 2 &&
             RegExp(r'^[\p{L}]+$', unicode: true).hasMatch(word)) {
@@ -117,6 +122,11 @@ domenica mattina sera mezzogiorno notte minuti
 
   String encode(String original) {
     var text = original;
+    // Numeri noti possono essere digitati con spazi, parentesi o trattini diversi.
+    for (final digits in _privateNumbers) {
+      final pattern = digits.split('').join(r'[\s()./‐-―-]*');
+      text = text.replaceAll(RegExp('(?<!\\d)$pattern(?!\\d)'), ' RISERVATO ');
+    }
     // Prima i dati noti, anche se contengono parole del vocabolario.
     final secrets = _private.values.toList()
       ..sort((a, b) => b.length.compareTo(a.length));
@@ -155,8 +165,11 @@ domenica mattina sera mezzogiorno notte minuti
       if (animals.containsKey(v) || v == 'RISERVATO') return v;
       // Anche una parola uguale ad un alias immesso dall'utente non può
       // trasportare dati: gli alias sono risolti soltanto localmente.
-      if (_isDate(v) || _number.hasMatch(v) || _words.contains(v.toLowerCase()))
+      if (_isDate(v) ||
+          _number.hasMatch(v) ||
+          _words.contains(v.toLowerCase())) {
         return v.toLowerCase();
+      }
       if (RegExp(r'^[.,!?;:()/-]$').hasMatch(v)) return v;
       return _opaque(v);
     });
@@ -167,9 +180,10 @@ domenica mattina sera mezzogiorno notte minuti
     (m) => _local[m[0]!.toUpperCase()] ?? m[0]!,
   );
 
-  String history() {
+  String history({Set<String>? onlyAnimals}) {
     final b = StringBuffer();
     for (final a in animals.entries) {
+      if (onlyAnimals != null && !onlyAnimals.contains(a.key)) continue;
       final d = a.value;
       b.writeln(
         '${a.key} (${d.isCat ? 'gatto' : 'cane'}'
@@ -178,8 +192,9 @@ domenica mattina sera mezzogiorno notte minuti
         ')',
       );
       if (d.allergies.isNotEmpty) b.writeln('allergie: ${encode(d.allergies)}');
-      if (d.conditions.isNotEmpty)
+      if (d.conditions.isNotEmpty) {
         b.writeln('patologie: ${encode(d.conditions)}');
+      }
       final list = List<Entry>.of(d.entries)
         ..sort((a, b) => b.date.compareTo(a.date));
       for (final e in list.take(40)) {

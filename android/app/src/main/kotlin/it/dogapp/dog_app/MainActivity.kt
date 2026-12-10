@@ -1,5 +1,7 @@
 package it.dogapp.dog_app
 
+import android.app.Activity
+import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
 import io.flutter.embedding.android.FlutterActivity
@@ -11,11 +13,48 @@ import io.flutter.plugin.common.MethodChannel
 /// Framework (content://). Il permesso viene chiesto in scrittura e reso
 /// persistente dal picker, così il salvataggio funziona anche dopo il riavvio.
 class MainActivity : FlutterActivity() {
+    private var stickerResult: MethodChannel.Result? = null
+    private val stickerRequest = 9621
     private val channelName = "it.baubook.app/saf"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "it.baubook.app/stickers").setMethodCallHandler { call, result ->
+            if (call.method != "addPack") {
+                result.notImplemented()
+            } else if (stickerResult != null) {
+                result.success("failed")
+            } else {
+                val intent = Intent("com.whatsapp.intent.action.ENABLE_STICKER_PACK").apply {
+                    putExtra("sticker_pack_id", "baubook_muffin_01")
+                    putExtra("sticker_pack_authority", "$packageName.stickers")
+                    putExtra("sticker_pack_name", "Muffin - BauBook")
+                }
+                val targets = listOf("com.whatsapp", "com.whatsapp.w4b").filter {
+                    Intent(intent).setPackage(it).resolveActivity(packageManager) != null
+                }
+                if (targets.isEmpty()) {
+                    result.success("unavailable")
+                } else {
+                    try {
+                        stickerResult = result
+                        val target = Intent(intent).setPackage(targets.first())
+                        val launch = if (targets.size == 1) target else
+                            Intent.createChooser(target, null).apply {
+                                putExtra(Intent.EXTRA_INITIAL_INTENTS,
+                                    arrayOf(Intent(intent).setPackage(targets[1])))
+                            }
+                        startActivityForResult(launch, stickerRequest)
+                    } catch (e: Exception) {
+                        stickerResult = null
+                        result.success("failed")
+                    }
+                }
+            }
+        }
+        MethodChannel(messenger, channelName, io.flutter.plugin.common.StandardMethodCodec.INSTANCE,
+            messenger.makeBackgroundTaskQueue())
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
@@ -33,6 +72,19 @@ class MainActivity : FlutterActivity() {
                     result.error("saf_error", e.message, null)
                 }
             }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == stickerRequest) {
+            val status = when {
+                resultCode == Activity.RESULT_OK -> "added"
+                data?.hasExtra("validation_error") == true -> "failed"
+                else -> "cancelled"
+            }
+            stickerResult?.success(status)
+            stickerResult = null
+        }
     }
 
     /// Nomi e id dei documenti nella cartella scelta.
@@ -65,18 +117,22 @@ class MainActivity : FlutterActivity() {
             tree,
             DocumentsContract.getTreeDocumentId(tree),
         )
-        val existing = children(tree).firstOrNull { it.first == name }
-        val document = if (existing != null) {
-            DocumentsContract.buildDocumentUriUsingTree(tree, existing.second)
-        } else {
-            DocumentsContract.createDocument(contentResolver, root, "application/json", name)
-                ?: throw IllegalStateException("La cartella scelta non permette di scrivere")
+        // Il nome è univoco. Non sovrascrivere una copia precedente, neppure in caso di collisione.
+        if (children(tree).any { it.first == name }) {
+            throw IllegalStateException("Esiste già una copia con questo nome")
         }
-        contentResolver.openOutputStream(document, "wt")?.use { it.write(bytes) }
+        val document = DocumentsContract.createDocument(contentResolver, root, "application/json", name)
             ?: throw IllegalStateException("La cartella scelta non permette di scrivere")
+        try {
+            contentResolver.openOutputStream(document, "wt")?.use { it.write(bytes) }
+                ?: throw IllegalStateException("La cartella scelta non permette di scrivere")
+        } catch (e: Exception) {
+            runCatching { DocumentsContract.deleteDocument(contentResolver, document) }
+            throw e
+        }
 
         val automatic = children(tree)
-            .filter { it.first.startsWith("baubook_auto_") && it.first.endsWith(".json") }
+            .filter { Regex("^baubook_auto_[0-9]{8}_([0-9]{4}|[0-9]{6}_[0-9]+)\\.json$").matches(it.first) }
             .sortedByDescending { it.first }
         val limit = if (keep < 1) 1 else keep
         automatic.drop(limit).forEach { (_, id) ->

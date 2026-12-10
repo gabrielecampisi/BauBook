@@ -5,6 +5,8 @@ import 'package:baubook/changelog.dart';
 import 'package:baubook/bau_design.dart';
 import 'package:baubook/l10n.dart';
 import 'package:baubook/screens/backup_screen.dart';
+import 'package:baubook/screens/auto_backup_screen.dart';
+import 'package:baubook/screens/settings_layout.dart';
 import 'package:baubook/screens/more_sheet.dart';
 import 'package:baubook/screens/useful_contacts_screen.dart';
 import 'package:baubook/store.dart';
@@ -127,9 +129,12 @@ void main() {
             lessThan(2),
           );
           final panel = t.getRect(
-            find.byKey(const ValueKey('settings-first-panel')),
+            find.byKey(const ValueKey('settings-hero-panel')),
           );
-          expect(panel.top, greaterThan(mascotRect.bottom));
+          expect(
+            (mascotRect.top + mascotRect.height * .99 - panel.top).abs(),
+            lessThan(4),
+          );
           expect(
             find.text(
               tr(
@@ -188,4 +193,139 @@ void main() {
       }
     },
   );
+  testWidgets('Sottopagine Impostazioni: cinque lingue e testo ingrandito', (
+    t,
+  ) async {
+    final originalLang = L10n.code;
+    addTearDown(() {
+      L10n.code = originalLang;
+      t.view.resetPadding();
+      t.view.resetViewPadding();
+      return t.binding.setSurfaceSize(null);
+    });
+    for (final (locale, width, fontScale) in [
+      ('it', 320.0, 1.6),
+      ('de', 320.0, 1.6),
+      ('fr', 390.0, 1.3),
+      ('es', 800.0, 1.6),
+      ('en', 430.0, 1.0),
+      ('it', 1440.0, 1.0),
+    ]) {
+      L10n.code = locale;
+      await t.binding.setSurfaceSize(Size(width, 844));
+      t.view.viewPadding = FakeViewPadding(top: 32 * t.view.devicePixelRatio);
+      t.view.padding = t.view.viewPadding;
+      final store = AppStore();
+      await t.pumpWidget(const SizedBox());
+      await t.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: store,
+          child: MaterialApp(
+            theme: buildTheme(false),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(fontScale)),
+              child: BauStatusBarSafeArea(child: child!),
+            ),
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Column(
+                  children: [
+                    TextButton(
+                      onPressed: () => showMoreSheet(context),
+                      child: const Text('OPEN'),
+                    ),
+                    TextButton(
+                      onPressed: () => openDonation(context),
+                      child: const Text('DONATE'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const BackupScreen()),
+                      ),
+                      child: const Text('BACKUP'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AutoBackupScreen(),
+                        ),
+                      ),
+                      child: const Text('AUTO'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const UsefulContactsScreen(),
+                        ),
+                      ),
+                      child: const Text('CONTACTS'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      for (final (route, asset) in [
+        ('OPEN', 'impostazioni'),
+        ('BACKUP', 'backup'),
+        ('AUTO', 'backup'),
+        ('CONTACTS', 'contatti'),
+        ('DONATE', 'donazioni'),
+      ]) {
+        await t.tap(find.text(route));
+        await t.pumpAndSettle();
+        expect(find.byType(SettingsPageLayout), findsOneWidget);
+        final rect = t.getRect(find.byType(ListView));
+        expect(rect.width, closeTo(width, 1));
+        expect((rect.center.dx - width / 2).abs(), lessThan(1));
+        if (route == 'OPEN' && width == 1440) {
+          final first = t.getRect(
+            find.byKey(const ValueKey('settings-first-panel')),
+          );
+          final second = t.getRect(find.text(tr('Backup e ripristino')));
+          expect(second.left, greaterThan(first.right));
+          await t.binding.setSurfaceSize(const Size(390, 844));
+          await t.pumpAndSettle();
+          final firstNarrow = t.getRect(
+            find.byKey(const ValueKey('settings-first-panel')),
+          );
+          final secondNarrow = t.getRect(find.text(tr('Backup e ripristino')));
+          expect(secondNarrow.top, greaterThan(firstNarrow.bottom));
+          expect(t.takeException(), isNull);
+          await t.binding.setSurfaceSize(Size(width, 844));
+          await t.pumpAndSettle();
+        }
+        final mascot = find.byWidgetPredicate(
+          (w) =>
+              w is Image &&
+              w.image is AssetImage &&
+              (w.image as AssetImage).assetName == 'assets/muffin_$asset.webp',
+        );
+        final hero = t.getRect(mascot);
+        final back = t.getRect(find.byTooltip(tr('Indietro')));
+        expect(hero.overlaps(back), false);
+        expect(back.top, greaterThanOrEqualTo(32));
+        expect(t.takeException(), isNull);
+        // Scorrere anche ciò che non è montato inizialmente dal ListView.
+        for (var i = 0; i < 5; i++) {
+          await t.drag(find.byType(ListView), const Offset(0, -350));
+          await t.pumpAndSettle();
+          expect(
+            t.takeException(),
+            isNull,
+            reason: '$route / $locale / $fontScale',
+          );
+        }
+        Navigator.of(t.element(find.byType(SettingsPageLayout))).pop();
+        await t.pumpAndSettle();
+      }
+    }
+  });
 }

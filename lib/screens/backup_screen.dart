@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../utils.dart';
 import '../bau_design.dart';
 import '../store.dart';
 import '../theme.dart';
 import 'auto_backup_screen.dart';
+import 'settings_layout.dart';
 import '../l10n.dart';
 
 class BackupScreen extends StatefulWidget {
@@ -18,6 +20,7 @@ class BackupScreen extends StatefulWidget {
 
 class _BackupScreenState extends State<BackupScreen> {
   bool _busy = false;
+  bool _dialogOpen = false;
 
   void _msg(String t) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
@@ -71,19 +74,21 @@ class _BackupScreenState extends State<BackupScreen> {
         ],
       ),
     );
+    disposeLater([c]);
     if (res == null || !required) return res;
     return res.isEmpty ? null : res;
   }
 
   Future<void> _backup() async {
-    if (_busy) return;
+    if (_busy || _dialogOpen) return;
     // Nel browser non c'è un foglio di condivisione affidabile per i file:
     // il backup diventa un download.
     if (kIsWeb) return _backupLocal();
-    setState(() => _busy = true);
+    _dialogOpen = true;
     try {
       final pw = await _askPassword();
       if (pw == null || !mounted) return;
+      setState(() => _busy = true);
       final store = context.read<AppStore>();
       final name = store.backupFileName;
       final bytes = await store.createBackupBytes(password: pw);
@@ -96,20 +101,22 @@ class _BackupScreenState extends State<BackupScreen> {
           subject: 'Backup BauBook',
         ),
       );
-      if (r.status != ShareResultStatus.dismissed) await store.markBackup();
+      if (r.status == ShareResultStatus.success) await store.markBackup();
     } catch (e) {
       if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
     } finally {
+      _dialogOpen = false;
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _backupLocal() async {
-    if (_busy) return;
-    setState(() => _busy = true);
+    if (_busy || _dialogOpen) return;
+    _dialogOpen = true;
     try {
       final pw = await _askPassword();
       if (pw == null || !mounted) return;
+      setState(() => _busy = true);
       final store = context.read<AppStore>();
       final name = store.backupFileName;
       final bytes = await store.createBackupBytes(password: pw);
@@ -128,11 +135,27 @@ class _BackupScreenState extends State<BackupScreen> {
     } catch (e) {
       if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
     } finally {
+      _dialogOpen = false;
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _restore() async {
+    if (_busy || _dialogOpen) return;
+    _dialogOpen = true;
+    try {
+      await _restoreInternal();
+    } catch (error) {
+      if (mounted) {
+        _msg(trp('Ripristino non riuscito: {e}', {'e': _clean(error)}));
+      }
+    } finally {
+      _dialogOpen = false;
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _restoreInternal() async {
     final store = context.read<AppStore>();
     final picked = await FilePicker.pickFiles();
     if (picked.isEmpty || !mounted) return;
@@ -229,134 +252,107 @@ class _BackupScreenState extends State<BackupScreen> {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    return Scaffold(
-      backgroundColor: BauDesign.sky,
-      body: Stack(
-        children: [
-          const Positioned.fill(child: BauBackdrop()),
-          SafeArea(
-            minimum: const EdgeInsets.only(top: 8),
-            child: LayoutBuilder(
-              builder: (context, viewport) {
-                final width = viewport.maxWidth.clamp(0.0, 620.0).toDouble();
-                final inset = width < 390 ? 8.0 : 11.0;
-                final scale = (width / 390).clamp(.84, 1.35).toDouble();
-                return Center(
-                  child: SizedBox(
-                    width: width,
-                    child: ListView(
-                      padding: EdgeInsets.fromLTRB(inset, 4, inset, 24),
-                      children: [
-                        _BackupHeader(scale: scale),
-                        if (_busy)
-                          const Padding(
-                            padding: EdgeInsets.only(top: 8),
-                            child: LinearProgressIndicator(),
-                          ),
-                        SizedBox(height: 12 * scale),
-                        _BackupTile(
-                          scale: scale,
-                          icon: Icons.cloud_upload_outlined,
-                          color: const Color(0xff169b40),
-                          tint: const Color(0xffd5f3d4),
-                          title: tr('Backup sul cloud'),
-                          subtitle: tr(
-                            kIsWeb
-                                ? 'Scarica il file e caricalo su Drive, OneDrive o iCloud.'
-                                : 'Condividi il file su Drive, OneDrive, iCloud…',
-                          ),
-                          onTap: _busy ? null : _backup,
-                        ),
-                        _BackupTile(
-                          scale: scale,
-                          icon: Icons.storage_rounded,
-                          color: const Color(0xff0789df),
-                          tint: const Color(0xffd0f4ff),
-                          title: tr(
-                            kIsWeb ? 'Scarica il backup' : 'Backup locale',
-                          ),
-                          subtitle: tr(
-                            kIsWeb ? 'Salva il file .json sul computer' : 'Salva il file in una cartella del dispositivo',
-                          ),
-                          onTap: _busy ? null : _backupLocal,
-                        ),
-                        _BackupTile(
-                          scale: scale,
-                          icon: Icons.cloud_download_outlined,
-                          color: const Color(0xffe77b00),
-                          tint: const Color(0xffffeabe),
-                          title: tr('Ripristina backup'),
-                          subtitle: tr(
-                            'Scegli il file dal cloud o dalla memoria del dispositivo',
-                          ),
-                          onTap: _busy ? null : _restore,
-                        ),
-                        _BackupTile(
-                          scale: scale,
-                          icon: Icons.event_repeat_rounded,
-                          color: const Color(0xff7851cd),
-                          tint: const Color(0xffe9e0ff),
-                          title: tr('Copia automatica'),
-                          subtitle: store.autoBackupSummary,
-                          detail: kIsWeb
-                              ? tr(
-                                  'Nel browser puoi scaricare una copia quando vuoi',
-                                )
-                              : store.autoBackupDirLabel,
-                          onTap: _busy ? null : _openAutomatic,
-                          configuration: Padding(
-                            padding: EdgeInsets.only(top: 6 * scale),
-                            child: OutlinedButton.icon(
-                              key: const ValueKey('automatic-backup-settings'),
-                              onPressed: _busy ? null : _openAutomatic,
-                              icon: const Icon(
-                                Icons.settings_outlined,
-                                size: 18,
-                              ),
-                              label: Text(tr('Impostazioni')),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size(0, 38),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 6,
-                                ),
-                                foregroundColor: BauDesign.action,
-                                backgroundColor: Colors.white,
-                                side: const BorderSide(
-                                  color: BauDesign.action,
-                                  width: 1.4,
-                                ),
-                                textStyle: const TextStyle(
-                                  fontFamily: 'Baloo2',
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                                shape: const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(11),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          trailing: kIsWeb
-                              ? null
-                              : Switch(
-                                  value: store.autoBackupEnabled,
-                                  activeThumbColor: Colors.white,
-                                  activeTrackColor: const Color(0xff0089ec),
-                                  onChanged: _busy ? null : _toggleAutomatic,
-                                ),
-                        ),
-                      ],
+    return SettingsPageLayout(
+      title: L10n.code == 'it'
+          ? 'Backup e Ripristino'
+          : tr('Backup e ripristino'),
+      children: (width, scale) => [
+        _BackupHeader(scale: scale),
+        if (_busy)
+          const Padding(
+            padding: EdgeInsets.only(top: 8),
+            child: LinearProgressIndicator(),
+          ),
+        SizedBox(height: 12 * scale),
+        SettingsAdaptiveRows(
+          children: [
+            _BackupTile(
+              scale: scale,
+              icon: Icons.cloud_upload_outlined,
+              color: const Color(0xff169b40),
+              tint: const Color(0xffd5f3d4),
+              title: tr('Backup sul cloud'),
+              subtitle: tr(
+                kIsWeb
+                    ? 'Scarica il file e caricalo su Drive, OneDrive o iCloud.'
+                    : 'Condividi il file su Drive, OneDrive, iCloud…',
+              ),
+              onTap: _busy ? null : _backup,
+            ),
+            _BackupTile(
+              scale: scale,
+              icon: Icons.storage_rounded,
+              color: const Color(0xff0789df),
+              tint: const Color(0xffd0f4ff),
+              title: tr(kIsWeb ? 'Scarica il backup' : 'Backup locale'),
+              subtitle: tr(
+                kIsWeb
+                    ? 'Salva il file .json sul computer'
+                    : 'Salva il file in una cartella del dispositivo',
+              ),
+              onTap: _busy ? null : _backupLocal,
+            ),
+            _BackupTile(
+              scale: scale,
+              icon: Icons.cloud_download_outlined,
+              color: const Color(0xffe77b00),
+              tint: const Color(0xffffeabe),
+              title: tr('Ripristina backup'),
+              subtitle: tr(
+                'Scegli il file dal cloud o dalla memoria del dispositivo',
+              ),
+              onTap: _busy ? null : _restore,
+            ),
+            _BackupTile(
+              scale: scale,
+              icon: Icons.event_repeat_rounded,
+              color: const Color(0xff7851cd),
+              tint: const Color(0xffe9e0ff),
+              title: tr('Copia automatica'),
+              subtitle: store.autoBackupSummary,
+              detail: kIsWeb
+                  ? tr('Nel browser puoi scaricare una copia quando vuoi')
+                  : store.autoBackupDirLabel,
+              onTap: _busy ? null : _openAutomatic,
+              configuration: Padding(
+                padding: EdgeInsets.only(top: 6 * scale),
+                child: OutlinedButton.icon(
+                  key: const ValueKey('automatic-backup-settings'),
+                  onPressed: _busy ? null : _openAutomatic,
+                  icon: const Icon(Icons.settings_outlined, size: 18),
+                  label: Text(tr('Impostazioni')),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 38),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
+                    foregroundColor: BauDesign.action,
+                    backgroundColor: Colors.white,
+                    side: const BorderSide(color: BauDesign.action, width: 1.4),
+                    textStyle: const TextStyle(
+                      fontFamily: 'Baloo2',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(11)),
                     ),
                   ),
-                );
-              },
+                ),
+              ),
+              trailing: kIsWeb
+                  ? null
+                  : Switch(
+                      value: store.autoBackupEnabled,
+                      activeThumbColor: Colors.white,
+                      activeTrackColor: const Color(0xff0089ec),
+                      onChanged: _busy ? null : _toggleAutomatic,
+                    ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -369,96 +365,83 @@ class _BackupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mascot = 110 * scale;
-    const backSize = 44.0;
-    final mascotLeft = backSize + 6 * scale;
-    // Il PNG ha un margine trasparente sotto le zampe (circa il 6%).
-    final headerHeight = mascot * .93;
-    final title = L10n.code == 'it'
-        ? 'Backup e Ripristino'
-        : tr('Backup e ripristino');
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Column(
+    return SettingsHero(
+      asset: 'assets/muffin_backup.webp',
+      size: 116 * scale,
+      visibleBottom: .936,
+      child: BauPanel(
+        key: const ValueKey('backup-hero-panel'),
+        color: const Color(0xffdff2fd),
+        stitch: const Color(0xff7fbbe0),
+        radius: 25 * scale,
+        padding: EdgeInsets.fromLTRB(
+          13 * scale,
+          12 * scale,
+          12 * scale,
+          12 * scale,
+        ),
+        child: Row(
           children: [
-            SizedBox(height: headerHeight),
-            BauPanel(
-              key: const ValueKey('backup-hero-panel'),
-              color: const Color(0xffdff2fd),
-              stitch: const Color(0xff7fbbe0),
-              radius: 25 * scale,
-              padding: EdgeInsets.fromLTRB(
-                13 * scale,
-                12 * scale,
-                12 * scale,
-                12 * scale,
-              ),
-              child: Row(
-                children: [
-                  Tooltip(
-                    message: tr('Informazioni sul backup'),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: () => _showBackupInformation(context),
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            _BackupIcon(
-                              icon: Icons.cloud_sync_outlined,
-                              color: const Color(0xff0871d0),
-                              tint: const Color(0xffe6f8ff),
-                              size: 51 * scale,
-                            ),
-                            Positioned(
-                              right: -2,
-                              bottom: -2,
-                              child: Container(
-                                padding: const EdgeInsets.all(2),
-                                decoration: const BoxDecoration(
-                                  color: BauDesign.action,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.info_outline,
-                                  color: Colors.white,
-                                  size: 12 * scale,
-                                ),
-                              ),
-                            ),
-                          ],
+            Tooltip(
+              message: tr('Informazioni sul backup'),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () => _showBackupInformation(context),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      _BackupIcon(
+                        icon: Icons.cloud_sync_outlined,
+                        color: const Color(0xff0871d0),
+                        tint: const Color(0xffe6f8ff),
+                        size: 51 * scale,
+                      ),
+                      Positioned(
+                        right: -2,
+                        bottom: -2,
+                        child: Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: const BoxDecoration(
+                            color: BauDesign.action,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.info_outline,
+                            color: Colors.white,
+                            size: 12 * scale,
+                          ),
                         ),
                       ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 10 * scale),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('Backup e ripristino'),
+                    style: BauDesign.title.copyWith(
+                      fontSize: 22 * scale,
+                      height: 1.08,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                  SizedBox(width: 10 * scale),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          tr('Backup e ripristino'),
-                          style: BauDesign.title.copyWith(
-                            fontSize: 22 * scale,
-                            height: 1.08,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2 * scale),
-                        Text(
-                          tr(
-                            'Salva una copia dei tuoi dati e ripristinala quando vuoi.',
-                          ),
-                          style: TextStyle(
-                            color: const Color(0xff493b3b),
-                            fontSize: 13.5 * scale,
-                            height: 1.18,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
+                  SizedBox(height: 2 * scale),
+                  Text(
+                    tr(
+                      'Salva una copia dei tuoi dati e ripristinala quando vuoi.',
+                    ),
+                    style: TextStyle(
+                      color: const Color(0xff493b3b),
+                      fontSize: 13.5 * scale,
+                      height: 1.18,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ],
@@ -466,28 +449,7 @@ class _BackupHeader extends StatelessWidget {
             ),
           ],
         ),
-        Positioned(
-          top: 0,
-          left: mascotLeft,
-          width: mascot,
-          height: mascot,
-          child: IgnorePointer(
-            child: Image.asset(
-              'assets/muffin_backup.webp',
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            ),
-          ),
-        ),
-        Positioned(top: 16 * scale, left: 0, child: const BauBackButton()),
-        Positioned(
-          top: 16 * scale,
-          left: mascotLeft + mascot + 4 * scale,
-          right: 0,
-          height: 44,
-          child: BauTitle(title),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -566,6 +528,9 @@ class _BackupTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = 23 * scale;
+    final compact =
+        MediaQuery.sizeOf(context).width < 380 ||
+        MediaQuery.textScalerOf(context).scale(14) > 18;
     return Padding(
       padding: EdgeInsets.only(bottom: 7 * scale),
       child: Container(
@@ -678,12 +643,26 @@ class _BackupTile extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                  ?configuration,
+                                  if (!compact || trailing == null) ...[
+                                    ?configuration,
+                                  ] else ...[
+                                    const SizedBox(height: 4),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 4,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [?configuration, trailing!],
+                                    ),
+                                  ],
                                 ],
                               ),
                             ),
                             SizedBox(width: 5 * scale),
-                            trailing ?? BauChevron(size: 26 * scale),
+                            if (trailing == null)
+                              BauChevron(size: 26 * scale)
+                            else if (!compact)
+                              trailing!,
                           ],
                         ),
                       ),

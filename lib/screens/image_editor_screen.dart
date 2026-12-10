@@ -60,18 +60,20 @@ Future<String?> editAttachmentImage(
         final decoded = img.decodeImage(bytes);
         if (decoded != null) converted = img.encodePng(decoded);
       }
-      if (converted == null)
+      if (converted == null) {
         throw StateError('Formato immagine non supportato');
+      }
       await staging.writeAsBytes(converted);
     }
     if (!context.mounted) return null;
     if (!await editImage(context, staging.path)) return null;
     return await persist(staging.path);
   } catch (_) {
-    if (context.mounted)
+    if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(tr('Impossibile modificare questa immagine'))),
       );
+    }
     return null;
   } finally {
     if (temp != null) {
@@ -124,25 +126,36 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
   Uint8List? _bytes;
   int _version = 0;
   bool _busy = false;
+  bool _loadFailed = false;
 
   @override
   void initState() {
     super.initState();
-    File(widget.path).readAsBytes().then((b) {
-      if (mounted) setState(() => _bytes = b);
-    });
+    File(widget.path)
+        .readAsBytes()
+        .then((b) {
+          if (mounted) setState(() => _bytes = b);
+        })
+        .catchError((Object error) {
+          if (mounted) setState(() => _loadFailed = true);
+        });
   }
 
   Future<void> _rotateBy(int angle) async {
     if (_bytes == null || _busy) return;
     setState(() => _busy = true);
-    final out = await compute(_rotate, (bytes: _bytes!, angle: angle));
-    if (!mounted) return;
-    setState(() {
-      _bytes = out;
-      _version++;
-      _busy = false;
-    });
+    try {
+      final out = await compute(_rotate, (bytes: _bytes!, angle: angle));
+      if (!mounted) return;
+      setState(() {
+        _bytes = out;
+        _version++;
+      });
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _onCropped(CropResult result) async {
@@ -151,7 +164,15 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
         case CropSuccess(:final croppedImage):
           final png = widget.path.toLowerCase().endsWith('.png');
           final data = await compute(_encode, (bytes: croppedImage, png: png));
-          await File(widget.path).writeAsBytes(data);
+          final temporary = File(
+            '${widget.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
+          );
+          try {
+            await temporary.writeAsBytes(data, flush: true);
+            await temporary.rename(widget.path);
+          } finally {
+            if (await temporary.exists()) await temporary.delete();
+          }
           await FileImage(File(widget.path)).evict();
           PaintingBinding.instance.imageCache.clear();
           if (mounted) Navigator.pop(context, true);
@@ -177,7 +198,9 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
       appBar: BauAppBar(
         title: widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine',
       ),
-      body: _bytes == null
+      body: _loadFailed
+          ? Center(child: Text(tr('Impossibile modificare questa immagine')))
+          : _bytes == null
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [

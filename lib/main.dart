@@ -17,7 +17,7 @@ Future<void> main() async {
   await store.load();
   runApp(ChangeNotifierProvider.value(value: store, child: const DogApp()));
   // Permessi e plugin notifiche fuori dal percorso critico di avvio.
-  Notifications.init().then((_) => store.refreshTherapyNotifications());
+  Notifications.init().then((_) => store.refreshNotifications());
 }
 
 class DogApp extends StatefulWidget {
@@ -28,10 +28,28 @@ class DogApp extends StatefulWidget {
 }
 
 class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  void _notificationIssue() {
+    final issue = Notifications.issue.value;
+    if (issue == null || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || Notifications.issue.value != issue) return;
+      _messenger.currentState?.showSnackBar(
+        SnackBar(
+          content: Text(tr(issue)),
+          duration: const Duration(seconds: 8),
+        ),
+      );
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    Notifications.issue.addListener(_notificationIssue);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // Decodifica in anticipo i Muffin delle schermate successive.
       for (final a in const [
@@ -49,13 +67,16 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    Notifications.issue.removeListener(_notificationIssue);
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && mounted) {
-      context.read<AppStore>().refreshTherapyNotifications();
+      final store = context.read<AppStore>();
+      store.refreshNotifications();
+      store.autoBackupIfDue();
     }
   }
 
@@ -63,6 +84,7 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'BauBook',
+      scaffoldMessengerKey: _messenger,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(false),
       themeMode: ThemeMode.light,

@@ -12,6 +12,33 @@ import 'models.dart';
 class Notifications {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
+  static bool? _permissionGranted;
+  static bool _scheduleFailed = false;
+  static final issue = ValueNotifier<String?>(null);
+
+  static Future<void> checkPermissions() async {
+    if (!_ready) return;
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      if (android != null) {
+        _permissionGranted =
+            await android.areNotificationsEnabled() ?? _permissionGranted;
+      }
+      if (ios != null) {
+        _permissionGranted =
+            (await ios.checkPermissions())?.isEnabled ?? _permissionGranted;
+      }
+    } catch (_) {
+      /* older platforms and mocked channels */
+    }
+  }
 
   static Future<void> init() async {
     if (kIsWeb) return;
@@ -23,23 +50,48 @@ class Notifications {
           iOS: DarwinInitializationSettings(),
         ),
       );
-      await _plugin
+      final android = await _plugin
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.requestNotificationsPermission();
-      await _plugin
+      final ios = await _plugin
           .resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin
           >()
           ?.requestPermissions(alert: true, badge: true, sound: true);
+      _permissionGranted = android ?? ios;
+      _scheduleFailed = false;
       _ready = true;
+      await migrateIds(
+        await SharedPreferences.getInstance(),
+        () => _plugin.cancelAll(),
+      );
     } catch (_) {
       _ready = false;
     }
   }
 
-  static int _id(String id) => id.hashCode & 0x7fffffff;
+  static int _id(String id) => _stableId(id);
+
+  @visibleForTesting
+  static int stableId(String value) => _stableId(value);
+
+  static const _idVersionKey = 'notification_ids_v2';
+
+  /// Dopo il passaggio da String.hashCode a ID stabili, le notifiche già
+  /// programmate non sarebbero più annullabili: si azzerano una sola volta e
+  /// il chiamante le riprogramma. Restituisce true se la migrazione è partita.
+  @visibleForTesting
+  static Future<bool> migrateIds(
+    SharedPreferences prefs,
+    Future<void> Function() cancelAll,
+  ) async {
+    if (prefs.getBool(_idVersionKey) == true) return false;
+    await cancelAll();
+    await prefs.setBool(_idVersionKey, true);
+    return true;
+  }
 
   static Future<void> schedule(
     String id,
@@ -88,7 +140,7 @@ class Notifications {
     if (at.isBefore(DateTime.now())) return;
     Future<void> scheduleWith(AndroidScheduleMode mode) =>
         _plugin.zonedSchedule(
-          id: payload == null ? _id(id) : _stableId(id),
+          id: _stableId(id),
           payload: payload,
           title: title,
           body: body,
@@ -116,10 +168,13 @@ class Notifications {
         try {
           await scheduleWith(AndroidScheduleMode.inexactAllowWhileIdle);
         } catch (fallbackError) {
+          _scheduleFailed = true;
           debugPrint(
             'Notification fallback failed: ${fallbackError.runtimeType}',
           );
         }
+      } else {
+        _scheduleFailed = true;
       }
     }
   }
@@ -175,7 +230,11 @@ class Notifications {
           for (final dog in dogs)
             for (final e in dog.entries)
               if (e.type == EntryType.therapy)
-                for (final at in therapyOccurrences(e, now, limit: available))
+                for (final at in therapyOccurrences(
+                  e,
+                  now,
+                  limit: available + 1,
+                ))
                   (e: e, dog: dog, at: at),
         ]..sort((a, b) => a.at.compareTo(b.at));
         final android = _plugin
@@ -208,8 +267,9 @@ class Notifications {
           final n = item.value;
           if (previous != null &&
               previous.title == n.title &&
-              previous.body == n.body)
+              previous.body == n.body) {
             continue;
+          }
           await _one(
             item.key,
             n.title,
@@ -223,7 +283,33 @@ class Notifications {
         if (android != null && !exact && upcoming.isNotEmpty) {
           unawaited(_requestExactOnce(dogs));
         }
+        await checkPermissions();
+        final hasReminder =
+            upcoming.isNotEmpty ||
+            dogs.any(
+              (dog) => dog.entries.any(
+                (e) =>
+                    e.type != EntryType.therapy &&
+                    e.nextDate != null &&
+                    !e.nextDate!.isBefore(
+                      DateTime(now.year, now.month, now.day),
+                    ),
+              ),
+            );
+        issue.value = !hasReminder
+            ? null
+            : _permissionGranted == false
+            ? 'Notifiche disattivate: abilita le notifiche di BauBook nelle impostazioni del dispositivo.'
+            : _scheduleFailed
+            ? 'Non è stato possibile programmare tutti i promemoria. Riapri BauBook per riprovare.'
+            : android != null && !exact && upcoming.isNotEmpty
+            ? 'Per ricevere le terapie all\'ora esatta consenti "Sveglie e promemoria" a BauBook nelle impostazioni del dispositivo.'
+            : upcoming.length > available
+            ? 'Alcuni promemoria sono oltre il limite del dispositivo. Riapri BauBook periodicamente per aggiornarli.'
+            : null;
+        _scheduleFailed = false;
       } catch (error) {
+        issue.value = 'Non è stato possibile programmare tutti i promemoria. Riapri BauBook per riprovare.';
         debugPrint('Therapy notification refresh failed: ${error.runtimeType}');
       }
     });
@@ -232,6 +318,47 @@ class Notifications {
   }
 
   static const _maxDaily = 30;
+
+  static const reopenKey = 'reopen_reminder';
+  static const reopenAfterDays = 21;
+
+  /// True se esiste almeno un promemoria futuro (scadenza o terapia).
+  @visibleForTesting
+  static bool hasActiveReminders(List<Dog> dogs, DateTime now) {
+    for (final dog in dogs) {
+      for (final e in dog.entries) {
+        if (e.type == EntryType.therapy) {
+          if (therapyOccurrences(e, now, limit: 1).isNotEmpty) return true;
+        } else if (e.nextDate != null && !e.nextDate!.isBefore(now)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /// Notifica di sicurezza: invita a riaprire l'app prima che finiscano le
+  /// notifiche programmate. Viene spostata a ogni refresh e rimossa se non ci
+  /// sono promemoria attivi.
+  static Future<void> syncReopenReminder(
+    List<Dog> dogs, {
+    DateTime? now,
+  }) async {
+    if (!_ready) return;
+    final t = now ?? DateTime.now();
+    try {
+      await _plugin.cancel(id: _id(reopenKey));
+      if (!hasActiveReminders(dogs, t)) return;
+      await _one(
+        reopenKey,
+        'BauBook',
+        tr(
+          'Riapri BauBook per aggiornare i promemoria: così non ti perdi nessuna scadenza.',
+        ),
+        t.add(const Duration(days: reopenAfterDays)),
+      );
+    } catch (_) {}
+  }
 
   static Future<void> cancel(String id) async {
     if (!_ready) return;

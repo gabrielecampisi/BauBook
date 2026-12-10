@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../utils.dart';
 import '../bau_design.dart';
 import '../gemini_service.dart';
 import '../store.dart';
@@ -114,6 +115,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
         },
       ),
     );
+    disposeLater([c]);
   }
 
   Future<void> _remove(String m) async {

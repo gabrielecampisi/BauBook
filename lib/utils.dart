@@ -54,12 +54,15 @@ DateTime addMonths(DateTime d, int months) {
 }
 
 /// Intervallo di ripetizione di una voce ricorrente, in mesi.
-int? entryRepeatMonths(Entry e) => switch (e.type) {
-  EntryType.vaccine => 12,
-  EntryType.deworming => 3,
-  EntryType.parasite => defaultRepeatMonths(e.kind),
-  _ => null,
-};
+int? entryRepeatMonths(Entry e) =>
+    (e.repeatMonths != null && e.repeatMonths! > 0)
+    ? e.repeatMonths
+    : switch (e.type) {
+        EntryType.vaccine => 12,
+        EntryType.deworming => 3,
+        EntryType.parasite => defaultRepeatMonths(e.kind),
+        _ => null,
+      };
 
 /// Intervallo di ripetizione tipico per tipo di antiparassitario (mesi).
 int defaultRepeatMonths(String kind) => switch (kind) {
@@ -72,12 +75,20 @@ int defaultRepeatMonths(String kind) => switch (kind) {
 String icsForEntry(String dogName, String what, DateTime day) {
   String two(int n) => n.toString().padLeft(2, '0');
   String ymd(DateTime d) => '${d.year}${two(d.month)}${two(d.day)}';
-  final end = day.add(const Duration(days: 1));
+  final end = DateTime(day.year, day.month, day.day + 1);
+  String escape(String text) => text
+      .replaceAll(r'\', r'\\')
+      .replaceAll('\r\n', r'\n')
+      .replaceAll('\n', r'\n')
+      .replaceAll('\r', r'\n')
+      .replaceAll(';', r'\;')
+      .replaceAll(',', r'\,');
+  final description = escape('$dogName: $what');
   return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BauBook//IT\r\n'
       'BEGIN:VEVENT\r\nUID:${day.microsecondsSinceEpoch}-${what.hashCode}@baubook\r\n'
       'DTSTAMP:${ymd(DateTime.now())}T000000Z\r\nDTSTART;VALUE=DATE:${ymd(day)}\r\nDTEND;VALUE=DATE:${ymd(end)}\r\n'
-      'SUMMARY:$dogName: $what\r\n'
-      'BEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:$dogName: $what\r\nEND:VALARM\r\n'
+      'SUMMARY:$description\r\n'
+      'BEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:$description\r\nEND:VALARM\r\n'
       'END:VEVENT\r\nEND:VCALENDAR\r\n';
 }
 
@@ -110,13 +121,19 @@ class DateField extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(14),
       onTap: () async {
+        final first = firstDate ?? DateTime(1990);
+        final last = lastDate ?? DateTime(2100);
+        final original = value ?? DateTime.now();
+        final initial = original.isBefore(first)
+            ? first
+            : (original.isAfter(last) ? last : original);
         final d = await showDatePicker(
           context: context,
-          initialDate: value ?? DateTime.now(),
-          firstDate: firstDate ?? DateTime(1990),
-          lastDate: lastDate ?? DateTime(2100),
+          initialDate: initial,
+          firstDate: first,
+          lastDate: last,
         );
-        if (d != null) onChanged(d);
+        if (d != null && context.mounted) onChanged(d);
       },
       child: InputDecorator(
         decoration: InputDecoration(
@@ -130,4 +147,13 @@ class DateField extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Rilascia i controller di un dialog dopo la sua animazione di chiusura.
+void disposeLater(Iterable<ChangeNotifier> controllers) {
+  Future.delayed(const Duration(milliseconds: 500), () {
+    for (final c in controllers) {
+      c.dispose();
+    }
+  });
 }
