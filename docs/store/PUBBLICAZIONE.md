@@ -82,6 +82,36 @@ keytool -genkeypair -v -keystore keystore/baubook-release.jks -alias baubook \
 5. Quando il test è finito, **Promuovi in produzione** e invia per la revisione
    (di solito 1–3 giorni).
 
+## 6b. Caricare dalla riga di comando (facoltativo)
+
+Se vuoi che il caricamento lo faccia l'assistente, serve una sola cosa: la chiave
+dell'account di servizio.
+
+1. Su <https://console.cloud.google.com> crea un progetto e attiva
+   **Google Play Android Developer API**.
+2. Crea un **account di servizio** e una **chiave JSON**. Scarica il file.
+3. Nel Play Console: **Utenti e autorizzazioni** → **Invita nuovi utenti** → metti l'email
+   dell'account di servizio (finisce con `.iam.gserviceaccount.com`) → permessi
+   **Gestisci l'app** e **Rilascia sulle tracce** per BauBook.
+4. Salva il JSON fuori dal progetto, per esempio `~/chiavi/baubook-play.json`.
+
+Poi:
+
+```bash
+python3 -m venv tools/.venv
+tools/.venv/bin/pip install google-api-python-client google-auth
+
+export PLAY_SERVICE_ACCOUNT_JSON=~/chiavi/baubook-play.json
+
+tools/.venv/bin/python tools/play_upload.py --list-tracks          # nomi delle tracce
+tools/.venv/bin/python tools/play_upload.py --track beta --status draft
+```
+
+Le note di rilascio stanno in `docs/store/release_notes/<versione>/<lingua>.txt`
+(lingue: `it-IT`, `en-US`, `fr-FR`, `es-ES`, `de-DE`).
+Con `--status draft` la versione resta bozza: la controlli e premi **Avvia pubblicazione**.
+Con `--status inProgress` parte subito la revisione.
+
 ## 7. Dopo la pubblicazione
 
 - Aggiorna il README: sostituisci "L'app non è sul Play Store" con il link alla scheda.
