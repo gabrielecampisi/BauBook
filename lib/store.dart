@@ -13,6 +13,7 @@ import 'ai_backup.dart';
 import 'gemini_service.dart' show AiProvider, GeminiService;
 import 'l10n.dart';
 import 'models.dart';
+import 'muffin_content.dart';
 import 'regional_formats.dart';
 import 'utils.dart';
 import 'notifications.dart';
@@ -80,6 +81,9 @@ class AppStore extends ChangeNotifier {
   static const _autoBackupEnabledKey = 'auto_backup_enabled';
   static const _autoBackupDirKey = 'auto_backup_dir';
   static const _autoBackupDaysKey = 'auto_backup_days';
+  static const _muffinEnabledKey = 'muffin_curiosities_enabled_v1';
+  static const _muffinLastKey = 'muffin_last_fact_v1';
+  static const _muffinTopicsKey = 'muffin_topics_v1';
   static const _regionalKey = 'regional_formats_v1';
   static const _languageKey = 'app_language_v1';
   static const _autoBackupKeepKey = 'auto_backup_keep';
@@ -123,6 +127,9 @@ class AppStore extends ChangeNotifier {
   /// 'system' (predefinita) o un codice lingua supportato.
   String languagePreference = L10n.system;
   RegionalFormats regionalFormats = const RegionalFormats();
+  bool muffinCuriositiesEnabled = true;
+  int muffinTopics = MuffinTopics.all;
+  String? muffinLastContentId;
 
   /// Giorni tra due copie automatiche.
   int autoBackupDays = 1;
@@ -354,6 +361,11 @@ class AppStore extends ChangeNotifier {
     } catch (_) {
       regionalFormats = const RegionalFormats();
     }
+    muffinLastContentId = _prefs.getString(_muffinLastKey);
+    muffinCuriositiesEnabled = _prefs.getBool(_muffinEnabledKey) ?? true;
+    muffinTopics =
+        (_prefs.getInt(_muffinTopicsKey) ?? MuffinTopics.all) &
+        MuffinTopics.all;
     RegionalFormats.current = regionalFormats;
     final savedLanguage = _prefs.getString(_languageKey);
     if (L10n.supported.contains(savedLanguage)) {
@@ -424,6 +436,32 @@ class AppStore extends ChangeNotifier {
     L10n.apply(value);
     notifyListeners();
     unawaited(refreshNotifications());
+  }
+
+  /// Best effort: a failed educational-history write must not affect the Home.
+  void rememberMuffinContent(String id) {
+    if (muffinLastContentId == id) return;
+    muffinLastContentId = id;
+    if (_loadedPrefs) {
+      unawaited(
+        _serialWrite(() async {
+          try {
+            await _prefs.setString(_muffinLastKey, id);
+          } catch (_) {}
+        }),
+      );
+    }
+  }
+
+  Future<void> setMuffinPreferences(bool enabled, int topics) async {
+    final mask = topics & MuffinTopics.all;
+    await _persistSettings({
+      _muffinEnabledKey: enabled,
+      _muffinTopicsKey: mask,
+    });
+    muffinCuriositiesEnabled = enabled;
+    muffinTopics = mask;
+    notifyListeners();
   }
 
   Future<void> setRegionalFormats(RegionalFormats value) async {

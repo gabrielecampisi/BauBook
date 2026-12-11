@@ -4883,6 +4883,258 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Verifica che il peso registrato e i valori prescritti siano espressi nelle unità indicate. Cambiare le etichette non converte i valori (mg/kg non equivale a mg/lb, né mg/mL a mg/US fl oz).'**
   String get regionalDoseUnitsHint;
+
+  /// No description provided for @muffinCuriosities.
+  ///
+  /// In it, this message translates to:
+  /// **'Curiosità e falsi miti'**
+  String get muffinCuriosities;
+
+  /// No description provided for @muffinCuriosity.
+  ///
+  /// In it, this message translates to:
+  /// **'Lo sapevi?'**
+  String get muffinCuriosity;
+
+  /// No description provided for @muffinMyth.
+  ///
+  /// In it, this message translates to:
+  /// **'Falso mito'**
+  String get muffinMyth;
+
+  /// No description provided for @muffinNext.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossima'**
+  String get muffinNext;
+
+  /// No description provided for @muffinSource.
+  ///
+  /// In it, this message translates to:
+  /// **'Fonte'**
+  String get muffinSource;
+
+  /// No description provided for @muffinChallenge.
+  ///
+  /// In it, this message translates to:
+  /// **'Mettiti alla prova con i quiz di Muffin!'**
+  String get muffinChallenge;
+
+  /// No description provided for @muffinQuiz.
+  ///
+  /// In it, this message translates to:
+  /// **'I quiz di Muffin'**
+  String get muffinQuiz;
+
+  /// No description provided for @muffinQuizSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Quanto conosci i tuoi amici a quattro zampe?'**
+  String get muffinQuizSubtitle;
+
+  /// No description provided for @muffinQuizChoose.
+  ///
+  /// In it, this message translates to:
+  /// **'Quante domande vuoi affrontare?'**
+  String get muffinQuizChoose;
+
+  /// No description provided for @muffinQuizCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} domande'**
+  String muffinQuizCount(int count);
+
+  /// No description provided for @muffinQuizProgress.
+  ///
+  /// In it, this message translates to:
+  /// **'Domanda {current} di {total}'**
+  String muffinQuizProgress(int current, int total);
+
+  /// No description provided for @muffinTrue.
+  ///
+  /// In it, this message translates to:
+  /// **'Vero'**
+  String get muffinTrue;
+
+  /// No description provided for @muffinFalse.
+  ///
+  /// In it, this message translates to:
+  /// **'Falso'**
+  String get muffinFalse;
+
+  /// No description provided for @muffinCorrect.
+  ///
+  /// In it, this message translates to:
+  /// **'Zampa alzata! Risposta esatta!'**
+  String get muffinCorrect;
+
+  /// No description provided for @muffinIncorrect.
+  ///
+  /// In it, this message translates to:
+  /// **'Ops, qui Muffin ti ha colto di sorpresa!'**
+  String get muffinIncorrect;
+
+  /// No description provided for @muffinAnswer.
+  ///
+  /// In it, this message translates to:
+  /// **'Risposta corretta: {answer}'**
+  String muffinAnswer(String answer);
+
+  /// No description provided for @muffinNextQuestion.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossima domanda'**
+  String get muffinNextQuestion;
+
+  /// No description provided for @muffinShowResult.
+  ///
+  /// In it, this message translates to:
+  /// **'Scopri il risultato'**
+  String get muffinShowResult;
+
+  /// No description provided for @muffinResultTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'La tua pagella di Muffin'**
+  String get muffinResultTitle;
+
+  /// No description provided for @muffinResultScore.
+  ///
+  /// In it, this message translates to:
+  /// **'{score} su {total} risposte esatte'**
+  String muffinResultScore(int score, int total);
+
+  /// No description provided for @muffinResultPerfect.
+  ///
+  /// In it, this message translates to:
+  /// **'Perfetto! Sei un vero esperto di zampe e baffi. Muffin ti assegna la medaglia d’oro!'**
+  String get muffinResultPerfect;
+
+  /// No description provided for @muffinResultGreat.
+  ///
+  /// In it, this message translates to:
+  /// **'Bravissimo! Quasi un’enciclopedia a quattro zampe. Manca giusto qualche biscottino!'**
+  String get muffinResultGreat;
+
+  /// No description provided for @muffinResultGood.
+  ///
+  /// In it, this message translates to:
+  /// **'Ottimo lavoro! Hai un buon fiuto. Con un po’ di allenamento diventerai un asso!'**
+  String get muffinResultGood;
+
+  /// No description provided for @muffinResultPractice.
+  ///
+  /// In it, this message translates to:
+  /// **'Niente male! Qualche risposta ti è sfuggita di zampa, ma Muffin fa il tifo per te!'**
+  String get muffinResultPractice;
+
+  /// No description provided for @muffinResultBeginner.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni grande esperto inizia con un piccolo passo, anzi… una zampetta! Riprova con Muffin.'**
+  String get muffinResultBeginner;
+
+  /// No description provided for @muffinPlayAgain.
+  ///
+  /// In it, this message translates to:
+  /// **'Gioca ancora'**
+  String get muffinPlayAgain;
+
+  /// No description provided for @muffinPreferences.
+  ///
+  /// In it, this message translates to:
+  /// **'Le curiosità di Muffin'**
+  String get muffinPreferences;
+
+  /// No description provided for @muffinPreferencesSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli cosa scoprire nella Home'**
+  String get muffinPreferencesSubtitle;
+
+  /// No description provided for @muffinHomeEnabled.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra curiosità e falsi miti nella Home'**
+  String get muffinHomeEnabled;
+
+  /// No description provided for @muffinContentTypes.
+  ///
+  /// In it, this message translates to:
+  /// **'Tipi di contenuto'**
+  String get muffinContentTypes;
+
+  /// No description provided for @muffinTopics.
+  ///
+  /// In it, this message translates to:
+  /// **'Argomenti di interesse'**
+  String get muffinTopics;
+
+  /// No description provided for @muffinDogs.
+  ///
+  /// In it, this message translates to:
+  /// **'Cani'**
+  String get muffinDogs;
+
+  /// No description provided for @muffinCats.
+  ///
+  /// In it, this message translates to:
+  /// **'Gatti'**
+  String get muffinCats;
+
+  /// No description provided for @muffinBoth.
+  ///
+  /// In it, this message translates to:
+  /// **'Cani e gatti'**
+  String get muffinBoth;
+
+  /// No description provided for @muffinFactsOnly.
+  ///
+  /// In it, this message translates to:
+  /// **'Curiosità'**
+  String get muffinFactsOnly;
+
+  /// No description provided for @muffinMythsOnly.
+  ///
+  /// In it, this message translates to:
+  /// **'Falsi miti'**
+  String get muffinMythsOnly;
+
+  /// No description provided for @muffinNoTopics.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli almeno un tipo di contenuto e una specie.'**
+  String get muffinNoTopics;
+
+  /// No description provided for @muffinUnavailable.
+  ///
+  /// In it, this message translates to:
+  /// **'Muffin non riesce a caricare i contenuti. Riprova.'**
+  String get muffinUnavailable;
+
+  /// No description provided for @muffinRetry.
+  ///
+  /// In it, this message translates to:
+  /// **'Riprova'**
+  String get muffinRetry;
+
+  /// No description provided for @muffinEducational.
+  ///
+  /// In it, this message translates to:
+  /// **'Per imparare giocando, non per sostituire il veterinario.'**
+  String get muffinEducational;
+
+  /// No description provided for @muffinVetNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Informazione da verificare con il veterinario.'**
+  String get muffinVetNotice;
+
+  /// No description provided for @muffinUnverifiedNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Contenuto non verificato: controllalo con una fonte attendibile o con il veterinario.'**
+  String get muffinUnverifiedNotice;
 }
 
 class _AppLocalizationsDelegate

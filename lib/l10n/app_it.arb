@@ -1618,5 +1618,81 @@
   "regionalPounds": "Libbre (lb)",
   "regionalMiles": "Miglia (mi)",
   "regionalFlOz": "Once fluide statunitensi (US fl oz)",
-  "regionalDoseUnitsHint": "Verifica che il peso registrato e i valori prescritti siano espressi nelle unità indicate. Cambiare le etichette non converte i valori (mg/kg non equivale a mg/lb, né mg/mL a mg/US fl oz)."
+  "regionalDoseUnitsHint": "Verifica che il peso registrato e i valori prescritti siano espressi nelle unità indicate. Cambiare le etichette non converte i valori (mg/kg non equivale a mg/lb, né mg/mL a mg/US fl oz).",
+  "muffinCuriosities": "Curiosità e falsi miti",
+  "muffinCuriosity": "Lo sapevi?",
+  "muffinMyth": "Falso mito",
+  "muffinNext": "Prossima",
+  "muffinSource": "Fonte",
+  "muffinChallenge": "Mettiti alla prova con i quiz di Muffin!",
+  "muffinQuiz": "I quiz di Muffin",
+  "muffinQuizSubtitle": "Quanto conosci i tuoi amici a quattro zampe?",
+  "muffinQuizChoose": "Quante domande vuoi affrontare?",
+  "muffinQuizCount": "{count} domande",
+  "@muffinQuizCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "muffinQuizProgress": "Domanda {current} di {total}",
+  "@muffinQuizProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "muffinTrue": "Vero",
+  "muffinFalse": "Falso",
+  "muffinCorrect": "Zampa alzata! Risposta esatta!",
+  "muffinIncorrect": "Ops, qui Muffin ti ha colto di sorpresa!",
+  "muffinAnswer": "Risposta corretta: {answer}",
+  "@muffinAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "muffinNextQuestion": "Prossima domanda",
+  "muffinShowResult": "Scopri il risultato",
+  "muffinResultTitle": "La tua pagella di Muffin",
+  "muffinResultScore": "{score} su {total} risposte esatte",
+  "@muffinResultScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "muffinResultPerfect": "Perfetto! Sei un vero esperto di zampe e baffi. Muffin ti assegna la medaglia d’oro!",
+  "muffinResultGreat": "Bravissimo! Quasi un’enciclopedia a quattro zampe. Manca giusto qualche biscottino!",
+  "muffinResultGood": "Ottimo lavoro! Hai un buon fiuto. Con un po’ di allenamento diventerai un asso!",
+  "muffinResultPractice": "Niente male! Qualche risposta ti è sfuggita di zampa, ma Muffin fa il tifo per te!",
+  "muffinResultBeginner": "Ogni grande esperto inizia con un piccolo passo, anzi… una zampetta! Riprova con Muffin.",
+  "muffinPlayAgain": "Gioca ancora",
+  "muffinPreferences": "Le curiosità di Muffin",
+  "muffinPreferencesSubtitle": "Scegli cosa scoprire nella Home",
+  "muffinHomeEnabled": "Mostra curiosità e falsi miti nella Home",
+  "muffinContentTypes": "Tipi di contenuto",
+  "muffinTopics": "Argomenti di interesse",
+  "muffinDogs": "Cani",
+  "muffinCats": "Gatti",
+  "muffinBoth": "Cani e gatti",
+  "muffinFactsOnly": "Curiosità",
+  "muffinMythsOnly": "Falsi miti",
+  "muffinNoTopics": "Scegli almeno un tipo di contenuto e una specie.",
+  "muffinUnavailable": "Muffin non riesce a caricare i contenuti. Riprova.",
+  "muffinRetry": "Riprova",
+  "muffinEducational": "Per imparare giocando, non per sostituire il veterinario.",
+  "muffinVetNotice": "Informazione da verificare con il veterinario.",
+  "muffinUnverifiedNotice": "Contenuto non verificato: controllalo con una fonte attendibile o con il veterinario."
 }

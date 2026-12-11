@@ -13,6 +13,8 @@ massimo 500 caratteri per lingua, quindi tieni le voci corte.
 • Scheda animale: Chiama e WhatsApp accanto al numero, PDF sotto la foto.
 • Scelta della lingua nelle Impostazioni e nella prima configurazione.
 • 30 sticker di Muffin per WhatsApp.
+• Curiosità e falsi miti di Muffin nella Home, con fonte.
+• Quiz di Muffin da 5 a 20 domande.
 • Traduzioni migliorate e impostazioni adattive.
 </it-IT>
 <de-DE>
@@ -22,6 +24,8 @@ massimo 500 caratteri per lingua, quindi tieni le voci corte.
 • Tierkarte: Anrufen und WhatsApp neben der Nummer, PDF unter dem Foto.
 • Sprachauswahl in den Einstellungen und beim ersten Einrichten.
 • 30 Muffin-Sticker für WhatsApp.
+• Muffins Wissen und Mythen auf der Startseite, mit Quellen.
+• Muffins Quiz mit 5–20 Fragen.
 • Bessere Übersetzungen und anpassbare Einstellungen.
 </de-DE>
 <en-US>
@@ -31,6 +35,8 @@ massimo 500 caratteri per lingua, quindi tieni le voci corte.
 • Pet card: Call and WhatsApp next to the number, PDF under the photo.
 • Language selection in Settings and in the first setup.
 • 30 Muffin stickers for WhatsApp.
+• Muffin fun facts and myths on the Home, with sources and notices.
+• Muffin quizzes with 5, 10, 15 or 20 questions.
 • Better translations and responsive settings.
 </en-US>
 <es-ES>
@@ -40,6 +46,8 @@ massimo 500 caratteri per lingua, quindi tieni le voci corte.
 • Ficha de la mascota: Llamar y WhatsApp junto al número, PDF bajo la foto.
 • Selección de idioma en Ajustes y en la primera configuración.
 • 30 stickers de Muffin para WhatsApp.
+• Curiosidades y mitos de Muffin en el inicio, con fuentes.
+• Quiz de Muffin de 5 a 20 preguntas.
 • Traducciones mejoradas y ajustes adaptativos.
 </es-ES>
 <fr-FR>
@@ -49,6 +57,8 @@ massimo 500 caratteri per lingua, quindi tieni le voci corte.
 • Fiche animal : Appeler et WhatsApp près du numéro, PDF sous la photo.
 • Choix de la langue dans les Paramètres et dès la première configuration.
 • 30 stickers de Muffin pour WhatsApp.
+• Curiosités et mythes de Muffin.
+• Quiz de Muffin de 5 à 20 questions.
 • Traductions améliorées et paramètres adaptatifs.
 </fr-FR>
 ```

@@ -1,0 +1,3884 @@
+{
+  "count": 431,
+  "facts": [
+    {
+      "id": "cani-6c37b75c7f9f0382ef504902",
+      "category": "cani",
+      "fact": "All dogs can be traced back 40 million years ago to a weasel-like animal called the Miacis which dwelled in trees and dens. The Miacis later evolved into the Tomarctus, a direct forbear of the genus Canis, which includes the wolf and jackal as well as the dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1e48cef0e9bb3c81b2f9b7ba",
+      "category": "cani",
+      "fact": "Ancient Egyptians revered their dogs. When a pet dog would die, the owners shaved off their eyebrows, smeared mud in their hair, and mourned aloud for days.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9033e1b5e5743ac966e064a9",
+      "category": "cani",
+      "fact": "Small quantities of grapes and raisins can cause renal failure in dogs. Chocolate, macadamia nuts, cooked onions, or anything with caffeine can also be harmful.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5645256d53dad9f7eddd7524",
+      "category": "cani",
+      "fact": "Apple and pear seeds contain arsenic, which may be deadly to dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-10a8d8c32901355386e47f0e",
+      "category": "cani",
+      "fact": "Rock star Ozzy Osborne saved his wife Sharon’s Pomeranian from a coyote by tackling and wresting the coyote until it released the dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b6c8cc22263f1189d602217e",
+      "category": "cani",
+      "fact": "Dogs have sweat glands in between their paws.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0822afe7c845402c47f8c71f",
+      "category": "cani",
+      "fact": "In 2003, Dr. Roger Mugford invented the \"wagometer,\" a device that claims to interpret a dog’s exact mood by measuring the wag of its tail.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4aa066e33ed004b438c4f87c",
+      "category": "cani",
+      "fact": "Dogs have three eyelids. The third lid, called a nictitating membrane or \"haw,\" keeps the eye lubricated and protected.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-cd35b6dfc0e3826422c64d7c",
+      "category": "cani",
+      "fact": "A dog’s shoulder blades are unattached to the rest of the skeleton to allow greater flexibility for running.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-22117649976e7966d5ad856a",
+      "category": "cani",
+      "fact": "Puppies are sometimes rejected by their mother if they are born by cesarean and cleaned up before being given back to her.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b49174035aac6c1f7fa5c9d5",
+      "category": "cani",
+      "fact": "The phrase \"raining cats and dogs\" originated in seventeenth-century England. During heavy rainstorms, many homeless animals would drown and float down the streets, giving the appearance that it had actually rained cats and dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8be8660f1752ecf72d228db6",
+      "category": "cani",
+      "fact": "During the Middle Ages, Great Danes and Mastiffs were sometimes suited with armor and spiked collars to enter a battle or to defend supply caravans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bec4c77824c5e054a613c965",
+      "category": "cani",
+      "fact": "Pekingese and Japanese Chins were so important in the ancient Far East that they had their own servants and were carried around trade routes as gifts for kings and emperors. Pekingese were even worshipped in the temples of China for centuries.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e70a8eaabf0133a8e265c36c",
+      "category": "cani",
+      "fact": "The shape of a dog’s face suggests how long it will live. Dogs with sharp, pointed faces that look more like wolves typically live longer. Dogs with very flat faces, such as bulldogs, often have shorter lives.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-fe47f31a7df880e3ec554f61",
+      "category": "cani",
+      "fact": "After the fall of Rome, human survival often became more important than breeding and training dogs. Legends of werewolves emerged during this time as abandoned dogs traveling in packs commonly roamed streets and terrified villagers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8e5c454676709c3b8831f0b4",
+      "category": "cani",
+      "fact": "During the Middle Ages, mixed breeds of peasants’ dogs were required to wear blocks around their necks to keep them from breeding with noble hunting dogs. Purebred dogs were very expensive and hunting became the province of the rich.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e985f30179d4c37ecd5dcd81",
+      "category": "cani",
+      "fact": "The most dogs ever owned by one person were 5,000 Mastiffs owned by Kublai Khan.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5243d3daa67f947375d73cdb",
+      "category": "cani",
+      "fact": "The American Kennel Club, the most influential dog club in the United States, was founded in 1884.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6148a5e58a9b4160c240f2ce",
+      "category": "cani",
+      "fact": "The most popular male dog names are Max and Jake. The most popular female dog names are Maggie and Molly.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-dbc55f97adf1cd77ecbb2bb8",
+      "category": "cani",
+      "fact": "Scholars have argued over the metaphysical interpretation of Dorothy’s pooch, Toto, in the Wizard of Oz. One theory postulates that Toto represents Anubis, the dog-headed Egyptian god of death, because Toto consistently keeps Dorothy from safely returning home.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-912070fc06dc264f43fa6c23",
+      "category": "cani",
+      "fact": "Weird dog laws include allowing police offers in Palding, Ohio, to bite a dog to quiet it. In Ventura County, California, cats and dogs are not allowed to have sex without a permit.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-73669922acb194f199628b0c",
+      "category": "cani",
+      "fact": "The first dog chapel was established in 2001. It was built in St. Johnsbury, Vermont, by Stephan Huneck, a children’s book author whose five dogs helped him recuperate from a serious illness.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ebc5f97d107f2b468001221a",
+      "category": "cani",
+      "fact": "Those born under the sign of the dog in Chinese astrology are considered to be loyal and discreet, though slightly temperamental.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2250de4aa8bc363c6e47e586",
+      "category": "cani",
+      "fact": "In Iran, it is against the law to own a dog as a pet. However, if an owner can prove the dog is a guard or hunting dog, this restriction doesn’t apply. Muslim reticence concerning dogs is perhaps due to the fact that rabies has always been endemic in the Middle East.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2d7ed2ec88423fa67c7b93c2",
+      "category": "cani",
+      "fact": "The Mayans and Aztecs symbolized every tenth day with the dog, and those born under this sign were believed to have outstanding leadership skills.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-73ce72f2e5cabc2bfa3a2f6d",
+      "category": "cani",
+      "fact": "The ancient Mbaya Indians of the Gran Chaco in South America believed that humans originally lived underground until dogs dug them up.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-419e234183ff033969cdcba1",
+      "category": "cani",
+      "fact": "Plato once said that \"a dog has the soul of a philosopher.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-236a3ff015302835bf970464",
+      "category": "cani",
+      "fact": "French poodles did not originate in France but in Germany (\"poodle\" comes from the German pudel or pudelhund, meaning \"splashing dog\"). Some scholars speculate the poodle’s puffs of hair evolved when hunters shaved the poodle for more efficient swimming, while leaving the pom-poms around the major joints to keep them warm.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7331d0c176cc4bfa92e49528",
+      "category": "cani",
+      "fact": "The name of the dog on the Cracker Jacks box is Bingo. The Taco Bell Chihuahua is a rescued dog named Gidget.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e66253af53a07bb050334aca",
+      "category": "cani",
+      "fact": "The first dogs were self-domesticated wolves which, at least 12,000 years ago, became attracted to the first sites of permanent human habitation.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f9175dd167a389065aecf6db",
+      "category": "cani",
+      "fact": "Dachshunds were bred to fight badgers in their dens.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ca66f234a1bef17598094c85",
+      "category": "cani",
+      "fact": "Laika, a Russian stray, was the first living mammal to orbit the Earth, in the Soviet Sputnik spacecraft in 1957. Though she died in space, her daughter Pushnika had four puppies with President John F. Kennedy’s terrier, Charlie.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-93fb4e4df61482c8e9f4fcaa",
+      "category": "cani",
+      "fact": "Dalmatians are completely white at birth.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ccd5bd5ec1ceeb8290a84848",
+      "category": "cani",
+      "fact": "The term \"dog days of summer\" was coined by the ancient Greeks and Romans to describe the hottest days of summer that coincided with the rising of the Dog Star, Sirius.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-322c471dd14a439fa26421cc",
+      "category": "cani",
+      "fact": "Alexander the Great is said to have founded and named a city Peritas, in memory of his dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0887796a04b64f21bbeb0b09",
+      "category": "cani",
+      "fact": "In ancient Greece, kennels of dogs were kept at the sanctuary of Asclepius at Epidaurus. Dogs were frequently sacrificed there because they were plentiful, inexpensive, and easy to control. During the July 25 celebration of the kunophontis (\"the massacre of dogs\"), dog sacrifices were performed to appease the ancestors of Apollo’s son, Linos, who was devoured by dogs..",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-68d4f3aa5a54293557711118",
+      "category": "cani",
+      "fact": "Dog trainers in ancient China were held in high esteem. A great deal of dog domestication also took place in China, especially dwarfing and miniaturization.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0776df4561e0e78773d24876",
+      "category": "cani",
+      "fact": "The ancient religion Zoroastrianism includes in its religious text titled the Zend Avesta a section devoted to the care and breeding of dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b16045f2cc841f70f0f91a28",
+      "category": "cani",
+      "fact": "The earliest European images of dogs are found in cave paintings dating back 12,000 years ago in Spain.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-328afe0296a9fbefe89987ad",
+      "category": "cani",
+      "fact": "The dog was frequently depicted in Greek art, including Cerberus, the three-headed hound guarding the entrance to the underworld, and the hunting dogs which accompanied the virgin goddess of the chase, Diana.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-357bb8494da7729a81084b55",
+      "category": "cani",
+      "fact": "During the Renaissance, detailed portraits of the dog as a symbol of fidelity and loyalty appeared in mythological, allegorical, and religious art throughout Europe, including works by Leonardo da Vinci, Diego Velázquez, Jan van Eyck, and Albrecht Durer.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-643d6ec715a7cce6c3fb5ffa",
+      "category": "cani",
+      "fact": "A puppy is born blind, deaf, and toothless.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4524b3b0170cf2b43d37d83e",
+      "category": "cani",
+      "fact": "The Basenji is the world’s only barkless dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bfcee6b4c855da5b52f7b312",
+      "category": "cani",
+      "fact": "A dog most likely interprets a smiling person as baring their teeth, which is an act of aggression.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-500d8e07226586b709489ce1",
+      "category": "cani",
+      "fact": "The origin of amputating a dog’s tail may go back to the Roman writer Lucius Columella’s (A.D. 4-70) assertion that tail docking prevented rabies.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c4b713b313ff116323c204a0",
+      "category": "cani",
+      "fact": "One of Shakespeare’s most mischievous characters is Crab, the dog belonging to Launce in the Two Gentlemen of Verona. The word \"watchdog\" is first found in The Tempest.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-71bbda94b88e68c952bb3984",
+      "category": "cani",
+      "fact": "President Franklin Roosevelt created a minor international incident when he claimed he sent a destroyer to the Aleutian Islands just to pick up his Scottish Terrier, Fala, who had been left behind.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-69aed51d66d3962059389706",
+      "category": "cani",
+      "fact": "Within hours of the September 11, 2001, attack on the World Trade Center, specially trained dogs were on the scene, including German Shepherds, Labs, and even a few little Dachshunds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b2f7134caba2878d3be579af",
+      "category": "cani",
+      "fact": "It costs approximately $10,000 to train a federally certified search and rescue dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1c47869ef124d19284d55832",
+      "category": "cani",
+      "fact": "The smallest dog on record was a matchbox-size Yorkshire Terrier. It was 2.5\" tall at the shoulder, 3.5\" from nose tip to tail, and weighed only 4 ounces.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f16bd9a417dae0afcbab00a4",
+      "category": "cani",
+      "fact": "Hollywood’s first and arguably best canine superstar was Rin Tin Tin, a five-day-old German Shepherd found wounded in battle in WWI France and adopted by an American soldier, Lee Duncan. He would sign his own contracts with his paw print.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a8f112101fee270020cc9e6c",
+      "category": "cani",
+      "fact": "At the end of WWI, the German government trained the first guide dogs for war-blinded soldiers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bd62e55bf4a1ce55530223f9",
+      "category": "cani",
+      "fact": "A dog can locate the source of a sound in 1/600 of a second and can hear sounds four times farther away than a human can.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-59aa08953f784c0b6b9a5f1f",
+      "category": "cani",
+      "fact": "Touch is the first sense the dog develops. The entire body, including the paws, is covered with touch-sensitive nerve endings.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-566a0be980d0ea584c289001",
+      "category": "cani",
+      "fact": "Eighteen muscles or more can move a dog’s ear.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-385d2d1fe16a9c2671e1120c",
+      "category": "cani",
+      "fact": "The names of 77 ancient Egyptian dogs have been recorded. The names refer to color and character, such as Blackie, Ebony, Good Herdsman, Reliable, and Brave One.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-718266db3afb2da6097eed82",
+      "category": "cani",
+      "fact": "In Egypt, a person bitten by a rabid dog was encouraged to eat the roasted liver of a dog infected with rabies to avoid contracting the disease. The tooth of a dog infected with rabies would also be put in a band tied to the arm of the person bitten. The menstrual blood of a female dog was used for hair removal, while dog genitals were used for preventing the whitening of hair.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2b7101e7559e41acf83a09d9",
+      "category": "cani",
+      "fact": "In early Christian tradition, Saint Christopher, the patron saint of travelers, is sometimes depicted with a dog’s head.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-fa55d530987a0913176eccce",
+      "category": "cani",
+      "fact": "The oldest known dog bones were found in Asia and date as far back as 10,000 B.C. The first identifiable dog breed appeared about 9000 B.C. and was probably a type of Greyhound dog used for hunting.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b93885107bf7af6dbfc7e5ab",
+      "category": "cani",
+      "fact": "There are an estimated 400 million dogs in the world.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ab0f312e2e7fc892521bbced",
+      "category": "cani",
+      "fact": "The U.S. has the highest dog population in the world. France has the second highest.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3eaeff25887e0ab1da45b0bb",
+      "category": "cani",
+      "fact": "Dog nose prints are as unique as human finger prints and can be used to identify them.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f99e80009d34e60d7b2d16aa",
+      "category": "cani",
+      "fact": "Bloodhound dogs have a keen sense of smell and have been used since the Middle Ages to track criminals.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1616c6452c1b06042536853e",
+      "category": "cani",
+      "fact": "It is much easier for dogs to learn spoken commands if they are given in conjunction with hand signals or gestures.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-947bf75f48497fe2470e1f49",
+      "category": "cani",
+      "fact": "Dogs in a pack are more likely to chase and hunt than a single dog on its own. Two dogs are enough to form a pack.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ac45dbc60abfb7ac8a94bcce",
+      "category": "cani",
+      "fact": "Dogs can see in color, though they most likely see colors similar to a color-blind human. They can see better when the light is low.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6c50f45897ccf5b9cfd09a18",
+      "category": "cani",
+      "fact": "Petting dogs is proven to lower blood pressure of dog owners.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d613c746681ee371c769a2c8",
+      "category": "cani",
+      "fact": "Dogs have lived with humans for over 14,000 years. Cats have lived with people for only 7,000 years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5d87bfcc97f4466238c0930b",
+      "category": "cani",
+      "fact": "Zorba, an English mastiff, is the biggest dog ever recorded. He weighed 343 pounds and measured 8’ 3\" from his nose to his tail.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e11e583a97289984016aa63e",
+      "category": "cani",
+      "fact": "The average dog can run about 19 mph. Greyhounds are the fastest dogs on Earth and can run at speeds of 45 mph.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e4e36a331146a68550fd1bb3",
+      "category": "cani",
+      "fact": "One female dog and her female children could produce 4,372 puppies in seven years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9e494773cae8229b2b478a54",
+      "category": "cani",
+      "fact": "The most popular dog breed in Canada, U.S., and Great Britain is the Labrador retriever.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4926070a45c252389b264c55",
+      "category": "cani",
+      "fact": "Greyhounds appear to be the most ancient dog breed. \"Greyhound\" comes from a mistake in translating the early German name Greishund, which means \"old (or ancient) dog,\" not from the color gray.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-753b1c3daba373175665ec5a",
+      "category": "cani",
+      "fact": "The oldest dog on record was an Australian cattle dog named Bluey who lived 29 years and 5 months. In human years, that is more than 160 years old.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6a0b1812f7d0443db48c5368",
+      "category": "cani",
+      "fact": "Most experts believe humans domesticated dogs before donkeys, horses, sheep, goats, cattle, cats, or chickens.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-46b2dd2ccb1bb8e815d811e7",
+      "category": "cani",
+      "fact": "A person standing still 300 yards away is almost invisible to a dog. But a dog can easily identify its owner standing a mile away if the owner is waving his arms.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-93ee59d96e1ebe729381869b",
+      "category": "cani",
+      "fact": "Dogs with big, square heads and large ears (like the Saint Bernard) are the best at hearing subsonic sounds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d6d07bf60d03b5970bd687ed",
+      "category": "cani",
+      "fact": "Dogs can smell about 1,000 times better than humans. While humans have 5 million smell-detecting cells, dogs have more than 220 million. The part of the brain that interprets smell is also four times larger in dogs than in humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-21706d87be88e75c9007ddd9",
+      "category": "cani",
+      "fact": "Some dogs can smell dead bodies under water, where termites are hiding, and natural gas buried under 40 feet of dirt. They can even detect cancer that is too small to be detected by a doctor and can find lung cancer by sniffing a person’s breath.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-127db53687a61ecb89949bfc",
+      "category": "cani",
+      "fact": "Dogs have a wet nose to collect more of the tiny droplets of smelling chemicals in the air.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-82663f7d0c41ec7bd78b61ac",
+      "category": "cani",
+      "fact": "Dogs like sweets a lot more than cats do. While cats have around only 473 taste buds, dogs have about 1,700 taste buds. Humans have approximately 9,000.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-21111867f51e5afcb97fa19f",
+      "category": "cani",
+      "fact": "Different smells in the a dog’s urine can tell other dogs whether the dog leaving the message is female or male, old or young, sick or healthy, happy or angry.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-09bbc45e23b45cf95c954cc4",
+      "category": "cani",
+      "fact": "Male dogs will raise their legs while urinating to aim higher on a tree or lamppost because they want to leave a message that they are tall and intimidating. Some wild dogs in Africa try to run up tree trunks while they are urinating to appear to be very large.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f2df6f8ec9b3fca05ecb37e7",
+      "category": "cani",
+      "fact": "In Croatia, scientists discovered that lampposts were falling down because a chemical in the urine of male dogs was rotting the metal.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d0659f525eeb3b623b1c6057",
+      "category": "cani",
+      "fact": "Dogs are about as smart as a two- or three-year-old child. This means they can understand about 150-200 words, including signals and hand movements with the same meaning as words.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d9e2aa629adb4a3a9c56b269",
+      "category": "cani",
+      "fact": "Countess Karlotta Libenstein of Germany left approximately $106 million to her Alsatin, Gunther III, when she died in 1992.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c948576187fa85ae32b0e638",
+      "category": "cani",
+      "fact": "A lost Dachshund was found swallowed whole in the stomach of a giant catfish in Berlin on July 2003.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-11846c71c71ebc86f6262fd5",
+      "category": "cani",
+      "fact": "In Australia, a man who was arrested for drug possession argued his civil rights were violated when the drug-sniffing dog nuzzled his crotch. While the judge dismissed the charges, they were later reinstated when a prosecutor pointed out that in the animal kingdom, crotch nuzzling was a friendly gesture.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-96597513572aea5ba9d1fbb9",
+      "category": "cani",
+      "fact": "The Beagle came into prominence in the 1300s and 1400s during the days of King Henry VII of England. Elizabeth I was fond of Pocket Beagles, which were only 9\" high.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d1b1c36bf339c2423ccd0962",
+      "category": "cani",
+      "fact": "The best dog to reportedly attract a date is the Golden Retriever. The worst is the Pit Bull.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-19f4722e27f3c308e8bf0b08",
+      "category": "cani",
+      "fact": "The Akita is one of the most challenging dogs to own. Some insurance companies have even characterized it as the #1 \"bad dog\" and may even raise an Akita owner’s homeowner insurance costs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-194c3aedf6b0096eb62ffed8",
+      "category": "cani",
+      "fact": "The Beagle and Collie are the nosiest dogs, while the Akbash Dog and the Basenji are the quietest.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-58a38c272949affa6699f98e",
+      "category": "cani",
+      "fact": "One survey reports that 33% of dog owners admit they talk to their dogs on the phone or leave messages on answering machines while they are away..",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-749c85a598508a0e8a056f78",
+      "category": "cani",
+      "fact": "Thirty percent of all Dalmatians are deaf in one or both ears. Because bulldogs have extremely short muzzles, many spend their lives fighting suffocation. Because Chihuahuas have such small skulls, the flow of spinal fluid can be restricted, causing hydrocephalus, a swelling of the brain.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-484ac9d5d2e93a2bad34d923",
+      "category": "cani",
+      "fact": "The grief suffered after a pet dog dies can be the same as that experienced after the death of a person.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f4d1a8af040cdc9ccb996bc3",
+      "category": "cani",
+      "fact": "There are almost 5 million dog bites per year; children are the main victims. Dog bites cause losses of over $1 billion a year.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-46c8ad07c2505a2838054fb5",
+      "category": "cani",
+      "fact": "A person should never kick a dog facing him or her. Some dogs can bite 10 times before a human can respond.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d6fef97dadcc208f9540c18b",
+      "category": "cani",
+      "fact": "The most intelligent dogs are reportedly the Border Collie and the Poodle, while the least intelligent dogs are the Afghan Hound and the Basenji.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-044443989baf59250551728f",
+      "category": "cani",
+      "fact": "One kind of Pekingese is referred to as a \"sleeve\" because it was bred to fit into a Chinese empress’ sleeves, which was how it was often carried around.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-92f3df8aaa9566f7fa8399cf",
+      "category": "cani",
+      "fact": "Is it a duck... or a dog? The Newfoundland breed has a water resistant coat and webbed feet. This dog was originally bred to help haul nets for fishermen and rescuing people at risk of drowning.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-176cb2b2ad7b0cc4c1d44349",
+      "category": "cani",
+      "fact": "It pays to be a lap dog. Three dogs (from First Class cabins!) survived the sinking of the Titanic – two Pomeranians and one Pekingese.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-75269647ea6c94419d0c7d19",
+      "category": "cani",
+      "fact": "A Beatles hit. It’s rumored that, at the end of the Beatles song, \"A Day in the Life,\" Paul McCartney recorded an ultrasonic whistle, audible only to dogs, just for his Shetland sheepdog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a6fc586e092d5688ef82bda6",
+      "category": "cani",
+      "fact": "Wow, check out those choppers! Puppies have 28 teeth and normal adult dogs have 42.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b557c84bc64e93243d965ff3",
+      "category": "cani",
+      "fact": "Chase that tail! Dogs chase their tails for a variety of reasons: curiosity, exercise, anxiety, predatory instinct or, they might have fleas! If your dog is chasing his tail excessively, talk with your vet.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a84c93611aaeec513388b184",
+      "category": "cani",
+      "fact": "Seeing spots? Or not...  Dalmatian puppies are pure white when they are born and develop their spots as they grow older.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d3fa91e8bae997c34b7b0f18",
+      "category": "cani",
+      "fact": "Dogs do dream! Dogs and humans have the same type of slow wave sleep (SWS) and rapid eye movement (REM) and during this REM stage dogs can dream. The twitching and paw movements that occur during their sleep are signs that your pet is dreaming",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-fbd587108550964237aefe97",
+      "category": "cani",
+      "fact": "No night vision goggles needed! Dogs’ eyes contain a special membrane, called the tapetum lucidum, which allows them to see in the dark.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8e76e570f24be9391bb9ebef",
+      "category": "cani",
+      "fact": "Pitter patter. A large breed dog’s resting heart beats between 60 and 100 times per minute, and a small dog breed’s heart beats between 100-140. Comparatively, a resting human heart beats 60-100 times per minute.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-aa0270a48a4c97e4ea5fe9cb",
+      "category": "cani",
+      "fact": "If your dog’s acting funny, get out the umbrella! According to a Petside.com/Associated Press poll, 72% of dog owners believe their dog can detect when stormy weather is on the way.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f626d11a1347f7e07878e103",
+      "category": "cani",
+      "fact": "It’s not a fever... A dog’s normal temperature is between 101 and 102.5 degrees Fahrenheit. How much do you know about dog health? Take our Doggy First Aid Quiz!",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-df39413f978fb5a40d80bf7a",
+      "category": "cani",
+      "fact": "Is something wet? Unlike humans who sweat everywhere, dogs only sweat through the pads of their feet.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3e937d6e7d5c87815fda28a4",
+      "category": "cani",
+      "fact": "Here’s looking at you. Dogs have three eyelids, an upper lid, a lower lid and the third lid, called a nictitating membrane or \"haw,\" which helps keep the eye moist and protected.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f9a4d2bbb51b0c413810fece",
+      "category": "cani",
+      "fact": "Americans love dogs! 44% of U.S. households have a dog, which equates to 55.3 million homes",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-18b96c3f4307798a3ff117fb",
+      "category": "cani",
+      "fact": "Move over Rover! 45% of dogs sleep in their owner’s bed (we’re pretty sure a large percentage also hog the blankets!)",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8c3ae037855af01e43018776",
+      "category": "cani",
+      "fact": "Why are dogs’ noses so wet? Dogs’ noses secrete a thin layer of mucous that helps them absorb scent. They then lick their noses to sample the scent through their mouth.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5b8fb2752ef0f9e122a5c057",
+      "category": "cani",
+      "fact": "Yummy! Dogs have about 1,700 taste buds. Humans have approximately 9,000 and cats have around 473.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-898927316311af91066f6c86",
+      "category": "cani",
+      "fact": "Watch that plate of cookies! A Dog’s sense of smell is 10,000 – 100,000 times more acute as that of humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a8839f6ea57e0ab9dd8951c3",
+      "category": "cani",
+      "fact": "It’s not so black and white. It’s a myth that dogs only see in black and white. In fact, it’s believed that dogs see primarily in blue, greenish-yellow, yellow and various shades of gray.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-797a4fcb8756b7ea8ad58124",
+      "category": "cani",
+      "fact": "Did you hear that? Sound frequency is measured in Hertz (Hz). The higher the Hertz, the higher-pitched the sound. Dogs hear best at 8,000 Hz, while humans hear best at around 2,000 Hz.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a2a1df566617fbc290dc7011",
+      "category": "cani",
+      "fact": "Express yourself. Dogs’ ears are extremely expressive. It’s no wonder! There are more than a dozen separate muscles that control a dog’s ear movements.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-67b78407cfa397b4579d36db",
+      "category": "cani",
+      "fact": "Growing up. While the Chow Chow dogs are well known for their distinctive blue-black tongues, they’re actually born with pink tongues. They turn blue-black at 8-10 weeks of age.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f418122a7dcbc63c970bd256",
+      "category": "cani",
+      "fact": "Why do they do that? When dogs kick after going to the bathroom, they are using the scent glands on their paws to further mark their territory.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-05956e435fa9b727d4e890d4",
+      "category": "cani",
+      "fact": "No, it’s not just to make themselves look adorable. Dogs curl up in a ball when they sleep due to an age-old instinct to keep themselves warm and protect their abdomen and vital organs from predators.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ee0351a78c69db858c94880f",
+      "category": "cani",
+      "fact": "Dogs are capable of understanding up to 250 words and gestures, can count up to five and can perform simple mathematical calculations. The average dog is as intelligent as a two-year-old child.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7f472681864aae4c72f012b8",
+      "category": "cani",
+      "fact": "Some stray Russian dogs have figured out how to use the subway system in order to travel to more populated areas in search of food.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6b51942501b17761cf33b325",
+      "category": "cani",
+      "fact": "Dogs don't enjoy being hugged as much as humans and other primates. Canines interpret putting a limb over another animal as a sign of dominance.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4bf725202539e66987b01986",
+      "category": "cani",
+      "fact": "Two stray dogs in Afghanistan saved 50 American soliders. A Facebook group raised $21,000 to bring the dogs back to the US and reunite them with the soldiers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b103cc5bd3aa2e32bec4843d",
+      "category": "cani",
+      "fact": "The Beatles song \"A day in the Life\" has an extra high-pitched whistle, audible only to dogs. It was recorded by Paul McCartney for the enjoyment of his Shetland sheepdog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-61f82b126413a5fd4a65a3f4",
+      "category": "cani",
+      "fact": "This pup, Nesbit, earned over one million Delta airline miles in his life and had his own frequent flier card.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-739ea23397246be2f4bde85a",
+      "category": "cani",
+      "fact": "One of Michael Vick's former fighting dogs, Leo, went on to be a therapy dog who comforted dying children.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-91b33a5d50317cf62dcf9c3c",
+      "category": "cani",
+      "fact": "Service dogs are trained to know when they are on duty. When their harness is on, they know it's business time. When you take it off, the pups immediately become playful and energetic.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e849396ec2277574d2f12cd3",
+      "category": "cani",
+      "fact": "Tiger Woods stuttered as a child and used to talk to his dog until he fell asleep in an effort to get rid of it.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-df4bc0ebf47591b617994449",
+      "category": "cani",
+      "fact": "Seeing eye dogs pee and poo on command so that their owners can clean up after them. (The command is usually \"Get busy!\" and pups will pace back and forth until they do their business.) Male dogs are also trained to do their business without lifting their leg.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5135b048c046cd01684580cb",
+      "category": "cani",
+      "fact": "n ancient China, an emperor's last line of defense was a small Pekingese dog literally hidden up his sleeve.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0f1bd428c1c06c8bedcaa186",
+      "category": "cani",
+      "fact": "When Lord Byron was informed that his dog was not allowed to come with him to Cambridge Trinity College, he retaliated by bringing a bear instead.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9cdf0bdfa094291ce40cf021",
+      "category": "cani",
+      "fact": "In 1860's San Francisco, two stray dogs who were best friends became local celebrities. Their exploits were celebrated in local papers and they were granted immunity from the city's dog catchers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-416e71a033c4e00bdd2e34f8",
+      "category": "cani",
+      "fact": "There is a dog-shaped building in New Zealand.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8e9ad68f5638636c50473520",
+      "category": "cani",
+      "fact": "This dog, Naki'o, lost all of his legs to frostbite in Colorado, but now has four prosthetic legs and can run around like normal.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8c7f92fdf40bea97e950ae1d",
+      "category": "cani",
+      "fact": "The wetness of a dog's nose is essential for determining what direction a smell is coming from.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0d86a1eabc267a581d670f12",
+      "category": "cani",
+      "fact": "Hyenas aren't actually dogs. They are more closely related to cats.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2d3d20a263bc18d529cef215",
+      "category": "cani",
+      "fact": "Spiked dog collars were invented in ancient Greece and were originally designed to protect dogs throats from wolf attacks.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-38091388e8c247e39e8d5ab5",
+      "category": "cani",
+      "fact": "Baks the blind boxer has a seeing eye goose named Buttons. Buttons the four-year-old goose leads her pup around everywhere either by hanging onto him with her neck, or by honking to tell him which way to go.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-305f33f3ae8d24b16c6516c7",
+      "category": "cani",
+      "fact": "'Frito Feet' is the name of the phenomenon in which the bacteria on a dog's paws cause them to smell like corn chips. Because a pup's feet are in constant contact with the ground, they pick up tons of microorganisms in their paws. When dogs cool off by sweating through the pads of their feet, the combo of moisture and bacteria releaces a nutty, popcorn-like aroma. Basically it's dog B.O.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9f968146c85179885dbae88a",
+      "category": "cani",
+      "fact": "It is a myth that dogs are color blind. They can actually see in color, just not as vividly as humans. It is akin to our vision at dusk.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5b4d89db73102a7f884502dc",
+      "category": "cani",
+      "fact": "Dogs DO have better low-light vision than humans because of a special light-reflecting layer behind their retinas.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0782bade825a9131eb7903f6",
+      "category": "cani",
+      "fact": "A German Shepherd guide dog led her blind companion the entire 2,100 mile Appalachian Trail.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-71c0a3bad9e22e27c606c3e9",
+      "category": "cani",
+      "fact": "If never spayed or neutered, a female dog, her mate, and their puppies could produce over 66,000 dogs in 6 years!",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-cc8337c1dc31ddca93b06e09",
+      "category": "cani",
+      "fact": "Dogs’ only sweat glands are between their paw pads.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6b7b172ff91488cb6badeed4",
+      "category": "cani",
+      "fact": "Like human babies, Chihuahuas are born with a soft spot in their skull which closes with age.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9020464661a9891449af8374",
+      "category": "cani",
+      "fact": "The breed Lundehune has 6 toes and can close its ears.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0a1a64ca13f53350d73ca759",
+      "category": "cani",
+      "fact": "Teddy Roosevelt’s dog, Pete, ripped a French ambassador’s pants off at the White House.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-13d6bc05fb42246e921fc5fd",
+      "category": "cani",
+      "fact": "President Lyndon Johnson had two beagles named Him and Her.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-129b6ed869f3611610eb2c1b",
+      "category": "cani",
+      "fact": "Franklin Roosevelt spent $15,000 for a destroyer to pick up his Scottie in the Aleutian Islands.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6e683443765c73039791fb1b",
+      "category": "cani",
+      "fact": "In Roman times, mastiffs donned light armor and were sent after mounted knights.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6f8322b04d44d4144a9bcd34",
+      "category": "cani",
+      "fact": "The Russians trained dogs during WWII to run suicide missions with mines strapped to their backs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4dc731b31929fa7abf37a115",
+      "category": "cani",
+      "fact": "A dog’s mouth exerts 150–200 pounds of pressure per square inch with some dogs exerting up to 450 pounds per square inch.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-26f948147a73a28aa7249b07",
+      "category": "cani",
+      "fact": "A one year old dog is as physically mature as a 15 year old human.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9e9cb5e104a8c6c5e98fcff2",
+      "category": "cani",
+      "fact": "France has the 2nd highest dog population.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6e671897c0985c92bad4c993",
+      "category": "cani",
+      "fact": "The average city dog lives 3 years longer than a country dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d10984295980916a3a2167ff",
+      "category": "cani",
+      "fact": "Eighty-seven percent of dog owners say their dog curls up beside them or at their feet while they watch T.V.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-36b8c867cd6bf43d59aee1d6",
+      "category": "cani",
+      "fact": "Dogs can be trained to detect epileptic seizures in humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-281ad8491606caf06facf269",
+      "category": "cani",
+      "fact": "Fifteen people die in the U.S. every year from dog bites.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9ad0e024ca044826087c954f",
+      "category": "cani",
+      "fact": "In 2002 alone, more people in the U.S. were killed by dogs than by sharks in the past 100 years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-38a1daf323f71987c27c4ecd",
+      "category": "cani",
+      "fact": "Gidget is the name of the Taco Bell dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-dae4b272c762ea02605e9fa9",
+      "category": "cani",
+      "fact": "Newfoundlands are great swimmers because of their webbed feet.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ca6997089bd4fe3ecbfcc1fd",
+      "category": "cani",
+      "fact": "Basset Hounds cannot swim.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4ddcded6b2a849ff69ae6c4b",
+      "category": "cani",
+      "fact": "Greyhounds are the fastest dogs on earth, with speeds of up to 45 miles per hour.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-525f9a5b5f296463d05671e8",
+      "category": "cani",
+      "fact": "Bingo is the name of the dog on the side of the Cracker Jack box.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a2fe10c6395fa02f9f69ffe5",
+      "category": "cani",
+      "fact": "The bible mentions dogs 14 times.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-12ff99c46cf74fde5ca1cf2d",
+      "category": "cani",
+      "fact": "Three dogs survived the sinking of the Titanic: a Newfoundland, a Pomeranian, and a Pekingese.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-73650bd5940bd045e9918ee0",
+      "category": "cani",
+      "fact": "The Labrador Retriever is the #1 favorite breed in the U.S., Canada, and the U.K.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1d8959d0b743a1be44740ed2",
+      "category": "cani",
+      "fact": "Obesity is the #1 health problem among dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-190dd549259644df85974f11",
+      "category": "cani",
+      "fact": "An estimated 1,000,000 dogs in the U.S. have been named as the primary beneficiaries in their owner’s will.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-24e05c4e652c073977209900",
+      "category": "cani",
+      "fact": "An American Animal Hospital Association poll found that 33% of dog owners admit to talking to their dogs on the phone and leaving answering machine messages for them while away.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-54b0179472338d02c6b81233",
+      "category": "cani",
+      "fact": "Dogs’ nose prints are as unique as a human’s finger prints, and can be used to accurately identify them.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bd3c6aca77449b63d403cf76",
+      "category": "cani",
+      "fact": "At the end of the Beatles’ song \"A Day in the Life,\" a high-pitched dog whistle was recorded by Paul McCartney for his sheepdog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-be1d517e2b371ea200099aca",
+      "category": "cani",
+      "fact": "Seventy percent of people sign their pet’s name on greeting and holiday cards.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4c2c45c30fb1eed4bd8cb390",
+      "category": "cani",
+      "fact": "Fifty-eight percent of people put pets in family and holiday portraits.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4c44fb559a391b28e345327f",
+      "category": "cani",
+      "fact": "There are only 350 Cisky Terriers in the world, possibly making it the rarest breed.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-79c729b01a983954efbc448d",
+      "category": "cani",
+      "fact": "The phrase \"raining cats and dogs\" originated in 17th century England when it is believed that many cats and dogs drowned during heavy periods of rain.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6966b351f7d889f78ad47046",
+      "category": "cani",
+      "fact": "Dogs have no sense of time.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-20f1d5ac6b109d5e58730424",
+      "category": "cani",
+      "fact": "Humans have kept dogs as pets for over 12,000 years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-faa779900da627e404e5a419",
+      "category": "cani",
+      "fact": "The world’s smallest dog breed is the Chihuahua.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-764b884a5b4367ba7ad1015b",
+      "category": "cani",
+      "fact": "The St. Bernard is the heaviest dog breed.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0105ce5e8dd805608a31057d",
+      "category": "cani",
+      "fact": "Only dogs and humans have prostates.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a891498b682f2808699499bf",
+      "category": "cani",
+      "fact": "Dogs do not have an appendix.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ee8e22a96a50e88073c65561",
+      "category": "cani",
+      "fact": "Every dog on earth likely descended from a species knows as the Tomarctus – a creature that roamed the earth over 15 million years ago.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e8b5ff14fa30916713bf56e3",
+      "category": "cani",
+      "fact": "The oldest known breed is likely the Saluki, originally trained by Egyptians to help them track game.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4e36f508b11ac0378570a586",
+      "category": "cani",
+      "fact": "In 1957, Laika became the first living being in space via an earth satellite and JFK’s terrier, Charlie, fathered 4 puppies with Laika’s daughter.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e81f7366e26434aadd21dc40",
+      "category": "cani",
+      "fact": "An African wolf dog known as the Basenji is the only dog in the world that cannot bark.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bf836d780f6f2d6b31b251d1",
+      "category": "cani",
+      "fact": "There are 703 breeds of purebred dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c4e718e72c03aa592885fa1d",
+      "category": "cani",
+      "fact": "Dachshunds were originally bred for fighting badgers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9402a5ee81698a4ce6693540",
+      "category": "cani",
+      "fact": "The world’s smartest dogs are thought to be (1) the Border Collie, (2) the Poodle, and (3) the Golden Retriever and the dumbest dog is believed to be the Afghan Hound.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-526f4390698046158d43d982",
+      "category": "cani",
+      "fact": "A dog’s sense of smell is more than 100,000 times stronger than that of a human.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-68ad26f8694a2af9d285de85",
+      "category": "cani",
+      "fact": "Dogs need a strong sense of smell because their eyesight is not as keen as a human’s.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f897c795f75daaf396f6f6f6",
+      "category": "cani",
+      "fact": "Dogs judge objects first by their movement, then by their brightness, and lastly by their shape.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-44386275b5701f1326ec4c1c",
+      "category": "cani",
+      "fact": "Chocolate contains a substance known as theobromine (similar to caffeine) which can kill dogs or, at the very least, make them violently ill.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-10a1316c71ed7572f2d572d2",
+      "category": "cani",
+      "fact": "George Washington had 36 dogs–all Foxhounds–with one named Sweetlips.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-908a6010558a1752578b6aed",
+      "category": "cani",
+      "fact": "All dogs are identical in anatomy, with 321 bones and 42 permanent teeth.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c158e8c790b59e17167e27fd",
+      "category": "cani",
+      "fact": "Smaller breeds mature faster than larger breeds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6159fecae8ef5ee9db51cc4d",
+      "category": "cani",
+      "fact": "Female dogs are only ready to mate–\"in heat\"–twice a year for a total of roughly 20 days.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-12b0b6dcc9bbde58dfc03a14",
+      "category": "cani",
+      "fact": "Puppies sleep 90% of the day for their first few weeks.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1029dbba59793678836bbdbe",
+      "category": "cani",
+      "fact": "Rin Tin Tin was the first Hollywood dog star and he really signed his movie contracts – all 22 of them – with a paw-print.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-75c615dab5a5193e4b3d1eaf",
+      "category": "cani",
+      "fact": "Toto in The Wizard of Oz was played by a female Cairn Terrier named Terry.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f06c91cf1f2ac2b7358c4ebb",
+      "category": "cani",
+      "fact": "A dog’s vision is not fully developed until after the first month.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9a6eb15d455fd3c14fd140fc",
+      "category": "cani",
+      "fact": "Dogs have twice as many muscles to move their ears as people.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-242e32e7c9bda4743a3f26d5",
+      "category": "cani",
+      "fact": "The longer a dog’s nose, the more effective it’s internal cooling system.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-979dbdb88c78e8bcc81b0255",
+      "category": "cani",
+      "fact": "An elderly woman was saved by her 12-pound Yorkshire Terrier, who fought off an 80- pound Akita, and survived with only 9 stitches.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-986295e510457b7d0316cdad",
+      "category": "cani",
+      "fact": "U.S. Customs dogs \"Rocky\" and \"Barco\" were so good at patrolling the border that Mexican drug lords put a $300,000 bounty on their heads.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f8b216fede20af7be8d90234",
+      "category": "cani",
+      "fact": "Female wolves have been known to travel great distances to regurgitate full meals for their hungry pups.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7e6bf1ca81f103232f51599f",
+      "category": "cani",
+      "fact": "Cerberus was the tri-headed dog that guarded the underworld in Greek mythology.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8e2984902381c80280e453e0",
+      "category": "cani",
+      "fact": "A dog’s pregnancy lasts for approximately 60 days.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-230463ddf240de6a91053c57",
+      "category": "cani",
+      "fact": "Dogs’ sense of hearing is more than ten times more acute than a human’s.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-53f7e4a5172fe5bd032250ee",
+      "category": "cani",
+      "fact": "Humans can detect sounds at 20,000 times per second, while dogs can sense frequencies of 30,000 times per second.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-524aea7c78e0585c506797e4",
+      "category": "cani",
+      "fact": "The earliest dog fossil dates back to nearly 10,000 B.C.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-921b9ab1af4ecd47d6b72fc1",
+      "category": "cani",
+      "fact": "Bloodhounds are prized for their ability to single out and identify a number of scents simultaneously.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-dd5b1352f8ea93fbb38c20cc",
+      "category": "cani",
+      "fact": "Dalmatian puppies are born completely white.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3e7acb43e81ed51afebff337",
+      "category": "cani",
+      "fact": "The ancient Chinese carried Pekingese puppies in the sleeves of their robes.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-001dfe6bcae10e58ac57d70e",
+      "category": "cani",
+      "fact": "Boxers are so named because of their manner of playing using their front paws.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-fa999c2776ff5785f2a24f91",
+      "category": "cani",
+      "fact": "All breeds of dog have been found to attack livestock, from 3-month-old puppies to 13-year-old poodles.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0f9d8698a5248984a77f0c8e",
+      "category": "cani",
+      "fact": "A dog’s heart beats up to 120 times per minute, or 50% faster than the average human heartbeat of 80 times per minute",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-32571414f7f29a60550a8874",
+      "category": "cani",
+      "fact": "The oldest dog on record – a Queensland Heeler named Bluey – was 29 years, 5 months old.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c0f7b5418a9ef53ca43696b9",
+      "category": "cani",
+      "fact": "Davy Crockett had a dog named Sport.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e531212718dab422c3571f64",
+      "category": "cani",
+      "fact": "Dogs were first domesticated by cavemen.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-41ae8c42e057945182a699c1",
+      "category": "cani",
+      "fact": "Dogs live an average of 15 years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6cb05956bb2a94862025c58b",
+      "category": "cani",
+      "fact": "Many foot disorders in dogs are simply an issue of too-long toenails.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-03796df797d821f7aec34dbf",
+      "category": "cani",
+      "fact": "More than 5,000,000 puppies are born in the U.S. every year.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d6a1f9637b4ea4422dfe4da0",
+      "category": "cani",
+      "fact": "More than 1 in 3 American families own a dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f44e409a3ba853be87625883",
+      "category": "cani",
+      "fact": "Average body temperature for a dog is 101.2 degrees.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c1f7e036d5e5ce5c6ef5347d",
+      "category": "cani",
+      "fact": "The Girl Scouts and Boy Scouts both offer merit badges in dog care.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c6a881beea16b023bb91c9e4",
+      "category": "cani",
+      "fact": "Dogs are natural pack animals.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ca1e655afe7fd084bc2bf3d9",
+      "category": "cani",
+      "fact": "Dogs are naturally submissive to any creature with higher pack status, human or canine.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0e616f72a6b7eacf6fdfef3b",
+      "category": "cani",
+      "fact": "Puppies’ eyes do not fully open until they’re about 12 days old.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-768ff15682bc5a91a7216de9",
+      "category": "cani",
+      "fact": "Dogs with little human contact in the first three months typically don’t make good pets.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0b06a8de0aac79dcfc57365c",
+      "category": "cani",
+      "fact": "The Chihuahua was named after the state in Mexico where they were discovered.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f58d87efd857bb1616d89e0d",
+      "category": "cani",
+      "fact": "The smallest known adult dog was a Yorkshire Terrier that was only 2.5 inches at the shoulder, and weighed only 4 ounces.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-76b8deeaa131fad7486188b4",
+      "category": "cani",
+      "fact": "The largest dog was an English Mastiff who weighed 343 pounds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-921febdeb0ef31763156078e",
+      "category": "cani",
+      "fact": "In 2001, it was estimated that there are approximately 400 million dogs in the world.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-62a6ad16491c330f7c850066",
+      "category": "cani",
+      "fact": "In Old England, the word \"hound\" was used to refer to all types of dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ab83cb0ca6c5001ce3488306",
+      "category": "cani",
+      "fact": "The process of birthing puppies is called \"whelping.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-73f21844a3e3994645c375ff",
+      "category": "cani",
+      "fact": "The famous nickname, \"man’s best friend,\" is used in many other languages as well as English.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7892d18ad300956e471ec5be",
+      "category": "cani",
+      "fact": "Dog’s don’t see in black-and-white, they have 2 color receptors, and can see yellow and blue.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4d02b3d0c0248e958c3da166",
+      "category": "cani",
+      "fact": "Dog’s definitely don’t see like hawks. They have very poor eyesight, but can distinguish movement 10-20 times better than humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ad5bd9f8f717f0b21a7acc72",
+      "category": "cani",
+      "fact": "Even with their poor eyesight, dogs can still see better at night than humans do.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-84e7377532e6e12d1dcf3b52",
+      "category": "cani",
+      "fact": "Most dogs have 18 or more muscles to tilt, rotate, and move their ears.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4b8ab1e80d3f86b19b7cd110",
+      "category": "cani",
+      "fact": "While not the best when it comes to sight, dogs have a keen sense of hearing, and can hear sounds at 4 times the distance of humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2adae5707ee2e640d363f821",
+      "category": "cani",
+      "fact": "At the age of 4 weeks, most dogs have developed the majority of their vocalizations.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ace90fd8cfd087a80c41412f",
+      "category": "cani",
+      "fact": "Most dogs are capable of understanding up to 250 words and gestures.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-75dbe4f999b0de4bddc0e430",
+      "category": "cani",
+      "fact": "A Border Collie named Chaser has learned the names of 1,022 toys, and can retrieve each by name.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9601f21d7eb7d3bcf7144739",
+      "category": "cani",
+      "fact": "Dogs can count up to five and can perform simple mathematical calculations.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-020a9cd972b9af190cc7aa7b",
+      "category": "cani",
+      "fact": "The average dog is as intelligent as a two-year-old child.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2d52aacf5cd244e849c6cbcf",
+      "category": "cani",
+      "fact": "It’s been demonstrated that dogs can reduce both physical and emotional anxiety.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b236a9eaa4a905d8a8a73086",
+      "category": "cani",
+      "fact": "Dogs have been used since the 1700’s for therapy.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-37c0d4c25cd369c559b917d8",
+      "category": "cani",
+      "fact": "Dogs with a flesh colored nose is said to have a \"Dudley Nose.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bf84237855ad44890435527c",
+      "category": "cani",
+      "fact": "Pugs and other dogs with short muzzles have a peculiar head-type known as \"Brachycephalic.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9ed273efe995ef63bd3d6e5b",
+      "category": "cani",
+      "fact": "Hound dogs and long-nosed dogs also have a unique name for their head-type: \"Dolichocephalic.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a641c1660dc909cf4f998e53",
+      "category": "cani",
+      "fact": "Dogs sleep for an average of 10 hours per day.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f62650c5e03a3a59784e6a59",
+      "category": "cani",
+      "fact": "Dogs engage in rapid-eye-movement when they sleep, and have dreams just like humans do.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-16a2cf1d5b4d03ea22070f4c",
+      "category": "cani",
+      "fact": "The World Canine Organization recognizes 339 breeds of dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-aedd96c1316ca0fc55ff9240",
+      "category": "cani",
+      "fact": "Analysis of the dog genome demonstrate only 4 major types of dogs: \"Old Lineage Dogs,\" \"Mastiff-type Dogs,\" \"Herding Dogs,\" and \"Modern Hunting Dogs.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-864a96d3f741286b71d8f850",
+      "category": "cani",
+      "fact": "Unlike cats, dogs are not exclusively carnivores: they can adapt to different foods, and a percentage of their diets can be fruits and vegetables.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-53daea44b8ebb00bd2bcaaec",
+      "category": "cani",
+      "fact": "The French Bulldog is incapable of reproducing naturally.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-68d1449958b1b42f44c6f2e0",
+      "category": "cani",
+      "fact": "In addition to \"formal\" forms of dog training (operant conditioning, reinforcement, or classical conditioning), dogs are able to learn merely from observation.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5d69fd8f18d73c42f788c2ca",
+      "category": "cani",
+      "fact": "The Saint Bernard gains its name from the \"Great St. Bernard Hospice;\" the monastery where Barry and other mountain dogs was raised by monks to rescue victims from the snowy Alps.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-272fcfef7e66cf523b2a268a",
+      "category": "cani",
+      "fact": "A Great Dane named \"Just Nuisance\" is the only dog to have officially enlisted in the Royal Navy.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b24912c5270ea6b384a47151",
+      "category": "cani",
+      "fact": "When \"Bobbie,\" a Collie/Shepherd mix, was accidentally abandoned on a family vacation, he traveled 2,551 miles over six months to return to his home.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-42be032e9d39f78e078b1970",
+      "category": "cani",
+      "fact": "The are 4 constellations named after dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-55f307c020038e2db435754b",
+      "category": "cani",
+      "fact": "The Golden Retriever, one of the most popular dog breeds, was first bred in Scotland in the mid 1800s.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bbcc1ee4aa6292eedcc89651",
+      "category": "cani",
+      "fact": "A couple presidential dogs were Golden Retrievers: \"Liberty,\" the presidential dog of Gerald Ford, and \"Victory,\" Ronald Reagan’s dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-12a0bce7ef2d44b10971dad2",
+      "category": "cani",
+      "fact": "Flyball, a dog sport consisting of relays, hurdles, and ball retrieving, was developed in the late 60s, and the first tournament was held in 1983.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-62cea7bde488050304cd7b6e",
+      "category": "cani",
+      "fact": "The current world record for a Flyball race is 14.413 seconds, set by the team \"Touch N Go\" of Las Vegas.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6d7014b6acf73494cbbd004b",
+      "category": "cani",
+      "fact": "The Labrador Retriever has been the most popular dog breed since 1991.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-82883e1363a1d32e9379211b",
+      "category": "cani",
+      "fact": "The Labrador is so popular, in 2006 there were approximately 3-5 times more Labs as there were German Shepherds or Golden Retrievers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3805c9a6e94ea9419122b349",
+      "category": "cani",
+      "fact": "One of the most famous Labrador Retrievers was \"Endal,\" an assistance dog recognized as the most decorated dog in the world.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a80b9c4f597f6876983f4a35",
+      "category": "cani",
+      "fact": "Endal was the first dog to ride on the London Eye (the characteristic ferris wheel in London, England), and was also the first known dog to successfully use a ATM machine.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6f037f282ea6cb8cd236a0d8",
+      "category": "cani",
+      "fact": "Two Labradors, Lucky and Flo, were the first dogs known for sniffing out pirated DVDs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3d96d700016da31cdc8cf458",
+      "category": "cani",
+      "fact": "Search and Rescue dog training begin as games played while puppies.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9197391c503acb690dc69e71",
+      "category": "cani",
+      "fact": "Some Search and Rescue (SaR) Dogs are trained to sniff out humans 1/4 mile away or more.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2d41beec93854df6e60fd9d7",
+      "category": "cani",
+      "fact": "Some dogs have shown remarkable ability to detect certain cancers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e00c07b634b8d1ddaba74c14",
+      "category": "cani",
+      "fact": "A dog’s powerful sense of smell is frequently called upon to detect anything from mines and explosives to termites and bed bugs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6e78433af2a99ed9ef53d85b",
+      "category": "cani",
+      "fact": "Conservationists have used dogs to find bumblebee hives in order to protect endangered species.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3d35d10de4405847c1f2c3de",
+      "category": "cani",
+      "fact": "Puppies love games such as hide and seek! Hide, then call your pup's name so she can try to find you.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-143255ca4f59093dd19b3262",
+      "category": "cani",
+      "fact": "Dogs can learn more than 1000 words.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f93d27e7de67c4a5b5fbed1c",
+      "category": "cani",
+      "fact": "Big happy \"helicopter\" tail wagging is one sign of a really nice dog",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ab841ad4f1955646c60e2cc8",
+      "category": "cani",
+      "fact": "Upright, stiff, rapid tail movement is not wagging or \"friendly\" but indicates a dog who's rather excited and focused.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0c187353ee3aa9bd5fb5c2e0",
+      "category": "cani",
+      "fact": "Puppies grow to half their body weight in the first four to five months!",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5615b3b741b8c2625e05cbc2",
+      "category": "cani",
+      "fact": "Puppies then take a year or more to gain the other half of their body weight.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a59a422d04c2ae2d1c920e80",
+      "category": "cani",
+      "fact": "Puppies can sleep 18 to 20 hours a day during that rapid body growth phase.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f3d058aa93f90baabeef31ca",
+      "category": "cani",
+      "fact": "Dogs sometimes appear to smile -- much like humans -- with open mouth grinning. This may indicate a relaxed, submissive state.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-84fb7ec075970404c8593b86",
+      "category": "cani",
+      "fact": "Tired puppies get cranky just like little kids. If you have a fussy puppy, try nap time.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-40bf1cd2e6423fd177a7a054",
+      "category": "cani",
+      "fact": "The fastest breed, the Greyhound, can run up to 44 miles per hour.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3d3044428569dc5dfddbc224",
+      "category": "cani",
+      "fact": "Perky-eared dogs hear sounds better than floppy-eared dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a6e9ca8bd33fc049e8d5a9f6",
+      "category": "cani",
+      "fact": "There are about 400 million dogs in the world.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a97d626391523aeb6400a06b",
+      "category": "cani",
+      "fact": "The Labrador Retriever is the most popular breed, according to the American Kennel Club.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0923462551d40cd243a8086e",
+      "category": "cani",
+      "fact": "There are hundreds of breeds of dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4b9bf318c9cbd4da60da5e6e",
+      "category": "cani",
+      "fact": "The average dog lives 10 to 14 years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-737c59114baa214c5bae0d99",
+      "category": "cani",
+      "fact": "In general, smaller breeds live longer than larger breeds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-08e85f5937df4b5c7b997363",
+      "category": "cani",
+      "fact": "The world's oldest breed, the Saluki, originated in Egypt around 329 B.C.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d0473134d8adfddb95674103",
+      "category": "cani",
+      "fact": "According to a study shared by Cornell University, dogs were domesticated between 9,000 and 34,000 years ago.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-645d9c442502c550db3294e7",
+      "category": "cani",
+      "fact": "Thomas Jefferson helped enact a dog tax in Virginia, because he was annoyed that dogs were killing his sheep.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-72f370b24741ce0d64873305",
+      "category": "cani",
+      "fact": "Stroking dogs and gazing into their eyes releases the \"feel good\" hormone oxytocin for both people and dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-15611e2fdb8ab29ced54034a",
+      "category": "cani",
+      "fact": "Dogs are omnivores -- they eat meat, grains and vegetables.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0b8eba7d7fcb0e1b8a0988e2",
+      "category": "cani",
+      "fact": "The heaviest breed, the Mastiff, weighs about 200 pounds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-44c7674a9cca000eb17b2fb2",
+      "category": "cani",
+      "fact": "More than half of all U.S. presidents have owned dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-26e14e561b79f5bd854af52a",
+      "category": "cani",
+      "fact": "President Calvin Coolidge owned at least a dozen dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f6f1213539a824af259ea57c",
+      "category": "cani",
+      "fact": "Just like human fingerprints, no two dogs' nose prints are alike.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2948c8ba10a6b1dd78efbec6",
+      "category": "cani",
+      "fact": "At about 6 inches, the Chihuahua is the shortest breed.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f9e10d8f07484cf1e775ce43",
+      "category": "cani",
+      "fact": "Irish Wolfhounds, the tallest breed, are 30 to 35 inches tall.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3fbfa2c2e2b0f00463474b76",
+      "category": "cani",
+      "fact": "A Russian dog named Laika was the first animal in space, traveling around Earth in 1957.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-62a0327af866cf2aae40ae94",
+      "category": "cani",
+      "fact": "Dogs who bark the most: Miniature Schnauzers, Cairn Terriers, Yorkshire Terriers, Fox Terriers and West Highland White Terriers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-18d2e9d1322e7378efa8ae90",
+      "category": "cani",
+      "fact": "Puppies have 28 teeth and adult dogs have 42.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-631dc9ddef7145bb2c6099c0",
+      "category": "cani",
+      "fact": "The best age to bring a puppy home is 8 to 12 weeks.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3f34968bc9739090676be0cc",
+      "category": "cani",
+      "fact": "Dogs can see best at dawn and dusk.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f2344d4899ae0f5bccd73d53",
+      "category": "cani",
+      "fact": "Dogs aren't colorblind but their eyes don't have receptors for red. They see in shades of black and white and also in shades of blue and yellow.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9851ea66c38c7f64680471eb",
+      "category": "cani",
+      "fact": "New puppies have heat sensors in their noses to help find their moms while their eyes and ears are closed.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-811d8642a9deca25b7decc7f",
+      "category": "cani",
+      "fact": "A dog's sense of smell is reduced by up to 40 percent when he's overheated and panting.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f9b43d29e8743c9c145b0cd6",
+      "category": "cani",
+      "fact": "Highly trainable dog breeds like Golden Retrievers, Labrador Retrievers, German Shepherds and Collies are more kid-friendly than some other breeds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-edd7870644a03dc0dcc5d8b5",
+      "category": "cani",
+      "fact": "Bichons, Portuguese Water Dogs, Kerry Blue Terriers, Maltese and Poodles are all good choices if you have allergies since they shed less than other breeds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a27c01ac20f2342396df13a6",
+      "category": "cani",
+      "fact": "More than one in three U.S. families owns a dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1297e820863df7421c3c7ffe",
+      "category": "cani",
+      "fact": "The average number of puppies in a litter is four to six.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bbc6c9d8b90ae4c9282129e4",
+      "category": "cani",
+      "fact": "There are nearly 14,000 animal shelters and rescue groups across North America.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5713a07a0061f7ac8610a329",
+      "category": "cani",
+      "fact": "Service dogs are recognized in the U.S. as \"necessary medical equipment.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-398abc0d9372207203ac0e71",
+      "category": "cani",
+      "fact": "Therapy dogs, who bring healing to individuals and families by visiting hospitals schools or retirement homes, differ from service dogs, who assist individuals who have disabilities.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-62007bc461515361d061d798",
+      "category": "cani",
+      "fact": "The Newfoundland has a water-resistant coat and webbed feet.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-137a64937e74d3332ffd0530",
+      "category": "cani",
+      "fact": "As Disney's Cruella De Vil was aware, Dalmatian puppies are born pure white and develop spots as they grow older.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b82fc410cd846778d62d2ebc",
+      "category": "cani",
+      "fact": "Dogs sweat through the pads of their feet.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4c906b68642a238607ce94dc",
+      "category": "cani",
+      "fact": "Dogs have three eyelids, including one to keep their eyes moist and protected.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e4b6fef63a38546badb27fe3",
+      "category": "cani",
+      "fact": "Chow Chows are born with pink tongues, which turn blue-black at 8 to 10 weeks.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-25f94d410cebfe99a2593461",
+      "category": "cani",
+      "fact": "Dogs are pack animals -- they don't enjoy being alone.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ea83c3c1aa7e069428051275",
+      "category": "cani",
+      "fact": "In ancient China, people kept warm by putting dogs up their sleeves.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-68b9ad14c9e7b25b87a8c55c",
+      "category": "cani",
+      "fact": "Dogs who have been spayed or neutered live longer than intact dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-612804ea6e1ae300da3f9c0e",
+      "category": "cani",
+      "fact": "A bloodhound named Tigger holds the record for the longest ears, each measuring more than 13 inches.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f6df855eb87869e7d802fc36",
+      "category": "cani",
+      "fact": "Bingo is the name of the dog on the box of Cracker Jacks.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a7f4927758ea31ca99bbc05c",
+      "category": "cani",
+      "fact": "In 1969, Lassie was the first animal inducted into the Animal Hall of Fame.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-43e1c3ac86ab7469f6059106",
+      "category": "cani",
+      "fact": "The Alaskan Malamute can withstand temperatures as low as 70 degrees below zero.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9beae39613c52dd8ab4969cc",
+      "category": "cani",
+      "fact": "Petting a dog can lower your blood pressure.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3bb126af1e24f69635715ba0",
+      "category": "cani",
+      "fact": "Stray dogs in Moscow have learned to ride the subway to find food.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-13c1289db173c8e519de23ce",
+      "category": "cani",
+      "fact": "Over half of dog owners include their dogs in annual holiday photos.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-75ed6ea4596c1763358aa5cf",
+      "category": "cani",
+      "fact": "Although it was once illegal to keep dogs as pets in Iceland's capital city, the laws have been relaxed.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c06fed06717afc3655e88ef6",
+      "category": "cani",
+      "fact": "President Lyndon Johnson's beagles were named Him and Her.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c99a03eecf2e229c6e332bf1",
+      "category": "cani",
+      "fact": "One unspayed female dog, her mate and their puppies can produce 67,000 puppies in six years.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-708ae9b0aacf4faf6072e452",
+      "category": "cani",
+      "fact": "The Basenji is the only barkless dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4b1e0b9f3e49f0874f62a665",
+      "category": "cani",
+      "fact": "Dogs are direct descendants of wolves.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-df0d91161502c55427b9b1d4",
+      "category": "cani",
+      "fact": "Puppies are blind, deaf and toothless when born.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d7bffe77ce6038a57ca4efef",
+      "category": "cani",
+      "fact": "Dogs curl up to keep themselves warm and protect vital organs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5a75046f22634fe6bf686721",
+      "category": "cani",
+      "fact": "A dog's sense of smell is 10,000 times stronger than a human's.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6cbe471ca958c3a0bcff70f3",
+      "category": "cani",
+      "fact": "The Norwegian Lundehund is the only dog with six toes on each foot.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bb26faf2b7dffef7cf9afbc0",
+      "category": "cani",
+      "fact": "Dogs can get jealous when their humans display affection toward someone or something else.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-42d5fcc03a88e3d6d9f9952a",
+      "category": "cani",
+      "fact": "Dogs can be trained to detect cancer and other diseases in humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3120bd506b96023dea2f7c9c",
+      "category": "cani",
+      "fact": "A dog's whiskers are used as sensing devices.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0c3a31bf58a16be597c48041",
+      "category": "cani",
+      "fact": "Three of the 12 dogs on the Titanic survived.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a69e1607793c376c25bdd6ca",
+      "category": "cani",
+      "fact": "Your pup reaches his full size between 12 and 24 months.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-01bce3b5eda440cea148ebbf",
+      "category": "cani",
+      "fact": "The U.S. has the highest dog population in the world.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7fb2a67f5ad0846c8f30c1fa",
+      "category": "cani",
+      "fact": "Rin Tin Tin was the first Hollywood dog star.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-3ee215dcef6ef1954c1bd9be",
+      "category": "cani",
+      "fact": "A dog's average body temperature is 101.2 degrees.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6e8a22032f13d4f727e0a2d7",
+      "category": "cani",
+      "fact": "Many foot disorders in dogs are caused by long toenails.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-a3006f1abe5b89b6e40dcfe9",
+      "category": "cani",
+      "fact": "The Boy Scouts and Girl Scouts both offer merit badges in dog care.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d4a59ca6b737cfc2621ef606",
+      "category": "cani",
+      "fact": "The Berger Picard, Miniature American Shepherd and Lagotto Romagnolo are the newest dog breeds recognized by the American Kennel Club in 2015.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-406d3e2729aeb3d5221732d1",
+      "category": "cani",
+      "fact": "Paul McCartney of the Beatles recorded a high pitched whistle at the end of \"A Day in the Life\" for his dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-329678530eaf6f2181cfb292",
+      "category": "cani",
+      "fact": "Max, Jake, Maggie and Molly are the most popular dog names.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1fcf5715d037d4c492f18ce5",
+      "category": "cani",
+      "fact": "Spiked dog collars were used to protect dogs' throats from wolf attacks in ancient Greece.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e2e0dd7bd545d553d130ecc9",
+      "category": "cani",
+      "fact": "Walt Disney's family dog -- named Sunnee -- was the inspiration behind \"Lady and the Tramp.\"",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-583b48d4058a9ceb6a23e8df",
+      "category": "cani",
+      "fact": "Teams of dogs compete for the fastest time without errors in Flyball races.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-01e9bb1c145155a8f0dc9876",
+      "category": "cani",
+      "fact": "A German Shepherd named Orient accompanied her blind owner Bill Irwin as he became the first blind person to through-hike the 2,100-mile Appalachian Trail in 1990.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5a8a5ba0ad5af21fdfc9eec5",
+      "category": "cani",
+      "fact": "Chihuahuas are born with soft spots in their skulls, just like human babies.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b1de17893c5c4f7454210ca4",
+      "category": "cani",
+      "fact": "Mastiffs wore armor and were sent after mounted knights in Roman times.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-238200d03ce89910c7a8dffb",
+      "category": "cani",
+      "fact": "National Geographic's Dr. Brady Barr measured a dog's average bite force at 320 pounds of pressure per square inch.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-115baecf7b5b5bd146713ce0",
+      "category": "cani",
+      "fact": "Dogs are mentioned in the Bible more than 35 times.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1c5a72c2c0b730bdb2817baf",
+      "category": "cani",
+      "fact": "Obesity is the top health problem among dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5523e79c38f2c2099a20b7e7",
+      "category": "cani",
+      "fact": "Dachshunds were originally bred to fight badgers.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-da2c3b798ec748fa0ccbced1",
+      "category": "cani",
+      "fact": "President Theodore Roosevelt's Bull Terrier Pete ripped the pants off French Ambassador Jules Jusserand.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-db78866b8571c538117f3168",
+      "category": "cani",
+      "fact": "The Border Collie, Poodle and Golden Retriever are considered the world's smartest dog breeds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c3cda7e8376dbd3502d523ec",
+      "category": "cani",
+      "fact": "Smaller breeds of dogs mature faster than larger breeds.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7a34acd9063c8cb16bda49db",
+      "category": "cani",
+      "fact": "Dogs have twice as many muscles to move their ears as humans, if you're looking for unusual facts about dogs!",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b8e8b39e626eb2c04ce7ad21",
+      "category": "cani",
+      "fact": "Female dogs carry puppies for about nine weeks before birth.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-09c5d05561ab2312c50cc281",
+      "category": "cani",
+      "fact": "Dogs are naturally submissive to any creature with a higher pack status.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8a953d6b87c27199004393e9",
+      "category": "cani",
+      "fact": "The Chihuahua was named for the state in northwestern Mexico where they were discovered.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-98045360f7ab785a728f0d67",
+      "category": "cani",
+      "fact": "Dogs can be taught to count and solve simple math problems.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ee8bd629da6719b654053d0a",
+      "category": "cani",
+      "fact": "With love and a little patience, dogs can learn to walk backwards, salute and bow.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-fa86c161d93b20639407a062",
+      "category": "cani",
+      "fact": "Pit bulls have been given a bad rap. BADRAP was started in the San Francisco Bay area on behalf of \"pit bulls and their people\" and was ranked nationally as a No. 1 high-impact nonprofit for animal welfare.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d6d42d513d0fa1d062b76d4f",
+      "category": "cani",
+      "fact": "Revolutionary War soldiers sometimes brought their dogs with them into battle. Such was the case with George Washington and his dog, Sweetlips.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e227b680ff03838ac1e434bf",
+      "category": "cani",
+      "fact": "The American Water Spaniel was the first hunting breed developed to retrieve from boats.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-58a1f05f83fc26c309be8d86",
+      "category": "cani",
+      "fact": "Dogs have a ligament in the neck which allows them to conserve energy while running long distances following scent trails with their nose to the ground. Many other species have a similar ligament and it is called a Paddywhack.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d0598e332a521844a8a7f310",
+      "category": "cani",
+      "fact": "Dogs evolved from an extinct wolf-like creature in Eurasia 40,000 years ago.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2779e5f2e8e3dea0d878e102",
+      "category": "cani",
+      "fact": "Some studies believe that dogs started to be domesticated 33,000 years ago.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e2c2db968e4d0c5fc00fa012",
+      "category": "cani",
+      "fact": "Dogs belong to a biological family called the Canidae, a member of this family is called a canid. This is the origin of the adjective \"canine\" which means \"of or like a dog, relating to or characteristic of dogs\".",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e73b6be6678ddf318f476926",
+      "category": "cani",
+      "fact": "Dogs have a very good sense of smell. The part of a dog’s brain that analyses smell is 40 times larger than a human’s and they can smell 1,000 to 10,000 times better than us.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8fe2bd4188570e7fd45ece0f",
+      "category": "cani",
+      "fact": "About one-third of a dog’s brain is dedicated to smell.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ba0ba6abeffc2083b05a7082",
+      "category": "cani",
+      "fact": "The breed of dog with the best sense of smell is the bloodhound.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-906b24725bb0c82c1fb3c905",
+      "category": "cani",
+      "fact": "Dog noses are also very cute and easy to boop.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b209cd7b309bc775fe333f23",
+      "category": "cani",
+      "fact": "A dog could detect a teaspoon of sugar if you added it to an Olympic-sized swimming pool full of water.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9df69b2a227a9c67334cddb0",
+      "category": "cani",
+      "fact": "Dogs can be trained to detect cancer in humans.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-2851d8d9150ffe2861c2da5b",
+      "category": "cani",
+      "fact": "Some dogs can tell if a human is about to have an epileptic fit.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-912c0e3eff8a2b1312fb2c06",
+      "category": "cani",
+      "fact": "About 12 percent of the air that a dog breathes goes into a special area in the back of the nose that is dedicated to smelling.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0326150f2e0df25a29bcc85d",
+      "category": "cani",
+      "fact": "A dog can both sniff and breathe at the same time.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-c0accf47f33d2489c627268f",
+      "category": "cani",
+      "fact": "Dogs know from which nostril a smell has entered.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5c51092d97fdb60dcc7a9b3d",
+      "category": "cani",
+      "fact": "Dogs can use their sense of smell to gauge our emotions, they can smell fear, anxiety, even sadness. This is because they can smell hormones such as adrenaline.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-8d01babdc0da437b2e78b09b",
+      "category": "cani",
+      "fact": "Police dogs can smell human bodies even when they are buried up to 3 meters in the ground.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e0a1cfa402d749ffd0a19457",
+      "category": "cani",
+      "fact": "Dogs see in colors of various shades of blue and yellow.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9876f6a4fdba4be9975b680b",
+      "category": "cani",
+      "fact": "If you want a dog to see things in a green background the best color is blue.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6773ef5331a02e5668f4e39c",
+      "category": "cani",
+      "fact": "Humans generally see better than dogs, but dogs see much better when there is low-light.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b262a98b92793f55c72c7cb5",
+      "category": "cani",
+      "fact": "Dogs cannot distinguish between red and green as these colors would appear as shades of grey to a dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b121ee5fecee6b27f7730aa8",
+      "category": "cani",
+      "fact": "Dogs like to chew bones but cooked bones and bones that can splinter such as cooked chicken bones should not be given to dogs.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-37b9aa104aeb77e202a8d3e1",
+      "category": "cani",
+      "fact": "When dogs were evolving, bone marrow could sometimes form an important part of their diet.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-34ae46c29e84282949026f7c",
+      "category": "cani",
+      "fact": "Dogs often bury bones so that they can dig them up at some moment in the future when they are hungry.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-d5d929af6583d7c015678efd",
+      "category": "cani",
+      "fact": "Chocolate is poisonous to dogs because it contains theobromine.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ac3854b75a0ee5b4112d3990",
+      "category": "cani",
+      "fact": "Although dogs have some sweat glands in their feet, their principal way of losing heat when they are too hot is by panting.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-4250984baa6cfaf0beb88197",
+      "category": "cani",
+      "fact": "When dogs have been doing a lot of exercise, they pant. It is not because they are out of breath like a human would be. Dogs have developed the method of losing heat by panting because sweating would not be very efficient due to all the fur.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-f3b5b0dae8aa60e583535280",
+      "category": "cani",
+      "fact": "The normal body temperature of a dog is 100.94 degrees Fahrenheit (38.3 Celsius) to 102.56 F (39.2 C) whereas human normal body temperature 98.6 F (37 C).",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-67b3f160c7e8fec4255f8e44",
+      "category": "cani",
+      "fact": "Female dogs can get pregnant when their bodies undergo changes which make them receptive to male dogs. This is called being on heat or in estrus.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-727c1e0780a71b1cfdd9cbe8",
+      "category": "cani",
+      "fact": "Male dogs know the female is in heat due to a smell emitted from the female dog.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-73bde3d232a52c5846fb2258",
+      "category": "cani",
+      "fact": "Most dogs go in heat every 6 months and estrus lasts between 7 and 18 days.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-6497358330a9dd78c975334a",
+      "category": "cani",
+      "fact": "When dogs copulate, it is very normal for them to get stuck together and it may last for up to 45 minutes.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-7f6b40988bb321f90a1a1168",
+      "category": "cani",
+      "fact": "Most vets recommend that female dogs don’t get pregnant until the third estrus.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-678f9d11801329104b06c4e7",
+      "category": "cani",
+      "fact": "Pregnancy can be prevented by spaying the female dog, this involves removing both the ovaries and the uterus.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bc3b3198db849450fdbebc16",
+      "category": "cani",
+      "fact": "Dogs don’t go into menopause and will continue to go on heat indefinitely unless they are spayed.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b303ea7d087841e603359b17",
+      "category": "cani",
+      "fact": "Male dogs have a bone in their penis.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-0f0ea1f17551f9ed9d21803c",
+      "category": "cani",
+      "fact": "Wolves and dogs can mate to produce fertile offspring.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-1fcdb8901d150ab0e5734f79",
+      "category": "cani",
+      "fact": "Dogs normally have between one to sixteen or even more puppies.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-9ab7be1da134127813a7e97d",
+      "category": "cani",
+      "fact": "It is not possible to know how many puppies a dog will have just by looking. The appearance can be very deceptive.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-827e728e1f6ed4d207ac676c",
+      "category": "cani",
+      "fact": "Puppies are born deaf and cannot hear until they are about 21 days old. The young are born small, blind and helpless and require a long period of parental care.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-08f603f30195b7fdb2e2996d",
+      "category": "cani",
+      "fact": "Most dogs have 42 teeth.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ae24b78092d9311f3da296ae",
+      "category": "cani",
+      "fact": "Corgi is Welsh for \"dwarf dog\".",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-df4e34ced8aa75c10ac1be16",
+      "category": "cani",
+      "fact": "Greyhounds can reach a speed of up to 45 miles per hour.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b3493aa53ec39db890ce8116",
+      "category": "cani",
+      "fact": "The most popular breed of domestic dog in the US and the UK is the Labrador Retriever.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-b65b76a6efb20a65cce59282",
+      "category": "cani",
+      "fact": "The border collie or sheep dog is often considered to be the most intelligent breed of dog some of them have been trained to recognize the words for up to 1,000 objects and retrieved them by verbal command.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-5510263841497bd4c8af7dd6",
+      "category": "cani",
+      "fact": "Dogs can discriminate the emotional expressions of human faces.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-770d72d788862fcb7faf205d",
+      "category": "cani",
+      "fact": "The largest breed of dog is the Irish Wolfhound.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-bcbf202a3c31a7023be2dccb",
+      "category": "cani",
+      "fact": "Dogs do not have an appendix. Why haven’t humans gotten rid of theirs yet?",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-ca501d77dcaa956a7817bfaf",
+      "category": "cani",
+      "fact": "Dogs are all direct descendants of wolves.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cani-e6657eea23f666483243ecbf",
+      "category": "cani",
+      "fact": "A dog’s heart beats up to 120 times per minute, or 50% faster than the average human heartbeat of 80 times per minute.",
+      "language": "en",
+      "source": "dogapi.dog (seeds storico)",
+      "source_url": "https://github.com/kinduff/dogapi.dog",
+      "review_status": "unreviewed"
+    }
+  ]
+}

@@ -3010,4 +3010,150 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get regionalDoseUnitsHint =>
       'Vérifie que le poids enregistré et les valeurs prescrites sont exprimés dans les unités indiquées. Changer les libellés ne convertit pas les valeurs (mg/kg ne vaut pas mg/lb, ni mg/mL mg/US fl oz).';
+
+  @override
+  String get muffinCuriosities => 'Curiosités et idées reçues';
+
+  @override
+  String get muffinCuriosity => 'Le savais-tu ?';
+
+  @override
+  String get muffinMyth => 'Idée reçue';
+
+  @override
+  String get muffinNext => 'Suivant';
+
+  @override
+  String get muffinSource => 'Source';
+
+  @override
+  String get muffinChallenge =>
+      'Teste tes connaissances avec les quiz de Muffin !';
+
+  @override
+  String get muffinQuiz => 'Les quiz de Muffin';
+
+  @override
+  String get muffinQuizSubtitle => 'Connais-tu bien tes amis à quatre pattes ?';
+
+  @override
+  String get muffinQuizChoose => 'À combien de questions veux-tu répondre ?';
+
+  @override
+  String muffinQuizCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String muffinQuizProgress(int current, int total) {
+    return 'Question $current sur $total';
+  }
+
+  @override
+  String get muffinTrue => 'Vrai';
+
+  @override
+  String get muffinFalse => 'Faux';
+
+  @override
+  String get muffinCorrect => 'Tape dans ma patte ! Bonne réponse !';
+
+  @override
+  String get muffinIncorrect => 'Oups, Muffin t’a bien surpris !';
+
+  @override
+  String muffinAnswer(String answer) {
+    return 'Bonne réponse : $answer';
+  }
+
+  @override
+  String get muffinNextQuestion => 'Question suivante';
+
+  @override
+  String get muffinShowResult => 'Voir le résultat';
+
+  @override
+  String get muffinResultTitle => 'Ton bulletin de Muffin';
+
+  @override
+  String muffinResultScore(int score, int total) {
+    return '$score bonnes réponses sur $total';
+  }
+
+  @override
+  String get muffinResultPerfect =>
+      'Parfait ! Tu es un vrai spécialiste des pattes et des moustaches. Muffin te décerne la médaille d’or !';
+
+  @override
+  String get muffinResultGreat =>
+      'Bravo ! Presque une encyclopédie à quatre pattes. Il ne manque que quelques miettes !';
+
+  @override
+  String get muffinResultGood =>
+      'Bien joué ! Tu as du flair. Avec un peu d’entraînement, tu deviendras un as !';
+
+  @override
+  String get muffinResultPractice =>
+      'Pas mal ! Quelques réponses t’ont filé entre les pattes, mais Muffin t’encourage !';
+
+  @override
+  String get muffinResultBeginner =>
+      'Tout grand spécialiste commence par un petit pas… ou une petite patte ! Réessaie avec Muffin.';
+
+  @override
+  String get muffinPlayAgain => 'Rejouer';
+
+  @override
+  String get muffinPreferences => 'Les curiosités de Muffin';
+
+  @override
+  String get muffinPreferencesSubtitle =>
+      'Choisis quoi découvrir sur l’accueil';
+
+  @override
+  String get muffinHomeEnabled =>
+      'Afficher les curiosités et idées reçues sur l’accueil';
+
+  @override
+  String get muffinContentTypes => 'Types de contenu';
+
+  @override
+  String get muffinTopics => 'Sujets qui t’intéressent';
+
+  @override
+  String get muffinDogs => 'Chiens';
+
+  @override
+  String get muffinCats => 'Chats';
+
+  @override
+  String get muffinBoth => 'Chiens et chats';
+
+  @override
+  String get muffinFactsOnly => 'Curiosités';
+
+  @override
+  String get muffinMythsOnly => 'Idées reçues';
+
+  @override
+  String get muffinNoTopics =>
+      'Choisis au moins un type de contenu et une espèce.';
+
+  @override
+  String get muffinUnavailable =>
+      'Muffin n’a pas pu charger les contenus. Réessaie.';
+
+  @override
+  String get muffinRetry => 'Réessayer';
+
+  @override
+  String get muffinEducational =>
+      'Apprendre en jouant, sans remplacer le vétérinaire.';
+
+  @override
+  String get muffinVetNotice => 'Information à vérifier avec un vétérinaire.';
+
+  @override
+  String get muffinUnverifiedNotice =>
+      'Contenu non vérifié : à contrôler avec une source fiable ou un vétérinaire.';
 }

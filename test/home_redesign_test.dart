@@ -265,6 +265,7 @@ void main() {
     for (final scale in [1.0, 1.8]) {
       final store = AppStore()
         ..wizardCompleted = true
+        ..muffinCuriositiesEnabled = false
         ..lastBackup = now
         ..dogs = [
           for (var i = 0; i < 6; i++)
@@ -301,8 +302,17 @@ void main() {
       expect(fab.width, greaterThanOrEqualTo(48));
       await t.drag(find.byType(ListView).first, const Offset(0, -5000));
       await t.pumpAndSettle();
+      // The late-loading quiz card can add height after the first drag.
+      await t.drag(find.byType(ListView).first, const Offset(0, -5000));
+      await t.pumpAndSettle();
       final listBottom = t.getRect(find.byType(ListView).first).bottom;
-      final lastCard = t.getRect(find.textContaining('Cane5').last);
+      // The quiz card is the last block of the Home, after the records.
+      final quizCard = find.byKey(const ValueKey('muffin-quiz-card'));
+      final lastCard = t.getRect(
+        quizCard.evaluate().isNotEmpty
+            ? quizCard
+            : find.textContaining('Cane5').last,
+      );
       expect(lastCard.bottom, lessThanOrEqualTo(fab.top));
       expect(listBottom, greaterThan(lastCard.bottom));
       expect(t.takeException(), isNull);

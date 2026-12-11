@@ -3006,4 +3006,149 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get regionalDoseUnitsHint =>
       'Verifica che il peso registrato e i valori prescritti siano espressi nelle unità indicate. Cambiare le etichette non converte i valori (mg/kg non equivale a mg/lb, né mg/mL a mg/US fl oz).';
+
+  @override
+  String get muffinCuriosities => 'Curiosità e falsi miti';
+
+  @override
+  String get muffinCuriosity => 'Lo sapevi?';
+
+  @override
+  String get muffinMyth => 'Falso mito';
+
+  @override
+  String get muffinNext => 'Prossima';
+
+  @override
+  String get muffinSource => 'Fonte';
+
+  @override
+  String get muffinChallenge => 'Mettiti alla prova con i quiz di Muffin!';
+
+  @override
+  String get muffinQuiz => 'I quiz di Muffin';
+
+  @override
+  String get muffinQuizSubtitle =>
+      'Quanto conosci i tuoi amici a quattro zampe?';
+
+  @override
+  String get muffinQuizChoose => 'Quante domande vuoi affrontare?';
+
+  @override
+  String muffinQuizCount(int count) {
+    return '$count domande';
+  }
+
+  @override
+  String muffinQuizProgress(int current, int total) {
+    return 'Domanda $current di $total';
+  }
+
+  @override
+  String get muffinTrue => 'Vero';
+
+  @override
+  String get muffinFalse => 'Falso';
+
+  @override
+  String get muffinCorrect => 'Zampa alzata! Risposta esatta!';
+
+  @override
+  String get muffinIncorrect => 'Ops, qui Muffin ti ha colto di sorpresa!';
+
+  @override
+  String muffinAnswer(String answer) {
+    return 'Risposta corretta: $answer';
+  }
+
+  @override
+  String get muffinNextQuestion => 'Prossima domanda';
+
+  @override
+  String get muffinShowResult => 'Scopri il risultato';
+
+  @override
+  String get muffinResultTitle => 'La tua pagella di Muffin';
+
+  @override
+  String muffinResultScore(int score, int total) {
+    return '$score su $total risposte esatte';
+  }
+
+  @override
+  String get muffinResultPerfect =>
+      'Perfetto! Sei un vero esperto di zampe e baffi. Muffin ti assegna la medaglia d’oro!';
+
+  @override
+  String get muffinResultGreat =>
+      'Bravissimo! Quasi un’enciclopedia a quattro zampe. Manca giusto qualche biscottino!';
+
+  @override
+  String get muffinResultGood =>
+      'Ottimo lavoro! Hai un buon fiuto. Con un po’ di allenamento diventerai un asso!';
+
+  @override
+  String get muffinResultPractice =>
+      'Niente male! Qualche risposta ti è sfuggita di zampa, ma Muffin fa il tifo per te!';
+
+  @override
+  String get muffinResultBeginner =>
+      'Ogni grande esperto inizia con un piccolo passo, anzi… una zampetta! Riprova con Muffin.';
+
+  @override
+  String get muffinPlayAgain => 'Gioca ancora';
+
+  @override
+  String get muffinPreferences => 'Le curiosità di Muffin';
+
+  @override
+  String get muffinPreferencesSubtitle => 'Scegli cosa scoprire nella Home';
+
+  @override
+  String get muffinHomeEnabled => 'Mostra curiosità e falsi miti nella Home';
+
+  @override
+  String get muffinContentTypes => 'Tipi di contenuto';
+
+  @override
+  String get muffinTopics => 'Argomenti di interesse';
+
+  @override
+  String get muffinDogs => 'Cani';
+
+  @override
+  String get muffinCats => 'Gatti';
+
+  @override
+  String get muffinBoth => 'Cani e gatti';
+
+  @override
+  String get muffinFactsOnly => 'Curiosità';
+
+  @override
+  String get muffinMythsOnly => 'Falsi miti';
+
+  @override
+  String get muffinNoTopics =>
+      'Scegli almeno un tipo di contenuto e una specie.';
+
+  @override
+  String get muffinUnavailable =>
+      'Muffin non riesce a caricare i contenuti. Riprova.';
+
+  @override
+  String get muffinRetry => 'Riprova';
+
+  @override
+  String get muffinEducational =>
+      'Per imparare giocando, non per sostituire il veterinario.';
+
+  @override
+  String get muffinVetNotice =>
+      'Informazione da verificare con il veterinario.';
+
+  @override
+  String get muffinUnverifiedNotice =>
+      'Contenuto non verificato: controllalo con una fonte attendibile o con il veterinario.';
 }

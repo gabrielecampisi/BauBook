@@ -3011,4 +3011,151 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get regionalDoseUnitsHint =>
       'Prüfe, ob das gespeicherte Gewicht und die verordneten Werte in den angegebenen Einheiten vorliegen. Beschriftungen rechnen keine Werte um (mg/kg ist nicht mg/lb, mg/mL nicht mg/US fl oz).';
+
+  @override
+  String get muffinCuriosities => 'Wissenswertes und Mythen';
+
+  @override
+  String get muffinCuriosity => 'Schon gewusst?';
+
+  @override
+  String get muffinMyth => 'Mythos entlarvt';
+
+  @override
+  String get muffinNext => 'Weiter';
+
+  @override
+  String get muffinSource => 'Quelle';
+
+  @override
+  String get muffinChallenge => 'Teste dein Wissen mit Muffins Quiz!';
+
+  @override
+  String get muffinQuiz => 'Muffins Quiz';
+
+  @override
+  String get muffinQuizSubtitle =>
+      'Wie gut kennst du deine vierbeinigen Freunde?';
+
+  @override
+  String get muffinQuizChoose => 'Wie viele Fragen möchtest du beantworten?';
+
+  @override
+  String muffinQuizCount(int count) {
+    return '$count Fragen';
+  }
+
+  @override
+  String muffinQuizProgress(int current, int total) {
+    return 'Frage $current von $total';
+  }
+
+  @override
+  String get muffinTrue => 'Richtig';
+
+  @override
+  String get muffinFalse => 'Falsch';
+
+  @override
+  String get muffinCorrect => 'Gib Pfötchen! Richtig!';
+
+  @override
+  String get muffinIncorrect => 'Hoppla, da hat Muffin dich überrascht!';
+
+  @override
+  String muffinAnswer(String answer) {
+    return 'Richtige Antwort: $answer';
+  }
+
+  @override
+  String get muffinNextQuestion => 'Nächste Frage';
+
+  @override
+  String get muffinShowResult => 'Ergebnis ansehen';
+
+  @override
+  String get muffinResultTitle => 'Dein Muffin-Zeugnis';
+
+  @override
+  String muffinResultScore(int score, int total) {
+    return '$score von $total richtig';
+  }
+
+  @override
+  String get muffinResultPerfect =>
+      'Perfekt! Du bist ein echter Pfoten- und Schnurrhaarprofi. Muffin verleiht dir Gold!';
+
+  @override
+  String get muffinResultGreat =>
+      'Super! Fast ein vierbeiniges Lexikon. Es fehlen nur ein paar Kekskrümel!';
+
+  @override
+  String get muffinResultGood =>
+      'Gut gemacht! Du hast eine gute Spürnase. Mit etwas Übung wirst du zum Profi!';
+
+  @override
+  String get muffinResultPractice =>
+      'Nicht schlecht! Ein paar Antworten sind dir durch die Pfoten gerutscht, aber Muffin feuert dich an!';
+
+  @override
+  String get muffinResultBeginner =>
+      'Jeder große Profi beginnt mit einem kleinen Schritt… oder Pfötchen! Versuch es noch einmal mit Muffin.';
+
+  @override
+  String get muffinPlayAgain => 'Noch einmal spielen';
+
+  @override
+  String get muffinPreferences => 'Muffins Wissenswertes';
+
+  @override
+  String get muffinPreferencesSubtitle =>
+      'Wähle, was du auf der Startseite entdecken möchtest';
+
+  @override
+  String get muffinHomeEnabled =>
+      'Wissenswertes und Mythen auf der Startseite anzeigen';
+
+  @override
+  String get muffinContentTypes => 'Inhaltsarten';
+
+  @override
+  String get muffinTopics => 'Interessengebiete';
+
+  @override
+  String get muffinDogs => 'Hunde';
+
+  @override
+  String get muffinCats => 'Katzen';
+
+  @override
+  String get muffinBoth => 'Hunde und Katzen';
+
+  @override
+  String get muffinFactsOnly => 'Wissenswertes';
+
+  @override
+  String get muffinMythsOnly => 'Mythen';
+
+  @override
+  String get muffinNoTopics =>
+      'Wähle mindestens eine Inhaltsart und eine Tierart.';
+
+  @override
+  String get muffinUnavailable =>
+      'Muffin konnte die Inhalte nicht laden. Versuche es erneut.';
+
+  @override
+  String get muffinRetry => 'Erneut versuchen';
+
+  @override
+  String get muffinEducational =>
+      'Spielerisch lernen – kein Ersatz für tierärztlichen Rat.';
+
+  @override
+  String get muffinVetNotice =>
+      'Information, die mit einer Tierärztin oder einem Tierarzt geprüft werden sollte.';
+
+  @override
+  String get muffinUnverifiedNotice =>
+      'Ungeprüfter Inhalt: bitte mit einer verlässlichen Quelle oder einer Tierärztin oder einem Tierarzt prüfen.';
 }

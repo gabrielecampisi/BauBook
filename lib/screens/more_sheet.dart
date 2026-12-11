@@ -17,6 +17,7 @@ import 'stickers_screen.dart';
 import 'useful_contacts_screen.dart';
 import 'nearby_vets_screen.dart';
 import 'language_selector.dart';
+import 'muffin_content_screen.dart';
 
 /// Pagina dell'app su Google Play: destinazione di QR, link e condivisione.
 const appDownloadUrl =
@@ -511,6 +512,14 @@ class _MoreSheet extends StatelessWidget {
             title: l10n.msgStickerDiMuffin,
             subtitle: l10n.msgPortaMuffinNelleTueConversazioni,
             onTap: () => _openScreen(context, const StickersScreen()),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.lightbulb_outline,
+            colors: const [Color(0xffffdf54), Color(0xffefa307)],
+            title: l10n.muffinPreferences,
+            subtitle: l10n.muffinPreferencesSubtitle,
+            onTap: () => _openScreen(context, const MuffinPreferencesScreen()),
           ),
           _SettingsTile(
             scale: scale,

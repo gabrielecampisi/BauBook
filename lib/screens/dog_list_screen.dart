@@ -18,6 +18,7 @@ import 'dog_form_screen.dart';
 import 'wizard_screen.dart';
 import 'more_sheet.dart';
 import 'home_boxes.dart';
+import 'muffin_content_screen.dart';
 import '../l10n.dart';
 
 class DogListScreen extends StatelessWidget {
@@ -122,6 +123,7 @@ class DogListScreen extends StatelessWidget {
                           onContacts: () => _contacts(context),
                           onExpenses: () => _expenses(context),
                         ),
+                      const HomeMuffinContent(),
                     ],
                   );
                 },

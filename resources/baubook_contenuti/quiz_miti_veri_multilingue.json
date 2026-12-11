@@ -1,0 +1,702 @@
+{
+  "dog-colors": {
+    "it": "I cani non vedono soltanto in bianco e nero.",
+    "en": "Dogs do not see only in black and white.",
+    "de": "Hunde sehen nicht nur schwarz-weiß.",
+    "es": "Los perros no ven únicamente en blanco y negro.",
+    "fr": "Les chiens ne voient pas uniquement en noir et blanc."
+  },
+  "dog-guilt": {
+    "it": "L'espressione colpevole del cane può essere una reazione alla tensione delle persone.",
+    "en": "A dog's guilty expression can be a response to human tension.",
+    "de": "Ein schuldbewusster Blick kann eine Reaktion auf menschliche Anspannung sein.",
+    "es": "La mirada de culpabilidad puede reflejar la tensión humana.",
+    "fr": "Un air coupable peut traduire une réaction à la tension humaine."
+  },
+  "dog-grass": {
+    "it": "Anche un cane sano può mangiare erba.",
+    "en": "A healthy dog may sometimes eat grass.",
+    "de": "Auch gesunde Hunde können Gras fressen.",
+    "es": "Un perro sano puede comer hierba.",
+    "fr": "Un chien en bonne santé peut manger de l’herbe."
+  },
+  "dog-age": {
+    "it": "La velocità di invecchiamento dei cani varia anche in base alla taglia e alla genetica.",
+    "en": "Dogs age at different rates depending partly on their size and genetics.",
+    "de": "Hunde altern je nach Größe und Genetik unterschiedlich schnell.",
+    "es": "Los perros envejecen a ritmos distintos según su tamaño y genética.",
+    "fr": "Les chiens vieillissent à des rythmes différents selon leur taille et leur génétique."
+  },
+  "dog-learning": {
+    "it": "Un cane anziano può ancora imparare nuove abilità.",
+    "en": "An older dog can still learn new skills.",
+    "de": "Auch ältere Hunde können neue Fähigkeiten erwerben.",
+    "es": "Un perro mayor puede aprender nuevas habilidades.",
+    "fr": "Un chien âgé peut acquérir de nouvelles compétences."
+  },
+  "dog-litter": {
+    "it": "Una cagna non deve necessariamente avere una cucciolata prima della sterilizzazione.",
+    "en": "A female dog does not need a litter before spaying.",
+    "de": "Eine Hündin muss vor der Kastration keinen Wurf haben.",
+    "es": "Una perra no necesita tener una camada antes de la esterilización.",
+    "fr": "Une chienne n’a pas besoin d’avoir une portée avant sa stérilisation."
+  },
+  "dog-rescue": {
+    "it": "Alcuni cani adottati da un rifugio possono convivere serenamente con i bambini.",
+    "en": "Some rescue dogs can live happily with children.",
+    "de": "Manche Hunde aus dem Tierheim können gut mit Kindern leben.",
+    "es": "Algunos perros de refugio pueden convivir bien con niños.",
+    "fr": "Certains chiens de refuge peuvent bien vivre avec des enfants."
+  },
+  "dog-chocolate": {
+    "it": "Il cioccolato contiene sostanze tossiche per i cani.",
+    "en": "Chocolate contains substances that are toxic to dogs.",
+    "de": "Schokolade enthält für Hunde giftige Stoffe.",
+    "es": "El chocolate contiene sustancias tóxicas para los perros.",
+    "fr": "Le chocolat contient des substances toxiques pour les chiens."
+  },
+  "dog-dominance": {
+    "it": "I cani possono imparare senza essere intimiditi dal proprietario.",
+    "en": "Dogs can learn without being intimidated by their owners.",
+    "de": "Hunde können ohne Einschüchterung lernen.",
+    "es": "Los perros pueden aprender sin intimidación.",
+    "fr": "Les chiens peuvent apprendre sans intimidation."
+  },
+  "dog-ibuprofen": {
+    "it": "L'ibuprofene per uso umano può provocare gravi intossicazioni nei cani.",
+    "en": "Ibuprofen intended for humans can seriously poison dogs.",
+    "de": "Ibuprofen für Menschen kann Hunde schwer vergiften.",
+    "es": "El ibuprofeno para humanos puede intoxicar gravemente a los perros.",
+    "fr": "L’ibuprofène destiné aux humains peut gravement intoxiquer un chien."
+  },
+  "dog-tail": {
+    "it": "Un cane può scodinzolare anche quando prova tensione o paura.",
+    "en": "A dog can wag its tail when it feels tense or afraid.",
+    "de": "Ein Hund kann auch bei Angst mit dem Schwanz wedeln.",
+    "es": "Un perro puede mover la cola cuando tiene miedo.",
+    "fr": "Un chien peut remuer la queue quand il a peur."
+  },
+  "dog-hug": {
+    "it": "Alcuni cani non amano essere abbracciati.",
+    "en": "Some dogs dislike being hugged.",
+    "de": "Manche Hunde mögen keine Umarmungen.",
+    "es": "A algunos perros no les gustan los abrazos.",
+    "fr": "Certains chiens n’aiment pas les câlins serrés."
+  },
+  "dog-yawning": {
+    "it": "Lo sbadiglio del cane può essere un segnale di stress.",
+    "en": "A dog's yawn can be a sign of stress.",
+    "de": "Gähnen kann bei Hunden ein Stresssignal sein.",
+    "es": "El bostezo de un perro puede ser una señal de estrés.",
+    "fr": "Le bâillement peut être un signe de stress chez le chien."
+  },
+  "dog-growl": {
+    "it": "Il ringhio di un cane può segnalare disagio.",
+    "en": "A dog's growl may signal discomfort.",
+    "de": "Knurren kann Unbehagen anzeigen.",
+    "es": "Un gruñido puede indicar malestar.",
+    "fr": "Un grognement peut signaler un malaise."
+  },
+  "dog-garden": {
+    "it": "Le passeggiate fanno bene ai cani anche quando hanno un grande giardino.",
+    "en": "Dogs can benefit from walks even if they have a large garden.",
+    "de": "Auch Hunde mit großem Garten profitieren von Spaziergängen.",
+    "es": "Los perros con jardín también se benefician de los paseos.",
+    "fr": "Les chiens qui ont un jardin profitent aussi des promenades."
+  },
+  "dog-exercise": {
+    "it": "La sola attività fisica può non risolvere i problemi comportamentali del cane.",
+    "en": "Exercise alone may not resolve a dog's behavioural problems.",
+    "de": "Bewegung allein löst nicht unbedingt Verhaltensprobleme.",
+    "es": "El ejercicio por sí solo puede no resolver los problemas de conducta.",
+    "fr": "L’exercice seul ne résout pas forcément les problèmes de comportement."
+  },
+  "dog-swimming": {
+    "it": "Non tutti i cani sanno nuotare per natura.",
+    "en": "Not all dogs are natural swimmers.",
+    "de": "Nicht alle Hunde können von Natur aus gut schwimmen.",
+    "es": "No todos los perros son buenos nadadores por naturaleza.",
+    "fr": "Tous les chiens ne sont pas naturellement bons nageurs."
+  },
+  "dog-water-throw": {
+    "it": "Costringere un cane a entrare in acqua può fargli temere il nuoto.",
+    "en": "Forcing a dog into water can make it afraid of swimming.",
+    "de": "Ein erzwungenes Eintauchen kann Angst vor dem Wasser auslösen.",
+    "es": "Forzar a un perro a entrar en el agua puede causarle miedo.",
+    "fr": "Forcer un chien à entrer dans l’eau peut lui faire peur."
+  },
+  "dog-grapes": {
+    "it": "Uva e uvetta possono danneggiare i reni dei cani.",
+    "en": "Grapes and raisins can damage a dog's kidneys.",
+    "de": "Weintrauben und Rosinen können die Nieren von Hunden schädigen.",
+    "es": "Las uvas y las pasas pueden dañar los riñones de los perros.",
+    "fr": "Les raisins frais et secs peuvent endommager les reins des chiens."
+  },
+  "dog-xylitol": {
+    "it": "Alcune gomme senza zucchero contengono xilitolo, pericoloso per i cani.",
+    "en": "Some sugar-free gums contain xylitol, which is dangerous to dogs.",
+    "de": "Mancher zuckerfreie Kaugummi enthält für Hunde gefährliches Xylit.",
+    "es": "Algunos chicles sin azúcar contienen xilitol, peligroso para los perros.",
+    "fr": "Certains chewing-gums sans sucre contiennent du xylitol, dangereux pour les chiens."
+  },
+  "dog-macadamia": {
+    "it": "Le noci di macadamia possono provocare malessere nei cani.",
+    "en": "Macadamia nuts can cause illness in dogs.",
+    "de": "Macadamianüsse können Hunde krank machen.",
+    "es": "Las nueces de macadamia pueden enfermar a los perros.",
+    "fr": "Les noix de macadamia peuvent rendre les chiens malades."
+  },
+  "dog-grass-rain": {
+    "it": "Un cane che mangia erba non è un indicatore affidabile della pioggia.",
+    "en": "Grass eating is not a reliable way to predict rain.",
+    "de": "Grasfressen sagt keinen Regen voraus.",
+    "es": "Que un perro coma hierba no predice la lluvia.",
+    "fr": "Manger de l’herbe ne permet pas de prévoir la pluie."
+  },
+  "dog-hot-pavement": {
+    "it": "L'asfalto rovente può ustionare le zampe dei cani.",
+    "en": "Hot pavement can burn a dog's paws.",
+    "de": "Heißer Asphalt kann Hundepfoten verbrennen.",
+    "es": "El asfalto caliente puede quemar las patas de los perros.",
+    "fr": "Le bitume chaud peut brûler les pattes des chiens."
+  },
+  "dog-breed-bite": {
+    "it": "I cani di qualunque razza possono mordere in determinate circostanze.",
+    "en": "Dogs of any breed can bite in certain circumstances.",
+    "de": "Hunde jeder Rasse können unter bestimmten Umständen beißen.",
+    "es": "Los perros de cualquier raza pueden morder.",
+    "fr": "Les chiens de toutes races peuvent mordre."
+  },
+  "dog-child-supervision": {
+    "it": "I bambini hanno bisogno della supervisione di un adulto anche con un cane familiare.",
+    "en": "Children need adult supervision even with a familiar dog.",
+    "de": "Auch bei vertrauten Hunden brauchen Kinder Aufsicht.",
+    "es": "Los niños necesitan supervisión incluso con perros conocidos.",
+    "fr": "Les enfants ont besoin de surveillance même avec un chien familier."
+  },
+  "dog-socialization": {
+    "it": "La socializzazione dei cuccioli dovrebbe avvenire con esperienze graduali e positive.",
+    "en": "Puppy socialization should involve gradual, positive experiences.",
+    "de": "Welpen sollten schrittweise positive Erfahrungen machen.",
+    "es": "La socialización debe ser gradual y positiva.",
+    "fr": "La socialisation du chiot doit être progressive et positive."
+  },
+  "dog-reward": {
+    "it": "L'educazione basata sui premi può insegnare nuovi comportamenti ai cani.",
+    "en": "Reward-based training can teach dogs new behaviours.",
+    "de": "Hunde können durch Belohnungen Neues lernen.",
+    "es": "Los perros pueden aprender mediante recompensas.",
+    "fr": "Les chiens peuvent apprendre grâce aux récompenses."
+  },
+  "dog-plaster": {
+    "it": "Un cane che si allontana mentre viene accarezzato potrebbe aver bisogno di spazio.",
+    "en": "A dog that turns away while being petted may need space.",
+    "de": "Ein Hund, der sich beim Streicheln abwendet, braucht vielleicht Raum.",
+    "es": "Un perro que se aparta de las caricias puede necesitar espacio.",
+    "fr": "Un chien qui se détourne pendant les caresses peut avoir besoin d’espace."
+  },
+  "dog-lip-lick": {
+    "it": "I cani talvolta si leccano le labbra quando sono in ansia.",
+    "en": "Dogs sometimes lick their lips when anxious.",
+    "de": "Hunde können sich bei Angst die Lippen lecken.",
+    "es": "Un perro puede lamerse los labios por ansiedad.",
+    "fr": "Un chien anxieux peut se lécher les babines."
+  },
+  "cat-black": {
+    "it": "Il mantello nero di un gatto non determina la fortuna o la sfortuna.",
+    "en": "A black cat's coat colour does not determine good or bad luck.",
+    "de": "Schwarzes Fell bestimmt nicht das Glück.",
+    "es": "El pelaje negro no determina la suerte.",
+    "fr": "Un pelage noir ne détermine pas la chance."
+  },
+  "cat-water": {
+    "it": "Ad alcuni gatti non dispiace bagnarsi.",
+    "en": "Some cats do not mind getting wet.",
+    "de": "Manche Katzen haben nichts dagegen, nass zu werden.",
+    "es": "A algunos gatos no les molesta mojarse.",
+    "fr": "Certains chats ne craignent pas d’être mouillés."
+  },
+  "cat-affection": {
+    "it": "I gatti possono affezionarsi profondamente alle persone.",
+    "en": "Cats can form strong bonds with humans.",
+    "de": "Katzen können enge Bindungen zu Menschen aufbauen.",
+    "es": "Los gatos pueden establecer vínculos fuertes con las personas.",
+    "fr": "Les chats peuvent créer des liens forts avec les humains."
+  },
+  "cat-falls": {
+    "it": "Un gatto può ferirsi gravemente cadendo anche se atterra sulle zampe.",
+    "en": "A cat can be seriously injured by falling even if it lands on its paws.",
+    "de": "Auch bei einer Landung auf den Pfoten kann sich eine Katze schwer verletzen.",
+    "es": "Un gato puede sufrir lesiones graves aunque caiga de pie.",
+    "fr": "Même en retombant sur ses pattes, un chat peut se blesser gravement."
+  },
+  "cat-lives": {
+    "it": "Nonostante la loro agilità, i gatti sono vulnerabili agli incidenti.",
+    "en": "Cats are vulnerable to accidents despite their agility.",
+    "de": "Katzen können trotz ihrer Beweglichkeit Unfälle erleiden.",
+    "es": "Los gatos pueden sufrir accidentes a pesar de su agilidad.",
+    "fr": "Malgré leur agilité, les chats peuvent subir des accidents."
+  },
+  "cat-purr": {
+    "it": "Un gatto può fare le fusa anche quando prova dolore.",
+    "en": "A cat may purr when it is in pain.",
+    "de": "Katzen können auch bei Schmerzen schnurren.",
+    "es": "Un gato puede ronronear cuando siente dolor.",
+    "fr": "Un chat peut ronronner lorsqu’il souffre."
+  },
+  "cat-darkness": {
+    "it": "I gatti hanno bisogno di un po' di luce per vedere.",
+    "en": "Cats need some light in order to see.",
+    "de": "Katzen benötigen etwas Licht, um zu sehen.",
+    "es": "Los gatos necesitan algo de luz para ver.",
+    "fr": "Les chats ont besoin d’un peu de lumière pour voir."
+  },
+  "cat-nocturnal": {
+    "it": "I gatti sono spesso particolarmente attivi all'alba e al tramonto.",
+    "en": "Cats are often especially active around dawn and dusk.",
+    "de": "Katzen sind häufig bei Sonnenaufgang und Sonnenuntergang besonders aktiv.",
+    "es": "Los gatos suelen estar especialmente activos al amanecer y al atardecer.",
+    "fr": "Les chats sont souvent actifs à l’aube et au crépuscule."
+  },
+  "cat-milk": {
+    "it": "Molti gatti adulti digeriscono male il lattosio.",
+    "en": "Many adult cats have difficulty digesting lactose.",
+    "de": "Viele erwachsene Katzen verdauen Laktose schlecht.",
+    "es": "Muchos gatos adultos digieren mal la lactosa.",
+    "fr": "De nombreux chats adultes digèrent mal le lactose."
+  },
+  "cat-companion": {
+    "it": "Far conoscere gradualmente due gatti può ridurre i conflitti.",
+    "en": "Introducing unfamiliar cats gradually can reduce conflict.",
+    "de": "Eine behutsame Zusammenführung von Katzen kann Konflikte verringern.",
+    "es": "Presentar a dos gatos gradualmente puede reducir conflictos.",
+    "fr": "Une présentation progressive des chats peut réduire les conflits."
+  },
+  "cat-alone": {
+    "it": "Ad alcuni gatti manca la compagnia delle persone quando sono assenti.",
+    "en": "Some cats miss their human companions when they are away.",
+    "de": "Manche Katzen vermissen ihre Bezugspersonen.",
+    "es": "Algunos gatos echan de menos a sus personas cuando están ausentes.",
+    "fr": "Certaines personnes peuvent manquer à leur chat lorsque celles-ci sont absentes."
+  },
+  "cat-butter": {
+    "it": "Spalmare burro sulle zampe del gatto dopo un trasloco non ha benefici dimostrati.",
+    "en": "Butter on a cat's paws has no proven benefit after a house move.",
+    "de": "Butter auf den Pfoten hat nach einem Umzug keinen belegten Nutzen.",
+    "es": "Poner mantequilla en las patas tras una mudanza no tiene beneficios demostrados.",
+    "fr": "Le beurre sur les pattes n’a pas de bénéfice démontré après un déménagement."
+  },
+  "cat-scratch": {
+    "it": "Graffiare è un comportamento naturale che aiuta i gatti a curare gli artigli e comunicare.",
+    "en": "Scratching is a normal way for cats to maintain their claws and communicate.",
+    "de": "Kratzen dient Katzen zur Krallenpflege und Kommunikation.",
+    "es": "Arañar es un comportamiento natural que ayuda a cuidar las uñas y comunicarse.",
+    "fr": "Faire ses griffes permet aux chats de les entretenir et de communiquer."
+  },
+  "cat-spray": {
+    "it": "Un gatto può marcare con urina in casa a causa dello stress.",
+    "en": "A cat may spray indoors because of stress.",
+    "de": "Katzen können aus Stress in der Wohnung mit Urin markieren.",
+    "es": "Un gato puede marcar con orina en casa por estrés.",
+    "fr": "Un chat peut marquer avec de l’urine à l’intérieur à cause du stress."
+  },
+  "cat-belly": {
+    "it": "Un gatto che mostra la pancia può essere tranquillo senza desiderare carezze sulla pancia.",
+    "en": "A cat showing its belly may be relaxed without wanting a belly rub.",
+    "de": "Eine Katze kann ihren Bauch zeigen, ohne dort gestreichelt werden zu wollen.",
+    "es": "Un gato puede mostrar la barriga sin querer que se la acaricien.",
+    "fr": "Un chat peut montrer son ventre sans vouloir qu’on le caresse."
+  },
+  "cat-tail": {
+    "it": "Un rapido movimento della coda dei gatti può indicare agitazione.",
+    "en": "Rapid tail movement in cats can indicate agitation.",
+    "de": "Schnelle Schwanzbewegungen können bei Katzen Unruhe anzeigen.",
+    "es": "Los movimientos rápidos de la cola pueden indicar agitación.",
+    "fr": "Des mouvements rapides de la queue peuvent indiquer de l’agitation."
+  },
+  "cat-pain": {
+    "it": "I gatti possono nascondere i segni del dolore.",
+    "en": "Cats can hide signs of pain.",
+    "de": "Katzen können Anzeichen von Schmerzen verbergen.",
+    "es": "Los gatos pueden ocultar signos de dolor.",
+    "fr": "Les chats peuvent cacher des signes de douleur."
+  },
+  "cat-urine": {
+    "it": "Un gatto che non riesce a urinare necessita di assistenza veterinaria immediata.",
+    "en": "A cat that cannot urinate needs immediate veterinary care.",
+    "de": "Eine Katze, die nicht urinieren kann, braucht sofort tierärztliche Hilfe.",
+    "es": "Un gato que no puede orinar necesita atención veterinaria inmediata.",
+    "fr": "Un chat qui ne peut pas uriner nécessite des soins vétérinaires immédiats."
+  },
+  "cat-hiding": {
+    "it": "Un nascondiglio sicuro può rassicurare un gatto spaventato.",
+    "en": "A safe hiding place can help a frightened cat feel secure.",
+    "de": "Ein sicherer Rückzugsort kann eine ängstliche Katze beruhigen.",
+    "es": "Un escondite seguro puede tranquilizar a un gato asustado.",
+    "fr": "Une cachette sûre peut rassurer un chat effrayé."
+  },
+  "cat-flea": {
+    "it": "Anche i gatti che vivono in casa possono prendere le pulci.",
+    "en": "Cats that live indoors can still catch fleas.",
+    "de": "Auch Wohnungskatzen können Flöhe bekommen.",
+    "es": "Los gatos de interior también pueden tener pulgas.",
+    "fr": "Les chats d’intérieur peuvent aussi attraper des puces."
+  },
+  "cat-flea-dog": {
+    "it": "Alcuni antipulci per cani sono pericolosi per i gatti.",
+    "en": "Some dog flea treatments are dangerous to cats.",
+    "de": "Manche Flohmittel für Hunde sind für Katzen gefährlich.",
+    "es": "Algunos antipulgas para perros son peligrosos para los gatos.",
+    "fr": "Certains antiparasitaires pour chiens sont dangereux pour les chats."
+  },
+  "cat-flea-home": {
+    "it": "Le pulci possono svilupparsi nell'ambiente domestico oltre a vivere sugli animali.",
+    "en": "Fleas can develop in the home as well as live on pets.",
+    "de": "Flöhe können sich auch in der Wohnung entwickeln.",
+    "es": "Las pulgas pueden desarrollarse en el entorno doméstico.",
+    "fr": "Les puces peuvent se développer dans le logement."
+  },
+  "cat-lilies": {
+    "it": "I veri gigli e gli emerocallidi possono provocare intossicazioni gravissime nei gatti.",
+    "en": "True lilies and daylilies can cause life-threatening poisoning in cats.",
+    "de": "Echte Lilien und Taglilien können Katzen lebensbedrohlich vergiften.",
+    "es": "Los géneros Lilium y Hemerocallis pueden causar intoxicaciones potencialmente mortales en gatos.",
+    "fr": "Les lys et les hémérocalles peuvent gravement intoxiquer les chats."
+  },
+  "cat-vegetarian": {
+    "it": "I gatti hanno esigenze nutrizionali specifiche che un normale pasto vegetariano per persone non soddisfa.",
+    "en": "Cats have specific nutritional needs that ordinary human vegetarian meals cannot meet.",
+    "de": "Eine gewöhnliche vegetarische Mahlzeit für Menschen deckt den Bedarf einer Katze nicht.",
+    "es": "Una comida vegetariana corriente para humanos no cubre las necesidades del gato.",
+    "fr": "Un repas végétarien ordinaire pour humains ne couvre pas les besoins du chat."
+  },
+  "cat-bath": {
+    "it": "La maggior parte dei gatti sani non ha bisogno di un bagno settimanale.",
+    "en": "Most healthy cats do not need a weekly bath.",
+    "de": "Die meisten gesunden Katzen benötigen kein wöchentliches Bad.",
+    "es": "La mayoría de los gatos sanos no necesitan un baño semanal.",
+    "fr": "La plupart des chats en bonne santé n’ont pas besoin de bain hebdomadaire."
+  },
+  "cat-claw": {
+    "it": "Alcuni gatti anziani hanno bisogno di aiuto per mantenere gli artigli.",
+    "en": "Some older cats need help maintaining their claws.",
+    "de": "Manche ältere Katzen brauchen Hilfe bei der Krallenpflege.",
+    "es": "Algunos gatos mayores necesitan ayuda para cuidar sus uñas.",
+    "fr": "Certains chats âgés ont besoin d’aide pour entretenir leurs griffes."
+  },
+  "cat-shed-claw": {
+    "it": "I gatti perdono naturalmente lo strato esterno degli artigli.",
+    "en": "Cats naturally shed the outer layer of their claws.",
+    "de": "Katzen stoßen die äußeren Schichten ihrer Krallen natürlich ab.",
+    "es": "Los gatos desprenden de forma natural la capa externa de sus uñas.",
+    "fr": "Les chats perdent naturellement la couche externe de leurs griffes."
+  },
+  "cat-claw-caps": {
+    "it": "I cappucci per artigli possono ostacolare i comportamenti naturali dei gatti.",
+    "en": "Claw caps can interfere with normal feline behaviour.",
+    "de": "Krallenkappen können natürliches Katzenverhalten beeinträchtigen.",
+    "es": "Las fundas para uñas pueden interferir en la conducta natural del gato.",
+    "fr": "Les protège-griffes peuvent entraver le comportement naturel du chat."
+  },
+  "cat-litter-sharing": {
+    "it": "Più gatti possono beneficiare di lettiere separate.",
+    "en": "Several cats can benefit from separate litter trays.",
+    "de": "Mehrere Katzen profitieren von getrennten Katzentoiletten.",
+    "es": "Varios gatos pueden beneficiarse de bandejas de arena separadas.",
+    "fr": "Plusieurs chats peuvent bénéficier de bacs à litière séparés."
+  },
+  "cat-litter-location": {
+    "it": "I gatti generalmente preferiscono una lettiera lontana dalle ciotole di acqua e cibo.",
+    "en": "Cats generally prefer their litter tray away from food and water bowls.",
+    "de": "Katzen bevorzugen Katzentoiletten abseits der Futter- und Wassernäpfe.",
+    "es": "Los gatos suelen preferir el arenero lejos de la comida y el agua.",
+    "fr": "Les chats préfèrent généralement leur litière loin des gamelles."
+  },
+  "cat-fleece": {
+    "it": "I gatti che vivono in casa hanno bisogno di occasioni per esplorare e giocare.",
+    "en": "Indoor cats need opportunities to explore and play.",
+    "de": "Wohnungskatzen brauchen Möglichkeiten zum Spielen und Erkunden.",
+    "es": "Los gatos de interior necesitan oportunidades de explorar y jugar.",
+    "fr": "Les chats d’intérieur ont besoin de jouer et d’explorer."
+  },
+  "cat-gender": {
+    "it": "Il temperamento di un gatto non dipende soltanto dal sesso.",
+    "en": "A cat's temperament depends on more than its sex.",
+    "de": "Der Charakter einer Katze hängt nicht allein vom Geschlecht ab.",
+    "es": "El temperamento de un gato no depende únicamente de su sexo.",
+    "fr": "Le tempérament d’un chat ne dépend pas uniquement de son sexe."
+  },
+  "cat-grooming": {
+    "it": "L'eccessiva pulizia del gatto può essere associata a dolore o stress.",
+    "en": "Excessive grooming in cats can be associated with pain or stress.",
+    "de": "Übermäßiges Putzen kann bei Katzen mit Schmerzen oder Stress zusammenhängen.",
+    "es": "El acicalamiento excesivo puede estar relacionado con dolor o estrés.",
+    "fr": "Un toilettage excessif peut être lié à la douleur ou au stress."
+  },
+  "cat-elderly-play": {
+    "it": "Anche ai gatti anziani può far bene giocare con delicatezza.",
+    "en": "Gentle play can benefit older cats.",
+    "de": "Sanftes Spielen kann älteren Katzen guttun.",
+    "es": "El juego suave puede beneficiar a los gatos mayores.",
+    "fr": "Le jeu doux peut faire du bien aux chats âgés."
+  },
+  "cat-pregnancy": {
+    "it": "La toxoplasmosi può essere trasmessa attraverso alimenti poco cotti.",
+    "en": "Toxoplasmosis can be transmitted through undercooked food.",
+    "de": "Toxoplasmose kann durch unzureichend gegarte Lebensmittel übertragen werden.",
+    "es": "La toxoplasmosis puede transmitirse por alimentos poco cocinados.",
+    "fr": "La toxoplasmose peut être transmise par des aliments insuffisamment cuits."
+  },
+  "cat-flea-worms": {
+    "it": "Anche i gatti che vivono in casa possono entrare in contatto con parassiti intestinali.",
+    "en": "Indoor cats can still be exposed to intestinal parasites.",
+    "de": "Auch Wohnungskatzen können Darmparasiten ausgesetzt sein.",
+    "es": "Los gatos de interior también pueden exponerse a parásitos intestinales.",
+    "fr": "Les chats d’intérieur peuvent être exposés à des parasites intestinaux."
+  },
+  "both-neuter-character": {
+    "it": "La sterilizzazione può modificare alcuni comportamenti ormonali senza cambiare l'intera personalità dell'animale.",
+    "en": "Neutering may affect hormone-related behaviours without changing an animal's whole personality.",
+    "de": "Eine Kastration kann hormonabhängiges Verhalten verändern, ohne die gesamte Persönlichkeit zu ändern.",
+    "es": "La esterilización puede modificar conductas hormonales sin cambiar toda la personalidad.",
+    "fr": "La stérilisation peut modifier des comportements hormonaux sans changer toute la personnalité."
+  },
+  "both-friends": {
+    "it": "Cani e gatti possono convivere serenamente.",
+    "en": "Dogs and cats can live together peacefully.",
+    "de": "Hunde und Katzen können friedlich zusammenleben.",
+    "es": "Los perros y gatos pueden convivir pacíficamente.",
+    "fr": "Les chiens et les chats peuvent cohabiter paisiblement."
+  },
+  "both-lick": {
+    "it": "Leccare una ferita può ostacolarne la guarigione.",
+    "en": "Licking a wound may interfere with healing.",
+    "de": "Das Ablecken einer Wunde kann die Heilung beeinträchtigen.",
+    "es": "Lamer una herida puede dificultar su curación.",
+    "fr": "Lécher une plaie peut entraver sa guérison."
+  },
+  "both-allergies": {
+    "it": "Nessuna razza di cane o gatto è garantita priva di allergeni.",
+    "en": "No cat or dog breed is guaranteed to be allergen-free.",
+    "de": "Keine Hunde- oder Katzenrasse ist garantiert allergenfrei.",
+    "es": "Ninguna raza de perro o gato está garantizada como libre de alérgenos.",
+    "fr": "Aucune race de chien ou de chat n’est garantie sans allergènes."
+  },
+  "both-label": {
+    "it": "Il solo elenco degli ingredienti non dimostra la qualità nutrizionale di un alimento per animali.",
+    "en": "An ingredient list alone cannot prove the nutritional quality of a pet food.",
+    "de": "Die Zutatenliste allein belegt nicht die ernährungsphysiologische Qualität.",
+    "es": "La lista de ingredientes por sí sola no demuestra la calidad nutricional.",
+    "fr": "La liste des ingrédients ne suffit pas à prouver la qualité nutritionnelle."
+  },
+  "both-homemade": {
+    "it": "Un pasto casalingo non bilanciato può essere carente di nutrienti essenziali per gli animali.",
+    "en": "An unbalanced homemade meal may lack essential nutrients for pets.",
+    "de": "Eine unausgewogene hausgemachte Ration kann wichtige Nährstoffe vermissen lassen.",
+    "es": "Una comida casera desequilibrada puede carecer de nutrientes esenciales.",
+    "fr": "Une ration maison déséquilibrée peut manquer de nutriments essentiels."
+  },
+  "both-raw": {
+    "it": "Il cibo crudo per animali può contenere microrganismi nocivi.",
+    "en": "Raw pet food can contain harmful microorganisms.",
+    "de": "Rohes Tierfutter kann schädliche Mikroorganismen enthalten.",
+    "es": "La comida cruda para animales puede contener microorganismos nocivos.",
+    "fr": "Les aliments crus pour animaux peuvent contenir des microorganismes nocifs."
+  },
+  "both-packaging": {
+    "it": "La sola confezione di un alimento per animali non ne dimostra l'adeguatezza nutrizionale.",
+    "en": "Pet food packaging alone cannot establish nutritional adequacy.",
+    "de": "Die Verpackung allein belegt keine bedarfsgerechte Ernährung.",
+    "es": "El envase por sí solo no demuestra la adecuación nutricional.",
+    "fr": "L’emballage seul ne démontre pas l’adéquation nutritionnelle."
+  },
+  "both-treats": {
+    "it": "Molti snack per animali non sono alimenti completi.",
+    "en": "Many pet treats are not complete foods.",
+    "de": "Viele Leckerli sind kein Alleinfutter.",
+    "es": "Muchos premios no son alimentos completos.",
+    "fr": "Beaucoup de friandises ne sont pas des aliments complets."
+  },
+  "both-onions": {
+    "it": "Cipolla e aglio possono danneggiare i globuli rossi di cani e gatti.",
+    "en": "Onion and garlic can damage red blood cells in dogs and cats.",
+    "de": "Zwiebeln und Knoblauch können rote Blutkörperchen von Hunden und Katzen schädigen.",
+    "es": "La cebolla y el ajo pueden dañar los glóbulos rojos de perros y gatos.",
+    "fr": "L’oignon et l’ail peuvent endommager les globules rouges des chiens et chats."
+  },
+  "both-bones": {
+    "it": "Ingerire ossa può provocare lesioni o ostruzioni intestinali.",
+    "en": "Swallowing bones can cause injury or intestinal obstruction.",
+    "de": "Das Verschlucken von Knochen kann Verletzungen oder einen Darmverschluss verursachen.",
+    "es": "Tragar huesos puede ocasionar lesiones u obstrucciones intestinales.",
+    "fr": "Avaler des os peut provoquer des lésions ou une obstruction intestinale."
+  },
+  "both-vaccines": {
+    "it": "La vaccinazione aiuta a prevenire le malattie prima che l'animale si ammali.",
+    "en": "Vaccination helps prevent disease before an animal becomes ill.",
+    "de": "Impfungen helfen, Krankheiten vorzubeugen, bevor das Tier erkrankt.",
+    "es": "Las vacunas ayudan a prevenir enfermedades antes de que el animal enferme.",
+    "fr": "Les vaccins aident à prévenir les maladies avant que l’animal ne tombe malade."
+  },
+  "both-dental": {
+    "it": "L'alito cattivo persistente negli animali può indicare un problema di salute.",
+    "en": "Persistent bad breath in pets can indicate a health problem.",
+    "de": "Anhaltender Mundgeruch kann ein Gesundheitsproblem anzeigen.",
+    "es": "El mal aliento persistente puede señalar un problema de salud.",
+    "fr": "Une mauvaise haleine persistante peut signaler un problème de santé."
+  },
+  "both-dental-anesthesia": {
+    "it": "La pulizia dentale di un animale sveglio non consente un trattamento completo sotto il margine gengivale.",
+    "en": "Dental cleaning of an awake animal cannot provide full treatment below the gumline.",
+    "de": "Beim wachen Tier ist eine vollständige Behandlung unter dem Zahnfleischrand nicht möglich.",
+    "es": "Con el animal despierto no es posible tratar completamente por debajo de las encías.",
+    "fr": "Chez un animal éveillé, un traitement complet sous la gencive n’est pas possible."
+  },
+  "both-microchip-gps": {
+    "it": "Un microchip identificativo tradizionale non localizza l'animale tramite GPS.",
+    "en": "A conventional identification microchip does not track a pet by GPS.",
+    "de": "Ein herkömmlicher Identifikationschip ist kein GPS-Sender.",
+    "es": "Un microchip de identificación convencional no es un localizador GPS.",
+    "fr": "Une puce d’identification ordinaire n’est pas un traceur GPS."
+  },
+  "both-chip-contact": {
+    "it": "I proprietari devono mantenere aggiornati i propri recapiti nel registro dei microchip.",
+    "en": "Owners need to keep their contact details in the microchip registry up to date.",
+    "de": "Halter müssen ihre Kontaktdaten im Register aktuell halten.",
+    "es": "Los propietarios deben mantener actualizados sus datos en el registro.",
+    "fr": "Les propriétaires doivent tenir leurs coordonnées à jour dans le registre."
+  },
+  "both-hot-car": {
+    "it": "Un'auto parcheggiata può diventare pericolosamente calda anche con i finestrini aperti.",
+    "en": "A parked car can become dangerously hot even with open windows.",
+    "de": "Ein geparktes Auto kann trotz offener Fenster gefährlich heiß werden.",
+    "es": "Un coche aparcado puede calentarse peligrosamente incluso con las ventanas abiertas.",
+    "fr": "Une voiture stationnée peut chauffer dangereusement même avec les fenêtres ouvertes."
+  },
+  "both-car-loose": {
+    "it": "Un animale libero in auto può distrarre chi guida o ferirsi.",
+    "en": "An unrestrained pet in a moving car can distract the driver or be injured.",
+    "de": "Ein ungesichertes Tier kann den Fahrer ablenken oder sich verletzen.",
+    "es": "Un animal sin sujeción en coche puede distraer al conductor o lesionarse.",
+    "fr": "Un animal non retenu en voiture peut distraire le conducteur ou se blesser."
+  },
+  "both-water": {
+    "it": "Gli animali devono avere accesso ad acqua fresca durante tutta la giornata.",
+    "en": "Pets should have access to fresh water throughout the day.",
+    "de": "Haustiere sollten tagsüber jederzeit frisches Wasser haben.",
+    "es": "Los animales deben disponer de agua fresca durante todo el día.",
+    "fr": "Les animaux doivent avoir accès à de l’eau fraîche toute la journée."
+  },
+  "both-love-food": {
+    "it": "Anche giochi e attenzioni possono essere premi graditi agli animali.",
+    "en": "Play and attention can be meaningful rewards for pets.",
+    "de": "Spiel und Zuwendung können wertvolle Belohnungen sein.",
+    "es": "El juego y la atención pueden ser recompensas valiosas.",
+    "fr": "Le jeu et l’attention peuvent être de bonnes récompenses."
+  },
+  "both-heartworm": {
+    "it": "Le zanzare possono esporre alla filariosi anche gli animali che vivono in casa.",
+    "en": "Mosquitoes can expose indoor pets to heartworm infection.",
+    "de": "Mücken können auch Wohnungstiere Herzwürmern aussetzen.",
+    "es": "Los mosquitos pueden transmitir la dirofilariosis incluso a animales de interior.",
+    "fr": "Les moustiques peuvent exposer les animaux d’intérieur à la dirofilariose."
+  },
+  "dog-nose": {
+    "it": "Il solo naso umido non dimostra che un cane sia sano.",
+    "en": "A moist nose alone does not prove a dog is healthy.",
+    "de": "Eine feuchte Nase allein beweist nicht, dass ein Hund gesund ist.",
+    "es": "Una nariz húmeda por sí sola no demuestra que el perro esté sano.",
+    "fr": "Une truffe humide ne suffit pas à prouver la bonne santé du chien."
+  },
+  "cat-whiskers": {
+    "it": "Le vibrisse aiutano il gatto a percepire gli oggetti vicini e lo spazio.",
+    "en": "A cat's whiskers help it perceive nearby objects and space.",
+    "de": "Katzenschnurrhaare helfen bei der räumlichen Orientierung.",
+    "es": "Los bigotes ayudan al gato a percibir objetos y espacio.",
+    "fr": "Les moustaches aident le chat à percevoir les objets et l’espace."
+  },
+  "cat-hairball": {
+    "it": "Il vomito ricorrente nei gatti può avere cause diverse dai boli di pelo.",
+    "en": "Recurrent vomiting in cats can have causes other than hairballs.",
+    "de": "Häufiges Erbrechen kann andere Ursachen als Haarballen haben.",
+    "es": "Los vómitos recurrentes pueden tener causas distintas de las bolas de pelo.",
+    "fr": "Les vomissements récurrents peuvent avoir d’autres causes que les boules de poils."
+  },
+  "cat-play-hands": {
+    "it": "Usare le dita come giochi per il gatto può incoraggiare morsi e graffi sulle persone.",
+    "en": "Using fingers as cat toys can encourage biting and scratching people.",
+    "de": "Das Spielen mit Fingern kann Beißen und Kratzen von Menschen fördern.",
+    "es": "Usar los dedos como juguetes puede fomentar mordiscos y arañazos a las personas.",
+    "fr": "Jouer avec les doigts peut encourager les morsures et griffures envers les humains."
+  },
+  "cat-hunting": {
+    "it": "I gatti possono cacciare anche dopo aver mangiato.",
+    "en": "Cats may hunt even after eating.",
+    "de": "Katzen können auch nach dem Fressen jagen.",
+    "es": "Los gatos pueden cazar incluso después de comer.",
+    "fr": "Les chats peuvent chasser même après avoir mangé."
+  },
+  "cat-laser": {
+    "it": "Un bersaglio impossibile da catturare può frustrare alcuni gatti durante il gioco.",
+    "en": "An impossible target to catch can frustrate some cats during play.",
+    "de": "Ein nicht fangbares Ziel kann Katzen beim Spielen frustrieren.",
+    "es": "Un objetivo imposible de atrapar puede frustrar a algunos gatos.",
+    "fr": "Une cible impossible à attraper peut frustrer certains chats."
+  },
+  "both-vomit-poison": {
+    "it": "Indurre il vomito in caso di sospetta intossicazione può essere pericoloso senza indicazioni veterinarie.",
+    "en": "Inducing vomiting after suspected pet poisoning can be dangerous without veterinary advice.",
+    "de": "Bei Vergiftungsverdacht kann das Auslösen von Erbrechen ohne tierärztlichen Rat gefährlich sein.",
+    "es": "Provocar el vómito sin indicación veterinaria ante una posible intoxicación puede ser peligroso.",
+    "fr": "Faire vomir un animal suspecté d’intoxication sans avis vétérinaire peut être dangereux."
+  },
+  "both-vaccine-shot": {
+    "it": "Alcuni vaccini per animali richiedono più dosi o richiami.",
+    "en": "Some pet vaccines require repeat doses or boosters.",
+    "de": "Manche Impfungen erfordern weitere Dosen oder Auffrischungen.",
+    "es": "Algunas vacunas requieren varias dosis o refuerzos.",
+    "fr": "Certains vaccins nécessitent plusieurs doses ou des rappels."
+  },
+  "both-vaccine-reactions": {
+    "it": "Le vaccinazioni possono provocare effetti indesiderati, anche se le reazioni gravi sono rare.",
+    "en": "Vaccinations can cause side effects, although serious reactions are rare.",
+    "de": "Impfungen können Nebenwirkungen haben, schwere Reaktionen sind selten.",
+    "es": "Las vacunas pueden causar efectos adversos, aunque las reacciones graves son poco frecuentes.",
+    "fr": "Les vaccins peuvent provoquer des effets indésirables, bien que les réactions graves soient rares."
+  },
+  "both-dental-eating": {
+    "it": "Gli animali possono continuare a mangiare nonostante problemi dentali.",
+    "en": "Pets may continue eating despite dental disease.",
+    "de": "Tiere können trotz Zahnerkrankungen weiter fressen.",
+    "es": "Los animales pueden seguir comiendo pese a una enfermedad dental.",
+    "fr": "Les animaux peuvent continuer à manger malgré une maladie dentaire."
+  },
+  "both-raw-egg": {
+    "it": "Le uova crude possono contenere batteri nocivi.",
+    "en": "Raw eggs can contain harmful bacteria.",
+    "de": "Rohe Eier können schädliche Bakterien enthalten.",
+    "es": "Los huevos crudos pueden contener bacterias nocivas.",
+    "fr": "Les œufs crus peuvent contenir des bactéries nocives."
+  },
+  "both-antibiotic": {
+    "it": "Un farmaco adatto a un animale può essere inadatto a un altro.",
+    "en": "A medication that works for one animal may be unsuitable for another.",
+    "de": "Ein für ein Tier geeignetes Medikament kann für ein anderes ungeeignet sein.",
+    "es": "Un medicamento adecuado para un animal puede no serlo para otro.",
+    "fr": "Un médicament adapté à un animal peut être inadapté à un autre."
+  },
+  "cat-supplements": {
+    "it": "Integratori vitaminici non necessari possono danneggiare i gatti.",
+    "en": "Unnecessary vitamin supplements can harm cats.",
+    "de": "Unnötige Vitaminpräparate können Katzen schaden.",
+    "es": "Los suplementos vitamínicos innecesarios pueden perjudicar a los gatos.",
+    "fr": "Des compléments vitaminiques inutiles peuvent nuire aux chats."
+  },
+  "dog-small-walks": {
+    "it": "Anche i cani di piccola taglia beneficiano di attività fisica adeguata.",
+    "en": "Small dogs also benefit from suitable physical activity.",
+    "de": "Auch kleine Hunde profitieren von angemessener Bewegung.",
+    "es": "Los perros pequeños también se benefician de una actividad física adecuada.",
+    "fr": "Les petits chiens bénéficient aussi d’une activité physique adaptée."
+  }
+}

@@ -1,0 +1,2948 @@
+{
+  "count": 327,
+  "facts": [
+    {
+      "id": "gatti-519ac723239a5c1e66663f6b",
+      "category": "gatti",
+      "fact": "Unlike dogs, cats do not have a sweet tooth. Scientists believe this is due to a mutation in a key taste receptor.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-633795ed59b0a932b33fabb3",
+      "category": "gatti",
+      "fact": "When a cat chases its prey, it keeps its head level. Dogs and humans bob their heads up and down.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5b277a96995c338fc6f7d522",
+      "category": "gatti",
+      "fact": "The technical term for a cat’s hairball is a “bezoar.”",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0ea6dfacd85c98212bd7843d",
+      "category": "gatti",
+      "fact": "A group of cats is called a “clowder.”",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-17a1603c0cfd82a95f11bda8",
+      "category": "gatti",
+      "fact": "A cat can’t climb head first down a tree because every claw on a cat’s paw points the same way. To get down from a tree, a cat must back down.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-48f05838f664b1406b5f9e53",
+      "category": "gatti",
+      "fact": "Cats make about 100 different sounds. Dogs make only about 10.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c9bac98c6e7671d80c8ce357",
+      "category": "gatti",
+      "fact": "Every year, nearly four million cats are eaten in Asia.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ff7db32dc29bd4a32f6839a5",
+      "category": "gatti",
+      "fact": "There are more than 500 million domestic cats in the world, with approximately 40 recognized breeds.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a690532ce43878607dc3f977",
+      "category": "gatti",
+      "fact": "Approximately 24 cat skins can make a coat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-7a64852b36694f7807328867",
+      "category": "gatti",
+      "fact": "While it is commonly thought that the ancient Egyptians were the first to domesticate cats, the oldest known pet cat was recently found in a 9,500-year-old grave on the Mediterranean island of Cyprus. This grave predates early Egyptian art depicting cats by 4,000 years or more.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2b26200c46df7bf90ee865dc",
+      "category": "gatti",
+      "fact": "During the time of the Spanish Inquisition, Pope Innocent VIII condemned cats as evil and thousands of cats were burned. Unfortunately, the widespread killing of cats led to an explosion of the rat population, which exacerbated the effects of the Black Death.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-81507b99a4739f86ac3b7279",
+      "category": "gatti",
+      "fact": "During the Middle Ages, cats were associated with withcraft, and on St. John’s Day, people all over Europe would stuff them into sacks and toss the cats into bonfires. On holy days, people celebrated by tossing cats from church towers.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b748bce98d5f2228ca3c1171",
+      "category": "gatti",
+      "fact": "The first cat in space was a French cat named Felicette (a.k.a. “Astrocat”) In 1963, France blasted the cat into outer space. Electrodes implanted in her brains sent neurological signals back to Earth. She survived the trip.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1a6b19e8f26ed55195408a9f",
+      "category": "gatti",
+      "fact": "The group of words associated with cat (catt, cath, chat, katze) stem from the Latin catus, meaning domestic cat, as opposed to feles, or wild cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2ea2fe58893fa18361df5a45",
+      "category": "gatti",
+      "fact": "The term “puss” is the root of the principal word for “cat” in the Romanian term pisica and the root of secondary words in Lithuanian (puz) and Low German puus. Some scholars suggest that “puss” could be imitative of the hissing sound used to get a cat’s attention. As a slang word for the female pudenda, it could be associated with the connotation of a cat being soft, warm, and fuzzy.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-7a8ebc612bb36b3a4187055b",
+      "category": "gatti",
+      "fact": "Approximately 40,000 people are bitten by cats in the U.S. annually.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-34a90f0d5ec5bd77123c60a7",
+      "category": "gatti",
+      "fact": "Cats are the world's most popular pets, outnumbering dogs by as many as three to one",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-99bb9a810c9a1514e0296d3f",
+      "category": "gatti",
+      "fact": "Cats are North America’s most popular pets: there are 73 million cats compared to 63 million dogs. Over 30% of households in North America own a cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d8687a57b8ccea4d25bc9187",
+      "category": "gatti",
+      "fact": "According to Hebrew legend, Noah prayed to God for help protecting all the food he stored on the ark from being eaten by rats. In reply, God made the lion sneeze, and out popped a cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4d1e49b407e224ec69ca5d32",
+      "category": "gatti",
+      "fact": "A cat’s hearing is better than a dog’s. And a cat can hear high-frequency sounds up to two octaves higher than a human.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fd6c52af34baca7713bfb7b3",
+      "category": "gatti",
+      "fact": "A cat can travel at a top speed of approximately 31 mph (49 km) over a short distance.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-51670a50789c3763be090f8b",
+      "category": "gatti",
+      "fact": "A cat rubs against people not only to be affectionate but also to mark out its territory with scent glands around its face. The tail area and paws also carry the cat’s scent.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-923c8f6f855b71041e500e19",
+      "category": "gatti",
+      "fact": "Researchers are unsure exactly how a cat purrs. Most veterinarians believe that a cat purrs by vibrating vocal folds deep in the throat. To do this, a muscle in the larynx opens and closes the air passage about 25 times per second.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-69892d9ca6c358a3205a5b5c",
+      "category": "gatti",
+      "fact": "When a family cat died in ancient Egypt, family members would mourn by shaving off their eyebrows. They also held elaborate funerals during which they drank wine and beat their breasts. The cat was embalmed with a sculpted wooden mask and the tiny mummy was placed in the family tomb or in a pet cemetery with tiny mummies of mice.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e1ca824fdfa04666d4995187",
+      "category": "gatti",
+      "fact": "In 1888, more than 300,000 mummified cats were found an Egyptian cemetery. They were stripped of their wrappings and carted off to be used by farmers in England and the U.S. for fertilizer.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-cbfb0c4fe78afc0d16f7e44e",
+      "category": "gatti",
+      "fact": "Most cats give birth to a litter of between one and nine kittens. The largest known litter ever produced was 19 kittens, of which 15 survived.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2624fd05b2ab3291d5b360e3",
+      "category": "gatti",
+      "fact": "Smuggling a cat out of ancient Egypt was punishable by death. Phoenician traders eventually succeeded in smuggling felines, which they sold to rich people in Athens and other important cities.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-24ee6c9090d63e8d7dfd544d",
+      "category": "gatti",
+      "fact": "The earliest ancestor of the modern cat lived about 30 million years ago. Scientists called it the Proailurus, which means “first cat” in Greek. The group of animals that pet cats belong to emerged around 12 million years ago.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c57f45f6b05fb5bd2bb30f5d",
+      "category": "gatti",
+      "fact": "The biggest wildcat today is the Siberian Tiger. It can be more than 12 feet (3.6 m) long (about the size of a small car) and weigh up to 700 pounds (317 kg).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-76605a9a2d737476c3040716",
+      "category": "gatti",
+      "fact": "Cats have 300 million neurons; dogs have about 160 million",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2e335002412e8661b2b1363c",
+      "category": "gatti",
+      "fact": "A cat’s brain is biologically more similar to a human brain than it is to a dog’s. Both humans and cats have identical regions in their brains that are responsible for emotions.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3b711bc07dfaaf1706784481",
+      "category": "gatti",
+      "fact": "Many Egyptians worshipped the goddess Bast, who had a woman’s body and a cat’s head.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-713ccd104dd64cc04c89f9db",
+      "category": "gatti",
+      "fact": "Mohammed loved cats and reportedly his favorite cat, Muezza, was a tabby. Legend says that tabby cats have an “M” for Mohammed on top of their heads because Mohammad would often rest his hand on the cat’s head.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5c121ff85a3a6980e54f31ec",
+      "category": "gatti",
+      "fact": "While many parts of Europe and North America consider the black cat a sign of bad luck, in Britain and Australia, black cats are considered lucky.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a6f6eb4789a3fbfb2f8d8500",
+      "category": "gatti",
+      "fact": "The most popular pedigreed cat is the Persian cat, followed by the Main Coon cat and the Siamese cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1bc31e26c7302bce46afc2b9",
+      "category": "gatti",
+      "fact": "The smallest pedigreed cat is a Singapura, which can weigh just 4 lbs (1.8 kg), or about five large cans of cat food. The largest pedigreed cats are Maine Coon cats, which can weigh 25 lbs (11.3 kg), or nearly twice as much as an average cat weighs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ccfd9d394b2fcf3e9b809c8e",
+      "category": "gatti",
+      "fact": "Some cats have survived falls of over 65 feet (20 meters), due largely to their “righting reflex.” The eyes and balance organs in the inner ear tell it where it is in space so the cat can land on its feet. Even cats without a tail have this ability.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3e6b29d364d296a044ee176f",
+      "category": "gatti",
+      "fact": "Some Siamese cats appear cross-eyed because the nerves from the left side of the brain go to mostly the right eye and the nerves from the right side of the brain go mostly to the left eye. This causes some double vision, which the cat tries to correct by “crossing” its eyes.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ed3f3293094813adbd085ab8",
+      "category": "gatti",
+      "fact": "Researchers believe the word “tabby” comes from Attabiyah, a neighborhood in Baghdad, Iraq. Tabbies got their name because their striped coats resembled the famous wavy patterns in the silk produced in this city.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-79a106f51e04681d8e92ebc3",
+      "category": "gatti",
+      "fact": "Cats have \"nine lives\" thanks to a flexible spine and powerful leg and back muscles",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3bbe6c906f1af1d1a66f5d90",
+      "category": "gatti",
+      "fact": "A cat can jump up to five times its own height in a single bound.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-739957955a65dc4533909e8e",
+      "category": "gatti",
+      "fact": "Cats hate the water because their fur does not insulate well when it’s wet. The Turkish Van, however, is one cat that likes swimming. Bred in central Asia, its coat has a unique texture that makes it water resistant.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c636abdcc0162fe1958b9f08",
+      "category": "gatti",
+      "fact": "The Egyptian Mau is probably the oldest breed of cat. In fact, the breed is so ancient that its name is the Egyptian word for “cat.”",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0be9d5aded472f1ccdc982d6",
+      "category": "gatti",
+      "fact": "The first commercially cloned pet was a cat named \"Little Nicky.\" He cost his owner $50,000, making him one of the most expensive cats ever.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a49ffac61efe6a805a23fadd",
+      "category": "gatti",
+      "fact": "A cat usually has about 12 whiskers on each side of its face.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-01018a09eb82e93e0a224d81",
+      "category": "gatti",
+      "fact": "A cat’s eyesight is both better and worse than humans. It is better because cats can see in much dimmer light and they have a wider peripheral view. It’s worse because they don’t see color as well as humans do. Scientists believe grass appears red to cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1a6e9490649c5e0991b78a17",
+      "category": "gatti",
+      "fact": "Spanish-Jewish folklore recounts that Adam’s first wife, Lilith, became a black vampire cat, sucking the blood from sleeping babies. This may be the root of the superstition that a cat will smother a sleeping baby or suck out the child’s breath.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a0893d0f8b56b3f2528c17aa",
+      "category": "gatti",
+      "fact": "Perhaps the most famous comic cat is the Cheshire Cat in Lewis Carroll’s Alice in Wonderland. With the ability to disappear, this mysterious character embodies the magic and sorcery historically associated with cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-de9570a30d8eb4746542c547",
+      "category": "gatti",
+      "fact": "The smallest wildcat today is the Black-footed cat. The females are less than 20 inches (50 cm) long and can weigh as little as 2.5 lbs (1.2 kg).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8c8ec88d55b15b74c745ba40",
+      "category": "gatti",
+      "fact": "On average, cats spend 2/3 of every day sleeping. That means a nine-year-old cat has been awake for only three years of its life.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-70699b0b20ff0bd289743adb",
+      "category": "gatti",
+      "fact": "In the original Italian version of Cinderella, the benevolent fairy godmother figure was a cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a27bc4ca99c066745492ca0f",
+      "category": "gatti",
+      "fact": "The little tufts of hair in a cat’s ear that help keep out dirt direct sounds into the ear, and insulate the ears are called “ear furnishings.”",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e0e577ad0a1dc2f83ed6ed73",
+      "category": "gatti",
+      "fact": "The ability of a cat to find its way home is called “psi-traveling.” Experts think cats either use the angle of the sunlight to find their way or that cats have magnetized cells in their brains that act as compasses.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2809445570df3ecaedb7244f",
+      "category": "gatti",
+      "fact": "Isaac Newton invented the cat flap. Newton was experimenting in a pitch-black room. Spithead, one of his cats, kept opening the door and wrecking his experiment. The cat flap kept both Newton and Spithead happy.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-98a00c8edc4d0af3d28dff8d",
+      "category": "gatti",
+      "fact": "The world’s rarest coffee, Kopi Luwak, comes from Indonesia where a wildcat known as the luwak lives. The cat eats coffee berries and the coffee beans inside pass through the stomach. The beans are harvested from the cat’s dung heaps and then cleaned and roasted. Kopi Luwak sells for about $500 for a 450 g (1 lb) bag.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-94e5dcd3edd5b627315b4ee0",
+      "category": "gatti",
+      "fact": "A cat’s jaw can’t move sideways, so a cat can’t chew large chunks of food.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-68beb6d6d17bc2f9a548c146",
+      "category": "gatti",
+      "fact": "A cat almost never meows at another cat, mostly just humans. Cats typically will spit, purr, and hiss at other cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-19fd8b4a350d98d617a410d5",
+      "category": "gatti",
+      "fact": "Like humans, cats tend to favor one paw over another",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1d2917f7381aec559a7407a6",
+      "category": "gatti",
+      "fact": "Female cats tend to be right pawed, while male cats are more often left pawed. Interestingly, while 90% of humans are right handed, the remaining 10% of lefties also tend to be male.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d2ab6655856409c0c907d151",
+      "category": "gatti",
+      "fact": "A cat’s back is extremely flexible because it has up to 53 loosely fitting vertebrae. Humans only have 34.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-37e1fd6145b6ff9aebe798db",
+      "category": "gatti",
+      "fact": "All cats have claws, and all except the cheetah sheath them when at rest.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a16daf5bb77b3b6eab037aa8",
+      "category": "gatti",
+      "fact": "Two members of the cat family are distinct from all others: the clouded leopard and the cheetah. The clouded leopard does not roar like other big cats, nor does it groom or rest like small cats. The cheetah is unique because it is a running cat; all others are leaping cats. They are leaping cats because they slowly stalk their prey and then leap on it.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f763f666ca3458dd0dd6d6ad",
+      "category": "gatti",
+      "fact": "A cat lover is called an Ailurophile (Greek: cat+lover).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d676e57b2cb012958ed14167",
+      "category": "gatti",
+      "fact": "In Japan, cats are thought to have the power to turn into super spirits when they die. This may be because according to the Buddhist religion, the body of the cat is the temporary resting place of very spiritual people.i",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3882e90920342ae99ad0833f",
+      "category": "gatti",
+      "fact": "Most cats had short hair until about 100 years ago, when it became fashionable to own cats and experiment with breeding.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0ec38d0fd00bd4370c8b6d18",
+      "category": "gatti",
+      "fact": "One reason that kittens sleep so much is because a growth hormone is released only during sleep.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4e32b0d25f36c8358e234af4",
+      "category": "gatti",
+      "fact": "Cats have about 130,000 hairs per square inch (20,155 hairs per square centimeter).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-216221ba060f96f59e857084",
+      "category": "gatti",
+      "fact": "The heaviest cat on record is Himmy, a Tabby from Queensland, Australia. He weighed nearly 47 pounds (21 kg). He died at the age of 10.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-07b27a1aa1c849503805bc47",
+      "category": "gatti",
+      "fact": "The oldest cat on record was Crème Puff from Austin, Texas, who lived from 1967 to August 6, 2005, three days after her 38th birthday. A cat typically can live up to 20 years, which is equivalent to about 96 human years.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f20bc42f274791f8f222c74a",
+      "category": "gatti",
+      "fact": "The lightest cat on record is a blue point Himalayan called Tinker Toy, who weighed 1 pound, 6 ounces (616 g). Tinker Toy was 2.75 inches (7 cm) tall and 7.5 inches (19 cm) long.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-525a28386ec55b4cfc18c578",
+      "category": "gatti",
+      "fact": "Approximately 1/3 of cat owners think their pets are able to read their minds.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-95dd8da229fc82c1e13fef05",
+      "category": "gatti",
+      "fact": "The tiniest cat on record is Mr. Pebbles, a 2-year-old cat that weighed 3 lbs (1.3 k) and was 6.1 inches (15.5 cm) high.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8b23831e4238c7b758a2bf4b",
+      "category": "gatti",
+      "fact": "A commemorative tower was built in Scotland for a cat named Towser, who caught nearly 30,000 mice in her lifetime.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-086e6bc194d53cf44f4c5077",
+      "category": "gatti",
+      "fact": "In the 1750s, Europeans introduced cats into the Americas to control pests.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-872577f637aff260e27b5cb9",
+      "category": "gatti",
+      "fact": "The first cat show was organized in 1871 in London. Cat shows later became a worldwide craze.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9453dee221cc20323ff433fa",
+      "category": "gatti",
+      "fact": "The first cartoon cat was Felix the Cat in 1919. In 1940, Tom and Jerry starred in the first theatrical cartoon “Puss Gets the Boot.” In 1981 Andrew Lloyd Weber created the musical Cats, based on T.S. Eliot’s Old Possum’s Book of Practical Cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a685fdae8d203f62c32ec23f",
+      "category": "gatti",
+      "fact": "The normal body temperature of a cat is between 100.5 ° and 102.5 °F. A cat is sick if its temperature goes below 100 ° or above 103 °F.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8dc5326bb73baa720af42c27",
+      "category": "gatti",
+      "fact": "A cat has 230 bones in its body. A human has 206. A cat has no collarbone, so it can fit through any opening the size of its head.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2fe5d818aa5bd3e0d5cc6736",
+      "category": "gatti",
+      "fact": "Cats control the outer ear using 32 muscles; humans use 6",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8bfd2a6a7dee3a0cc698c685",
+      "category": "gatti",
+      "fact": "Cats have 32 muscles that control the outer ear (humans have only 6). A cat can independently rotate its ears 180 degrees.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ff3c674766f4d5b153e68632",
+      "category": "gatti",
+      "fact": "A cat’s nose pad is ridged with a unique pattern, just like the fingerprint of a human.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b36208e7fe4db6d2467d2fc1",
+      "category": "gatti",
+      "fact": "If they have ample water, cats can tolerate temperatures up to 133 °F.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-947035d0880458bd37211a2d",
+      "category": "gatti",
+      "fact": "Foods that should not be given to cats include onions, garlic, green tomatoes, raw potatoes, chocolate, grapes, and raisins. Though milk is not toxic, it can cause an upset stomach and gas. Tylenol and aspirin are extremely toxic to cats, as are many common houseplants. Feeding cats dog food or canned tuna that’s for human consumption can cause malnutrition.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e8fd00c73a9360f36e79ab1c",
+      "category": "gatti",
+      "fact": "A 2007 Gallup poll revealed that both men and women were equally likely to own a cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5137dcbebac72aad9db50582",
+      "category": "gatti",
+      "fact": "A cat’s heart beats nearly twice as fast as a human heart, at 110 to 140 beats a minute.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5b2f45d66daac1d70f78185d",
+      "category": "gatti",
+      "fact": "In just seven years, a single pair of cats and their offspring could produce a staggering total of 420,000 kittens.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c51c3d08e054b4f7277c3828",
+      "category": "gatti",
+      "fact": "Relative to its body size, the clouded leopard has the biggest canines of all animals’ canines. Its dagger-like teeth can be as long as 1.8 inches (4.5 cm).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0f67e282610fd85da234bd26",
+      "category": "gatti",
+      "fact": "Cats spend nearly 1/3 of their waking hours cleaning themselves.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d536ea080a66a833ee3a4284",
+      "category": "gatti",
+      "fact": "Grown cats have 30 teeth. Kittens have about 26 temporary teeth, which they lose when they are about 6 months old.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ecd60e0160e38906e1a63a59",
+      "category": "gatti",
+      "fact": "Cat paws act as tempetature regulators, shock absorbers, hunting and grooming tools, sensors, and more",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-28d677143a894c77b9412a3d",
+      "category": "gatti",
+      "fact": "Cats don’t have sweat glands over their bodies like humans do. Instead, they sweat only through their paws.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-bf242453bb9a06f3681f89be",
+      "category": "gatti",
+      "fact": "A cat called Dusty has the known record for the most kittens. She had more than 420 kittens in her lifetime.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-14ac5daa45c9c24df7bbd9c5",
+      "category": "gatti",
+      "fact": "The largest cat breed is the Ragdoll. Male Ragdolls weigh between 12 and 20 lbs (5.4-9.0 k). Females weigh between 10 and 15 lbs (4.5-6.8 k).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e18e9f27f535c7e42e09f54b",
+      "category": "gatti",
+      "fact": "Cats are extremely sensitive to vibrations. Cats are said to detect earthquake tremors 10 or 15 minutes before humans can.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a4908d5374cc375b397a4cbf",
+      "category": "gatti",
+      "fact": "In contrast to dogs, cats have not undergone major changes during their domestication process.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-af290b3b730cdefd5c165994",
+      "category": "gatti",
+      "fact": "A female cat is called a queen or a molly.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b7941bd813259811df302c95",
+      "category": "gatti",
+      "fact": "In the 1930s, two Russian biologists discovered that color change in Siamese kittens depend on their body temperature. Siamese cats carry albino genes that work only when the body temperature is above 98° F. If these kittens are left in a very warm room, their points won’t darken and they will stay a creamy white.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-90a06423752c26a52cfadea6",
+      "category": "gatti",
+      "fact": "There are up to 60 million feral cats in the United States alone.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fea6092c096668bd729e6270",
+      "category": "gatti",
+      "fact": "The oldest cat to give birth was Kitty who, at the age of 30, gave birth to two kittens. During her life, she gave birth to 218 kittens.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-278311b7218c8a2f1c1f5f99",
+      "category": "gatti",
+      "fact": "The most traveled cat is Hamlet, who escaped from his carrier while on a flight. He hid for seven weeks behind a panel on the airplane. By the time he was discovered, he had traveled nearly 373,000 miles (600,000 km).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-55c3c0e2a182e46fd8d08135",
+      "category": "gatti",
+      "fact": "Cats have supersonic hearing",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-24e4f0d84b392ff097c11efc",
+      "category": "gatti",
+      "fact": "In Holland’s embassy in Moscow, Russia, the staff noticed that the two Siamese cats kept meowing and clawing at the walls of the building. Their owners finally investigated, thinking they would find mice. Instead, they discovered microphones hidden by Russian spies. The cats heard the microphones when they turned on.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9c7699609ed3ae03ed55c9f5",
+      "category": "gatti",
+      "fact": "The most expensive cat was an Asian Leopard cat (ALC)-Domestic Shorthair (DSH) hybrid named Zeus. Zeus, who is 90% ALC and 10% DSH, has an asking price of £100,000 ($154,000).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-cbf30084e7554f472917e36f",
+      "category": "gatti",
+      "fact": "The cat who holds the record for the longest non-fatal fall is Andy. He fell from the 16th floor of an apartment building (about 200 ft/.06 km) and survived.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d220895da2c159257d66ebc1",
+      "category": "gatti",
+      "fact": "The richest cat is Blackie who was left £15 million by his owner, Ben Rea.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6c18b3175245d0bc6720fcd6",
+      "category": "gatti",
+      "fact": "The claws on the cat’s back paws aren’t as sharp as the claws on the front paws because the claws in the back don’t retract and, consequently, become worn.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e16fefb04ea77442589c88ec",
+      "category": "gatti",
+      "fact": "A sexually-active feral tom-cat \\owns\\\" an area of about three square miles and \\\"\"sprays\\\"\" to mark his territory with strong smelling urine.\"\"\"",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-40421bf609cf8fdffbe08ff3",
+      "category": "gatti",
+      "fact": "A cat can sprint at about thirty-one miles per hour.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-74b61de353285dbb8abfdc46",
+      "category": "gatti",
+      "fact": "Cats lose almost as much fluid in the saliva while grooming themselves as they do through urination.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-79bf33f01a55c86871b8012f",
+      "category": "gatti",
+      "fact": "Tigers are excellent swimmers and do not avoid water.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-587771a4f29ef3dc39d062e8",
+      "category": "gatti",
+      "fact": "The leopard is the most widespread of all big cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c52809fe2dec46b931690dbb",
+      "category": "gatti",
+      "fact": "While many cats enjoy milk, it will give some cats diarrhea.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d48006087f631eaf02bcc5fa",
+      "category": "gatti",
+      "fact": "Female cats are polyestrous",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-cdd0c108c390ae279fb995e7",
+      "category": "gatti",
+      "fact": "A cat will tremble or shiver when it is in extreme pain.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4fe2e4068252fbe927c7bcff",
+      "category": "gatti",
+      "fact": "Some common houseplants poisonous to cats include: English Ivy, iris, mistletoe, philodendron, and yew.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-bfc295fe0a65ef7421e0a15d",
+      "category": "gatti",
+      "fact": "Some notable people who disliked cats:  Napoleon Bonaparte, Dwight D. Eisenhower, Hitler.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d0fb0ef6248560805283951d",
+      "category": "gatti",
+      "fact": "Cats step with both left legs, then both right legs when they walk or run.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6e182e57a6c7cbbec465bdd6",
+      "category": "gatti",
+      "fact": "A domestic cat can run at speeds of 30 mph.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-18b860e6c0bc1a47aa15ff06",
+      "category": "gatti",
+      "fact": "The domestic cat is the only species able to hold its tail vertically while walking. You can also learn about your cat's present state of mind by observing the posture of his tail.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0413c7addd9801a17b94e265",
+      "category": "gatti",
+      "fact": "Cats lap liquid from the underside of their tongue, not from the top.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ec2f6d8e3b15b10535704d45",
+      "category": "gatti",
+      "fact": "Cats take between 20-40 breaths per minute.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-624b2e1c980b2f32073b183d",
+      "category": "gatti",
+      "fact": "The Maine Coone is the only native American long haired breed.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-50f96f2fda30837dc4684f04",
+      "category": "gatti",
+      "fact": "Statistics indicate that animal lovers in recent years have shown a preference for cats over dogs!",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-647730481f738c8eea5b72bc",
+      "category": "gatti",
+      "fact": "It has been scientifically proven that owning cats is good for our health and can decrease the occurrence of high blood pressure and other illnesses.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-82d1b8093f04f9499ada626f",
+      "category": "gatti",
+      "fact": "Cats have been domesticated for half as long as dogs have been.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3cc0d7d2f376adcd67b083c4",
+      "category": "gatti",
+      "fact": "The largest domestic cat breed is called Ragdoll with males weighing in at 1 5 to 20 lbs. The heaviest domestic cat on record was a neutered male tabby named Himmy from Queensland, Australia who weighed 46 lbs. 1 5 oz.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8668af9a4343c0e4a7ad35c5",
+      "category": "gatti",
+      "fact": "The first formal cat show was held in England in 1871; in America, in 1895.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-7989d17770b0d2b0642f52a3",
+      "category": "gatti",
+      "fact": "The average litter of kittens is between 2 - 6 kittens.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1cc88f48198017bfc0e2cb0f",
+      "category": "gatti",
+      "fact": "In one stride, a cheetah can cover 23 to 26 feet (7 to 8 meters).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-39e68ea2312aa4cb6f12aaad",
+      "category": "gatti",
+      "fact": "Cats are now Britain's favourite pet: there are 7.7 million cats as opposed to 6.6 million dogs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5d543b891f8a3e91d84b24bb",
+      "category": "gatti",
+      "fact": "A cat sees about 6 times better than a human at night, and needs 1/6 the amount of of light that a human does - it has a layer of extra reflecting cells which absorb light.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5d299c04163cdcc1a8fdb9fa",
+      "category": "gatti",
+      "fact": "The cat's tail is used to maintain balance.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5228e8a628974ff6c68c99e2",
+      "category": "gatti",
+      "fact": "A cat's brain is more similar to a man's brain than that of a dog.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-87daff2738983955226e3053",
+      "category": "gatti",
+      "fact": "According to a Gallup poll, most American pet owners obtain their cats by adopting strays.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c9de89ec078721016945e59c",
+      "category": "gatti",
+      "fact": "A cat's normal temperature varies around 101 degrees Fahrenheit.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f5970a32dd720a34261ac9ac",
+      "category": "gatti",
+      "fact": "Cats respond better to women than to men, probably due to the fact that women's voices have a higher pitch.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1cdce3dc83e20c62c7e7db2b",
+      "category": "gatti",
+      "fact": "It may take as long as 2 weeks for a kitten to be able to hear well.  Their eyes usually open between 7 and 10 days, but sometimes it happens in as little as 2 days.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9b5b33774afb39a5251feee1",
+      "category": "gatti",
+      "fact": "A form of AIDS exists in cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3f4e21b47308d52cc5935d6d",
+      "category": "gatti",
+      "fact": "The cheetah is the world's fastest land mammal. It can run at speeds of up to 70 miles an hour (113 kilometers an hour).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b4d028c448690fc85f9233c5",
+      "category": "gatti",
+      "fact": "Tabby cats are thought to get their name from Attab, a district in Baghdad, now the capital of Iraq.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b8390e8f430fd70d46e0f2e5",
+      "category": "gatti",
+      "fact": "When a cat rubs up against you, the cat is marking you with it's scent claiming ownership.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-409ac77eb47ab59b9a37accd",
+      "category": "gatti",
+      "fact": "The average lifespan of an outdoor-only cat is about 3 to 5 years while an indoor-only cat can live 16 years or much longer.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-16e131bd240c5582284fb562",
+      "category": "gatti",
+      "fact": "The Maine Coon cat is America's only natural breed of domestic feline. It is 4 to 5 times larger than the Singapura, the smallest breed of cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-394b991aa0c6661c27292f90",
+      "category": "gatti",
+      "fact": "A cat can jump 5 times as high as it is tall.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e1192b4ba4db951b8f0f9cf1",
+      "category": "gatti",
+      "fact": "Since cats are so good at hiding illness, even a single instance of a symptom should be taken very seriously.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d394cda63d831d419747e698",
+      "category": "gatti",
+      "fact": "Retractable claws are a physical phenomenon that sets cats apart from the rest of the animal kingdom. I n the cat family, only cheetahs cannot retract their claws.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2521ea8dd2320a694642b9f9",
+      "category": "gatti",
+      "fact": "A steady diet of dog food may cause blindness in your cat - it lacks taurine.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d796a555b0ff7dd546f5b142",
+      "category": "gatti",
+      "fact": "When a domestic cat goes after mice, about 1 pounce in 3 results in a catch.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-42712dc8e322bbeb503040cc",
+      "category": "gatti",
+      "fact": "Cats have 30 teeth (12 incisors, 10 premolars, 4 canines, and 4 molars), while dogs have 42. Kittens have baby teeth, which are replaced by permanent teeth around the age of 7 months.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3ed7a5bdc06d06eead3f6ba8",
+      "category": "gatti",
+      "fact": "Many cats love having their forehead gently stroked.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2de1308c4877d6f27320265e",
+      "category": "gatti",
+      "fact": "A cat has two vocal chords, and can make over 100 sounds.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b461bea77e28346074b3867c",
+      "category": "gatti",
+      "fact": "Mountain lions are strong jumpers, thanks to muscular hind legs that are longer than their front legs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9a1702f8917f5a1c5d73afff",
+      "category": "gatti",
+      "fact": "Cats bury their feces to cover their trails from predators.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f620306dc494b7ac55789030",
+      "category": "gatti",
+      "fact": "In an average year, cat owners in the United States spend over $2 billion on cat food.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6a57ebd9600c5e83bce3b3de",
+      "category": "gatti",
+      "fact": "The Ancient Egyptian word for cat was mau, which means \"to see\".",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d7c7f59bb64f3ccdd523b66a",
+      "category": "gatti",
+      "fact": "The name \"jaguar\" comes from a Native American word meaning \"he who kills with one leap\".",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3c053383b0e460af1c287eb4",
+      "category": "gatti",
+      "fact": "Cats, especially older cats, do get cancer. Many times this disease can be treated successfully.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8d0175349cddef441540c814",
+      "category": "gatti",
+      "fact": "There are approximately 100 breeds of cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-231ebe56e7b8f5f534386c2e",
+      "category": "gatti",
+      "fact": "Like birds, cats have a homing ability that uses its biological clock, the angle of the sun, and the Earth's magnetic field. A cat taken far from its home can return to it. But if a cat's owners move far from its home, the cat can't find them.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-bd4ffb891ead77e590361b17",
+      "category": "gatti",
+      "fact": "Cat's urine glows under a black light.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b795d2ca761c7726ca597b1a",
+      "category": "gatti",
+      "fact": "The chlorine in fresh tap water irritates sensitive parts of the cat's nose. Let tap water sit for 24 hours before giving it to a cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9f2253726e4bcb29b7493601",
+      "category": "gatti",
+      "fact": "If your cat snores, or rolls over on his back to expose his belly, it means he trusts you.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-84acdf5e8d54c0560f07038d",
+      "category": "gatti",
+      "fact": "Cats lived with soldiers in trenches, where they killed mice during World War I.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5c44f5b41ac16845b364ac0b",
+      "category": "gatti",
+      "fact": "About 37% of American homes today have at least 1 cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b88e4452619f985e63e8c25a",
+      "category": "gatti",
+      "fact": "The female cat reaches sexual maturity within 6 to 10 months; most veterinarians suggest spaying the female at 5 months, before her first heat period. The male cat usually reaches sexual maturity between 9 and 12 months.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-560b7746b45b451586966053",
+      "category": "gatti",
+      "fact": "Kittens remain with their mother till the age of 9 weeks.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f95e3b94b77920f4bb8470df",
+      "category": "gatti",
+      "fact": "Cats can predict earthquakes. We humans are not 100% sure how they do it. There are several different theories.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-2a37c2753e84603d313797aa",
+      "category": "gatti",
+      "fact": "The way you treat kittens in the early stages of it's life will render it's personality traits later in life.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-77d15ea1f3cc0c0468b0c61b",
+      "category": "gatti",
+      "fact": "Cats' eyes shine in the dark because of the tapetum, a reflective layer in the eye, which acts like a mirror.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0a0f1b4cf7778de894652514",
+      "category": "gatti",
+      "fact": "A cat's jaw has only up and down motion; it does not have any lateral, side to side motion, like dogs and humans.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c9b54f7f711c918a3bfc6ded",
+      "category": "gatti",
+      "fact": "A tomcat (male cat) can begin mating when he is between 7 and 10 months old.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-65ce886b4850e1951ef1af85",
+      "category": "gatti",
+      "fact": "Today there are about 100 distinct breeds of the domestic cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-378518a119a48a9f39cec556",
+      "category": "gatti",
+      "fact": "Julius Ceasar, Henri II, Charles XI, and Napoleon were all afraid of cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-da4fbd28bf4ffdf46f7427ab",
+      "category": "gatti",
+      "fact": "A kitten will typically weigh about 3 ounces at birth.  The typical male housecat will weigh between  7 and 9 pounds, slightly less for female housecats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-21e6991f94a6f60647850935",
+      "category": "gatti",
+      "fact": "Cats have the largest eyes of any mammal.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e94d78293d68ed336020b889",
+      "category": "gatti",
+      "fact": "Cats can judge within 3 inches the precise location of a sound being made 1 yard away.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-32cbec19a63e10bffa3a8d10",
+      "category": "gatti",
+      "fact": "Lions are the only cats that live in groups, called prides. Every female within the pride is usually related.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-997fd254a36fe64c32313796",
+      "category": "gatti",
+      "fact": "Cats should not be fed tuna exclusively, as it lacks taurine, an essential nutrient required for good feline health.  Make sure you have the proper Pet supplies to keep your cat happy and healthy.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b41282e43cac0289e7d3f4e1",
+      "category": "gatti",
+      "fact": "Most cats adore sardines.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f6b037abc8636081bbbea852",
+      "category": "gatti",
+      "fact": "Cats with long, lean bodies are more likely to be outgoing, and more protective and vocal than those with a stocky build.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ed60b41bd048514832f2cab5",
+      "category": "gatti",
+      "fact": "The ancestor of all domestic cats is the African Wild Cat which still exists today.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fddf725d7759552bb210af8e",
+      "category": "gatti",
+      "fact": "Cats have 32 muscles that control the outer ear (compared to human's 6 muscles each). A cat can rotate its ears independently 180 degrees, and can turn in the direction of sound 10 times faster than those of the best watchdog.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0817c3d123b7cecfd41442c9",
+      "category": "gatti",
+      "fact": "The cat's front paw has 5 toes, but the back paws have 4. Some cats are born with as many as 7 front toes and extra back toes (polydactl).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-03f7681013f5ef3f9760e88d",
+      "category": "gatti",
+      "fact": "Long, muscular hind legs enable snow leopards to leap seven times their own body length in a single bound.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fcaf8c0958dd9ca17062bec7",
+      "category": "gatti",
+      "fact": "Cats purr at the same frequency as an idling diesel engine, about 26 cycles per second.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d46308eb3c3a642bed0ebeae",
+      "category": "gatti",
+      "fact": "A cat has more bones than a human; humans have 206, but the cat has 230 (some cites list 245 bones, and state that bones may fuse together as the cat ages).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b7c322a1e1a3f16da51f4689",
+      "category": "gatti",
+      "fact": "Many cats cannot properly digest cow's milk. Milk and milk products give them diarrhea.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0606bd4133261a097eb38f7a",
+      "category": "gatti",
+      "fact": "A cat's normal pulse is 140-240 beats per minute, with an average of 195.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-36da8a16d7f8d9f3792f077e",
+      "category": "gatti",
+      "fact": "Kittens who are taken along on short, trouble-free car trips to town tend to make good passengers when they get older. They get used to the sounds and motions of traveling and make less connection between the car and the visits to the vet.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-406eb8623cd3167254f77f88",
+      "category": "gatti",
+      "fact": "All cats have three sets of long hairs that are sensitive to pressure - whiskers, eyebrows,and the hairs between their paw pads.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6c38dc41469b148db14488eb",
+      "category": "gatti",
+      "fact": "Neutering a male cat will, in almost all cases, stop him from spraying (territorial marking), fighting with other males (at least over females), as well as lengthen his life and improve its quality.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-435f87459a25859f4efa2d08",
+      "category": "gatti",
+      "fact": "Cats have individual preferences for scratching surfaces and angles. Some are horizontal scratchers while others exercise their claws vertically.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f7128128cb1e4a9c38a8d925",
+      "category": "gatti",
+      "fact": "Not every cat gets \\high\\\" from catnip. Whether or not a cat responds to it depends upon a recessive gene: no gene\"",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fb9749c8bc848d49a7f276e9",
+      "category": "gatti",
+      "fact": "A cat can spend five or more hours a day grooming himself.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-aa958e769af5df8030ff2cb1",
+      "category": "gatti",
+      "fact": "British cat owners spend roughly 550 million pounds yearly on cat food.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-df19f8fe8c236bb02dbcc1a4",
+      "category": "gatti",
+      "fact": "Purring does not always indicate that a cat is happy. Cats will also purr loudly when they are distressed or in pain.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-60bc099c0c70b88feea88d49",
+      "category": "gatti",
+      "fact": "It is estimated that cats can make over 60 different sounds.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-7b3faddc129ed80d80231bfa",
+      "category": "gatti",
+      "fact": "Heat occurs several times a year and can last anywhere from 3 to 15 days.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e5e172135cb9b93fdacc10e9",
+      "category": "gatti",
+      "fact": "Cats' hearing is much more sensitive than humans and dogs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-89bf981ed60cd7ba5aedf7f0",
+      "category": "gatti",
+      "fact": "Cats must have fat in their diet because they can't produce it on their own.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0d10ca56f5ceb8bc85ef10b7",
+      "category": "gatti",
+      "fact": "Blue-eyed, pure white cats are frequently deaf.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a4477f92749986b5f20e729f",
+      "category": "gatti",
+      "fact": "A female cat will be pregnant for approximately 9 weeks or between 62 and 65 days from conception to delivery.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-79fb00a44497a5b8a785ed40",
+      "category": "gatti",
+      "fact": "In ancient Egypt, when a family cat died, all family members would shave their eyebrows as a sign of mourning.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1df348f069480b6140752c6c",
+      "category": "gatti",
+      "fact": "The Amur leopard is one of the most endangered animals in the world.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-230f8293ffa7455759c64404",
+      "category": "gatti",
+      "fact": "Cats and kittens should be acquired in pairs whenever possible as cat families interact best in pairs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-492b2197155259712120b981",
+      "category": "gatti",
+      "fact": "On average, a cat will sleep for 16 hours a day.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-44cfb43ca98363c7e6b950e4",
+      "category": "gatti",
+      "fact": "Cats sleep 16 to 18 hours per day. When cats are asleep, they are still alert to incoming stimuli. If you poke the tail of a sleeping cat, it will respond accordingly.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f99ad464c20cd085895b2262",
+      "category": "gatti",
+      "fact": "A tiger's stripes are like fingerprints",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c16aa5a03c5a911766f5e930",
+      "category": "gatti",
+      "fact": "The life expectancy of cats has nearly doubled over the last fifty years.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-88e5c8d9e93db63d6c1b9dbc",
+      "category": "gatti",
+      "fact": "A cat's field of vision is about 200 degrees.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9fb31607a42b096328e84ba3",
+      "category": "gatti",
+      "fact": "Ancient Egyptian family members shaved their eyebrows in mourning when the family cat died.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1ef12804d72e52b3f95edd9e",
+      "category": "gatti",
+      "fact": "A healthy cat has a temperature between 38 and 39 degrees Celcius.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-15f3bb590f593b71a05bee4a",
+      "category": "gatti",
+      "fact": "Unlike other cats, lions have a tuft of hair at the end of their tails.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-06c224c3b9e0d7d654d6318f",
+      "category": "gatti",
+      "fact": "Both humans and cats have identical regions in the brain responsible for emotion.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c392cfba35519d91e6e62cf3",
+      "category": "gatti",
+      "fact": "Jaguars are the only big cats that don't roar.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-15f75f480235ead0bf1e462d",
+      "category": "gatti",
+      "fact": "Of all the species of cats, the domestic cat is the only species able to hold its tail vertically while walking. All species of wild cats hold their tail horizontally or tucked between their legs while walking.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-aa33a6fdc81f9e8b82cc435f",
+      "category": "gatti",
+      "fact": "Edward Lear, author of \\The Owl and the Pussycat\\\"\", is said to have had his new house in San Remo built to exactly the same specification as his previous residence, so that his much-loved tabby, Foss, would immediately feel at home.\"\"\"",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c1d3492cba04e5e4bd6d0585",
+      "category": "gatti",
+      "fact": "Cats can be right-pawed or left-pawed.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5bc94360c79bc6b9c4cd14ba",
+      "category": "gatti",
+      "fact": "Cats do not think that they are little people. They think that we are big cats. This influences their behavior in many ways.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-046c7fa9f8a834066f8cebe9",
+      "category": "gatti",
+      "fact": "Cats walk on their toes.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-82831a2c034f153452d402fc",
+      "category": "gatti",
+      "fact": "The first official cat show in the UK was organised at Crystal Palace in 1871.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-29c39ecb0e98d062a92cdb32",
+      "category": "gatti",
+      "fact": "The first cat show was in 1871 at the Crystal Palace in London.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-dd489ab585f720ded50496f6",
+      "category": "gatti",
+      "fact": "In just 7 years, one un-spayed female cat and one un-neutered male cat and their offspring can result in 420,000 kittens.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fd92b073ae66e6f7d037c5ee",
+      "category": "gatti",
+      "fact": "When your cats rubs up against you, she is actually marking you as 'hers' with her scent. If your cat pushes his face against your head, it is a sign of acceptance and affection.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4ad7a95bf505e099980738c1",
+      "category": "gatti",
+      "fact": "Tests done by the Behavioral Department of the Musuem of Natural History conclude that while a dog's memory lasts about 5 minutes, a cat's recall can last as long as 16 hours.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ccaf76b48843151136b64fac",
+      "category": "gatti",
+      "fact": "The average lifespan of an outdoor-only (feral and non-feral) is about 3 years; an indoor-only cat can live 16 years and longer. Some cats have been documented to have a longevity of 34 years.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ca9d2c123115bf5398fdfda8",
+      "category": "gatti",
+      "fact": "A happy cat holds her tail high and steady.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-aaddca74790d50e9fb1500c9",
+      "category": "gatti",
+      "fact": "The cat's clavicle, or collarbone, does not connect with other bones but is buried in the muscles of the shoulder region. This lack of a functioning collarbone allows them to fit through any opening the size of their head.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b3fcbabbe51cb7cc1f5b0c62",
+      "category": "gatti",
+      "fact": "Cats come back to full alertness from the sleep state faster than any other creature.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-808d1f03ffb62f4fc867d782",
+      "category": "gatti",
+      "fact": "When a cat drinks, its tongue - which has tiny barbs on it - scoops the liquid up backwards.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-03c8d26b4ecb38e33205f2de",
+      "category": "gatti",
+      "fact": "Cats see six times better in the dark and at night than humans.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-00622912ba37b32eb07bb21c",
+      "category": "gatti",
+      "fact": "Purring does not always indicate that a cat is happy and healthy - some cats will purr loudly when they are terrified or in pain.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-79e37399e28549f6c1021442",
+      "category": "gatti",
+      "fact": "People who are allergic to cats are actually allergic to cat saliva or to cat dander. If the resident cat is bathed regularly the allergic people tolerate it better.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9607087db285afd0bb1b48eb",
+      "category": "gatti",
+      "fact": "If a cat is frightened, the hair stands up fairly evenly all over the body; when the cat is threatened or is ready to attack, the hair stands up only in a narrow band along the spine and tail.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a9e16b91fa39edd401abba54",
+      "category": "gatti",
+      "fact": "Blue-eyed, white cats are often prone to deafness.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-da0ea6f485c96bd598cbc898",
+      "category": "gatti",
+      "fact": "In relation to their body size, cats have the largest eyes of any mammal.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5091a682cf928083a22c4329",
+      "category": "gatti",
+      "fact": "An adult lion's roar can be heard up to five miles (eight kilometers) away.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-44ef19425ae9b43cdd7b2c0c",
+      "category": "gatti",
+      "fact": "Female felines are \\superfecund",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b2fdb720e96ed8da1e895cf4",
+      "category": "gatti",
+      "fact": "At 4 weeks, it is important to play with kittens so that they do not develope a fear of people.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-35d07ae1ba49369527e65715",
+      "category": "gatti",
+      "fact": "A cat's whiskers are thought to be a kind of radar, which helps a cat gauge the space it intends to walk through.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fd19689f6d2bdec18ad9fe18",
+      "category": "gatti",
+      "fact": "Abraham Lincoln loved cats. He had four of them while he lived in the White House.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9deb20837fa719fd4de7adab",
+      "category": "gatti",
+      "fact": "In 1987 cats overtook dogs as the number one pet in America.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-057b53219f847130d721be0e",
+      "category": "gatti",
+      "fact": "A cat uses its whiskers for measuring distances.  The whiskers of a cat are capable of registering very small changes in air pressure.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6a12b16af06018a2e3c1bfdc",
+      "category": "gatti",
+      "fact": "A cat has more bones than a human; humans have 206, and the cat - 230.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-3cbac5e9599683033130e2fa",
+      "category": "gatti",
+      "fact": "Cats dislike citrus scent.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ec08102d4bd5021f7f065971",
+      "category": "gatti",
+      "fact": "It has been scientifically proven that stroking a cat can lower one's blood pressure.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-57136d40d679c32f3f036a71",
+      "category": "gatti",
+      "fact": "Cats respond most readily to names that end in an \\ee\\\" sound.\"\"\"",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a1ec9d11cf7bcb28f31b232c",
+      "category": "gatti",
+      "fact": "Neutering a cat extends its life span by two or three years.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f3db71b60c32926084afd33f",
+      "category": "gatti",
+      "fact": "Cat families usually play best in even numbers. Cats and kittens should be acquired in pairs whenever possible.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-008c1dd1d47f1faf32e6b940",
+      "category": "gatti",
+      "fact": "The Pilgrims were the first to introduce cats to North America.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ceeb12685efb1a233496d4c7",
+      "category": "gatti",
+      "fact": "After humans, mountain lions have the largest range of any mammal in the Western Hemisphere.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-36218a7ef8074a895d433261",
+      "category": "gatti",
+      "fact": "Among many other diseases, cats can suffer from anorexia, senility, feline AIDS and acne.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a8feccd391587df243c0e701",
+      "category": "gatti",
+      "fact": "Cats that live together sometimes rub each others heads to show that they have no intention of fighting. Young cats do this more often, especially when they are excited.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9041d851784c4b728550cf05",
+      "category": "gatti",
+      "fact": "Miacis, the primitive ancestor of cats, was a small, tree-living creature of the late Eocene period, some 45 to 50 million years ago.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e8614f5a6913762e4a502a69",
+      "category": "gatti",
+      "fact": "A cat's hearing is much more sensitive than humans and dogs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5bf06ffa5ec23c70951617cd",
+      "category": "gatti",
+      "fact": "A cat will tremble or shiver when it is extreme pain.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b32c7db3a8b81dc2a87f364a",
+      "category": "gatti",
+      "fact": "In 1987, cats overtook dogs as the number one pet in America (about 50 million cats resided in 24 million homes in 1986). About 37% of American homes today have at least one cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-289a843d3be48a506a4adf22",
+      "category": "gatti",
+      "fact": "Contrary to popular belief, the cat is a social animal. A pet cat will respond and answer to speech , and seems to enjoy human companionship.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5cead696b2ea943915c56781",
+      "category": "gatti",
+      "fact": "The Maine Coon is 4 to 5 times larger than the Singapura, the smallest breed of cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-90276ee12dec95685ee44beb",
+      "category": "gatti",
+      "fact": "A cat has approximately 60 to 80 million olfactory cells (a human has between 5 and 20 million).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-886ac2bc9443f0a76cc2cafc",
+      "category": "gatti",
+      "fact": "Cats can be taught to walk on a leash, but a lot of time and patience is required to teach them. The younger the cat is, the easier it will be for them to learn.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f420387db7b1dd69172fe9d5",
+      "category": "gatti",
+      "fact": "A cats field of vision is about 185 degrees.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4798ff7121330c234f164716",
+      "category": "gatti",
+      "fact": "You check your cats pulse on the inside of the back thigh, where the leg joins to the body. Normal for cats: 110-170 beats per minute.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4d16b8b3da0c004d68e22974",
+      "category": "gatti",
+      "fact": "The strongest climber among the big cats, a leopard can carry prey twice its weight up a tree.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5755cc0335c805da817e0e15",
+      "category": "gatti",
+      "fact": "The first true cats came into existence about 12 million years ago and were the Proailurus.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-70567f98f74125f4d0f6c618",
+      "category": "gatti",
+      "fact": "There is a species of cat smaller than the average housecat. It is native to Africa and it is the Black-footed cat (Felis nigripes). Its top weight is 5.5 pounds.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1a8726bd66ddc60a0f2ed788",
+      "category": "gatti",
+      "fact": "Phoenician cargo ships are thought to have brought the first domesticated cats to Europe in about 900 BC.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-01f87f3e5c9e3197880c0c58",
+      "category": "gatti",
+      "fact": "Cat families usually play best in even numbers. Cats and kittens should be aquired in pairs whenever possible.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d6f71f2c616a8dde7779c921",
+      "category": "gatti",
+      "fact": "Cheetahs do not roar, as the other big cats do. Instead, they purr.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-171ab259441d8daf83e1892c",
+      "category": "gatti",
+      "fact": "Ailurophile is the word cat lovers are officially called.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-69c3845cfba17a4a80844ce1",
+      "category": "gatti",
+      "fact": "The cat has 500 skeletal muscles (humans have 650).",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f2b5a9655921fa4e1fda1ab5",
+      "category": "gatti",
+      "fact": "Cats are subject to gum disease and to dental caries. They should have their teeth cleaned by the vet or the cat dentist once a year.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-89c37deb6602618686c4215d",
+      "category": "gatti",
+      "fact": "Florence Nightingale owned more than 60 cats in her lifetime.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6311fb409d95246e57c02123",
+      "category": "gatti",
+      "fact": "Cat bites are more likely to become infected than dog bites.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-10c45458699f1e122f656441",
+      "category": "gatti",
+      "fact": "Tylenol and chocolate are both poisionous to cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e9b542bf57fec7412f3dd49f",
+      "category": "gatti",
+      "fact": "A cat named Dusty, aged 1 7, living in Bonham, Texas, USA, gave birth to her 420th kitten on June 23, 1952.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1dd6fd8697f0b2e451bfa5ca",
+      "category": "gatti",
+      "fact": "In ancient Egypt, mummies were made of cats, and embalmed mice were placed with them in their tombs. In one ancient city, over 300,000 cat mummies were found.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-e8549ceeb12bc96b2693688c",
+      "category": "gatti",
+      "fact": "Fossil records from two million years ago show evidence of jaguars.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d65eb61bed67313be389ca27",
+      "category": "gatti",
+      "fact": "In multi-cat households, cats of the opposite sex usually get along better.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9f68e4c925a9fd8e4cdc947b",
+      "category": "gatti",
+      "fact": "Normal body temperature for a cat is 102 degrees F.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-25fbb9083fb12466e4b3f89b",
+      "category": "gatti",
+      "fact": "A cat cannot see directly under its nose.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-05777eaab517dbf743618de1",
+      "category": "gatti",
+      "fact": "Baking chocolate is the most dangerous chocolate to your cat.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-74e4e0dfc0bf89263e83a810",
+      "category": "gatti",
+      "fact": "Unlike humans, cats do not need to blink their eyes on a regular basis to keep their eyes lubricated.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9ee2944082d10aaa617dc208",
+      "category": "gatti",
+      "fact": "Cats, just like people, are subject to asthma. Dust, smoke, and other forms of air pullution in your cat's environment can be troublesome sources of irritation.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-871b079789f8ee8675c56564",
+      "category": "gatti",
+      "fact": "Cats' hearing stops at 65 khz (kilohertz); humans' hearing stops at 20 khz.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f81fc95166471ceffa5d4c92",
+      "category": "gatti",
+      "fact": "All cats need taurine in their diet to avoid blindness. Cats must also have fat in their diet as they are unable to produce it on their own.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-13b99753c71b49a737132109",
+      "category": "gatti",
+      "fact": "Cats eat grass to aid their digestion and to help them get rid of any fur in their stomachs.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0416e2dd0bd3d2e1e889a983",
+      "category": "gatti",
+      "fact": "The average cat food meal is the equivalent to about five mice.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1258f99174673ae0d0bba8b8",
+      "category": "gatti",
+      "fact": "In Siam, the cat was so revered that one rode in a chariot at the head of a parade celebrating the new king.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-a8a0fa7ec7a0984e77ed67c6",
+      "category": "gatti",
+      "fact": "The cat's footpads absorb the shocks of the landing when the cat jumps.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-4e5511d2a32cadbfd6d8bd85",
+      "category": "gatti",
+      "fact": "Siamese kittens are born white because of the heat inside the mother's uterus before birth. This heat keeps the kittens' hair from darkening on the points.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-45ae0dff11a8e97d3af6e819",
+      "category": "gatti",
+      "fact": "There are approximately 60,000 hairs per square inch on the back of a cat and about 120,000 per square inch on its underside.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-226450e7b61a217fc89dc612",
+      "category": "gatti",
+      "fact": "Cats have 30 vertebrae (humans have 33 vertebrae during early development; 26 after the sacral and coccygeal regions fuse)",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-935e8dfbf58538d369bfeabc",
+      "category": "gatti",
+      "fact": "A cat has more bones than a human being; humans have 206 and the cat has 230 bones.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-42055eafed7c71fc622f7839",
+      "category": "gatti",
+      "fact": "The silks created by weavers in Baghdad were inspired by the beautiful and varied colors and markings of cat coats. These fabrics were called 'tabby' by European traders.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-7a85e652503921f6f9fca47c",
+      "category": "gatti",
+      "fact": "Cats often overract to unexpected stimuli because of their extremely sensitive nervous system.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6176ecc34e427ad62fc51d19",
+      "category": "gatti",
+      "fact": "Cats can jump up to 7 times their tail length.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-aea78827f8c6ab275665610e",
+      "category": "gatti",
+      "fact": "A queen (female cat) can begin mating when she is between 5 and 9 months old.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-475ac4003de94a77763ddbaf",
+      "category": "gatti",
+      "fact": "Milk can give some cats diarrhea.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c144779eab7e47c380952bcf",
+      "category": "gatti",
+      "fact": "The cat appears to be the only domestic companion animal not mentioned in the Bible.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-974bac90a2a677ae161f53aa",
+      "category": "gatti",
+      "fact": "The life expectancy of cats has nearly doubled since 1930 - from 8 to 16 years.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-bed996a0c64f976f8ab25f41",
+      "category": "gatti",
+      "fact": "A cat's appetite is the barometer of its health. Any cat that does not eat or drink for more than two days should be taken to a vet.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-8a273477fb92e17c7db34012",
+      "category": "gatti",
+      "fact": "Unlike humans, cats cannot detect sweetness which likely explains why they are not drawn to it at all.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-d3676e55009c4b658d5bda06",
+      "category": "gatti",
+      "fact": "Ginger tabby cats can have freckles around their mouths and on their eyelids!",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-31d76cd2f50f62b53d293005",
+      "category": "gatti",
+      "fact": "A cat has the power to sometimes heal themselves by purring. A domestic cat's purr has a frequency of between 25 and 150 Hertz, which happens to be the frequency at which muscles and bones best grow and repair themselves.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-772d2dc38a1ec1f5b97b6418",
+      "category": "gatti",
+      "fact": "Cats only use their meows to talk to humans, not each other. The only time they meow to communicate with other felines is when they are kittens to signal to their mother.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-9e8c24d7699451a75cf2c031",
+      "category": "gatti",
+      "fact": "Despite imagery of cats happily drinking milk from saucers, studies indicate that cats are actually lactose intolerant and should avoid it entirely.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-5e8364abfdc25a35c0eb4d59",
+      "category": "gatti",
+      "fact": "The longest living cat on record according to the Guinness Book belongs to the late Creme Puff of Austin, Texas who lived to the ripe old age of 38 years and 3 days!",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-b14d943d87dcfaa6c690e1ad",
+      "category": "gatti",
+      "fact": "The Cat Fanciers Association (CFA) recognizes 44 breeds of cats.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1de26b331313892b809891e5",
+      "category": "gatti",
+      "fact": "A cat's cerebral cortex contains about twice as many neurons as that of dogs. Cats have 300 million neurons, whereas dogs have about 160 million. See, cats rule, dogs drool!",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-918b201534745a75115becfa",
+      "category": "gatti",
+      "fact": "Polydactyl cats (a cat with 1-2 extra toes on their paws) have this as a result of a genetic mutation. These cats are also referred to as 'Hemingway cats' because writer Ernest Hemingway reportedly owned dozens of them at his home in Key West, Florida.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-6bd7e85137d908bc6efaecae",
+      "category": "gatti",
+      "fact": "Sir Isaac Newton is credited with creating the concept for the pet door that many cats use today to travel outdoors.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c61e5a59b3a0f8779d5096f3",
+      "category": "gatti",
+      "fact": "The average cat can jump 8 feet in a single bound, nearly six times its body length!",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-f9626b4c8c07f7da4bd5b1c3",
+      "category": "gatti",
+      "fact": "A cat's smell is their strongest sense, and they rely on this leading sense to identify people and objects; a feline's sense of smell is 14x better than a human's.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-05998d28ee2411d2094fd316",
+      "category": "gatti",
+      "fact": "Cats only sweat through their paws and nowhere else on their body",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-0c12fbaffe5202ff043627f9",
+      "category": "gatti",
+      "fact": "A cat only has the ability to move their jaw up and down, not side to side like a human can.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-07ef17e57aceb6be7b154486",
+      "category": "gatti",
+      "fact": "A group of cats is called a clowder.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-72920fa64cd0bfcf40bc2abb",
+      "category": "gatti",
+      "fact": "A female cat can be referred to as a molly or a queen, and a male cat is often labeled as a tom.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-cf2adaa7331b496b713f907b",
+      "category": "gatti",
+      "fact": "A cat has the ability to rotate their ears 180 degrees,with the help of 32 muscles that they use to control them.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-c21c356533f768ce585dbffd",
+      "category": "gatti",
+      "fact": "70% of your cat's life is spent asleep.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fa27e9bd17d41bc6d02542dd",
+      "category": "gatti",
+      "fact": "A cat's nose is as unique as a human's fingerprint.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-7cea7da4597e6f427d049571",
+      "category": "gatti",
+      "fact": "Cats have 3 eyelids.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-591d6f0348690465c8e183aa",
+      "category": "gatti",
+      "fact": "Your cat's heart beats at a rate almost double that of yours, from 110-140 beats per minute.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-fc2282f6a19f298c06c0e56e",
+      "category": "gatti",
+      "fact": "In Ancient Egypt, when a person's house cat passed away, the owner would shave their eyebrows to reflect their grief.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-20dcf6f90940127b89eebbcd",
+      "category": "gatti",
+      "fact": "Owning a cat is actually proven to be beneficial for your health.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-ce9f6674c675bac113be99ec",
+      "category": "gatti",
+      "fact": "Cats prefer to remain non-confrontational. They will not fight to show dominance, but rather to stake their territory. Cats will actually go to extremes to avoid one another in order to prevent a possible confrontation.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "gatti-1f9208b5095cab89221e6b0d",
+      "category": "gatti",
+      "fact": "Unlike humans, cats are usually lefties. Studies indicate that their left paw is typically their dominant paw.",
+      "language": "en",
+      "source": "catfact.ninja",
+      "source_url": "https://catfact.ninja/facts",
+      "review_status": "unreviewed"
+    }
+  ]
+}

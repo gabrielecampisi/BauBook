@@ -1,0 +1,4219 @@
+{
+  "count": 100,
+  "languages": [
+    "it",
+    "en",
+    "de",
+    "es",
+    "fr"
+  ],
+  "translation_engine": "editorial_review_of_all_five_languages",
+  "model_versions": {
+    "it": "translate-en_it-1_0",
+    "de": "translate-en_de-1_3",
+    "es": "translate-en_es-1_0",
+    "fr": "translate-en_fr-1_9"
+  },
+  "myths": [
+    {
+      "id": "myth-dog-colors",
+      "type": "myth",
+      "category": "cani",
+      "topic": "anatomia",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I cani vedono soltanto in bianco e nero.",
+          "fact": "I cani distinguono alcune tonalità, in particolare il blu e il giallo, anche se percepiscono i colori diversamente da noi."
+        },
+        "en": {
+          "myth": "A dog's world is entirely grey.",
+          "fact": "Dogs can distinguish blue and yellow hues, although they do not perceive colours in the same way humans do."
+        },
+        "de": {
+          "myth": "Hunde sehen nur schwarz-weiß.",
+          "fact": "Hunde unterscheiden vor allem Blau- und Gelbtöne. Ihr Farbsehen ist anders als das des Menschen."
+        },
+        "es": {
+          "myth": "Los perros solo ven en blanco y negro.",
+          "fact": "Distinguen especialmente tonos azules y amarillos. Su visión del color es distinta de la humana."
+        },
+        "fr": {
+          "myth": "Les chiens voient uniquement en noir et blanc.",
+          "fact": "Ils distinguent notamment les tons bleus et jaunes. Leur perception des couleurs diffère de la nôtre."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-guilt",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "L'espressione colpevole dimostra che un cane ricorda di aver fatto un dispetto.",
+          "fact": "Quell'espressione può essere una reazione alla rabbia o alla tensione di una persona, non necessariamente la prova che il cane comprenda un errore passato."
+        },
+        "en": {
+          "myth": "A guilty expression proves that a dog remembers being naughty.",
+          "fact": "The expression can be a response to a person's anger or tension rather than evidence that the dog understands a past mistake."
+        },
+        "de": {
+          "myth": "Ein schuldbewusster Blick beweist, dass der Hund sich an sein Fehlverhalten erinnert.",
+          "fact": "Dieser Blick kann eine Reaktion auf menschliche Anspannung oder Ärger sein, nicht zwingend auf einen früheren Fehler."
+        },
+        "es": {
+          "myth": "Una mirada de culpabilidad demuestra que el perro recuerda su travesura.",
+          "fact": "Puede ser una reacción a la tensión o al enfado de una persona, no necesariamente al recuerdo de una falta."
+        },
+        "fr": {
+          "myth": "Un air coupable prouve que le chien se souvient de sa bêtise.",
+          "fact": "Il peut réagir à la tension ou à la colère humaine, sans nécessairement comprendre une faute passée."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-grass",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Se un cane mangia erba significa che è malato.",
+          "fact": "Anche i cani sani possono mangiare erba perché piace loro. Vomito frequente o altri segni di malessere meritano una visita veterinaria."
+        },
+        "en": {
+          "myth": "Eating grass always means a dog is ill.",
+          "fact": "Healthy dogs may eat grass because they enjoy it. Frequent vomiting or other signs of illness deserve veterinary attention."
+        },
+        "de": {
+          "myth": "Wenn ein Hund Gras frisst, ist er immer krank.",
+          "fact": "Auch gesunde Hunde fressen manchmal gerne Gras. Häufiges Erbrechen oder weitere Krankheitszeichen sollten tierärztlich abgeklärt werden."
+        },
+        "es": {
+          "myth": "Si un perro come hierba, siempre está enfermo.",
+          "fact": "Los perros sanos también pueden comer hierba por gusto. Los vómitos frecuentes u otros síntomas requieren atención veterinaria."
+        },
+        "fr": {
+          "myth": "Un chien qui mange de l’herbe est toujours malade.",
+          "fact": "Même un chien en bonne santé peut aimer manger de l’herbe. Des vomissements fréquents ou d’autres symptômes nécessitent un avis vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-age",
+      "type": "myth",
+      "category": "cani",
+      "topic": "anatomia",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Per conoscere l'età umana di un cane basta moltiplicare i suoi anni per sette.",
+          "fact": "L'invecchiamento varia con taglia, genetica e fase della vita. Non esiste un'unica conversione valida per tutti i cani."
+        },
+        "en": {
+          "myth": "Multiply every dog's age by seven to get its human equivalent.",
+          "fact": "Ageing varies with body size, genetics and life stage. There is no single conversion that works for every dog."
+        },
+        "de": {
+          "myth": "Ein Hundejahr entspricht immer sieben Menschenjahren.",
+          "fact": "Die Alterung hängt unter anderem von Größe, Genetik und Lebensphase ab. Eine feste Umrechnung gibt es nicht."
+        },
+        "es": {
+          "myth": "Un año de perro equivale siempre a siete años humanos.",
+          "fact": "El envejecimiento varía según el tamaño, la genética y la etapa vital. No hay una conversión universal."
+        },
+        "fr": {
+          "myth": "Une année canine équivaut toujours à sept années humaines.",
+          "fact": "Le vieillissement varie selon la taille, la génétique et le stade de vie. Il n’existe pas de conversion universelle."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-learning",
+      "type": "myth",
+      "category": "cani",
+      "topic": "educazione",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un cane anziano non può più imparare.",
+          "fact": "Anche i cani anziani possono imparare. Sessioni brevi, piacevoli e adatte alle loro capacità aiutano ad acquisire nuove abilità."
+        },
+        "en": {
+          "myth": "Training is pointless once a dog is old.",
+          "fact": "Older dogs can still learn. Short, enjoyable sessions adapted to their abilities can help them acquire new skills."
+        },
+        "de": {
+          "myth": "Alte Hunde können nichts Neues lernen.",
+          "fact": "Auch ältere Hunde lernen weiter. Kurze, angenehme und angepasste Übungen helfen dabei."
+        },
+        "es": {
+          "myth": "Los perros mayores ya no pueden aprender.",
+          "fact": "También pueden aprender. Las sesiones breves, agradables y adaptadas a sus capacidades ayudan."
+        },
+        "fr": {
+          "myth": "Un chien âgé ne peut plus apprendre.",
+          "fact": "Il peut encore apprendre grâce à des séances courtes, agréables et adaptées à ses capacités."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-litter",
+      "type": "myth",
+      "category": "cani",
+      "topic": "salute",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Una cagna deve avere una cucciolata prima di essere sterilizzata.",
+          "fact": "Non è dimostrato alcun beneficio della cucciolata a questo scopo. Valuta con il veterinario il momento più appropriato per la sterilizzazione."
+        },
+        "en": {
+          "myth": "A female dog needs puppies before being spayed.",
+          "fact": "A litter has no demonstrated benefit for this purpose. Discuss the appropriate timing of spaying with your veterinarian."
+        },
+        "de": {
+          "myth": "Eine Hündin muss vor der Kastration Welpen bekommen.",
+          "fact": "Ein Wurf bietet dafür keinen nachgewiesenen Vorteil. Den geeigneten Zeitpunkt sollten Sie mit der Tierarztpraxis besprechen."
+        },
+        "es": {
+          "myth": "Una perra debe tener una camada antes de ser esterilizada.",
+          "fact": "No se ha demostrado ningún beneficio por tener una camada con ese fin. Consulta al veterinario sobre el momento adecuado."
+        },
+        "fr": {
+          "myth": "Une chienne doit avoir une portée avant sa stérilisation.",
+          "fact": "Aucun avantage n’est démontré pour une portée à cette fin. Demandez au vétérinaire quel moment convient le mieux."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-rescue",
+      "type": "myth",
+      "category": "cani",
+      "topic": "convivenza",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Nessun cane adottato da un rifugio è adatto alle famiglie con bambini.",
+          "fact": "Dipende dal comportamento e dalla storia del singolo cane e dalla famiglia. Il personale del rifugio può aiutare a valutare la compatibilità."
+        },
+        "en": {
+          "myth": "No rescue dog is suitable for a family with children.",
+          "fact": "Suitability depends on the individual dog's behaviour, history and the family. Adoption staff can help assess compatibility."
+        },
+        "de": {
+          "myth": "Kein Hund aus dem Tierheim eignet sich für Familien mit Kindern.",
+          "fact": "Das hängt vom individuellen Hund, seiner Vorgeschichte und der Familie ab. Das Tierheim kann bei der Auswahl helfen."
+        },
+        "es": {
+          "myth": "Ningún perro adoptado de un refugio es adecuado para familias con niños.",
+          "fact": "Depende del animal, su historia y la familia. El personal del refugio puede valorar la compatibilidad."
+        },
+        "fr": {
+          "myth": "Aucun chien de refuge ne convient aux familles avec enfants.",
+          "fact": "Cela dépend du chien, de son histoire et de la famille. Le refuge peut aider à évaluer la compatibilité."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-chocolate",
+      "type": "myth",
+      "category": "cani",
+      "topic": "alimentazione",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il cioccolato è un buon premio occasionale per il cane.",
+          "fact": "Il cioccolato contiene sostanze tossiche per i cani. Scegli un premio adatto e contatta il veterinario in caso di ingestione."
+        },
+        "en": {
+          "myth": "Chocolate is an appropriate occasional reward for a dog.",
+          "fact": "Chocolate contains substances that can poison dogs. Give a dog-safe reward instead and contact a veterinarian if chocolate is eaten."
+        },
+        "de": {
+          "myth": "Schokolade ist eine geeignete Belohnung für Hunde.",
+          "fact": "Schokolade enthält für Hunde giftige Stoffe. Verwenden Sie geeignete Leckerli und kontaktieren Sie bei Aufnahme eine Tierarztpraxis."
+        },
+        "es": {
+          "myth": "El chocolate es un premio adecuado para los perros.",
+          "fact": "Contiene sustancias tóxicas para los perros. Elige premios apropiados y contacta con un veterinario si lo ingieren."
+        },
+        "fr": {
+          "myth": "Le chocolat est une friandise adaptée aux chiens.",
+          "fact": "Il contient des substances toxiques pour eux. Choisissez une friandise adaptée et contactez un vétérinaire en cas d’ingestion."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-dominance",
+      "type": "myth",
+      "category": "cani",
+      "topic": "educazione",
+      "source": "American Veterinary Society of Animal Behavior",
+      "source_url": "https://avsab.org/resources/position-statements/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Per educare un cane bisogna imporsi intimidendolo.",
+          "fact": "I cani imparano efficacemente attraverso premi e indicazioni coerenti. L'intimidazione non è necessaria e può compromettere il loro benessere."
+        },
+        "en": {
+          "myth": "A dog needs its owner to establish dominance through intimidation.",
+          "fact": "Dogs learn effectively through rewards and consistent guidance. Intimidation can harm welfare and is not necessary."
+        },
+        "de": {
+          "myth": "Ein Hund muss durch Einschüchterung erzogen werden.",
+          "fact": "Belohnungen und konsequente Anleitung sind wirksam. Einschüchterung ist unnötig und kann dem Tierwohl schaden."
+        },
+        "es": {
+          "myth": "Para educar a un perro hay que intimidarlo.",
+          "fact": "Las recompensas y las pautas coherentes son eficaces. Intimidar no es necesario y puede perjudicar su bienestar."
+        },
+        "fr": {
+          "myth": "Il faut intimider un chien pour l’éduquer.",
+          "fact": "Les récompenses et des consignes cohérentes sont efficaces. L’intimidation est inutile et nuit potentiellement à son bien-être."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-ibuprofen",
+      "type": "myth",
+      "category": "cani",
+      "topic": "salute",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/dog/common-dog-myths",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "L'ibuprofene per uso umano è sicuro per un cane che prova dolore.",
+          "fact": "L'ibuprofene può provocare gravi intossicazioni. Non somministrarlo senza indicazioni veterinarie."
+        },
+        "en": {
+          "myth": "Ibuprofen from the home medicine cabinet is safe for a dog in pain.",
+          "fact": "Ibuprofen can cause serious poisoning in dogs. Never administer it without veterinary direction."
+        },
+        "de": {
+          "myth": "Ibuprofen für Menschen ist für Hunde mit Schmerzen sicher.",
+          "fact": "Ibuprofen kann Hunde schwer vergiften. Verabreichen Sie es niemals ohne tierärztliche Anweisung."
+        },
+        "es": {
+          "myth": "El ibuprofeno para humanos es seguro para un perro con dolor.",
+          "fact": "Puede provocar intoxicaciones graves en perros. Nunca lo administres sin indicación veterinaria."
+        },
+        "fr": {
+          "myth": "L’ibuprofène destiné aux humains est sans danger pour un chien qui souffre.",
+          "fact": "Il peut provoquer une intoxication grave. Ne l’administrez jamais sans indication vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-tail",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/health/how-to-read-dog-body-language/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un cane che scodinzola è sicuramente amichevole.",
+          "fact": "Il movimento della coda può indicare eccitazione, paura o tensione. Osserva tutto il corpo e la situazione prima di avvicinarti."
+        },
+        "en": {
+          "myth": "A wagging tail guarantees that a dog is friendly.",
+          "fact": "Tail motion can signal excitement, fear or tension. Observe the whole body and situation before approaching."
+        },
+        "de": {
+          "myth": "Ein wedelnder Hund ist immer freundlich.",
+          "fact": "Schwanzwedeln kann auch Aufregung, Angst oder Anspannung ausdrücken. Achten Sie auf die gesamte Körpersprache."
+        },
+        "es": {
+          "myth": "Un perro que mueve la cola siempre es amistoso.",
+          "fact": "También puede expresar excitación, miedo o tensión. Observa todo su lenguaje corporal."
+        },
+        "fr": {
+          "myth": "Un chien qui remue la queue est toujours amical.",
+          "fact": "Ce mouvement peut aussi exprimer de l’agitation, de la peur ou de la tension. Observez l’ensemble du langage corporel."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-hug",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/training/misunderstanding-dogs/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tutti i cani amano essere abbracciati.",
+          "fact": "Alcuni cani si sentono a disagio se vengono stretti. Rispetta i segnali di disagio e lascia loro spazio."
+        },
+        "en": {
+          "myth": "Every dog likes being hugged by people.",
+          "fact": "Some dogs are uncomfortable when held closely. Respect signals such as turning away and allow them space."
+        },
+        "de": {
+          "myth": "Alle Hunde mögen Umarmungen.",
+          "fact": "Manchen Hunden ist enger Körperkontakt unangenehm. Respektieren Sie ihre Signale und lassen Sie ihnen Raum."
+        },
+        "es": {
+          "myth": "A todos los perros les gustan los abrazos.",
+          "fact": "Algunos se sienten incómodos al estar sujetos. Respeta sus señales y deja espacio."
+        },
+        "fr": {
+          "myth": "Tous les chiens aiment être serrés dans les bras.",
+          "fact": "Certains chiens se sentent mal à l’aise lorsqu’on les serre. Respectez leurs signaux et laissez-leur de l’espace."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-yawning",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/health/how-to-read-dog-body-language/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Quando un cane sbadiglia è soltanto stanco.",
+          "fact": "Lo sbadiglio può essere anche un segnale di stress. Considera ciò che accade intorno al cane."
+        },
+        "en": {
+          "myth": "Yawning in a dog only indicates tiredness.",
+          "fact": "Yawning may also accompany stress. Consider what is happening around the dog."
+        },
+        "de": {
+          "myth": "Ein Hund gähnt nur, wenn er müde ist.",
+          "fact": "Gähnen kann auch Stress anzeigen. Der jeweilige Kontext ist wichtig."
+        },
+        "es": {
+          "myth": "Un perro solo bosteza cuando está cansado.",
+          "fact": "El bostezo también puede indicar estrés. Hay que tener en cuenta el contexto."
+        },
+        "fr": {
+          "myth": "Un chien bâille uniquement lorsqu’il est fatigué.",
+          "fact": "Le bâillement peut aussi indiquer du stress. Il faut tenir compte du contexte."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-growl",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/health/how-to-read-dog-body-language/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il ringhio non ha importanza se il cane non ha mai morso.",
+          "fact": "Il ringhio può avvertire di disagio o paura. Lascia spazio al cane e prendi sul serio il suo segnale."
+        },
+        "en": {
+          "myth": "A growl is meaningless if the dog has not bitten anyone.",
+          "fact": "A growl may be a warning of discomfort or fear. Give the dog space and take its signals seriously."
+        },
+        "de": {
+          "myth": "Knurren ist bedeutungslos, solange der Hund noch nie gebissen hat.",
+          "fact": "Knurren kann vor Unbehagen oder Angst warnen. Geben Sie dem Hund Raum und nehmen Sie das Signal ernst."
+        },
+        "es": {
+          "myth": "Un gruñido no importa si el perro nunca ha mordido.",
+          "fact": "Puede advertir de incomodidad o miedo. Dale espacio y toma en serio la señal."
+        },
+        "fr": {
+          "myth": "Un grognement ne compte pas si le chien n’a jamais mordu.",
+          "fact": "Il peut signaler de l’inconfort ou de la peur. Laissez de l’espace au chien et prenez ce signal au sérieux."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-garden",
+      "type": "myth",
+      "category": "cani",
+      "topic": "benessere",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/how-much-exercise-does-your-dog-need",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un grande giardino rende inutili le passeggiate.",
+          "fact": "Le passeggiate offrono nuovi odori, ambienti ed esperienze. Adatta l'attività alle esigenze del cane."
+        },
+        "en": {
+          "myth": "A large garden makes walks unnecessary.",
+          "fact": "Walks offer opportunities to explore and smell unfamiliar surroundings. Adjust activity to the dog's individual needs."
+        },
+        "de": {
+          "myth": "Ein großer Garten macht Spaziergänge überflüssig.",
+          "fact": "Spaziergänge ermöglichen neue Gerüche und Erkundungen. Passen Sie die Aktivität an den Hund an."
+        },
+        "es": {
+          "myth": "Un jardín grande hace innecesarios los paseos.",
+          "fact": "Los paseos permiten explorar y descubrir nuevos olores. Adapta la actividad al perro."
+        },
+        "fr": {
+          "myth": "Un grand jardin rend les promenades inutiles.",
+          "fact": "Les promenades offrent de nouvelles odeurs et découvertes. Adaptez l’activité aux besoins du chien."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-exercise",
+      "type": "myth",
+      "category": "cani",
+      "topic": "educazione",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/how-much-exercise-does-your-dog-need",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Aumentare l'attività fisica risolve qualsiasi problema comportamentale.",
+          "fact": "L'attività può favorire il benessere, ma alcuni comportamenti dipendono da stress o altre cause che richiedono supporto professionale."
+        },
+        "en": {
+          "myth": "More exercise solves every behavioural problem.",
+          "fact": "Activity can help with wellbeing, but behaviour may also involve stress or other causes that require professional support."
+        },
+        "de": {
+          "myth": "Mehr Bewegung löst jedes Verhaltensproblem.",
+          "fact": "Bewegung fördert das Wohlbefinden, aber Stress und andere Ursachen können fachliche Hilfe erfordern."
+        },
+        "es": {
+          "myth": "Más ejercicio resuelve cualquier problema de conducta.",
+          "fact": "La actividad favorece el bienestar, pero el estrés y otras causas pueden requerir ayuda profesional."
+        },
+        "fr": {
+          "myth": "Plus d’exercice résout tous les problèmes de comportement.",
+          "fact": "L’activité favorise le bien-être, mais le stress ou d’autres causes peuvent nécessiter une aide professionnelle."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-swimming",
+      "type": "myth",
+      "category": "cani",
+      "topic": "sicurezza",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/lifestyle/teach-dog-to-swim/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tutti i cani sanno nuotare benissimo per natura.",
+          "fact": "Le capacità natatorie variano. Alcuni cani faticano in acqua e necessitano di un supporto galleggiante adeguato e attenta sorveglianza."
+        },
+        "en": {
+          "myth": "Every dog is born an excellent swimmer.",
+          "fact": "Swimming ability varies. Some dogs struggle in water and need suitable flotation and close supervision."
+        },
+        "de": {
+          "myth": "Alle Hunde sind von Natur aus gute Schwimmer.",
+          "fact": "Manche Hunde haben Schwierigkeiten im Wasser. Geeignete Schwimmhilfen und Aufsicht sind wichtig."
+        },
+        "es": {
+          "myth": "Todos los perros saben nadar bien por naturaleza.",
+          "fact": "Algunos tienen dificultades en el agua. Utiliza ayudas de flotación adecuadas y supervisión."
+        },
+        "fr": {
+          "myth": "Tous les chiens savent naturellement bien nager.",
+          "fact": "Certains sont en difficulté dans l’eau. Une aide à la flottabilité adaptée et une surveillance sont importantes."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-water-throw",
+      "type": "myth",
+      "category": "cani",
+      "topic": "educazione",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/lifestyle/teach-dog-to-swim/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Gettare in acqua un cane riluttante gli insegna ad amare il nuoto.",
+          "fact": "L'immersione forzata può rendergli l'acqua ancora più spaventosa. Avvicinalo gradualmente, senza costringerlo."
+        },
+        "en": {
+          "myth": "Throwing a reluctant dog into water teaches it to enjoy swimming.",
+          "fact": "Forced immersion can make water frightening. Introduce water gradually without forcing the dog."
+        },
+        "de": {
+          "myth": "Einen Hund ins Wasser zu werfen, bringt ihm Freude am Schwimmen bei.",
+          "fact": "Zwang kann Angst auslösen. Gewöhnen Sie den Hund schrittweise und ohne Zwang ans Wasser."
+        },
+        "es": {
+          "myth": "Lanzar al agua a un perro reacio le enseña a disfrutar de la natación.",
+          "fact": "Forzarlo puede causarle miedo. Acostúmbralo al agua de forma gradual y sin obligarlo."
+        },
+        "fr": {
+          "myth": "Jeter un chien réticent à l’eau lui apprend à aimer nager.",
+          "fact": "Le forcer peut lui faire peur. Habituez-le progressivement à l’eau, sans contrainte."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-grapes",
+      "type": "myth",
+      "category": "cani",
+      "topic": "alimentazione",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Uva e uvetta sono snack sani per i cani.",
+          "fact": "Possono causare danni ai reni. Se il cane le ingerisce, contatta tempestivamente il veterinario."
+        },
+        "en": {
+          "myth": "Grapes and raisins are healthy snacks for dogs.",
+          "fact": "Both can cause kidney injury in dogs. If your dog eats them, contact a veterinarian promptly."
+        },
+        "de": {
+          "myth": "Weintrauben und Rosinen sind gesunde Hundeleckerli.",
+          "fact": "Sie können die Nieren schädigen. Kontaktieren Sie bei Aufnahme umgehend eine Tierarztpraxis."
+        },
+        "es": {
+          "myth": "Las uvas y las pasas son premios saludables para los perros.",
+          "fact": "Pueden dañar los riñones. Si el perro las ingiere, contacta de inmediato con un veterinario."
+        },
+        "fr": {
+          "myth": "Les raisins frais et secs sont des friandises saines pour les chiens.",
+          "fact": "Ils peuvent endommager leurs reins. Contactez rapidement un vétérinaire en cas d’ingestion."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-xylitol",
+      "type": "myth",
+      "category": "cani",
+      "topic": "alimentazione",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Le gomme da masticare senza zucchero sono innocue per i cani.",
+          "fact": "Alcuni prodotti contengono xilitolo, che può causare gravi intossicazioni nei cani. In caso di ingestione, chiedi immediatamente assistenza veterinaria."
+        },
+        "en": {
+          "myth": "Sugar-free chewing gum is harmless to dogs.",
+          "fact": "Some sugar-free products contain xylitol, which can cause dangerous poisoning in dogs. Seek veterinary advice immediately if ingested."
+        },
+        "de": {
+          "myth": "Zuckerfreier Kaugummi ist für Hunde harmlos.",
+          "fact": "Manche Produkte enthalten Xylit, das Hunde schwer vergiften kann. Bei Aufnahme sofort tierärztliche Hilfe suchen."
+        },
+        "es": {
+          "myth": "El chicle sin azúcar es inofensivo para los perros.",
+          "fact": "Algunos productos contienen xilitol, que puede causar intoxicaciones graves. Busca atención veterinaria inmediata si lo ingieren."
+        },
+        "fr": {
+          "myth": "Le chewing-gum sans sucre est inoffensif pour les chiens.",
+          "fact": "Certains produits contiennent du xylitol, qui peut gravement les intoxiquer. Consultez immédiatement un vétérinaire en cas d’ingestion."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-macadamia",
+      "type": "myth",
+      "category": "cani",
+      "topic": "alimentazione",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Le noci di macadamia sono premi adatti ai cani.",
+          "fact": "Possono provocare debolezza e altri sintomi. Scegli uno snack adatto ai cani."
+        },
+        "en": {
+          "myth": "Macadamia nuts are suitable treats for dogs.",
+          "fact": "These nuts can cause weakness and other symptoms in dogs. Choose a dog-appropriate snack."
+        },
+        "de": {
+          "myth": "Macadamianüsse eignen sich als Hundeleckerli.",
+          "fact": "Sie können bei Hunden Schwäche und weitere Symptome auslösen. Wählen Sie geeignete Leckerli."
+        },
+        "es": {
+          "myth": "Las nueces de macadamia son premios adecuados para perros.",
+          "fact": "Pueden causar debilidad y otros síntomas. Elige un premio apropiado para perros."
+        },
+        "fr": {
+          "myth": "Les noix de macadamia conviennent comme friandises pour chiens.",
+          "fact": "Elles peuvent provoquer une faiblesse et d’autres symptômes. Préférez des friandises adaptées."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-grass-rain",
+      "type": "myth",
+      "category": "cani",
+      "topic": "superstizioni",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/what-we-do/blog/10-superstitions-about-pets-de-bunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un cane che mangia erba preannuncia la pioggia.",
+          "fact": "Non esistono prove che mangiare erba permetta di prevedere il meteo. Può essere un semplice gusto personale."
+        },
+        "en": {
+          "myth": "A dog eating grass predicts rain.",
+          "fact": "There is no evidence that grazing forecasts the weather. Grass eating can simply be an ordinary preference."
+        },
+        "de": {
+          "myth": "Wenn ein Hund Gras frisst, wird es regnen.",
+          "fact": "Es gibt keinen Beleg dafür. Der Hund mag Gras möglicherweise einfach gerne."
+        },
+        "es": {
+          "myth": "Si un perro come hierba, va a llover.",
+          "fact": "No hay pruebas de ello. Puede que al perro simplemente le guste la hierba."
+        },
+        "fr": {
+          "myth": "Un chien qui mange de l’herbe annonce la pluie.",
+          "fact": "Rien ne le démontre. Le chien peut simplement aimer l’herbe."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-hot-pavement",
+      "type": "myth",
+      "category": "cani",
+      "topic": "sicurezza",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources/pet-owners/petcare/warm-weather-pet-safety",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I cuscinetti delle zampe dei cani non si scottano sull'asfalto caldo.",
+          "fact": "Le superfici roventi possono ustionare i cuscinetti. Scegli orari e percorsi più freschi."
+        },
+        "en": {
+          "myth": "A dog's paw pads cannot burn on hot streets.",
+          "fact": "Hot surfaces can injure paw pads. Choose cooler walking times and surfaces."
+        },
+        "de": {
+          "myth": "Heiße Straßen können Hundepfoten nicht verbrennen.",
+          "fact": "Heiße Oberflächen können die Ballen verletzen. Wählen Sie kühlere Wege und Zeiten."
+        },
+        "es": {
+          "myth": "Las almohadillas de los perros no se queman en el asfalto caliente.",
+          "fact": "Las superficies calientes pueden quemarlas. Elige horarios y caminos más frescos."
+        },
+        "fr": {
+          "myth": "Les coussinets d’un chien ne peuvent pas brûler sur le bitume chaud.",
+          "fact": "Les surfaces brûlantes peuvent blesser les coussinets. Privilégiez des horaires et des chemins plus frais."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-breed-bite",
+      "type": "myth",
+      "category": "cani",
+      "topic": "sicurezza",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources-tools/pet-owners/dog-bite-prevention",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Soltanto alcune razze di cani possono mordere.",
+          "fact": "Qualsiasi cane può mordere in determinate circostanze. Prevenzione, supervisione e rispetto dei suoi segnali sono fondamentali."
+        },
+        "en": {
+          "myth": "Only certain dog breeds can bite.",
+          "fact": "Any dog can bite in particular circumstances. Prevention depends on supervision, context and appropriate handling."
+        },
+        "de": {
+          "myth": "Nur bestimmte Hunderassen können beißen.",
+          "fact": "Jeder Hund kann unter bestimmten Umständen beißen. Aufsicht und angemessener Umgang tragen zur Vorbeugung bei."
+        },
+        "es": {
+          "myth": "Solo ciertas razas de perros pueden morder.",
+          "fact": "Cualquier perro puede morder en determinadas circunstancias. La supervisión y el trato adecuado ayudan a prevenirlo."
+        },
+        "fr": {
+          "myth": "Seules certaines races de chiens peuvent mordre.",
+          "fact": "Tout chien peut mordre dans certaines circonstances. Une surveillance et des interactions adaptées favorisent la prévention."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-child-supervision",
+      "type": "myth",
+      "category": "cani",
+      "topic": "sicurezza",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources-tools/pet-owners/dog-bite-prevention",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I bambini possono essere lasciati da soli con un cane che conoscono bene.",
+          "fact": "Anche un cane familiare può reagire inaspettatamente. Bambini e cani devono stare insieme sotto un'adeguata supervisione adulta."
+        },
+        "en": {
+          "myth": "Children can safely be left alone with a familiar dog.",
+          "fact": "Even a familiar animal may react unexpectedly. Children and dogs need appropriate adult supervision."
+        },
+        "de": {
+          "myth": "Kinder können mit einem vertrauten Hund sicher allein bleiben.",
+          "fact": "Auch ein vertrauter Hund kann unerwartet reagieren. Kinder brauchen angemessene Aufsicht durch Erwachsene."
+        },
+        "es": {
+          "myth": "Los niños pueden quedarse solos con un perro conocido.",
+          "fact": "Incluso un perro conocido puede reaccionar de forma inesperada. Debe haber supervisión adecuada de un adulto."
+        },
+        "fr": {
+          "myth": "Les enfants peuvent rester seuls avec un chien qu’ils connaissent.",
+          "fact": "Même un chien familier peut réagir de façon inattendue. Une surveillance adaptée par un adulte est nécessaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-socialization",
+      "type": "myth",
+      "category": "cani",
+      "topic": "educazione",
+      "source": "American Veterinary Society of Animal Behavior",
+      "source_url": "https://avsab.org/resources/position-statements/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Socializzare un cucciolo significa costringerlo a salutare tutti gli estranei.",
+          "fact": "Sono preferibili esperienze graduali e positive. Rispetta il benessere del cucciolo e le indicazioni del veterinario."
+        },
+        "en": {
+          "myth": "Socialization means forcing a puppy to greet every stranger.",
+          "fact": "Positive, gradual exposure is preferable to overwhelming experiences. Respect the puppy's comfort and veterinary guidance."
+        },
+        "de": {
+          "myth": "Zur Sozialisierung muss ein Welpe jeden Fremden begrüßen.",
+          "fact": "Schrittweise positive Erfahrungen sind besser als Überforderung. Beachten Sie das Wohlbefinden des Welpen und tierärztliche Empfehlungen."
+        },
+        "es": {
+          "myth": "Socializar a un cachorro exige obligarlo a saludar a todo desconocido.",
+          "fact": "Es preferible ofrecer experiencias graduales y positivas, respetando su bienestar y las indicaciones veterinarias."
+        },
+        "fr": {
+          "myth": "Socialiser un chiot consiste à le forcer à saluer chaque inconnu.",
+          "fact": "Préférez des expériences positives et progressives, en respectant son confort et les recommandations vétérinaires."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-reward",
+      "type": "myth",
+      "category": "cani",
+      "topic": "educazione",
+      "source": "American Veterinary Society of Animal Behavior",
+      "source_url": "https://avsab.org/resources/position-statements/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I cani imparano nuovi comportamenti soltanto attraverso le punizioni.",
+          "fact": "I metodi basati sui premi permettono di insegnare nuove abilità e affrontare comportamenti indesiderati senza intimidire."
+        },
+        "en": {
+          "myth": "Dogs only respond to punishment when learning new behaviours.",
+          "fact": "Reward-based methods can teach new skills and address undesirable behaviour without relying on intimidation."
+        },
+        "de": {
+          "myth": "Hunde lernen nur durch Bestrafung.",
+          "fact": "Belohnungsbasierte Methoden vermitteln Fähigkeiten und helfen bei unerwünschtem Verhalten ohne Einschüchterung."
+        },
+        "es": {
+          "myth": "Los perros solo aprenden mediante castigos.",
+          "fact": "Los métodos basados en recompensas permiten enseñar y abordar conductas no deseadas sin intimidar."
+        },
+        "fr": {
+          "myth": "Les chiens apprennent uniquement par la punition.",
+          "fact": "Les méthodes fondées sur les récompenses permettent d’apprendre et de travailler les comportements indésirables sans intimidation."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-plaster",
+      "type": "myth",
+      "category": "cani",
+      "topic": "sicurezza",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/health/how-to-read-dog-body-language/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un cane che si allontana mentre viene accarezzato chiede altre attenzioni.",
+          "fact": "Allontanarsi può indicare il bisogno di spazio. Fermati e lascia che sia lui a decidere se continuare l'interazione."
+        },
+        "en": {
+          "myth": "A dog that turns away during petting is asking for more attention.",
+          "fact": "Turning away can signal that the dog needs space. Pause and allow it to choose whether to continue interacting."
+        },
+        "de": {
+          "myth": "Ein Hund, der sich beim Streicheln abwendet, möchte mehr Aufmerksamkeit.",
+          "fact": "Er braucht möglicherweise Abstand. Unterbrechen Sie das Streicheln und lassen Sie ihn entscheiden."
+        },
+        "es": {
+          "myth": "Un perro que se aparta mientras lo acarician pide más atención.",
+          "fact": "Puede necesitar espacio. Detén las caricias y deja que decida si quiere continuar."
+        },
+        "fr": {
+          "myth": "Un chien qui se détourne pendant les caresses demande davantage d’attention.",
+          "fact": "Il peut avoir besoin d’espace. Arrêtez les caresses et laissez-le choisir s’il souhaite continuer."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-lip-lick",
+      "type": "myth",
+      "category": "cani",
+      "topic": "comportamento",
+      "source": "American Kennel Club",
+      "source_url": "https://www.akc.org/expert-advice/health/how-to-read-dog-body-language/",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un cane che si lecca le labbra vuole sempre del cibo.",
+          "fact": "Leccarsi le labbra può indicare anche ansia o disagio. Il contesto aiuta a interpretare il segnale."
+        },
+        "en": {
+          "myth": "Lip licking always means a dog wants food.",
+          "fact": "Lip licking can also occur during anxiety or discomfort. The context helps explain the signal."
+        },
+        "de": {
+          "myth": "Wenn ein Hund sich die Lippen leckt, will er immer Futter.",
+          "fact": "Lippenlecken kann auch Angst oder Unbehagen anzeigen. Der Kontext hilft bei der Deutung."
+        },
+        "es": {
+          "myth": "Si un perro se lame los labios, siempre quiere comida.",
+          "fact": "También puede indicar ansiedad o malestar. El contexto permite interpretar la señal."
+        },
+        "fr": {
+          "myth": "Un chien qui se lèche les babines veut toujours manger.",
+          "fact": "Cela peut aussi signaler de l’anxiété ou de l’inconfort. Le contexte aide à l’interpréter."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-black",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "superstizioni",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/press-office/latest-news/good-luck-bad-luck-a-witch-s-pet-myths-debunked-this-national-black-cat-day",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti neri portano sfortuna.",
+          "fact": "Il colore del mantello non determina la fortuna. I gatti neri meritano le stesse cure e lo stesso affetto di tutti gli altri."
+        },
+        "en": {
+          "myth": "Black cats bring bad luck.",
+          "fact": "Coat colour does not determine fortune. Black cats deserve the same care and affection as any other cat."
+        },
+        "de": {
+          "myth": "Schwarze Katzen bringen Unglück.",
+          "fact": "Die Fellfarbe hat keinen Einfluss auf Glück oder Unglück. Schwarze Katzen verdienen dieselbe Zuneigung wie andere."
+        },
+        "es": {
+          "myth": "Los gatos negros traen mala suerte.",
+          "fact": "El color del pelaje no determina la suerte. Merecen el mismo cuidado y cariño que los demás gatos."
+        },
+        "fr": {
+          "myth": "Les chats noirs portent malheur.",
+          "fact": "La couleur du pelage ne détermine pas la chance. Ils méritent autant d’affection et de soins que les autres chats."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-water",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tutti i gatti odiano l'acqua.",
+          "fact": "Molti gatti evitano di bagnarsi, ma le preferenze variano da individuo a individuo."
+        },
+        "en": {
+          "myth": "Every cat dislikes water.",
+          "fact": "Many cats avoid getting wet, but preferences vary. A cat's reaction to water is individual."
+        },
+        "de": {
+          "myth": "Alle Katzen hassen Wasser.",
+          "fact": "Viele vermeiden es, nass zu werden. Die Vorlieben sind jedoch individuell."
+        },
+        "es": {
+          "myth": "Todos los gatos odian el agua.",
+          "fact": "Muchos evitan mojarse, pero las preferencias varían entre individuos."
+        },
+        "fr": {
+          "myth": "Tous les chats détestent l’eau.",
+          "fact": "Beaucoup évitent de se mouiller, mais les préférences varient selon les individus."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-affection",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti non sono capaci di affezionarsi alle persone.",
+          "fact": "Possono creare legami profondi e cercare compagnia in modi diversi."
+        },
+        "en": {
+          "myth": "Cats cannot form affectionate bonds with people.",
+          "fact": "Cats can form strong attachments and may seek companionship in their own ways."
+        },
+        "de": {
+          "myth": "Katzen können keine liebevollen Bindungen zu Menschen eingehen.",
+          "fact": "Katzen können starke Bindungen aufbauen und auf ihre eigene Art Gesellschaft suchen."
+        },
+        "es": {
+          "myth": "Los gatos no pueden establecer vínculos afectivos con las personas.",
+          "fact": "Pueden establecer lazos fuertes y buscar compañía a su manera."
+        },
+        "fr": {
+          "myth": "Les chats ne peuvent pas s’attacher aux humains.",
+          "fact": "Ils peuvent créer des liens forts et rechercher la compagnie à leur façon."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-falls",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "sicurezza",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti atterrano sempre sulle zampe senza farsi male.",
+          "fact": "La capacità di raddrizzarsi in aria non garantisce un atterraggio sicuro. Le cadute possono causare lesioni gravi."
+        },
+        "en": {
+          "myth": "A cat always lands safely on its paws.",
+          "fact": "The ability to turn in mid-air does not guarantee a safe landing. Falls can cause severe injury."
+        },
+        "de": {
+          "myth": "Katzen landen immer unverletzt auf ihren Pfoten.",
+          "fact": "Sich im Fall zu drehen garantiert keine sichere Landung. Stürze können schwere Verletzungen verursachen."
+        },
+        "es": {
+          "myth": "Los gatos siempre caen de pie sin hacerse daño.",
+          "fact": "Girar en el aire no garantiza un aterrizaje seguro. Las caídas pueden causar lesiones graves."
+        },
+        "fr": {
+          "myth": "Les chats retombent toujours sans blessure sur leurs pattes.",
+          "fact": "Le réflexe de redressement ne garantit pas une réception sans danger. Les chutes peuvent causer de graves blessures."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-lives",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "superstizioni",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti hanno più vite e sono quasi invulnerabili.",
+          "fact": "Anche i gatti hanno una sola vita. La loro agilità non li protegge da tutti gli incidenti e dalle malattie."
+        },
+        "en": {
+          "myth": "Cats have several lives and are almost invulnerable.",
+          "fact": "A cat has only one life. Its agility does not protect it from every accident or disease."
+        },
+        "de": {
+          "myth": "Katzen haben mehrere Leben und sind nahezu unverwundbar.",
+          "fact": "Auch Katzen haben nur ein Leben. Ihre Beweglichkeit schützt nicht vor allen Unfällen und Krankheiten."
+        },
+        "es": {
+          "myth": "Los gatos tienen varias vidas y son casi invulnerables.",
+          "fact": "Solo tienen una vida. Su agilidad no los protege de todos los accidentes y enfermedades."
+        },
+        "fr": {
+          "myth": "Les chats ont plusieurs vies et sont presque invulnérables.",
+          "fact": "Ils n’ont qu’une vie. Leur agilité ne les protège pas de tous les accidents et maladies."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-purr",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che fa le fusa è sicuramente felice.",
+          "fact": "I gatti possono fare le fusa anche quando provano disagio, paura o dolore. Considera il comportamento complessivo."
+        },
+        "en": {
+          "myth": "Purring always proves that a cat is happy.",
+          "fact": "Cats may also purr when uncomfortable, frightened or unwell. Consider other signs and behaviour."
+        },
+        "de": {
+          "myth": "Eine schnurrende Katze ist immer glücklich.",
+          "fact": "Katzen schnurren manchmal auch bei Angst, Unwohlsein oder Schmerzen. Achten Sie auf ihr übriges Verhalten."
+        },
+        "es": {
+          "myth": "Un gato que ronronea siempre está feliz.",
+          "fact": "También puede ronronear por miedo, malestar o dolor. Observa su comportamiento general."
+        },
+        "fr": {
+          "myth": "Un chat qui ronronne est toujours heureux.",
+          "fact": "Il peut également ronronner en cas de peur, de malaise ou de douleur. Observez son comportement général."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-darkness",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "anatomia",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti vedono nel buio assoluto.",
+          "fact": "I loro occhi funzionano molto bene con poca luce, ma nel buio totale non possono vedere."
+        },
+        "en": {
+          "myth": "Cats can see when there is no light at all.",
+          "fact": "Their eyes work well in dim light, but complete darkness prevents vision."
+        },
+        "de": {
+          "myth": "Katzen sehen bei völliger Dunkelheit.",
+          "fact": "Sie sehen gut bei schwachem Licht, brauchen aber etwas Licht."
+        },
+        "es": {
+          "myth": "Los gatos ven en la oscuridad absoluta.",
+          "fact": "Ven bien con poca luz, pero necesitan algo de luz para ver."
+        },
+        "fr": {
+          "myth": "Les chats voient dans l’obscurité totale.",
+          "fact": "Ils voient bien avec peu de lumière, mais ne voient pas dans le noir complet."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-nocturnal",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti sono attivi esclusivamente di notte.",
+          "fact": "Tendono a essere più attivi all'alba e al tramonto e possono adattare i ritmi alla vita domestica."
+        },
+        "en": {
+          "myth": "Cats are active exclusively at night.",
+          "fact": "Cats tend to be particularly active near dawn and dusk, and their routines may adapt to their household."
+        },
+        "de": {
+          "myth": "Katzen sind ausschließlich nachts aktiv.",
+          "fact": "Sie sind oft in der Morgen- und Abenddämmerung besonders aktiv und können sich an den Haushalt anpassen."
+        },
+        "es": {
+          "myth": "Los gatos son activos exclusivamente de noche.",
+          "fact": "Suelen estar más activos al amanecer y al atardecer, y pueden adaptar sus horarios al hogar."
+        },
+        "fr": {
+          "myth": "Les chats sont actifs exclusivement la nuit.",
+          "fact": "Ils sont souvent particulièrement actifs à l’aube et au crépuscule, et peuvent adapter leur rythme au foyer."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-milk",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "alimentazione",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti adulti devono bere latte vaccino ogni giorno.",
+          "fact": "Molti gatti adulti digeriscono male il lattosio. Acqua e alimentazione completa per gatti sono le basi della loro dieta."
+        },
+        "en": {
+          "myth": "Adult cats need a bowl of cow's milk every day.",
+          "fact": "Many adult cats digest lactose poorly. Water and a nutritionally complete cat diet are the appropriate everyday basics."
+        },
+        "de": {
+          "myth": "Erwachsene Katzen brauchen täglich Kuhmilch.",
+          "fact": "Viele vertragen Laktose schlecht. Frisches Wasser und vollwertiges Katzenfutter bilden die Grundlage der Ernährung."
+        },
+        "es": {
+          "myth": "Los gatos adultos necesitan leche de vaca todos los días.",
+          "fact": "Muchos digieren mal la lactosa. El agua y un alimento completo para gatos son la base de su dieta."
+        },
+        "fr": {
+          "myth": "Les chats adultes ont besoin de lait de vache tous les jours.",
+          "fact": "Beaucoup digèrent mal le lactose. L’eau et une alimentation complète pour chats constituent la base de leur régime."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-companion",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "convivenza",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Due gatti che non si conoscono diventeranno automaticamente amici.",
+          "fact": "Le relazioni variano. Presentazioni graduali e risorse separate aiutano a ridurre i conflitti."
+        },
+        "en": {
+          "myth": "Two unfamiliar cats will automatically become friends.",
+          "fact": "Relationships vary. Gradual introductions and separate resources help reduce conflict."
+        },
+        "de": {
+          "myth": "Zwei einander fremde Katzen werden automatisch Freunde.",
+          "fact": "Beziehungen sind individuell. Eine schrittweise Zusammenführung und getrennte Ressourcen können Konflikte verringern."
+        },
+        "es": {
+          "myth": "Dos gatos desconocidos se harán amigos automáticamente.",
+          "fact": "Las relaciones varían. Las presentaciones graduales y los recursos separados ayudan a reducir conflictos."
+        },
+        "fr": {
+          "myth": "Deux chats inconnus deviendront automatiquement amis.",
+          "fact": "Les relations varient. Des présentations progressives et des ressources séparées réduisent les risques de conflit."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-alone",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "benessere",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Ai gatti non manca mai la compagnia delle persone.",
+          "fact": "Alcuni si affezionano profondamente e possono soffrire quando vengono lasciati soli a lungo."
+        },
+        "en": {
+          "myth": "Cats never miss their human companions.",
+          "fact": "Some cats become strongly attached to people and may suffer when separated for long periods."
+        },
+        "de": {
+          "myth": "Katzen vermissen ihre Menschen nie.",
+          "fact": "Manche bauen enge Bindungen auf und können unter langer Trennung leiden."
+        },
+        "es": {
+          "myth": "Los gatos nunca echan de menos a las personas.",
+          "fact": "Algunos crean vínculos fuertes y sufren cuando están separados mucho tiempo."
+        },
+        "fr": {
+          "myth": "Les humains ne manquent jamais aux chats.",
+          "fact": "Certains chats s’attachent fortement aux humains et peuvent souffrir d’une longue séparation."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-butter",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "superstizioni",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/12-common-cat-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Spalmare burro sulle zampe aiuta un gatto a ritrovare la strada di casa dopo un trasloco.",
+          "fact": "Non ci sono benefici dimostrati. È preferibile aiutarlo ad ambientarsi con calma nel nuovo ambiente."
+        },
+        "en": {
+          "myth": "Butter on a cat's paws helps it find a new home.",
+          "fact": "There is no benefit to putting butter on paws. A calm, gradual adjustment to the new environment is preferable."
+        },
+        "de": {
+          "myth": "Butter auf Katzenpfoten hilft nach einem Umzug bei der Orientierung.",
+          "fact": "Dafür gibt es keinen belegten Nutzen. Eine ruhige, schrittweise Eingewöhnung ist sinnvoller."
+        },
+        "es": {
+          "myth": "Poner mantequilla en las patas ayuda a un gato a encontrar su casa tras una mudanza.",
+          "fact": "No se ha demostrado ningún beneficio. Es preferible una adaptación tranquila y gradual."
+        },
+        "fr": {
+          "myth": "Mettre du beurre sur les pattes aide un chat à retrouver sa maison après un déménagement.",
+          "fact": "Aucun bénéfice n’est démontré. Une adaptation calme et progressive est préférable."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-scratch",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/scratching",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il gatto graffia i mobili per vendicarsi.",
+          "fact": "Graffiare serve a mantenere gli artigli e comunicare. Offrigli superfici appropriate anziché punirlo."
+        },
+        "en": {
+          "myth": "A cat scratches furniture to get revenge.",
+          "fact": "Scratching helps cats maintain their claws and communicate. Offer suitable scratching surfaces instead of punishment."
+        },
+        "de": {
+          "myth": "Katzen zerkratzen Möbel aus Rache.",
+          "fact": "Kratzen dient der Krallenpflege und Kommunikation. Bieten Sie geeignete Kratzmöglichkeiten statt Bestrafung."
+        },
+        "es": {
+          "myth": "Los gatos arañan los muebles para vengarse.",
+          "fact": "Arañar sirve para cuidar las uñas y comunicarse. Ofrece rascadores adecuados en lugar de castigar."
+        },
+        "fr": {
+          "myth": "Les chats griffent les meubles pour se venger.",
+          "fact": "Griffer sert à entretenir leurs griffes et à communiquer. Proposez des griffoirs adaptés plutôt que des punitions."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-spray",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/cats-blog/aint-misbehaving-spraying",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che marca con urina in casa si comporta male di proposito.",
+          "fact": "La marcatura può esprimere insicurezza o stress. Occorre affrontarne la causa, non punire il gatto."
+        },
+        "en": {
+          "myth": "A cat that sprays urine indoors is deliberately being disobedient.",
+          "fact": "Spraying can express insecurity or stress. The underlying cause needs attention, not punishment."
+        },
+        "de": {
+          "myth": "Eine Katze markiert in der Wohnung aus Trotz mit Urin.",
+          "fact": "Urinmarkieren kann Unsicherheit oder Stress ausdrücken. Klären Sie die Ursache, statt zu bestrafen."
+        },
+        "es": {
+          "myth": "Un gato que marca con orina en casa desobedece a propósito.",
+          "fact": "El marcaje puede expresar inseguridad o estrés. Hay que abordar la causa, no castigar."
+        },
+        "fr": {
+          "myth": "Un chat qui marque son territoire avec de l’urine à l’intérieur désobéit volontairement.",
+          "fact": "Le marquage peut traduire de l’insécurité ou du stress. Cherchez la cause plutôt que de punir."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-belly",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/cats-blog/aint-misbehaving-tummy-tickling",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che mostra la pancia chiede sempre di essere accarezzato lì.",
+          "fact": "Può mostrare fiducia e tranquillità senza invitare al contatto. Molti gatti preferiscono carezze delicate sulla testa."
+        },
+        "en": {
+          "myth": "An exposed belly is always an invitation to rub a cat's stomach.",
+          "fact": "It can show relaxation and trust without inviting touch. Many cats prefer gentle contact around the head."
+        },
+        "de": {
+          "myth": "Eine Katze, die ihren Bauch zeigt, möchte dort immer gestreichelt werden.",
+          "fact": "Das kann Vertrauen zeigen, ohne eine Einladung zur Berührung zu sein. Viele bevorzugen sanfte Streicheleinheiten am Kopf."
+        },
+        "es": {
+          "myth": "Un gato que muestra la barriga siempre quiere caricias en ella.",
+          "fact": "Puede mostrar confianza sin pedir contacto. Muchos prefieren caricias suaves en la cabeza."
+        },
+        "fr": {
+          "myth": "Un chat qui montre son ventre veut toujours être caressé à cet endroit.",
+          "fact": "Cela peut exprimer la confiance sans inviter au contact. Beaucoup préfèrent des caresses douces sur la tête."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-tail",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/media/11548/behaviour-guide-2021.pdf#page=25",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che muove rapidamente la coda è sempre felice.",
+          "fact": "Movimenti rapidi o irregolari possono indicare agitazione. Osserva il resto del corpo e lascia spazio al gatto."
+        },
+        "en": {
+          "myth": "A rapidly flicking cat tail always signals happiness.",
+          "fact": "Rapid or irregular tail movement may indicate agitation. Observe the rest of the body and give the cat space."
+        },
+        "de": {
+          "myth": "Schnelle Schwanzbewegungen einer Katze bedeuten immer Freude.",
+          "fact": "Sie können auch Unruhe zeigen. Achten Sie auf den übrigen Körper und lassen Sie Abstand."
+        },
+        "es": {
+          "myth": "Un gato que mueve rápidamente la cola siempre está feliz.",
+          "fact": "Puede estar agitado. Observa el resto del cuerpo y deja espacio."
+        },
+        "fr": {
+          "myth": "Un chat qui agite rapidement la queue est toujours heureux.",
+          "fact": "Cela peut aussi indiquer de l’agitation. Observez le reste du corps et laissez-lui de l’espace."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-pain",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "salute",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/health/signs-of-pain",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che non si lamenta non prova dolore.",
+          "fact": "I gatti spesso nascondono il dolore. Cambiamenti nei movimenti, nell'appetito o nelle abitudini possono richiedere una visita veterinaria."
+        },
+        "en": {
+          "myth": "A cat that does not cry cannot be in pain.",
+          "fact": "Cats often conceal discomfort. Changes in movement, appetite or habits can warrant a veterinary check."
+        },
+        "de": {
+          "myth": "Eine Katze, die nicht klagt, hat keine Schmerzen.",
+          "fact": "Katzen verbergen Schmerzen oft. Veränderungen von Bewegung, Appetit oder Gewohnheiten sollten gegebenenfalls tierärztlich abgeklärt werden."
+        },
+        "es": {
+          "myth": "Un gato que no se queja no siente dolor.",
+          "fact": "Los gatos suelen ocultar el dolor. Cambios de movilidad, apetito o hábitos pueden requerir una revisión veterinaria."
+        },
+        "fr": {
+          "myth": "Un chat qui ne se plaint pas ne souffre pas.",
+          "fact": "Les chats cachent souvent leur douleur. Des changements de mobilité, d’appétit ou d’habitudes peuvent nécessiter une consultation."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-urine",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "salute",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/health/urinary-problems",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che cerca ripetutamente di urinare senza riuscirci può aspettare fino a domani.",
+          "fact": "L'impossibilità di urinare è un'emergenza veterinaria. Richiedi immediatamente assistenza."
+        },
+        "en": {
+          "myth": "A cat repeatedly trying to urinate without producing urine can wait until tomorrow.",
+          "fact": "An inability to pass urine is a veterinary emergency. Seek veterinary care immediately."
+        },
+        "de": {
+          "myth": "Eine Katze, die keinen Urin absetzen kann, kann bis morgen warten.",
+          "fact": "Wenn kein Urin abgesetzt werden kann, liegt ein tierärztlicher Notfall vor. Suchen Sie sofort tierärztliche Hilfe."
+        },
+        "es": {
+          "myth": "Un gato que intenta orinar sin conseguirlo puede esperar hasta mañana.",
+          "fact": "No poder orinar es una urgencia veterinaria. Busca atención veterinaria de inmediato."
+        },
+        "fr": {
+          "myth": "Un chat qui n’arrive pas à uriner peut attendre demain.",
+          "fact": "L’impossibilité d’uriner est une urgence vétérinaire. Consultez immédiatement un vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-hiding",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/cats-hiding",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tirare fuori dal nascondiglio un gatto spaventato lo rassicura.",
+          "fact": "Un rifugio tranquillo può farlo sentire al sicuro. Lascia che esca quando è pronto; consulta il veterinario se si nasconde più del solito."
+        },
+        "en": {
+          "myth": "Pulling a frightened cat from hiding will reassure it.",
+          "fact": "A quiet hiding place can provide security. Allow the cat to emerge when ready, and consult a vet if hiding increases."
+        },
+        "de": {
+          "myth": "Eine ängstliche Katze aus ihrem Versteck zu ziehen beruhigt sie.",
+          "fact": "Ein ruhiger Rückzugsort bietet Sicherheit. Lassen Sie sie selbst herauskommen und fragen Sie bei vermehrtem Verstecken eine Tierarztpraxis."
+        },
+        "es": {
+          "myth": "Sacar de su escondite a un gato asustado lo tranquiliza.",
+          "fact": "Un lugar tranquilo puede darle seguridad. Deja que salga cuando esté preparado y consulta al veterinario si se esconde más de lo normal."
+        },
+        "fr": {
+          "myth": "Sortir un chat effrayé de sa cachette le rassure.",
+          "fact": "Un refuge calme peut le sécuriser. Laissez-le sortir à son rythme et consultez s’il se cache davantage."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-flea",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "prevenzione",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/health/fleas",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti che vivono in casa non possono prendere le pulci.",
+          "fact": "Le pulci possono entrare in casa tramite vestiti o altri animali. Chiedi al veterinario quale prevenzione sia adatta al tuo gatto."
+        },
+        "en": {
+          "myth": "Indoor cats cannot catch fleas.",
+          "fact": "Parasites can enter a home on clothing or other animals. Ask your veterinarian about appropriate prevention."
+        },
+        "de": {
+          "myth": "Wohnungskatzen können keine Flöhe bekommen.",
+          "fact": "Flöhe können über Kleidung oder andere Tiere ins Haus gelangen. Fragen Sie nach geeigneter tierärztlicher Vorbeugung."
+        },
+        "es": {
+          "myth": "Los gatos de interior no pueden tener pulgas.",
+          "fact": "Las pulgas pueden entrar en casa a través de ropa u otros animales. Consulta al veterinario sobre prevención."
+        },
+        "fr": {
+          "myth": "Les chats d’intérieur ne peuvent pas attraper de puces.",
+          "fact": "Les puces peuvent entrer avec les vêtements ou d’autres animaux. Demandez un avis vétérinaire sur la prévention."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-flea-dog",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "prevenzione",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/health/fleas",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Gli antipulci per cani si possono usare indifferentemente sui gatti.",
+          "fact": "Alcuni contengono sostanze molto pericolose per i gatti. Utilizza soltanto prodotti adatti alla specie, secondo indicazione veterinaria."
+        },
+        "en": {
+          "myth": "Flea products designed for dogs are interchangeable with cat products.",
+          "fact": "Some dog products contain chemicals that are highly dangerous to cats. Use only veterinarian-approved cat treatments."
+        },
+        "de": {
+          "myth": "Flohmittel für Hunde können bedenkenlos bei Katzen verwendet werden.",
+          "fact": "Manche Hundemittel sind für Katzen hochgiftig. Verwenden Sie nur für Katzen geeignete, tierärztlich empfohlene Mittel."
+        },
+        "es": {
+          "myth": "Los antipulgas para perros pueden utilizarse indistintamente en gatos.",
+          "fact": "Algunos contienen sustancias muy peligrosas para los gatos. Utiliza solo productos adecuados para gatos según indicación veterinaria."
+        },
+        "fr": {
+          "myth": "Les antiparasitaires pour chiens peuvent être utilisés indifféremment chez le chat.",
+          "fact": "Certains contiennent des substances très dangereuses pour les chats. Utilisez uniquement des produits adaptés selon l’avis du vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-flea-home",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "prevenzione",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/health/fleas",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Eliminare le pulci dal gatto è sempre sufficiente a risolvere un'infestazione.",
+          "fact": "Le pulci si sviluppano anche nell'ambiente domestico. Pulizia e un piano di trattamento idoneo aiutano a interrompere il loro ciclo."
+        },
+        "en": {
+          "myth": "Removing fleas from the cat alone always ends an infestation.",
+          "fact": "Fleas also develop in the home. Environmental cleaning and a suitable treatment plan help break the cycle."
+        },
+        "de": {
+          "myth": "Die Behandlung der Katze allein beendet immer einen Flohbefall.",
+          "fact": "Flöhe entwickeln sich auch in der Wohnung. Reinigung und ein geeigneter Behandlungsplan können den Kreislauf unterbrechen."
+        },
+        "es": {
+          "myth": "Eliminar las pulgas del gato siempre acaba con la infestación.",
+          "fact": "También se desarrollan en casa. Limpiar el entorno y aplicar un plan adecuado ayuda a romper el ciclo."
+        },
+        "fr": {
+          "myth": "Éliminer les puces du chat suffit toujours à mettre fin à l’infestation.",
+          "fact": "Les puces se développent aussi dans le logement. Le nettoyage et un traitement adapté aident à interrompre leur cycle."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-lilies",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "sicurezza",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/news/do-you-know-which-flowers-and-plants-are-toxic-pets-our-experts-explain",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tutti i gigli ornamentali sono innocui per i gatti.",
+          "fact": "I veri gigli e gli emerocallidi possono causare intossicazioni gravissime. In caso di sospetto contatto o ingestione, chiedi immediatamente assistenza veterinaria."
+        },
+        "en": {
+          "myth": "All decorative lilies are safe around cats.",
+          "fact": "True lilies and daylilies can cause life-threatening poisoning in cats. Suspected contact or ingestion requires urgent veterinary advice."
+        },
+        "de": {
+          "myth": "Alle Zierlilien sind für Katzen harmlos.",
+          "fact": "Echte Lilien (Lilium) und Taglilien (Hemerocallis) können lebensbedrohliche Vergiftungen verursachen. Bei Verdacht sofort tierärztliche Hilfe suchen."
+        },
+        "es": {
+          "myth": "Todos los lirios ornamentales son seguros para los gatos.",
+          "fact": "Los lirios del género Lilium y las azucenas de día (Hemerocallis) pueden causar intoxicaciones graves. Busca atención veterinaria urgente ante una posible exposición."
+        },
+        "fr": {
+          "myth": "Tous les lys décoratifs sont sans danger pour les chats.",
+          "fact": "Les lys (Lilium) et les hémérocalles (Hemerocallis) peuvent provoquer une intoxication mortelle. Consultez en urgence en cas d’exposition suspectée."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-vegetarian",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "alimentazione",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/diet/feeding",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un normale pasto vegetale per persone soddisfa tutte le esigenze nutrizionali del gatto.",
+          "fact": "I gatti hanno esigenze nutrizionali specifiche che un comune pasto vegetariano non soddisfa. Scegli un alimento completo con la guida del veterinario."
+        },
+        "en": {
+          "myth": "An ordinary plant-only human meal meets a cat's nutritional needs.",
+          "fact": "Cats have specific nutrient requirements that ordinary vegetarian meals do not meet. Choose complete cat food with veterinary guidance."
+        },
+        "de": {
+          "myth": "Eine gewöhnliche pflanzliche Mahlzeit für Menschen deckt den Bedarf einer Katze.",
+          "fact": "Katzen haben besondere Nährstoffbedürfnisse. Wählen Sie ein vollwertiges Katzenfutter nach tierärztlicher Beratung."
+        },
+        "es": {
+          "myth": "Una comida vegetal corriente para humanos cubre todas las necesidades del gato.",
+          "fact": "Los gatos tienen necesidades nutricionales específicas. Elige un alimento completo con orientación veterinaria."
+        },
+        "fr": {
+          "myth": "Un repas végétal ordinaire pour humains couvre tous les besoins du chat.",
+          "fact": "Les chats ont des besoins nutritionnels spécifiques. Choisissez un aliment complet avec l’avis du vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-bath",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "igiene",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/grooming",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tutti i gatti devono fare il bagno ogni settimana.",
+          "fact": "La maggior parte dei gatti sani si pulisce da sola. Il bagno è raramente necessario; consulta il veterinario in caso di contaminazione o malattia."
+        },
+        "en": {
+          "myth": "Every cat needs a weekly bath.",
+          "fact": "Most healthy cats keep themselves clean. Bathing is rarely necessary; ask a vet when contamination or illness is involved."
+        },
+        "de": {
+          "myth": "Jede Katze braucht wöchentlich ein Bad.",
+          "fact": "Die meisten gesunden Katzen reinigen sich selbst. Bei Verunreinigungen oder Krankheit fragen Sie eine Tierarztpraxis."
+        },
+        "es": {
+          "myth": "Todos los gatos necesitan un baño semanal.",
+          "fact": "La mayoría de los gatos sanos se limpian solos. Consulta al veterinario si hay contaminación o enfermedad."
+        },
+        "fr": {
+          "myth": "Tous les chats doivent prendre un bain chaque semaine.",
+          "fact": "La plupart des chats en bonne santé se lavent seuls. Consultez en cas de contamination ou de maladie."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-claw",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "igiene",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/how-to-trim-cat-claws",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Gli artigli dei gatti non richiedono mai cure.",
+          "fact": "Alcuni gatti anziani o poco mobili potrebbero aver bisogno di aiuto per mantenere gli artigli della giusta lunghezza. Un professionista può indicare come farlo in sicurezza."
+        },
+        "en": {
+          "myth": "A cat's claws never need attention.",
+          "fact": "Some older or less mobile cats need help maintaining claw length. A veterinary professional can advise on safe care."
+        },
+        "de": {
+          "myth": "Katzenkrallen brauchen nie Pflege.",
+          "fact": "Ältere oder wenig mobile Katzen brauchen manchmal Hilfe bei zu langen Krallen. Die Tierarztpraxis kann zur sicheren Pflege beraten."
+        },
+        "es": {
+          "myth": "Las uñas de los gatos nunca necesitan cuidados.",
+          "fact": "Algunos gatos mayores o con movilidad reducida necesitan ayuda si crecen demasiado. Un profesional veterinario puede asesorar."
+        },
+        "fr": {
+          "myth": "Les griffes des chats n’ont jamais besoin d’entretien.",
+          "fact": "Certains chats âgés ou peu mobiles ont besoin d’aide si les griffes deviennent trop longues. Un professionnel peut conseiller des soins sûrs."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-shed-claw",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "anatomia",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/how-to-trim-cat-claws",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Trovare un frammento vuoto a forma di artiglio significa che il gatto ha perso tutto l'artiglio.",
+          "fact": "Graffiando, i gatti rimuovono naturalmente lo strato esterno degli artigli. Controlla eventuali ferite in presenza di sangue o disagio."
+        },
+        "en": {
+          "myth": "Finding a hollow claw-shaped fragment means the cat has lost a whole claw.",
+          "fact": "Cats naturally shed the outer layers of their claws while scratching. Check for injury if there is bleeding or discomfort."
+        },
+        "de": {
+          "myth": "Eine hohle Krallenhülle bedeutet, dass die Katze eine ganze Kralle verloren hat.",
+          "fact": "Beim Kratzen lösen sich äußere Krallenschichten auf natürliche Weise. Bei Blutung oder Beschwerden auf Verletzungen achten."
+        },
+        "es": {
+          "myth": "Encontrar una funda hueca con forma de uña significa que el gato ha perdido una uña entera.",
+          "fact": "Al arañar, desprenden de forma natural las capas externas. Si hay sangrado o molestias, comprueba si existe una lesión."
+        },
+        "fr": {
+          "myth": "Trouver une enveloppe creuse en forme de griffe signifie que le chat a perdu une griffe entière.",
+          "fact": "En griffant, les chats perdent naturellement la couche externe de leurs griffes. En cas de saignement ou d’inconfort, recherchez une blessure."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-claw-caps",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "benessere",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/how-to-trim-cat-claws",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Coprire gli artigli del gatto è un modo innocuo per impedirgli di graffiare.",
+          "fact": "I cappucci possono ostacolare comportamenti naturali e causare disagio. Offri invece superfici adatte da graffiare."
+        },
+        "en": {
+          "myth": "Covering a cat's claws is a harmless way to prevent scratching.",
+          "fact": "Claw caps can interfere with natural behaviours and cause distress. Provide suitable places to scratch."
+        },
+        "de": {
+          "myth": "Krallenkappen sind eine harmlose Lösung gegen Kratzen.",
+          "fact": "Sie können natürliche Verhaltensweisen beeinträchtigen und Stress verursachen. Bieten Sie geeignete Kratzmöglichkeiten an."
+        },
+        "es": {
+          "myth": "Cubrir las uñas con fundas es una forma inocua de evitar arañazos.",
+          "fact": "Pueden interferir en conductas naturales y causar malestar. Ofrece rascadores adecuados."
+        },
+        "fr": {
+          "myth": "Les protège-griffes sont une solution sans risque contre les griffures.",
+          "fact": "Ils peuvent gêner les comportements naturels et causer de l’inconfort. Proposez des griffoirs adaptés."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-litter-sharing",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "convivenza",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/cats-blog/aint-misbehaving-spraying",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Una sola lettiera basta per qualunque numero di gatti.",
+          "fact": "Più gatti beneficiano di lettiere separate e accessibili. Un buon riferimento è una lettiera per gatto più una di riserva."
+        },
+        "en": {
+          "myth": "One litter tray is enough for any number of cats.",
+          "fact": "Multiple cats benefit from separate accessible trays. A useful guideline is one per cat plus a spare."
+        },
+        "de": {
+          "myth": "Eine Katzentoilette reicht für beliebig viele Katzen.",
+          "fact": "Mehrere Katzen profitieren von getrennten, zugänglichen Toiletten. Eine pro Katze plus eine zusätzliche ist ein guter Richtwert."
+        },
+        "es": {
+          "myth": "Una sola bandeja de arena basta para cualquier número de gatos.",
+          "fact": "Varios gatos se benefician de bandejas separadas y accesibles. Una por gato más una adicional es una buena pauta."
+        },
+        "fr": {
+          "myth": "Un seul bac à litière suffit pour un nombre quelconque de chats.",
+          "fact": "Plusieurs chats bénéficient de bacs séparés et accessibles. Prévoyez idéalement un bac par chat plus un supplémentaire."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-litter-location",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "convivenza",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/media/3ewentik/beh_25_542-behaviour-guide-2025_w83400_lr.pdf#page=69",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "La lettiera va posizionata accanto alle ciotole del cibo.",
+          "fact": "I gatti generalmente preferiscono un luogo tranquillo e accessibile, lontano dalle zone in cui mangiano e bevono."
+        },
+        "en": {
+          "myth": "Litter trays are best placed beside the food bowls.",
+          "fact": "Cats generally prefer a quiet, accessible toilet area away from their feeding and drinking places."
+        },
+        "de": {
+          "myth": "Katzentoiletten gehören direkt neben die Futternäpfe.",
+          "fact": "Katzen bevorzugen meist einen ruhigen, zugänglichen Toilettenplatz fern von Futter und Wasser."
+        },
+        "es": {
+          "myth": "La bandeja de arena debe colocarse junto a los cuencos de comida.",
+          "fact": "Los gatos suelen preferir una zona tranquila y accesible, alejada de la comida y el agua."
+        },
+        "fr": {
+          "myth": "Le bac à litière doit être placé près des gamelles.",
+          "fact": "Les chats préfèrent généralement un endroit calme et accessible, éloigné de leur nourriture et de leur eau."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-fleece",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "benessere",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/indoor-cats",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I gatti che vivono in casa hanno bisogno soltanto di cibo, acqua e una cuccia.",
+          "fact": "Servono anche stimoli, superfici da graffiare e occasioni per esplorare, giocare e rifugiarsi."
+        },
+        "en": {
+          "myth": "Indoor cats need nothing beyond food, water and a bed.",
+          "fact": "Indoor cats also need stimulation, suitable scratching surfaces and opportunities to explore, play and retreat."
+        },
+        "de": {
+          "myth": "Wohnungskatzen brauchen nur Futter, Wasser und einen Schlafplatz.",
+          "fact": "Sie brauchen auch Anregung, Kratzflächen, Spielmöglichkeiten und Rückzugsorte."
+        },
+        "es": {
+          "myth": "Los gatos de interior solo necesitan comida, agua y una cama.",
+          "fact": "También necesitan estímulos, rascadores, oportunidades de jugar y lugares donde refugiarse."
+        },
+        "fr": {
+          "myth": "Les chats d’intérieur n’ont besoin que de nourriture, d’eau et d’un couchage.",
+          "fact": "Ils ont aussi besoin de stimulation, de griffoirs, de jeux et de lieux où se retirer."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-gender",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/battle-of-the-sexes",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tutte le gatte sono più esigenti dei gatti maschi.",
+          "fact": "Il temperamento dipende molto dalla personalità e dalle esperienze individuali, non soltanto dal sesso."
+        },
+        "en": {
+          "myth": "All female cats are more demanding than male cats.",
+          "fact": "Temperament depends strongly on individual personality and life experiences, not solely on sex."
+        },
+        "de": {
+          "myth": "Weibliche Katzen sind immer anspruchsvoller als Kater.",
+          "fact": "Der Charakter hängt stark von Persönlichkeit und Erfahrungen ab, nicht nur vom Geschlecht."
+        },
+        "es": {
+          "myth": "Todas las gatas son más exigentes que los machos.",
+          "fact": "El temperamento depende mucho de la personalidad y las experiencias, no solo del sexo."
+        },
+        "fr": {
+          "myth": "Toutes les chattes sont plus exigeantes que les mâles.",
+          "fact": "Le tempérament dépend beaucoup de la personnalité et des expériences, pas seulement du sexe."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-grooming",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "salute",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/grooming",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che si lecca eccessivamente è semplicemente molto pulito.",
+          "fact": "Un'eccessiva attività di pulizia può essere associata a dolore, problemi cutanei o stress. Il veterinario può individuarne la causa."
+        },
+        "en": {
+          "myth": "Excessive grooming always means a cat is exceptionally clean.",
+          "fact": "Persistent overgrooming can relate to pain, skin conditions or stress. A veterinarian can help identify the cause."
+        },
+        "de": {
+          "myth": "Übermäßiges Putzen bedeutet immer, dass eine Katze besonders sauber ist.",
+          "fact": "Anhaltendes übermäßiges Putzen kann auf Schmerzen, Hautprobleme oder Stress hinweisen. Eine Tierarztpraxis kann die Ursache klären."
+        },
+        "es": {
+          "myth": "Un gato que se acicala en exceso es simplemente muy limpio.",
+          "fact": "El acicalamiento excesivo persistente puede asociarse a dolor, problemas cutáneos o estrés. Un veterinario puede buscar la causa."
+        },
+        "fr": {
+          "myth": "Un chat qui se toilette excessivement est simplement très propre.",
+          "fact": "Un toilettage excessif persistant peut être lié à la douleur, à des problèmes cutanés ou au stress. Un vétérinaire peut en rechercher la cause."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-elderly-play",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "benessere",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/elderly-cats",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Giocare non serve più ai gatti anziani.",
+          "fact": "I gatti anziani possono apprezzare sessioni di gioco brevi e delicate, adatte alla loro mobilità e ai loro gusti."
+        },
+        "en": {
+          "myth": "Senior cats no longer benefit from playing.",
+          "fact": "Older cats can enjoy gentle, short play sessions adapted to their mobility and preferences."
+        },
+        "de": {
+          "myth": "Alte Katzen profitieren nicht mehr vom Spielen.",
+          "fact": "Auch ältere Katzen können kurze, sanfte Spiele genießen, angepasst an Beweglichkeit und Vorlieben."
+        },
+        "es": {
+          "myth": "Los gatos mayores ya no se benefician del juego.",
+          "fact": "Pueden disfrutar de sesiones breves y suaves, adaptadas a su movilidad y preferencias."
+        },
+        "fr": {
+          "myth": "Les chats âgés ne bénéficient plus du jeu.",
+          "fact": "Ils peuvent apprécier des séances courtes et douces adaptées à leur mobilité et à leurs préférences."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-pregnancy",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "prevenzione",
+      "source": "CDC",
+      "source_url": "https://www.cdc.gov/toxoplasmosis/prevention/index.html",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "La toxoplasmosi si contrae esclusivamente dai gatti domestici.",
+          "fact": "Anche terreno contaminato e alimenti poco cotti possono trasmetterla. Le persone a maggior rischio devono valutare le precauzioni con il proprio medico."
+        },
+        "en": {
+          "myth": "Toxoplasmosis can only be acquired from pet cats.",
+          "fact": "Contaminated soil and undercooked food can also spread infection. People at higher risk should discuss precautions with their healthcare professional."
+        },
+        "de": {
+          "myth": "Toxoplasmose wird ausschließlich durch Hauskatzen übertragen.",
+          "fact": "Auch verunreinigte Erde und unzureichend gegarte Lebensmittel können die Infektion übertragen. Risikopersonen sollten ärztlichen Rat einholen."
+        },
+        "es": {
+          "myth": "La toxoplasmosis solo se transmite a través de gatos domésticos.",
+          "fact": "También puede transmitirse por tierra contaminada y alimentos poco cocinados. Las personas de mayor riesgo deben consultar a su médico."
+        },
+        "fr": {
+          "myth": "La toxoplasmose se transmet uniquement par les chats domestiques.",
+          "fact": "La terre contaminée et les aliments insuffisamment cuits peuvent aussi transmettre l’infection. Les personnes à risque doivent consulter leur médecin."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-flea-worms",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "prevenzione",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/cats-blog/do-indoor-cats-need-flea-and-worm-treatment",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che non esce mai è sicuramente privo di parassiti intestinali.",
+          "fact": "La vita in casa riduce alcuni rischi, ma non elimina tutti i parassiti. Il veterinario può consigliare una prevenzione individuale."
+        },
+        "en": {
+          "myth": "A cat that never goes outside is guaranteed to be free of intestinal parasites.",
+          "fact": "Indoor living lowers some risks but does not eliminate parasites. A veterinarian can advise on individual prevention."
+        },
+        "de": {
+          "myth": "Wohnungskatzen sind garantiert frei von Darmparasiten.",
+          "fact": "Die Wohnungshaltung verringert einige Risiken, beseitigt sie aber nicht. Die Tierarztpraxis kann zur individuellen Vorsorge beraten."
+        },
+        "es": {
+          "myth": "Los gatos que nunca salen están libres de parásitos intestinales con seguridad.",
+          "fact": "Vivir dentro reduce algunos riesgos, pero no los elimina. Consulta al veterinario sobre prevención individual."
+        },
+        "fr": {
+          "myth": "Les chats qui ne sortent jamais sont assurément exempts de parasites intestinaux.",
+          "fact": "La vie à l’intérieur réduit certains risques sans les éliminer. Le vétérinaire peut conseiller une prévention adaptée."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-neuter-character",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "salute",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/pets/wellbeing-and-care/fact-or-fiction-pet-myths-explained",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "La sterilizzazione cambia inevitabilmente tutta la personalità dell'animale.",
+          "fact": "Alcuni comportamenti legati agli ormoni possono cambiare, ma il temperamento dipende da molti altri fattori."
+        },
+        "en": {
+          "myth": "Neutering inevitably changes a pet's entire personality.",
+          "fact": "Some hormone-related behaviours may change, but an animal's temperament is influenced by many other factors."
+        },
+        "de": {
+          "myth": "Eine Kastration verändert zwangsläufig die gesamte Persönlichkeit eines Tieres.",
+          "fact": "Hormonabhängiges Verhalten kann sich ändern, aber das Temperament hängt von vielen anderen Faktoren ab."
+        },
+        "es": {
+          "myth": "La esterilización cambia inevitablemente toda la personalidad del animal.",
+          "fact": "Algunas conductas hormonales pueden cambiar, pero el temperamento depende de muchos otros factores."
+        },
+        "fr": {
+          "myth": "La stérilisation change inévitablement toute la personnalité de l’animal.",
+          "fact": "Certains comportements liés aux hormones peuvent évoluer, mais le tempérament dépend de nombreux autres facteurs."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-friends",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "convivenza",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/pets/wellbeing-and-care/fact-or-fiction-pet-myths-explained",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Cani e gatti sono destinati a odiarsi.",
+          "fact": "Molti cani e gatti possono convivere serenamente, rispettando le loro esigenze e la loro sicurezza."
+        },
+        "en": {
+          "myth": "Dogs and cats are destined to dislike each other.",
+          "fact": "Many dogs and cats can share a home peacefully if their individual needs and safety are respected."
+        },
+        "de": {
+          "myth": "Hunde und Katzen müssen sich zwangsläufig hassen.",
+          "fact": "Viele können friedlich zusammenleben, wenn ihre individuellen Bedürfnisse und ihre Sicherheit berücksichtigt werden."
+        },
+        "es": {
+          "myth": "Los perros y gatos están destinados a odiarse.",
+          "fact": "Muchos pueden convivir pacíficamente si se respetan sus necesidades y su seguridad."
+        },
+        "fr": {
+          "myth": "Les chiens et les chats sont destinés à se détester.",
+          "fact": "Beaucoup peuvent vivre paisiblement ensemble si leurs besoins et leur sécurité sont respectés."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-lick",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "salute",
+      "source": "Blue Cross",
+      "source_url": "https://www.bluecross.org.uk/advice/pets/wellbeing-and-care/fact-or-fiction-pet-myths-explained",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Leccare una ferita è il modo migliore per guarirla.",
+          "fact": "Leccare può portare batteri nella ferita o danneggiare i tessuti in guarigione. Segui le istruzioni del veterinario."
+        },
+        "en": {
+          "myth": "Licking a wound is the best way for a pet to heal it.",
+          "fact": "Licking can introduce bacteria or damage healing tissues. Follow the veterinarian's wound-care instructions."
+        },
+        "de": {
+          "myth": "Eine Wunde abzulecken ist die beste Methode zur Heilung.",
+          "fact": "Lecken kann Bakterien einbringen oder heilendes Gewebe schädigen. Befolgen Sie die tierärztlichen Anweisungen."
+        },
+        "es": {
+          "myth": "Lamer una herida es la mejor forma de curarla.",
+          "fact": "Puede introducir bacterias o dañar tejidos en recuperación. Sigue las indicaciones veterinarias."
+        },
+        "fr": {
+          "myth": "Lécher une plaie est la meilleure façon de la guérir.",
+          "fact": "Cela peut introduire des bactéries ou abîmer les tissus en guérison. Suivez les recommandations du vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-allergies",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "salute",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/what-we-do/blog/hypoallergenic-pets-myths-and-facts",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Alcune razze di cani e gatti garantiscono che nessuna persona svilupperà allergie.",
+          "fact": "Nessuna razza è garantita priva di allergeni. Le reazioni allergiche variano da persona a persona."
+        },
+        "en": {
+          "myth": "Some pet breeds can guarantee that no human will develop an allergy.",
+          "fact": "No dog or cat breed is guaranteed allergen-free. Allergic reactions vary between individuals."
+        },
+        "de": {
+          "myth": "Bestimmte Hunde- und Katzenrassen lösen garantiert keine Allergien aus.",
+          "fact": "Keine Rasse ist garantiert frei von Allergenen. Allergische Reaktionen unterscheiden sich von Mensch zu Mensch."
+        },
+        "es": {
+          "myth": "Algunas razas garantizan que ninguna persona tendrá alergia.",
+          "fact": "Ninguna raza de perro o gato está garantizada como libre de alérgenos. Las reacciones varían entre personas."
+        },
+        "fr": {
+          "myth": "Certaines races garantissent l’absence d’allergie chez toute personne.",
+          "fact": "Aucune race de chien ou de chat n’est garantie sans allergènes. Les réactions varient selon les personnes."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-label",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "VCA Animal Hospitals",
+      "source_url": "https://vcahospitals.com/resources/preventive-dog/nutrition/you-are-what-you-eat-common-pet-food-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un elenco di ingredienti invitanti dimostra che un alimento è di alta qualità.",
+          "fact": "I soli nomi degli ingredienti non dimostrano l'adeguatezza nutrizionale o la qualità. Considera criteri nutrizionali validati e le indicazioni veterinarie."
+        },
+        "en": {
+          "myth": "A list of attractive ingredients proves a pet food is high quality.",
+          "fact": "Ingredient names alone do not establish nutritional adequacy or quality. Consider validated nutrition criteria and veterinary advice."
+        },
+        "de": {
+          "myth": "Eine attraktive Zutatenliste beweist die Qualität eines Tierfutters.",
+          "fact": "Zutatennamen allein belegen weder Nährstoffversorgung noch Qualität. Berücksichtigen Sie geeignete Ernährungskriterien und tierärztlichen Rat."
+        },
+        "es": {
+          "myth": "Una lista de ingredientes atractivos demuestra la calidad del alimento.",
+          "fact": "Los nombres de los ingredientes no prueban la calidad ni la adecuación nutricional. Considera criterios nutricionales y orientación veterinaria."
+        },
+        "fr": {
+          "myth": "Une liste d’ingrédients séduisante prouve la qualité d’un aliment.",
+          "fact": "Elle ne démontre ni la qualité ni l’adéquation nutritionnelle. Tenez compte de critères nutritionnels et de l’avis vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-homemade",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "VCA Animal Hospitals",
+      "source_url": "https://vcahospitals.com/resources/preventive-dog/nutrition/you-are-what-you-eat-common-pet-food-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Qualsiasi pasto fatto in casa è più sano di un alimento commerciale per animali.",
+          "fact": "Una dieta casalinga può essere carente di nutrienti essenziali. Un veterinario esperto in nutrizione può formulare una dieta adeguata."
+        },
+        "en": {
+          "myth": "Any home-cooked meal is healthier than commercial pet food.",
+          "fact": "A homemade diet can lack essential nutrients. A veterinary nutrition specialist can help formulate an appropriate diet."
+        },
+        "de": {
+          "myth": "Jedes selbst zubereitete Futter ist gesünder als Fertigfutter.",
+          "fact": "Selbst zubereitete Rationen können wichtige Nährstoffe vermissen lassen. Eine tierärztliche Ernährungsberatung kann helfen."
+        },
+        "es": {
+          "myth": "Cualquier comida casera es más saludable que el alimento comercial.",
+          "fact": "Una dieta casera puede carecer de nutrientes esenciales. Un especialista veterinario en nutrición puede ayudar a formularla."
+        },
+        "fr": {
+          "myth": "Tout repas maison est plus sain qu’un aliment commercial.",
+          "fact": "Une ration maison peut manquer de nutriments essentiels. Un vétérinaire spécialisé en nutrition peut aider à la formuler."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-raw",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "VCA Animal Hospitals",
+      "source_url": "https://vcahospitals.com/resources/preventive-dog/nutrition/you-are-what-you-eat-common-pet-food-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il cibo crudo rende automaticamente più sani gli animali.",
+          "fact": "Non sono stati dimostrati chiari vantaggi per la salute e queste diete possono comportare rischi infettivi per animali e persone."
+        },
+        "en": {
+          "myth": "Raw food automatically makes a pet healthier.",
+          "fact": "Clear health advantages have not been established, and raw diets can carry infectious risks for pets and people."
+        },
+        "de": {
+          "myth": "Rohfutter macht Haustiere automatisch gesünder.",
+          "fact": "Klare Gesundheitsvorteile sind nicht nachgewiesen. Rohfutter kann Infektionsrisiken für Tiere und Menschen bergen."
+        },
+        "es": {
+          "myth": "La comida cruda hace automáticamente más sanos a los animales.",
+          "fact": "No se han demostrado ventajas claras y la comida cruda puede implicar riesgos infecciosos para animales y personas."
+        },
+        "fr": {
+          "myth": "Une alimentation crue rend automatiquement les animaux plus sains.",
+          "fact": "Des avantages nets pour la santé ne sont pas établis. Elle peut présenter des risques infectieux pour les animaux et les humains."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-packaging",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "VCA Animal Hospitals",
+      "source_url": "https://vcahospitals.com/resources/preventive-dog/nutrition/you-are-what-you-eat-common-pet-food-myths-debunked",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Una confezione attraente garantisce la qualità nutrizionale dell'alimento.",
+          "fact": "Le dichiarazioni pubblicitarie non dimostrano l'idoneità. Considera l'adeguatezza nutrizionale e le esigenze individuali dell'animale."
+        },
+        "en": {
+          "myth": "Attractive packaging guarantees appropriate pet nutrition.",
+          "fact": "Marketing claims are not proof of suitability. Consider nutritional adequacy and the animal's individual needs."
+        },
+        "de": {
+          "myth": "Eine ansprechende Verpackung garantiert eine bedarfsgerechte Ernährung.",
+          "fact": "Werbeaussagen beweisen keine Eignung. Entscheidend sind Nährstoffversorgung und individuelle Bedürfnisse."
+        },
+        "es": {
+          "myth": "Un envase atractivo garantiza una nutrición adecuada.",
+          "fact": "Las afirmaciones publicitarias no prueban la idoneidad. Considera la adecuación nutricional y las necesidades individuales."
+        },
+        "fr": {
+          "myth": "Un emballage attrayant garantit une alimentation adaptée.",
+          "fact": "Les arguments publicitaires ne prouvent pas l’adéquation. Considérez les besoins nutritionnels individuels."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-treats",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "FDA",
+      "source_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Una dieta composta soltanto da snack e premi è nutrizionalmente completa.",
+          "fact": "Molti premi non sono formulati come unica fonte di alimentazione. Scegli una dieta completa e adatta."
+        },
+        "en": {
+          "myth": "A diet made only of treats is nutritionally complete.",
+          "fact": "Many treats are not designed as the sole food source. Choose a complete diet appropriate for the animal."
+        },
+        "de": {
+          "myth": "Eine Ernährung nur mit Leckerli ist vollwertig.",
+          "fact": "Viele Leckerli sind nicht als Alleinfutter gedacht. Wählen Sie ein geeignetes vollwertiges Futter."
+        },
+        "es": {
+          "myth": "Una dieta compuesta solo de premios es nutricionalmente completa.",
+          "fact": "Muchos premios no están formulados como alimento único. Elige un alimento completo adecuado."
+        },
+        "fr": {
+          "myth": "Une alimentation composée uniquement de friandises est complète.",
+          "fact": "Beaucoup de friandises ne sont pas conçues comme aliment unique. Choisissez un aliment complet adapté."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-onions",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Cipolla e aglio sono aggiunte innocue ai pasti degli animali.",
+          "fact": "Le piante della famiglia delle cipolle possono danneggiare i globuli rossi di cani e gatti. Evita di somministrarle intenzionalmente."
+        },
+        "en": {
+          "myth": "Onion and garlic are harmless additions to pet meals.",
+          "fact": "Plants in the onion family can harm red blood cells in dogs and cats. Avoid intentionally feeding them."
+        },
+        "de": {
+          "myth": "Zwiebeln und Knoblauch sind harmlose Futterzusätze.",
+          "fact": "Zwiebelgewächse können rote Blutkörperchen von Hunden und Katzen schädigen. Nicht absichtlich verfüttern."
+        },
+        "es": {
+          "myth": "La cebolla y el ajo son añadidos inocuos para la comida de mascotas.",
+          "fact": "Pueden dañar los glóbulos rojos de perros y gatos. Evita dárselos intencionadamente."
+        },
+        "fr": {
+          "myth": "L’oignon et l’ail sont des ajouts inoffensifs aux repas des animaux.",
+          "fact": "Ils peuvent endommager les globules rouges des chiens et des chats. Évitez de leur en donner volontairement."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-bones",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Le ossa naturali sono sempre sicure da masticare e ingerire.",
+          "fact": "Possono causare lesioni oppure ostruzioni dell'apparato digerente. Valuta alternative più sicure con il veterinario."
+        },
+        "en": {
+          "myth": "Natural bones are always safe for pets to chew and swallow.",
+          "fact": "Bones may cause injury or obstruct the digestive tract. Discuss safer chewing options with a veterinarian."
+        },
+        "de": {
+          "myth": "Natürliche Knochen sind immer sicher zum Kauen und Schlucken.",
+          "fact": "Knochen können Verletzungen oder einen Darmverschluss verursachen. Fragen Sie nach sichereren Alternativen."
+        },
+        "es": {
+          "myth": "Los huesos naturales siempre son seguros para masticar y tragar.",
+          "fact": "Pueden causar lesiones u obstrucciones digestivas. Consulta alternativas más seguras con el veterinario."
+        },
+        "fr": {
+          "myth": "Les os naturels sont toujours sans danger à mâcher et à avaler.",
+          "fact": "Ils peuvent causer des lésions ou une obstruction digestive. Demandez au vétérinaire des alternatives plus sûres."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-vaccines",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "prevenzione",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources-tools/pet-owners/petcare/vaccinations",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Soltanto gli animali che sembrano malati necessitano di vaccinazioni.",
+          "fact": "I vaccini servono alla prevenzione. Concorda con il veterinario un calendario adatto al rischio individuale."
+        },
+        "en": {
+          "myth": "Only animals that look ill need vaccination.",
+          "fact": "Vaccines are preventive. Discuss the recommended vaccination schedule and individual risk with your veterinarian."
+        },
+        "de": {
+          "myth": "Nur Tiere, die krank aussehen, brauchen Impfungen.",
+          "fact": "Impfungen dienen der Vorbeugung. Besprechen Sie einen geeigneten Impfplan mit der Tierarztpraxis."
+        },
+        "es": {
+          "myth": "Solo los animales que parecen enfermos necesitan vacunas.",
+          "fact": "Las vacunas son preventivas. Acuerda un calendario adaptado al riesgo individual con el veterinario."
+        },
+        "fr": {
+          "myth": "Seuls les animaux qui semblent malades ont besoin de vaccins.",
+          "fact": "Les vaccins servent à prévenir les maladies. Définissez un calendrier adapté avec le vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-dental",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "igiene",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/petdental",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "L'alito cattivo persistente è normale negli animali.",
+          "fact": "Può indicare patologie dentali o altri problemi. Una valutazione veterinaria può individuarne la causa."
+        },
+        "en": {
+          "myth": "Persistent bad breath is simply normal in pets.",
+          "fact": "Bad breath may be a sign of dental disease or another problem. Veterinary assessment can identify the cause."
+        },
+        "de": {
+          "myth": "Anhaltender Mundgeruch ist bei Haustieren normal.",
+          "fact": "Er kann auf eine Zahnerkrankung oder ein anderes Problem hinweisen. Eine tierärztliche Untersuchung kann die Ursache klären."
+        },
+        "es": {
+          "myth": "El mal aliento persistente es normal en los animales.",
+          "fact": "Puede indicar una enfermedad dental u otro problema. Una revisión veterinaria ayuda a identificar la causa."
+        },
+        "fr": {
+          "myth": "Une mauvaise haleine persistante est normale chez les animaux.",
+          "fact": "Elle peut signaler une maladie dentaire ou un autre problème. Un examen vétérinaire peut en rechercher la cause."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-dental-anesthesia",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "igiene",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/petdental",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "La pulizia dentale senza anestesia equivale sempre alla pulizia dentale veterinaria.",
+          "fact": "Non consente un esame e un trattamento completi sotto il margine gengivale. Valuta con il veterinario una cura dentale sicura."
+        },
+        "en": {
+          "myth": "Dental cleaning without anaesthesia always provides the same care as veterinary dental cleaning.",
+          "fact": "Cleaning an awake animal does not allow full examination and treatment below the gumline. Discuss safe dental care with your veterinarian."
+        },
+        "de": {
+          "myth": "Eine Zahnreinigung ohne Narkose bietet immer die gleiche Versorgung.",
+          "fact": "Beim wachen Tier sind vollständige Untersuchung und Behandlung unter dem Zahnfleischrand nicht möglich. Besprechen Sie sichere Zahnpflege mit der Tierarztpraxis."
+        },
+        "es": {
+          "myth": "La limpieza dental sin anestesia ofrece siempre la misma atención.",
+          "fact": "Con el animal despierto no es posible examinar y tratar completamente por debajo de las encías. Consulta al veterinario sobre cuidados seguros."
+        },
+        "fr": {
+          "myth": "Un détartrage sans anesthésie offre toujours les mêmes soins.",
+          "fact": "Chez un animal éveillé, l’examen et le traitement complets sous la gencive ne sont pas possibles. Consultez le vétérinaire pour des soins adaptés."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-microchip-gps",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "prevenzione",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/microchipping-animals-faq",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il normale microchip animale permette di localizzarlo via satellite.",
+          "fact": "Un microchip convenzionale consente l'identificazione quando viene letto, non la localizzazione in tempo reale."
+        },
+        "en": {
+          "myth": "A standard pet microchip tracks the animal's position by satellite.",
+          "fact": "A conventional microchip provides identification when scanned, not real-time location tracking."
+        },
+        "de": {
+          "myth": "Ein üblicher Tiermikrochip ortet das Tier per Satellit.",
+          "fact": "Ein herkömmlicher Mikrochip dient der Identifizierung beim Auslesen, nicht der Echtzeitortung."
+        },
+        "es": {
+          "myth": "Un microchip animal normal localiza al animal por satélite.",
+          "fact": "Permite identificarlo mediante un lector, no localizarlo en tiempo real."
+        },
+        "fr": {
+          "myth": "Une puce d’identification ordinaire localise l’animal par satellite.",
+          "fact": "Elle permet de l’identifier lors de la lecture, pas de suivre sa position en temps réel."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-chip-contact",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "prevenzione",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/microchipping-animals-faq",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il microchip contiene automaticamente i recapiti aggiornati del proprietario.",
+          "fact": "Il codice identificativo deve essere associato ai dati aggiornati nel registro. Il proprietario deve mantenere attuali i recapiti."
+        },
+        "en": {
+          "myth": "An implanted microchip automatically contains the owner's current contact details.",
+          "fact": "The identifier must be linked to up-to-date registry information. Owners should keep registration details current."
+        },
+        "de": {
+          "myth": "Ein implantierter Mikrochip enthält automatisch die aktuellen Kontaktdaten des Halters.",
+          "fact": "Die Kennnummer muss mit aktuellen Registerdaten verknüpft sein. Halter müssen sie aktualisieren."
+        },
+        "es": {
+          "myth": "El microchip contiene automáticamente los datos de contacto actuales del propietario.",
+          "fact": "El código debe estar vinculado a datos actualizados en el registro. El propietario debe mantenerlos al día."
+        },
+        "fr": {
+          "myth": "La puce contient automatiquement les coordonnées actuelles du propriétaire.",
+          "fact": "Le numéro doit être associé à des coordonnées à jour dans le registre. Le propriétaire doit les actualiser."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-hot-car",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "sicurezza",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/public/PetCare/Pages/pets-in-vehicles.aspx",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Lasciare i finestrini aperti rende sicura un'auto parcheggiata nelle giornate calde.",
+          "fact": "L'abitacolo può riscaldarsi pericolosamente anche con finestrini aperti o all'ombra. Non lasciare mai un animale incustodito in auto."
+        },
+        "en": {
+          "myth": "Open windows make a parked car safe for a pet on a warm day.",
+          "fact": "Vehicle interiors can heat up dangerously despite open windows or shade. Never leave a pet unattended in a vehicle."
+        },
+        "de": {
+          "myth": "Offene Fenster machen ein geparktes Auto an warmen Tagen sicher für ein Tier.",
+          "fact": "Der Innenraum kann trotz offener Fenster oder Schatten gefährlich heiß werden. Lassen Sie kein Tier unbeaufsichtigt im Auto."
+        },
+        "es": {
+          "myth": "Las ventanas abiertas hacen que un coche aparcado sea seguro en un día caluroso.",
+          "fact": "El interior puede calentarse peligrosamente incluso con ventanas abiertas o a la sombra. Nunca dejes un animal solo en el coche."
+        },
+        "fr": {
+          "myth": "Des fenêtres ouvertes rendent une voiture stationnée sûre par temps chaud.",
+          "fact": "L’habitacle peut chauffer dangereusement malgré les fenêtres ouvertes ou l’ombre. Ne laissez jamais un animal seul dans la voiture."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-car-loose",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "sicurezza",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/public/PetCare/Pages/pets-in-vehicles.aspx",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un animale ben educato non necessita di sistemi di sicurezza durante i viaggi in auto.",
+          "fact": "Un animale libero può distrarre chi guida o ferirsi durante una frenata improvvisa. Utilizza un sistema di ritenuta adatto."
+        },
+        "en": {
+          "myth": "A well-behaved pet needs no restraint while travelling by car.",
+          "fact": "Unrestrained animals can distract the driver or be injured in a sudden stop. Use an appropriate travel restraint."
+        },
+        "de": {
+          "myth": "Ein wohlerzogenes Tier braucht im Auto keine Sicherung.",
+          "fact": "Ein ungesichertes Tier kann ablenken oder bei einer Vollbremsung verletzt werden. Verwenden Sie eine geeignete Sicherung."
+        },
+        "es": {
+          "myth": "Un animal bien educado no necesita sujeción durante el viaje en coche.",
+          "fact": "Puede distraer al conductor o lesionarse en una frenada. Utiliza un sistema de retención adecuado."
+        },
+        "fr": {
+          "myth": "Un animal bien éduqué n’a pas besoin d’être retenu en voiture.",
+          "fact": "Il peut distraire le conducteur ou se blesser lors d’un freinage brusque. Utilisez un dispositif de retenue adapté."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-water",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "benessere",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources/pet-owners/petcare/warm-weather-pet-safety",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Gli animali hanno bisogno di acqua soltanto durante i pasti.",
+          "fact": "L'acqua fresca deve essere disponibile tutto il giorno, soprattutto quando le temperature sono elevate."
+        },
+        "en": {
+          "myth": "Pets only need drinking water at mealtimes.",
+          "fact": "Fresh water should be available throughout the day, particularly when temperatures are high."
+        },
+        "de": {
+          "myth": "Haustiere brauchen nur zu den Mahlzeiten Wasser.",
+          "fact": "Frisches Wasser sollte jederzeit verfügbar sein, besonders bei hohen Temperaturen."
+        },
+        "es": {
+          "myth": "Los animales solo necesitan agua durante las comidas.",
+          "fact": "Deben tener agua fresca disponible todo el día, especialmente cuando hace calor."
+        },
+        "fr": {
+          "myth": "Les animaux n’ont besoin d’eau qu’aux repas.",
+          "fact": "De l’eau fraîche doit rester accessible toute la journée, surtout par forte chaleur."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-love-food",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "benessere",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-pet-healthy-weight-2023.pdf#page=1",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Il cibo è l'unico premio significativo per un animale.",
+          "fact": "Anche giochi, attenzioni e attività gradite all'animale possono rafforzare il legame."
+        },
+        "en": {
+          "myth": "Food is the only meaningful reward for a pet.",
+          "fact": "Games, attention and activities that the animal enjoys can also strengthen the relationship."
+        },
+        "de": {
+          "myth": "Futter ist die einzige sinnvolle Belohnung für Haustiere.",
+          "fact": "Spiel, Zuwendung und beliebte Aktivitäten können die Beziehung ebenfalls stärken."
+        },
+        "es": {
+          "myth": "La comida es la única recompensa valiosa para un animal.",
+          "fact": "El juego, la atención y las actividades que le agradan también pueden fortalecer el vínculo."
+        },
+        "fr": {
+          "myth": "La nourriture est la seule récompense valable pour un animal.",
+          "fact": "Le jeu, l’attention et les activités appréciées peuvent aussi renforcer le lien."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-heartworm",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "prevenzione",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://ebusiness.avma.org/files/ProductDownloads/mcm-client-brochures-heartworm-2025.pdf#page=2",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Gli animali che vivono in casa non possono contrarre la filariosi trasmessa dalle zanzare.",
+          "fact": "Le zanzare possono raggiungerli anche all'interno. Chiedi al veterinario una prevenzione adeguata al rischio locale."
+        },
+        "en": {
+          "myth": "Pets staying indoors cannot get mosquito-borne heartworm.",
+          "fact": "Mosquitoes can reach indoor pets. Ask a veterinarian about prevention appropriate to local risk."
+        },
+        "de": {
+          "myth": "Tiere in der Wohnung können keine durch Mücken übertragenen Herzwürmer bekommen.",
+          "fact": "Mücken können auch in Wohnungen gelangen. Fragen Sie nach einer dem örtlichen Risiko angepassten Vorbeugung."
+        },
+        "es": {
+          "myth": "Los animales que viven dentro no pueden contraer la dirofilariosis transmitida por mosquitos.",
+          "fact": "Los mosquitos también pueden entrar en casa. Consulta al veterinario sobre prevención según el riesgo local."
+        },
+        "fr": {
+          "myth": "Les animaux vivant à l’intérieur ne risquent pas la dirofilariose transmise par les moustiques.",
+          "fact": "Les moustiques peuvent pénétrer à l’intérieur. Demandez au vétérinaire une prévention adaptée au risque local."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-nose",
+      "type": "myth",
+      "category": "cani",
+      "topic": "salute",
+      "source": "VCA Animal Hospitals",
+      "source_url": "https://vcahospitals.com/tlc/know-your-pet/why-do-dogs-have-wet-noses",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un naso umido dimostra che il cane è sano.",
+          "fact": "L'umidità del naso non è un indicatore affidabile dello stato di salute. Osserva appetito e comportamento; consulta il veterinario se noti cambiamenti preoccupanti."
+        },
+        "en": {
+          "myth": "A wet nose proves a dog is healthy.",
+          "fact": "Nose moisture alone is unreliable as a health test. Monitor appetite, behaviour and other changes, and consult a veterinarian if concerned."
+        },
+        "de": {
+          "myth": "Eine feuchte Nase beweist, dass der Hund gesund ist.",
+          "fact": "Die Nasenfeuchtigkeit allein ist kein zuverlässiger Gesundheitsindikator. Beobachten Sie Appetit und Verhalten und fragen Sie bei Sorge tierärztlich nach."
+        },
+        "es": {
+          "myth": "Una nariz húmeda demuestra que el perro está sano.",
+          "fact": "La humedad nasal no es un indicador fiable por sí sola. Observa el apetito y la conducta y consulta al veterinario si te preocupa."
+        },
+        "fr": {
+          "myth": "Une truffe humide prouve que le chien est en bonne santé.",
+          "fact": "L’humidité de la truffe seule n’est pas un indicateur fiable. Observez l’appétit et le comportement, et consultez en cas d’inquiétude."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-whiskers",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "anatomia",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/cats-blog/why-do-cats-have-whiskers",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Tagliare le vibrisse del gatto è una normale e innocua pratica di toelettatura.",
+          "fact": "Le vibrisse aiutano il gatto a percepire lo spazio e gli oggetti. Tagliarle può disorientarlo; lasciale intatte."
+        },
+        "en": {
+          "myth": "Trimming a cat's whiskers is a harmless grooming routine.",
+          "fact": "Whiskers give cats information about space and objects. Cutting them can cause disorientation; leave them intact."
+        },
+        "de": {
+          "myth": "Katzenschnurrhaare zu kürzen ist eine harmlose Fellpflegeroutine.",
+          "fact": "Tasthaare helfen, Gegenstände und Räume wahrzunehmen. Das Kürzen kann desorientieren; lassen Sie sie intakt."
+        },
+        "es": {
+          "myth": "Cortar los bigotes del gato es una práctica de aseo inocua.",
+          "fact": "Los bigotes ayudan a percibir el espacio y los objetos. Cortarlos puede desorientarlo; déjalos intactos."
+        },
+        "fr": {
+          "myth": "Couper les moustaches du chat est un soin de toilettage sans risque.",
+          "fact": "Elles l’aident à percevoir les objets et l’espace. Les couper peut le désorienter; laissez-les intactes."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-hairball",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "salute",
+      "source": "Cornell University College of Veterinary Medicine",
+      "source_url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/vomiting",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un gatto che vomita frequentemente ha soltanto innocui boli di pelo.",
+          "fact": "Il vomito ricorrente può avere molte cause. Il veterinario dovrebbe valutare il vomito frequente o altri sintomi."
+        },
+        "en": {
+          "myth": "Frequent vomiting is always just a harmless hairball.",
+          "fact": "Recurrent vomiting can have many causes. A veterinarian should assess frequent vomiting or other symptoms."
+        },
+        "de": {
+          "myth": "Häufiges Erbrechen bei Katzen liegt immer nur an harmlosen Haarballen.",
+          "fact": "Wiederholtes Erbrechen kann viele Ursachen haben. Lassen Sie es oder weitere Symptome tierärztlich abklären."
+        },
+        "es": {
+          "myth": "Los vómitos frecuentes de un gato siempre se deben a bolas de pelo inofensivas.",
+          "fact": "Los vómitos recurrentes pueden tener muchas causas. El veterinario debe valorarlos si son frecuentes o hay otros síntomas."
+        },
+        "fr": {
+          "myth": "Des vomissements fréquents sont toujours dus à des boules de poils inoffensives.",
+          "fact": "Les vomissements récurrents ont de nombreuses causes possibles. Consultez le vétérinaire s’ils sont fréquents ou accompagnés d’autres symptômes."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-play-hands",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "educazione",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/cats-and-play",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Usare le dita come giocattoli è il modo migliore per insegnare a giocare a un gattino.",
+          "fact": "Può incoraggiare morsi e graffi diretti alle persone. Scegli giochi adatti che tengano le mani lontane da denti e artigli."
+        },
+        "en": {
+          "myth": "Using fingers as toys is the best way to teach a kitten to play.",
+          "fact": "Playing with fingers can encourage biting or scratching people. Choose suitable toys that keep hands away from claws and teeth."
+        },
+        "de": {
+          "myth": "Finger sind das beste Spielzeug für Kätzchen.",
+          "fact": "Das Spielen mit Fingern kann Beißen und Kratzen von Menschen fördern. Wählen Sie Spielzeug, das Abstand zu Zähnen und Krallen ermöglicht."
+        },
+        "es": {
+          "myth": "Los dedos son el mejor juguete para enseñar a jugar a un gatito.",
+          "fact": "Puede fomentar mordiscos y arañazos a las personas. Elige juguetes que mantengan las manos lejos de dientes y uñas."
+        },
+        "fr": {
+          "myth": "Les doigts sont les meilleurs jouets pour apprendre à jouer à un chaton.",
+          "fact": "Cela peut encourager les morsures et griffures envers les humains. Choisissez des jouets qui éloignent les mains des dents et griffes."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-hunting",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "comportamento",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/cats-and-play",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Soltanto i gatti affamati si appostano o cacciano.",
+          "fact": "La caccia e i balzi sono comportamenti naturali che possono manifestarsi anche dopo aver mangiato. Giochi adatti permettono di esprimerli."
+        },
+        "en": {
+          "myth": "Only hungry cats stalk or hunt.",
+          "fact": "Hunting and pouncing are natural behaviours that can occur even after feeding. Suitable play can provide an outlet."
+        },
+        "de": {
+          "myth": "Nur hungrige Katzen jagen.",
+          "fact": "Jagen und Anspringen sind natürliche Verhaltensweisen, die auch nach dem Fressen auftreten können. Geeignete Spiele bieten eine Möglichkeit dazu."
+        },
+        "es": {
+          "myth": "Solo los gatos hambrientos cazan.",
+          "fact": "Acechar y saltar son conductas naturales que pueden aparecer incluso después de comer. Los juegos adecuados permiten expresarlas."
+        },
+        "fr": {
+          "myth": "Seuls les chats affamés chassent.",
+          "fact": "Traquer et bondir sont des comportements naturels, même après un repas. Des jeux adaptés permettent de les exprimer."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-laser",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "benessere",
+      "source": "Cats Protection",
+      "source_url": "https://www.cats.org.uk/media/3ewentik/beh_25_542-behaviour-guide-2025_w83400_lr.pdf#page=30",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un puntino laser impossibile da catturare è sempre il giocattolo perfetto per un gatto.",
+          "fact": "Alcuni gatti si frustrano quando non riescono a catturare il bersaglio. Preferisci giochi sicuri che permettano di completare l'inseguimento."
+        },
+        "en": {
+          "myth": "An unreachable laser spot is always the perfect cat toy.",
+          "fact": "Some cats become frustrated when they cannot catch the target. Consider safe toys that allow them to complete the pursuit."
+        },
+        "de": {
+          "myth": "Ein unerreichbarer Laserpunkt ist immer das perfekte Katzenspielzeug.",
+          "fact": "Manche Katzen werden frustriert, wenn sie das Ziel nicht fangen können. Wählen Sie sichere Spielzeuge, die das Fangen ermöglichen."
+        },
+        "es": {
+          "myth": "Un punto láser imposible de atrapar siempre es el juguete perfecto.",
+          "fact": "Algunos gatos se frustran cuando no pueden alcanzar el objetivo. Prefiere juguetes seguros que permitan atraparlo."
+        },
+        "fr": {
+          "myth": "Un point laser impossible à attraper est toujours le jouet idéal.",
+          "fact": "Certains chats sont frustrés de ne pas pouvoir attraper leur cible. Préférez des jouets sûrs qui permettent de la saisir."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-vomit-poison",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "sicurezza",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-pet-first-aid-2025.pdf#page=2",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "In caso di sospetta intossicazione bisogna sempre indurre il vomito a casa.",
+          "fact": "In alcuni casi indurre il vomito è pericoloso. Contatta immediatamente il veterinario e segui le istruzioni professionali."
+        },
+        "en": {
+          "myth": "After suspected poisoning, always make a pet vomit at home.",
+          "fact": "Inducing vomiting can be dangerous in some cases. Contact a veterinarian immediately and follow professional instructions."
+        },
+        "de": {
+          "myth": "Bei Vergiftungsverdacht sollte man ein Tier immer zu Hause zum Erbrechen bringen.",
+          "fact": "Das kann je nach Fall gefährlich sein. Wenden Sie sich sofort an eine Tierarztpraxis und befolgen Sie deren Anweisungen."
+        },
+        "es": {
+          "myth": "Ante una posible intoxicación siempre hay que provocar el vómito en casa.",
+          "fact": "Puede ser peligroso según el caso. Contacta inmediatamente con el veterinario y sigue sus instrucciones."
+        },
+        "fr": {
+          "myth": "En cas d’intoxication suspectée, il faut toujours faire vomir l’animal à la maison.",
+          "fact": "Cela peut être dangereux selon les circonstances. Contactez immédiatement un vétérinaire et suivez ses instructions."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-vaccine-shot",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "prevenzione",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources-tools/pet-owners/petcare/vaccinations",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Una sola dose di vaccino protegge sempre per tutta la vita.",
+          "fact": "Alcuni vaccini richiedono più dosi iniziali o richiami. Il veterinario può definire il calendario appropriato."
+        },
+        "en": {
+          "myth": "One vaccine dose is always enough for lifelong protection.",
+          "fact": "Some vaccines require initial series or later boosters. A veterinarian can advise on the appropriate schedule."
+        },
+        "de": {
+          "myth": "Eine einzige Impfdosis schützt immer lebenslang.",
+          "fact": "Manche Impfungen benötigen mehrere Grunddosen oder Auffrischungen. Die Tierarztpraxis legt den geeigneten Plan fest."
+        },
+        "es": {
+          "myth": "Una dosis de vacuna protege siempre de por vida.",
+          "fact": "Algunas vacunas requieren varias dosis iniciales o refuerzos. El veterinario puede establecer el calendario adecuado."
+        },
+        "fr": {
+          "myth": "Une seule dose de vaccin protège toujours à vie.",
+          "fact": "Certains vaccins nécessitent plusieurs doses initiales ou des rappels. Le vétérinaire définit le calendrier adapté."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-vaccine-reactions",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "prevenzione",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/resources-tools/pet-owners/petcare/vaccinations",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "La vaccinazione non provoca mai effetti indesiderati.",
+          "fact": "Possono manifestarsi reazioni lievi e temporanee; quelle gravi sono rare. Discuti i rischi con il veterinario e richiedi assistenza urgente per sintomi gravi."
+        },
+        "en": {
+          "myth": "Vaccination can never cause side effects.",
+          "fact": "Temporary mild reactions can occur and serious reactions are rare. Discuss risks with a veterinarian and seek urgent care for severe symptoms."
+        },
+        "de": {
+          "myth": "Impfungen haben niemals Nebenwirkungen.",
+          "fact": "Vorübergehende milde Reaktionen sind möglich, schwere Reaktionen selten. Besprechen Sie Risiken und suchen Sie bei schweren Symptomen sofort Hilfe."
+        },
+        "es": {
+          "myth": "Las vacunas nunca producen efectos adversos.",
+          "fact": "Pueden aparecer reacciones leves y temporales; las graves son poco frecuentes. Consulta los riesgos y busca atención urgente si hay síntomas graves."
+        },
+        "fr": {
+          "myth": "Les vaccins n’ont jamais d’effets indésirables.",
+          "fact": "Des réactions légères et temporaires sont possibles; les graves sont rares. Discutez des risques et consultez en urgence en cas de symptômes graves."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-dental-eating",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "salute",
+      "source": "American Veterinary Medical Association",
+      "source_url": "https://avma.org/petdental",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un animale che continua a mangiare non può avere problemi ai denti.",
+          "fact": "Può continuare a mangiare nonostante una patologia orale. Controlli veterinari regolari possono individuare questi problemi."
+        },
+        "en": {
+          "myth": "An animal that still eats cannot have dental problems.",
+          "fact": "Pets may continue to eat despite oral disease. Regular veterinary dental assessments can detect problems."
+        },
+        "de": {
+          "myth": "Ein Tier, das noch frisst, kann keine Zahnprobleme haben.",
+          "fact": "Tiere können trotz Erkrankungen der Maulhöhle weiter fressen. Regelmäßige tierärztliche Zahnkontrollen können Probleme erkennen."
+        },
+        "es": {
+          "myth": "Un animal que sigue comiendo no puede tener problemas dentales.",
+          "fact": "Puede seguir comiendo a pesar de una enfermedad oral. Los controles veterinarios regulares pueden detectar problemas."
+        },
+        "fr": {
+          "myth": "Un animal qui continue à manger ne peut pas avoir de problème dentaire.",
+          "fact": "Il peut continuer à manger malgré une maladie buccale. Des contrôles vétérinaires réguliers peuvent détecter ces problèmes."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-raw-egg",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "alimentazione",
+      "source": "ASPCA Poison Control",
+      "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Le uova crude non comportano rischi di infezione per gli animali.",
+          "fact": "Possono contenere batteri nocivi. Per preparazione e alimentazione adeguate, chiedi al veterinario."
+        },
+        "en": {
+          "myth": "Raw eggs are free from infection risks for pets.",
+          "fact": "Uncooked eggs can contain harmful bacteria. Discuss suitable food preparation and nutrition with a veterinarian."
+        },
+        "de": {
+          "myth": "Rohe Eier bergen für Haustiere keine Infektionsrisiken.",
+          "fact": "Rohe Eier können schädliche Bakterien enthalten. Fragen Sie tierärztlich nach geeigneter Futterzubereitung."
+        },
+        "es": {
+          "myth": "Los huevos crudos no entrañan riesgo de infección para los animales.",
+          "fact": "Pueden contener bacterias nocivas. Consulta al veterinario sobre preparación y alimentación adecuadas."
+        },
+        "fr": {
+          "myth": "Les œufs crus ne présentent aucun risque infectieux pour les animaux.",
+          "fact": "Ils peuvent contenir des bactéries nocives. Demandez conseil au vétérinaire sur la préparation et l’alimentation adaptées."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-both-antibiotic",
+      "type": "myth",
+      "category": "entrambi",
+      "topic": "salute",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/press-office/latest-news/vet-charity-pdsa-warns-pet-owners-against-viral-tiktok-advice",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Un farmaco consigliato in un video sui social è sicuro per qualunque animale.",
+          "fact": "Il trattamento dipende dalla specie e dalle condizioni individuali. Consulta un veterinario qualificato prima di provare farmaci o rimedi casalinghi."
+        },
+        "en": {
+          "myth": "Medicine recommended in a social media video is safe for any pet.",
+          "fact": "Treatment depends on the species and individual condition. Consult a qualified veterinarian before trying medication or home remedies."
+        },
+        "de": {
+          "myth": "Ein in sozialen Medien empfohlenes Medikament ist für jedes Tier sicher.",
+          "fact": "Die Behandlung hängt von Tierart und individuellen Umständen ab. Fragen Sie vor Medikamenten oder Hausmitteln tierärztlich nach."
+        },
+        "es": {
+          "myth": "Un medicamento recomendado en redes sociales es seguro para cualquier animal.",
+          "fact": "El tratamiento depende de la especie y de las circunstancias individuales. Consulta a un veterinario antes de probar medicamentos o remedios caseros."
+        },
+        "fr": {
+          "myth": "Un médicament recommandé sur les réseaux sociaux est sans danger pour tout animal.",
+          "fact": "Le traitement dépend de l’espèce et de la situation individuelle. Consultez un vétérinaire avant tout médicament ou remède maison."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-cat-supplements",
+      "type": "myth",
+      "category": "gatti",
+      "topic": "alimentazione",
+      "source": "Cornell University College of Veterinary Medicine",
+      "source_url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "Aggiungere vitamine a ogni pasto rende sempre più sano il cibo del gatto.",
+          "fact": "Un alimento completo e bilanciato normalmente fornisce i nutrienti necessari. Integratori non necessari possono essere dannosi; chiedi prima al veterinario."
+        },
+        "en": {
+          "myth": "Adding vitamins to every meal always makes a cat's food healthier.",
+          "fact": "A complete balanced cat food usually provides the required nutrients. Unnecessary supplements can be harmful; ask your veterinarian first."
+        },
+        "de": {
+          "myth": "Zusätzliche Vitamine machen Katzenfutter immer gesünder.",
+          "fact": "Vollwertiges Katzenfutter enthält normalerweise die erforderlichen Nährstoffe. Unnötige Zusätze können schaden; fragen Sie zunächst tierärztlich nach."
+        },
+        "es": {
+          "myth": "Añadir vitaminas a cada comida siempre la hace más saludable para el gato.",
+          "fact": "Un alimento completo y equilibrado suele aportar los nutrientes necesarios. Los suplementos innecesarios pueden ser perjudiciales; consulta antes al veterinario."
+        },
+        "fr": {
+          "myth": "Ajouter des vitamines à chaque repas le rend toujours plus sain pour le chat.",
+          "fact": "Un aliment complet et équilibré apporte normalement les nutriments requis. Des compléments inutiles peuvent être nuisibles; demandez conseil au vétérinaire."
+        }
+      },
+      "app_subset": false,
+      "publishable": false
+    },
+    {
+      "id": "myth-dog-small-walks",
+      "type": "myth",
+      "category": "cani",
+      "topic": "benessere",
+      "source": "PDSA",
+      "source_url": "https://www.pdsa.org.uk/get-involved/our-campaigns/weigh-up/your-dog/your-dogs-body-shape/how-to-exercise-your-dog",
+      "source_checked_date": "2026-12-11",
+      "review_status": "source_checked_editorial_draft",
+      "translation_status": "editorial_reviewed_all_languages",
+      "translation_status_by_language": {
+        "it": "editorial_reviewed",
+        "en": "editorial_reviewed",
+        "de": "editorial_reviewed",
+        "es": "editorial_reviewed",
+        "fr": "editorial_reviewed"
+      },
+      "translations": {
+        "it": {
+          "myth": "I cani di piccola taglia non necessitano di attività fisica.",
+          "fact": "Anche loro beneficiano di movimento e stimoli mentali. Tipo e quantità vanno adattati a salute e capacità."
+        },
+        "en": {
+          "myth": "Small dogs do not need any exercise.",
+          "fact": "Small dogs also benefit from physical activity and mental stimulation. The type and amount should suit their health and abilities."
+        },
+        "de": {
+          "myth": "Kleine Hunde brauchen keine Bewegung.",
+          "fact": "Auch kleine Hunde profitieren von Bewegung und geistiger Anregung. Art und Umfang sollten an Gesundheit und Fähigkeiten angepasst sein."
+        },
+        "es": {
+          "myth": "Los perros pequeños no necesitan actividad física.",
+          "fact": "También se benefician del movimiento y la estimulación mental. Adapta el tipo y la cantidad a su salud y capacidades."
+        },
+        "fr": {
+          "myth": "Les petits chiens n’ont pas besoin d’activité physique.",
+          "fact": "Ils profitent aussi de l’exercice et de la stimulation mentale. Adaptez le type et la quantité à leur santé et à leurs capacités."
+        }
+      },
+      "app_subset": true,
+      "publishable": false
+    }
+  ]
+}

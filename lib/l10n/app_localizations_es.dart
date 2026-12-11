@@ -3008,4 +3008,151 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get regionalDoseUnitsHint =>
       'Comprueba que el peso registrado y los valores prescritos estén en las unidades indicadas. Cambiar etiquetas no convierte valores (mg/kg no equivale a mg/lb ni mg/mL a mg/US fl oz).';
+
+  @override
+  String get muffinCuriosities => 'Curiosidades y mitos';
+
+  @override
+  String get muffinCuriosity => '¿Sabías que…?';
+
+  @override
+  String get muffinMyth => 'Mito desmontado';
+
+  @override
+  String get muffinNext => 'Siguiente';
+
+  @override
+  String get muffinSource => 'Fuente';
+
+  @override
+  String get muffinChallenge =>
+      '¡Ponte a prueba con los cuestionarios de Muffin!';
+
+  @override
+  String get muffinQuiz => 'Los cuestionarios de Muffin';
+
+  @override
+  String get muffinQuizSubtitle =>
+      '¿Cuánto sabes de tus amigos de cuatro patas?';
+
+  @override
+  String get muffinQuizChoose => '¿Cuántas preguntas quieres responder?';
+
+  @override
+  String muffinQuizCount(int count) {
+    return '$count preguntas';
+  }
+
+  @override
+  String muffinQuizProgress(int current, int total) {
+    return 'Pregunta $current de $total';
+  }
+
+  @override
+  String get muffinTrue => 'Verdadero';
+
+  @override
+  String get muffinFalse => 'Falso';
+
+  @override
+  String get muffinCorrect => '¡Choca la pata! ¡Respuesta correcta!';
+
+  @override
+  String get muffinIncorrect => '¡Ups! ¡Muffin te ha pillado por sorpresa!';
+
+  @override
+  String muffinAnswer(String answer) {
+    return 'Respuesta correcta: $answer';
+  }
+
+  @override
+  String get muffinNextQuestion => 'Siguiente pregunta';
+
+  @override
+  String get muffinShowResult => 'Ver el resultado';
+
+  @override
+  String get muffinResultTitle => 'Tu nota de Muffin';
+
+  @override
+  String muffinResultScore(int score, int total) {
+    return '$score de $total respuestas correctas';
+  }
+
+  @override
+  String get muffinResultPerfect =>
+      '¡Perfecto! Eres un auténtico experto en patas y bigotes. ¡Muffin te concede la medalla de oro!';
+
+  @override
+  String get muffinResultGreat =>
+      '¡Genial! Casi una enciclopedia de cuatro patas. ¡Solo te faltan unas miguitas!';
+
+  @override
+  String get muffinResultGood =>
+      '¡Buen trabajo! Tienes buen olfato. ¡Con un poco de práctica serás un as!';
+
+  @override
+  String get muffinResultPractice =>
+      '¡Nada mal! Algunas respuestas se te escaparon de las patas, ¡pero Muffin te anima!';
+
+  @override
+  String get muffinResultBeginner =>
+      'Todo gran experto empieza con un pasito… ¡o una patita! Vuelve a intentarlo con Muffin.';
+
+  @override
+  String get muffinPlayAgain => 'Jugar otra vez';
+
+  @override
+  String get muffinPreferences => 'Las curiosidades de Muffin';
+
+  @override
+  String get muffinPreferencesSubtitle =>
+      'Elige qué descubrir en la pantalla de inicio';
+
+  @override
+  String get muffinHomeEnabled => 'Mostrar curiosidades y mitos en el inicio';
+
+  @override
+  String get muffinContentTypes => 'Tipos de contenido';
+
+  @override
+  String get muffinTopics => 'Temas de interés';
+
+  @override
+  String get muffinDogs => 'Perros';
+
+  @override
+  String get muffinCats => 'Gatos';
+
+  @override
+  String get muffinBoth => 'Perros y gatos';
+
+  @override
+  String get muffinFactsOnly => 'Curiosidades';
+
+  @override
+  String get muffinMythsOnly => 'Mitos';
+
+  @override
+  String get muffinNoTopics =>
+      'Elige al menos un tipo de contenido y una especie.';
+
+  @override
+  String get muffinUnavailable =>
+      'Muffin no ha podido cargar el contenido. Inténtalo de nuevo.';
+
+  @override
+  String get muffinRetry => 'Reintentar';
+
+  @override
+  String get muffinEducational =>
+      'Aprende jugando, sin sustituir al veterinario.';
+
+  @override
+  String get muffinVetNotice =>
+      'Información que debes consultar con un veterinario.';
+
+  @override
+  String get muffinUnverifiedNotice =>
+      'Contenido no verificado: compruébalo con una fuente fiable o con un veterinario.';
 }
