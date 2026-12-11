@@ -71,7 +71,10 @@ Future<String?> editAttachmentImage(
   } catch (_) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr('Impossibile modificare questa immagine'))),
+        muffinToast(
+          kind: BauToastKind.error,
+          content: Text(l10n.msgImpossibileModificareQuestaImmagine),
+        ),
       );
     }
     return null;
@@ -180,7 +183,10 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
           if (mounted) {
             setState(() => _busy = false);
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(tr('Impossibile salvare l\'immagine'))),
+              muffinToast(
+                kind: BauToastKind.error,
+                content: Text(l10n.msgImpossibileSalvareLImmagine),
+              ),
             );
           }
       }
@@ -196,10 +202,12 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: BauAppBar(
-        title: tr(widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine'),
+        title: (widget.square
+            ? l10n.msgSpostaEIngrandisci
+            : l10n.msgModificaImmagine),
       ),
       body: _loadFailed
-          ? Center(child: Text(tr('Impossibile modificare questa immagine')))
+          ? Center(child: Text(l10n.msgImpossibileModificareQuestaImmagine))
           : _bytes == null
           ? const Center(child: CircularProgressIndicator())
           : Column(
@@ -211,9 +219,7 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                           child: Text(
-                            tr(
-                              'Trascina la foto per spostarla, pizzica per ingrandire.',
-                            ),
+                            l10n.msgTrascinaLaFotoPerSpostarlaPizzicaPer,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 12.5,
@@ -254,12 +260,12 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         IconButton.outlined(
-                          tooltip: tr('Ruota a sinistra'),
+                          tooltip: l10n.msgRuotaASinistra,
                           icon: const Icon(Icons.rotate_left),
                           onPressed: _busy ? null : () => _rotateBy(-90),
                         ),
                         IconButton.outlined(
-                          tooltip: tr('Ruota a destra'),
+                          tooltip: l10n.msgRuotaADestra,
                           icon: const Icon(Icons.rotate_right),
                           onPressed: _busy ? null : () => _rotateBy(90),
                         ),
@@ -270,7 +276,7 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
                           icon: const Icon(Icons.check, size: 20),
                           label: BauSavingLabel(
                             saving: _busy,
-                            label: tr('Salva'),
+                            label: l10n.msgSalva,
                           ),
                           onPressed: _busy
                               ? null

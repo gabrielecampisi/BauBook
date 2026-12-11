@@ -310,7 +310,7 @@ class _HeaderSubtitle extends StatelessWidget {
       LayoutBuilder(builder: (context, box) => _build(context, box.maxWidth));
 
   Widget _build(BuildContext context, double maxWidth) {
-    final full = tr('Il libretto digitale dei tuoi amici a 4 zampe');
+    final full = l10n.msgIlLibrettoDigitaleDeiTuoiAmiciA;
     var text = full;
     final cut = full.indexOf(' digitale ');
     final probe = TextPainter(
@@ -602,14 +602,14 @@ class _StatsStrip extends StatelessWidget {
         _StatChip(
           image: 'assets/paw_dog.png',
           value: _dogs,
-          label: tr(_dogs == 1 ? 'cane' : 'cani'),
+          label: l10n.dogCount(_dogs),
           background: const Color(0xffdff2fd),
         ),
       if (_cats > 0)
         _StatChip(
           image: 'assets/paw_cat.png',
           value: _cats,
-          label: tr(_cats == 1 ? 'gatto' : 'gatti'),
+          label: l10n.catCount(_cats),
           background: const Color(0xffffe3ee),
         ),
       if (soon > 0)
@@ -617,16 +617,16 @@ class _StatsStrip extends StatelessWidget {
           icon: Icons.calendar_month,
           iconColor: BauDesign.action,
           value: soon,
-          label: tr(soon == 1 ? 'scadenza' : 'scadenze'),
+          label: l10n.dueCount(soon),
           background: const Color(0xffd8f3ee),
         ),
       if (overdue > 0)
         _StatChip(
           icon: Icons.warning_amber_rounded,
-          iconColor: const Color(0xffe8960c),
+          iconColor: BauToastKind.warning.border,
           value: overdue,
-          label: tr(overdue == 1 ? 'scaduta' : 'scadute'),
-          background: const Color(0xffffeccb),
+          label: l10n.overdueCount(overdue),
+          background: BauToastKind.warning.background,
         ),
     ];
     return SizedBox(
@@ -640,7 +640,7 @@ class _StatsStrip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    tr('Benvenuto in BauBook'),
+                    l10n.msgBenvenutoInBauBook,
                     textAlign: TextAlign.center,
                     style: BauDesign.title.copyWith(
                       fontFamily: 'Baloo2',
@@ -649,7 +649,7 @@ class _StatsStrip extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    tr('Aggiungi il tuo primo animale per iniziare.'),
+                    l10n.msgAggiungiIlTuoPrimoAnimalePerIniziare,
                     textAlign: TextAlign.center,
                     style: BauDesign.body.copyWith(fontSize: 14),
                   ),
@@ -795,7 +795,7 @@ class _FriendsHeader extends StatelessWidget {
           const SizedBox(width: 6),
           Flexible(
             child: _Outlined(
-              tr('I miei amici'),
+              l10n.msgIMieiAmici,
               size: 24,
               weight: FontWeight.w800,
             ),
@@ -866,7 +866,7 @@ class _AddButton extends StatelessWidget {
                 const SizedBox(width: 5),
                 Flexible(
                   child: Text(
-                    tr('Aggiungi animale'),
+                    l10n.msgAggiungiAnimale,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -964,7 +964,7 @@ class _FriendCard extends StatelessWidget {
         .firstOrNull;
     final expired = dog.overdue.firstOrNull;
     String label(Entry e) => e.displayTitle;
-    final age = dog.age.split(' ').map(tr).join(' ');
+    final age = dog.age;
     // Regola colori della banda: rossa per le scadute, celeste per i maschi,
     // rosa per le femmine; neutra quando il sesso non è indicato.
     final accent = expired != null
@@ -1025,7 +1025,7 @@ class _FriendCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              dog.breed.isEmpty ? tr('Meticcio') : dog.breed,
+              dog.breed.isEmpty ? l10n.msgMeticcio : dog.breed,
               maxLines: narrow ? 2 : 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -1177,9 +1177,9 @@ class _StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, border, fg, icon, iconColor) = switch (kind) {
       _StatusKind.late => (
-        const Color(0xfffbdfe2),
-        const Color(0xfff0b0b7),
-        const Color(0xffab1010),
+        BauToastKind.error.background,
+        BauToastKind.error.border,
+        BauToastKind.error.foreground,
         Icons.event_busy,
         const Color(0xffe01f1f),
       ),
@@ -1191,14 +1191,14 @@ class _StatusBadge extends StatelessWidget {
         const Color(0xff1d7ac7),
       ),
       _StatusKind.ok => (
-        const Color(0xffe7f6da),
-        const Color(0xffaed891),
-        const Color(0xff2d7b1d),
+        BauToastKind.success.background,
+        BauToastKind.success.border,
+        BauToastKind.success.foreground,
         Icons.check_circle,
         const Color(0xff3da432),
       ),
     };
-    final text = kind == _StatusKind.ok ? tr('Tutto in regola') : title;
+    final text = kind == _StatusKind.ok ? l10n.msgTuttoInRegola : title;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
       decoration: BoxDecoration(
@@ -1271,16 +1271,14 @@ class _EmptyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tr('Nessun animale ancora'),
+                  l10n.msgNessunAnimaleAncora,
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     color: Color(0xff3e2a1c),
                   ),
                 ),
                 Text(
-                  tr(
-                    'Crea il libretto con anagrafica, vaccini, terapie e scadenze.',
-                  ),
+                  l10n.msgCreaIlLibrettoConAnagraficaVacciniTerapie,
                   style: const TextStyle(
                     fontSize: 12,
                     color: Color(0xff4a4a4a),
@@ -1292,7 +1290,7 @@ class _EmptyCard extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => const BackupScreen()),
                   ),
                   icon: const Icon(Icons.cloud_download_outlined, size: 18),
-                  label: Text(tr('Ripristina un backup esistente')),
+                  label: Text(l10n.msgRipristinaUnBackupEsistente),
                 ),
               ],
             ),
@@ -1325,7 +1323,7 @@ class _BackupCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tr('Fai un backup'),
+                  l10n.msgFaiUnBackup,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -1334,7 +1332,7 @@ class _BackupCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  tr('Non perdere foto e dati: tocca per salvarli ora.'),
+                  l10n.msgNonPerdereFotoEDatiToccaPer,
                   style: const TextStyle(
                     fontSize: 12,
                     height: 1.35,
@@ -1366,15 +1364,15 @@ class _QuickActions extends StatelessWidget {
     final tiles = [
       _Tile(
         icon: Icons.bug_report_outlined,
-        label: tr('Antiparassitario a tutti'),
+        label: l10n.msgAntiparassitarioATutti,
         onTap: onParasite,
       ),
       _Tile(
         icon: Icons.contacts_outlined,
-        label: tr('Dati proprietario e veterinario'),
+        label: l10n.msgDatiProprietarioEVeterinario,
         onTap: onContacts,
       ),
-      _Tile(icon: Icons.paid_outlined, label: tr('Spese'), onTap: onExpenses),
+      _Tile(icon: Icons.paid_outlined, label: l10n.msgSpese, onTap: onExpenses),
     ];
     return BauPanel(
       margin: const EdgeInsets.fromLTRB(2, 8, 2, 0),
@@ -1395,7 +1393,7 @@ class _QuickActions extends StatelessWidget {
               const SizedBox(width: 4),
               Flexible(
                 child: Text(
-                  tr('Azioni rapide'),
+                  l10n.msgAzioniRapide,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -1410,7 +1408,7 @@ class _QuickActions extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           Text(
-            tr('Registra qualcosa per tutti gli animali'),
+            l10n.msgRegistraQualcosaPerTuttiGliAnimali,
             style: const TextStyle(
               color: Color(0xff6b5a49),
               fontSize: 12.5,
@@ -1684,7 +1682,7 @@ class _ContactsScreenState extends State<_ContactsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: BauAppBar(title: tr('Dati proprietario e veterinario')),
+    appBar: BauAppBar(title: l10n.msgDatiProprietarioEVeterinario),
     body: Stack(
       children: [
         const Positioned.fill(child: BauBackdrop()),
@@ -1699,13 +1697,13 @@ class _ContactsScreenState extends State<_ContactsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(tr('Dati proprietario'), style: BauDesign.title),
+                        Text(l10n.msgDatiProprietario, style: BauDesign.title),
                         field(0, 'Proprietario'),
                         field(1, 'Telefono (fisso)'),
                         const SizedBox(height: 20),
                         const Divider(),
                         const SizedBox(height: 10),
-                        Text(tr('Dati veterinario'), style: BauDesign.title),
+                        Text(l10n.msgDatiVeterinario, style: BauDesign.title),
                         field(2, 'Veterinario'),
                         field(3, 'Telefono (fisso)'),
                         field(4, 'Telefono (mobile)'),
@@ -1714,13 +1712,11 @@ class _ContactsScreenState extends State<_ContactsScreen> {
                           onPressed: () =>
                               openVetNavigation(context, fields[5].text),
                           icon: const Icon(Icons.directions),
-                          label: Text(tr('Navigazione')),
+                          label: Text(l10n.msgNavigazione),
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          tr(
-                            'Le sezioni modificate saranno aggiornate per tutti gli animali.',
-                          ),
+                          l10n.msgLeSezioniModificateSarannoAggiornatePerTutti,
                           style: BauDesign.body.copyWith(fontSize: 13),
                         ),
                         const SizedBox(height: 12),
@@ -1730,7 +1726,7 @@ class _ContactsScreenState extends State<_ContactsScreen> {
                             onPressed: saving ? null : save,
                             child: BauSavingLabel(
                               saving: saving,
-                              label: tr('Applica a tutti'),
+                              label: l10n.msgApplicaATutti,
                             ),
                           ),
                         ),
@@ -1767,11 +1763,11 @@ Future<void> _expenses(BuildContext context) async {
                     color: BauDesign.action,
                   ),
                   title: Text(
-                    tr('Totale'),
+                    l10n.msgTotale,
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                   subtitle: Text(
-                    tr('Tutti gli animali, spese raggruppate per tipologia'),
+                    l10n.msgTuttiGliAnimaliSpeseRaggruppatePerTipologia,
                   ),
                   onTap: () => Navigator.pop(c, all),
                 ),
@@ -1807,13 +1803,9 @@ Future<void> _expenses(BuildContext context) async {
 /// Quanto manca (o da quanto è scaduto): "oggi", "domani", "tra 9 giorni".
 String _distance(DateTime date) {
   final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final day = DateTime(date.year, date.month, date.day);
-  final days = day.difference(today).inDays;
-  if (days == 0) return tr('oggi');
-  if (days == 1) return tr('domani');
-  if (days == -1) return tr('ieri');
-  return trp(days < 0 ? 'scaduto da {n} giorni' : 'tra {n} giorni', {
-    'n': days.abs().toString(),
-  });
+  final days = calendarDaysBetween(now, date);
+  if (days == 0) return l10n.msgOggi_7efe2090;
+  if (days == 1) return l10n.msgDomani;
+  if (days == -1) return l10n.msgIeri;
+  return days < 0 ? l10n.overdueDays(-days) : l10n.dueInDays(days);
 }

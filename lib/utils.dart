@@ -1,27 +1,27 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 
 import 'l10n.dart';
 import 'models.dart';
+import 'regional_formats.dart';
 
-String _intlLocale(String code) => switch (code) {
-  'it' => 'it_IT',
-  'fr' => 'fr_FR',
-  'es' => 'es_ES',
-  'de' => 'de_DE',
-  _ => 'en_US',
-};
+/// Uses the generated ARB DateTime formatter and active app locale.
+String fmtDate(DateTime d) => l10n.localizedDate(d);
 
-final _fmtCache = <String, DateFormat>{};
-final dateFmt = DateFormat('d MMM yyyy', 'it_IT');
+String fmtCost(Entry e) =>
+    formatMoney(e.cost ?? 0, RegionalFormats.current.currency);
 
-/// Data nel formato della lingua attiva (es. "3 dic 2026" / "3 Dec 2026").
-String fmtDate(DateTime d) => (_fmtCache[L10n.code] ??= DateFormat(
-  'd MMM yyyy',
-  _intlLocale(L10n.code),
-)).format(d);
-
-String fmtEuro(double v) => '€ ${v.toStringAsFixed(2).replaceAll('.', ',')}';
+Map<String, double> expenseTotals(Iterable<Entry> entries) {
+  final totals = <String, double>{};
+  for (final e in entries) {
+    if (e.cost == null || e.cost! <= 0) continue;
+    totals.update(
+      RegionalFormats.current.currency,
+      (v) => v + e.cost!,
+      ifAbsent: () => e.cost!,
+    );
+  }
+  return totals;
+}
 
 const parasiteKinds = [
   'Spot-On',
@@ -143,7 +143,7 @@ class DateField extends StatelessWidget {
               ? IconButton(icon: const Icon(Icons.clear), onPressed: onClear)
               : null,
         ),
-        child: Text(value == null ? tr('Seleziona') : fmtDate(value!)),
+        child: Text(value == null ? l10n.msgSeleziona : fmtDate(value!)),
       ),
     );
   }

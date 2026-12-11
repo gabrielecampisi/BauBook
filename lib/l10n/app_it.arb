@@ -1,0 +1,1622 @@
+{
+  "@@locale": "it",
+  "msgVEGiaNellElenco": "\"{v}\" è già nell''elenco",
+  "@msgVEGiaNellElenco": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msg1Anno": "1 anno",
+  "msg1Biscotto": "1 biscotto",
+  "msg1CosaSonoIProviderAI": "1. Cosa sono i provider AI?",
+  "msg2Biscotti": "2 biscotti",
+  "msg2CoseUnaChiaveAPI": "2. Cos’è una chiave API?",
+  "msg3ComeOttenerlaEConfigurarla": "3. Come ottenerla e configurarla",
+  "msg4AltroProviderCompatibileOpenAI": "4. Altro provider (compatibile OpenAI)",
+  "msg5SeNonFunziona": "5. Se non funziona",
+  "msgAggiungi": "Aggiungi",
+  "msgAggiungiAWhatsApp": "Aggiungi a WhatsApp",
+  "msgAggiungiAllegati": "Aggiungi allegati",
+  "msgAggiungiAnimale": "Aggiungi animale",
+  "msgAggiungiFoto": "Aggiungi foto",
+  "msgAggiungiITuoiAnimali": "Aggiungi i tuoi animali",
+  "msgAggiungiIlPrimoAnimalePerIniziare": "Aggiungi il primo animale per iniziare",
+  "msgAggiungiIlTuoPrimoAnimalePerIniziare": "Aggiungi il tuo primo animale per iniziare.",
+  "msgAggiungiLaFoto": "Aggiungi la foto",
+  "msgAggiungiPrimaAlmenoUnAnimale": "Aggiungi prima almeno un animale.",
+  "msgAggiungiPromemoria": "Aggiungi promemoria",
+  "msgAggiungiUnAltroAnimale": "Aggiungi un altro animale",
+  "msgAggiungiUnAnimale": "Aggiungi un animale",
+  "msgAggiungiA": "Aggiungi {a}",
+  "@msgAggiungiA": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "msgAggiungiamoIlTuoNuovoAmicoCompilaLe": "Aggiungiamo il tuo nuovo amico! Compila le informazioni che vuoi salvare nel suo libretto.",
+  "msgAggiuntoAlCalendario": "Aggiunto al calendario",
+  "msgAggiuntoIlPacchettoDi30StickerDi": "Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.",
+  "msgAggiuntoLindirizzoDelVeterinarioAncheNeiBackup": "Aggiunto l’indirizzo del veterinario, anche nei backup e nel PDF.",
+  "msgAiutoProviderEChiaviAPI": "Aiuto provider e chiavi API",
+  "msgAl": "Al",
+  "msgAlOpzionale": "Al (opzionale)",
+  "msgAlcuneImpostazioniNonSonoStateRipristinate": "Alcune impostazioni non sono state ripristinate",
+  "msgAlcuniPromemoriaSonoOltreIlLimiteDel": "Alcuni promemoria sono oltre il limite del dispositivo. Riapri BauBook periodicamente per aggiornarli.",
+  "msgAllegaPDFFile": "Allega PDF / file",
+  "msgAllegato": "Allegato",
+  "msgAllegatoNDiT": "Allegato {n} di {t}",
+  "@msgAllegatoNDiT": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "msgAllegatoPaginaDedicata": "Allegato, pagina dedicata",
+  "msgAllegatoD": "Allegato: {d}",
+  "@msgAllegatoD": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "msgAllergie": "Allergie",
+  "msgAllergieEMalattieCroniche": "Allergie e malattie croniche",
+  "msgAllergieAlimentiFarmaciAltro": "Allergie: alimenti, farmaci, altro",
+  "msgAltreAzioni": "Altre azioni",
+  "msgAltro": "Altro",
+  "msgAnagrafica": "Anagrafica",
+  "msgAnalisi": "Analisi",
+  "msgAndamentoDelPesoKg": "Andamento del peso (kg)",
+  "msgAnimale": "Animale",
+  "msgAnimaleEProprietario": "Animale e proprietario",
+  "msgAnnulla": "Annulla",
+  "msgAnteprimaNonDisponibile": "Anteprima non disponibile",
+  "msgAntiparassitari": "Antiparassitari",
+  "msgAntiparassitario": "Antiparassitario",
+  "msgAntiparassitarioATutti": "Antiparassitario a tutti",
+  "msgApplicaATutti": "Applica a tutti",
+  "msgApplicaATuttiGliAnimali": "Applica a tutti gli animali",
+  "msgApriImpostazioni": "Apri Impostazioni",
+  "msgApriWhatsAppEConfermaLaggiuntaDelPacchetto": "Apri WhatsApp e conferma l’aggiunta del pacchetto.",
+  "msgApriPagina": "Apri pagina",
+  "msgApriRicercaInMaps": "Apri ricerca in Maps",
+  "msgAssistente": "Assistente",
+  "msgAssistenteAI": "Assistente AI",
+  "msgAssistenteAIOpzionale": "Assistente AI (opzionale)",
+  "msgAssistenteAIConProviderMultipliECambio": "Assistente AI con provider multipli e cambio automatico del modello.",
+  "msgAttenzioneModificarliEUnOperazioneCriticaChe": "Attenzione: modificarli è un''operazione critica che potrebbe compromettere il funzionamento dell''agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.",
+  "msgAttenzioneMoltiAntiparassitariPerCaniContengonoPermetrina": "Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.",
+  "msgAttivaLaCopiaAutomatica": "Attiva la copia automatica",
+  "msgAttivaLAssistenteAI": "Attiva l’Assistente AI",
+  "msgAvanti": "Avanti",
+  "msgAzioniRapide": "Azioni rapide",
+  "msgBackupAutomaticiERipristinoDeiDatiPiu": "Backup automatici e ripristino dei dati più sicuri.",
+  "msgBackupConPasswordCopiaAutomaticaEChiavi": "Backup con password, copia automatica e chiavi API ripristinate.",
+  "msgBackupERipristino": "Backup e ripristino",
+  "msgBackupLocale": "Backup locale",
+  "msgBackupNonRiuscitoE": "Backup non riuscito: {e}",
+  "@msgBackupNonRiuscitoE": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "msgBackupSalvatoSulDispositivo": "Backup salvato sul dispositivo",
+  "msgBackupScaricato": "Backup scaricato",
+  "msgBackupSulCloud": "Backup sul cloud",
+  "msgBaseDelServizioOEndpointChatCompletions": "Base del servizio o endpoint …/chat/completions",
+  "msgBauBookNonTrasmetteIDatiPersonaliAnagrafici": "BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.",
+  "msgBauBookUtilizzaServiziAIEsterniAncheCon": "BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.",
+  "msgBauBookIlLibrettoSanitarioPerITuoi": "BauBook, il libretto sanitario per i tuoi animali",
+  "msgBenvenuto": "Benvenuto",
+  "msgBenvenutoInBauBook": "Benvenuto in BauBook",
+  "msgCalendario": "Calendario",
+  "msgCane": "Cane",
+  "msgCartellaDellApp": "Cartella dell''app",
+  "msgCartellaPrivataDellApp": "Cartella privata dell''app",
+  "msgCartellaScelta": "Cartella scelta",
+  "msgCastrazione": "Castrazione",
+  "msgCellulare": "Cellulare",
+  "msgCerca": "Cerca",
+  "msgCercaVeterinariEClinicheInZona": "Cerca Veterinari e Cliniche in zona",
+  "msgCercaAncheSuGoogleMaps": "Cerca anche su Google Maps",
+  "msgCercaVeterinariEClinicheSuOpenStreetMap": "Cerca veterinari e cliniche su OpenStreetMap",
+  "msgCercaVeterinariInMaps": "Cerca veterinari in Maps",
+  "msgChiama": "Chiama",
+  "msgChiamaCellulare": "Chiama cellulare",
+  "msgChiamaFisso": "Chiama fisso",
+  "msgChiaveAPI": "Chiave API",
+  "msgChiudi": "Chiudi",
+  "msgCiao": "Ciao",
+  "msgCiao_6119ce5b": "Ciao!",
+  "msgCiaoDimmiCosaRegistrareAdEsempioAggiungi": "Ciao! Dimmi cosa registrare, ad esempio: \"Aggiungi una vaccinazione a Remì per oggi\" oppure \"Antiparassitario per tutti gli animali ieri\".",
+  "msgCiaoSonoMuffinBauBookENataDall": "Ciao! Sono Muffin! BauBook è nata dall''amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!",
+  "msgCiao_9b78475a": "Ciao! 🐾",
+  "msgCiaoSonoMuffinTiDoUnaZampa": "Ciao, sono Muffin! Ti do una zampa a iniziare?",
+  "msgCodiceQR": "Codice QR",
+  "msgCodiceDiEmergenzaESpese": "Codice di emergenza e spese",
+  "msgCollare": "Collare",
+  "msgColoreDelMantelloESegniParticolari": "Colore del mantello e segni particolari",
+  "msgComeOttenereUnaAPIKeyGratuitaRegistrati": "Come ottenere una API key gratuita? Registrati su {u}",
+  "@msgComeOttenereUnaAPIKeyGratuitaRegistrati": {
+    "placeholders": {
+      "u": {
+        "type": "String"
+      }
+    }
+  },
+  "msgConPiuAnimaliIlTotaleDelleSpese": "Con più animali, il totale delle spese è raggruppato per tipologia.",
+  "msgConUnaPasswordIlFileVieneCifrato": "Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.",
+  "msgCondividi": "Condividi",
+  "msgCondividiN": "Condividi ({n})",
+  "@msgCondividiN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgCondividiApp": "Condividi app",
+  "msgCondividiIlFileSuDriveOneDriveICloud": "Condividi il file su Drive, OneDrive, iCloud…",
+  "msgCondividiLApp": "Condividi l''app",
+  "msgCondividiLink": "Condividi link",
+  "msgCondividiOSalvaIlQRComePNG": "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l''animale ha subito i contatti.",
+  "msgCondivisioneDellAppCollegamentoAGooglePlay": "Condivisione dell''app: collegamento a Google Play e versione di test per iPhone.",
+  "msgCondivisioneNonDisponibileUsaSalva": "Condivisione non disponibile: usa \"Salva\"",
+  "msgConferma": "Conferma",
+  "msgConfermaEliminazione": "Conferma eliminazione",
+  "msgConfiguraAssistenteAI": "Configura assistente AI",
+  "msgConfiguraITuoiDati": "Configura i tuoi dati",
+  "msgConsigliaBauBookAiTuoiAmici": "Consiglia BauBook ai tuoi amici",
+  "msgConsultareLoStoricoDiOgniCategoriaUltime": "Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.",
+  "msgContatti": "Contatti",
+  "msgContattiUtili": "Contatti Utili",
+  "msgContinua": "Continua",
+  "msgControllaCheLaChiaveSiaCompletaE": "Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.",
+  "msgControllaLAndamentoDelPeso": "Controlla l''andamento del peso",
+  "msgCopiaAutomatica": "Copia automatica",
+  "msgCopiaAutomaticaConfigurabileCartellaPeriodicitaENumero": "Copia automatica configurabile: cartella, periodicità e numero di copie.",
+  "msgCopiaAutomaticaCreata": "Copia automatica creata",
+  "msgCorrettaLaConsegnaDelleNotificheDeiPromemoria": "Corretta la consegna delle notifiche dei promemoria delle terapie.",
+  "msgCorrettiIlCalcoloDellePosologieELa": "Corretti il calcolo delle posologie e la gestione delle scadenze.",
+  "msgCorrezioniDiErroriEOttimizzazioniDellePrestazioni": "Correzioni di errori e ottimizzazioni delle prestazioni.",
+  "msgCosaHaiImpostato": "Cosa hai impostato:",
+  "msgCosaVedeChiLoInquadra": "Cosa vede chi lo inquadra",
+  "msgCosaEStatoPrescrittoOConsigliato": "Cosa è stato prescritto o consigliato",
+  "msgCostoInOpzionale": "Costo in € (opzionale)",
+  "msgCostoV": "Costo: {v}",
+  "@msgCostoV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgCreaIlLibrettoConAnagraficaVacciniTerapie": "Crea il libretto con anagrafica, vaccini, terapie e scadenze.",
+  "msgCreaLaChiaveGratisRestaSalvataSolo": "Crea la chiave gratis, resta salvata solo su questo dispositivo.",
+  "msgDEA1Negativo": "DEA 1 negativo",
+  "msgDEA1Positivo": "DEA 1 positivo",
+  "msgDal": "Dal",
+  "msgData": "Data",
+  "msgDataApplicazioneMicrochipOpzionale": "Data applicazione microchip (opzionale)",
+  "msgDataDiNascita": "Data di nascita",
+  "msgDateDiVaccinazioneERichiami": "Date di vaccinazione e richiami",
+  "msgDatiAggiornatiPerTuttiGliAnimali": "Dati aggiornati per tutti gli animali",
+  "msgDatiEssenzialiDellAnimaleInUnCodice": "Dati essenziali dell''animale in un codice.",
+  "msgDatiEssenzialiLeggibiliSenzaApp": "Dati essenziali, leggibili senza app",
+  "msgDatiProprietario": "Dati proprietario",
+  "msgDatiProprietarioEVeterinario": "Dati proprietario e veterinario",
+  "msgDatiSanitari": "Dati sanitari",
+  "msgDatiVeterinario": "Dati veterinario",
+  "msgDetta": "Detta",
+  "msgDettaglio": "Dettaglio",
+  "msgDettaturaNonDisponibileControllaIlPermessoDel": "Dettatura non disponibile: controlla il permesso del microfono",
+  "msgDisclaimer": "Disclaimer",
+  "msgDisclaimerAssistenteAI": "Disclaimer — Assistente AI",
+  "msgDisponibileQuandoLaRicercaIndividuaUnArea": "Disponibile quando la ricerca individua un''area.",
+  "msgDocumentoCondiviso": "Documento condiviso",
+  "msgDomaniEPrevistoWhatPerName": "Domani è previsto: {what} per {name}",
+  "@msgDomaniEPrevistoWhatPerName": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgDona": "Dona",
+  "msgDopoIlRipristinoSiTornaSubitoAlla": "Dopo il ripristino si torna subito alla Home e l''assistente propone le chiavi API se mancano.",
+  "msgDoseDeiFarmaciCalcolataDalPeso": "Dose dei farmaci calcolata dal peso.",
+  "msgDoseDPesoWKg": "Dose: {d} · peso {w} kg",
+  "@msgDoseDPesoWKg": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "msgDoveSiTrova": "Dove si trova",
+  "msgDoveVengonoSalvate": "Dove vengono salvate",
+  "msgDueBiscottini": "Due biscottini",
+  "msgEccoCosaPossoFareConIlLibretto": "Ecco cosa posso fare con il libretto di BauBook:",
+  "msgElencoPersonalizzato": "Elenco personalizzato",
+  "msgElencoPredefinito": "Elenco predefinito",
+  "msgElencoVuotoTornoAiModelliPredefiniti": "Elenco vuoto: torno ai modelli predefiniti",
+  "msgElimina": "Elimina",
+  "msgEliminaAnimale": "Elimina animale",
+  "msgEliminaContatto": "Elimina contatto",
+  "msgEliminaPromemoria": "Elimina promemoria",
+  "msgEliminaA": "Elimina {a}",
+  "@msgEliminaA": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "msgEliminareQuestoContatto": "Eliminare questo contatto?",
+  "msgEliminareQuestoElemento": "Eliminare questo elemento?",
+  "msgEmail": "Email",
+  "msgErroreProviderCodiceHTTPCode": "Errore {provider} — codice HTTP {code}",
+  "@msgErroreProviderCodiceHTTPCode": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "msgEsameODocumento": "Esame o documento",
+  "msgEsamiEDocumenti": "Esami e documenti",
+  "msgEsamiEReferti": "Esami e referti",
+  "msgEscludiQuestaAnalisiDalPDF": "Escludi questa analisi dal PDF",
+  "msgEsclusaDalPDF": "Esclusa dal PDF",
+  "msgEseguito": "Eseguito",
+  "msgEsito": "Esito",
+  "msgEsitoEsPositivoNegativo": "Esito (es. Positivo / Negativo)",
+  "msgEsportaLibrettoPDF": "Esporta libretto PDF",
+  "msgEsportazioneNonRiuscitaE": "Esportazione non riuscita: {e}",
+  "@msgEsportazioneNonRiuscitaE": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "msgEventoNonAggiuntoAlCalendario": "Evento non aggiunto al calendario",
+  "msgFaiFeliceMuffin": "Fai felice Muffin",
+  "msgFaiUnBackup": "Fai un backup",
+  "msgFaiUnaCopiaOra": "Fai una copia ora",
+  "msgFaiUnaDonazione": "Fai una donazione",
+  "msgFarmaciInCorso": "Farmaci in corso",
+  "msgFarmaco": "Farmaco",
+  "msgFattoHoAggiornatoIlLibrettoNW": "Fatto! Ho aggiornato il libretto ({n} {w}). ✅",
+  "@msgFattoHoAggiornatoIlLibrettoNW": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "msgFattoHoAggiuntoNAlLibretto": "Fatto! Ho aggiunto {n} al libretto. ✅",
+  "@msgFattoHoAggiuntoNAlLibretto": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgFemmina": "Femmina",
+  "msgFermaDettatura": "Ferma dettatura",
+  "msgFileSulMioIPhoneBauBookBaubookAuto": "File › Sul mio iPhone › BauBook › baubook_auto",
+  "msgFine": "Fine",
+  "msgFineTerapia": "Fine terapia",
+  "msgGatto": "Gatto",
+  "msgGestisciIModelli": "Gestisci i modelli…",
+  "msgGestisciIlLibrettoSanitarioDeiTuoiAnimali": "Gestisci il libretto sanitario dei tuoi animali: vaccini, terapie, scadenze e molto altro.",
+  "msgGestisciLeCureEIControlliDel": "Gestisci le cure e i controlli del tuo animale",
+  "msgGruppoSanguigno": "Gruppo sanguigno",
+  "msgGuidaAiProviderAIEAlleChiavi": "Guida ai provider AI e alle chiavi API",
+  "msgHaiCompletatoLaConfigurazioneInizialeDiBauBook": "Hai completato la configurazione iniziale di BauBook!",
+  "msgHaiCompletatoLaConfigurazioneMuffinTiAspetta": "Hai completato la configurazione. Muffin ti aspetta nella home!",
+  "msgHoCapito": "Ho capito",
+  "msgIDatiAttualiDellAppSarannoSostituiti": "I dati attuali dell''app saranno sostituiti con quelli del file.",
+  "msgIMieiAmici": "I miei amici",
+  "msgIModelliSonoIMotoriAIChe": "I modelli sono i motori AI che l''assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.",
+  "msgIModelliVengonoProvatiInQuestOrdine": "I modelli vengono provati in quest''ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.",
+  "msgIPromemoriaTerminanoAutomaticamenteAllaDataDi": "I promemoria terminano automaticamente alla data di fine terapia.",
+  "msgIRisultatiDipendonoDaiDatiOpenStreetMapTelefono": "I risultati dipendono dai dati OpenStreetMap; telefono e orari possono mancare o essere non aggiornati.",
+  "msgIRisultatiDipendonoDaiDatiDisponibiliSu": "I risultati dipendono dai dati disponibili su OpenStreetMap.",
+  "msgITuoiAnimali": "I tuoi animali",
+  "msgITuoiDati": "I tuoi dati",
+  "msgITuoiDatiAiutanoAPersonalizzareI": "I tuoi dati aiutano a personalizzare i libretti e a identificarti come proprietario.",
+  "msgIDModello": "ID modello",
+  "msgIDModelloDaAggiungere": "ID modello da aggiungere",
+  "msgIlQRDiEmergenzaAiutaChiTrova": "Il QR di emergenza aiuta chi trova il tuo animale a contattarti!",
+  "msgIlQRDiEmergenzaMostraLeEtichette": "Il QR di emergenza mostra le etichette in italiano e inglese.",
+  "msgIlQRDiEmergenzaNonIncludeI": "Il QR di emergenza non include i dati del veterinario.",
+  "msgIlBackupIncludeAnimaliVacciniTerapiePesi": "Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.",
+  "msgIlBackupNonContieneAnimaliLeggibiliFile": "Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.",
+  "msgIlBackupNonContieneNessunAnimaleDa": "Il backup non contiene nessun animale da ripristinare.",
+  "msgIlBackupEProtettoDaPassword": "Il backup è protetto da password.",
+  "msgIlFileNonELeggibileNonSembra": "Il file non è leggibile: non sembra un backup di BauBook.",
+  "msgIlFileSelezionatoEVuoto": "Il file selezionato è vuoto.",
+  "msgIlFileEDanneggiatoOIncompletoJSON": "Il file è danneggiato o incompleto (JSON non valido). Se l''hai scaricato dal cloud, verifica che il download sia terminato.",
+  "msgIlFileEVuoto": "Il file è vuoto.",
+  "msgIlLibrettoDigitaleDeiTuoiAmiciA": "Il libretto digitale dei tuoi amici a 4 zampe",
+  "msgIlLinkPerLeDonazioniPuntaAl": "Il link per le donazioni punta al profilo PayPal corretto.",
+  "msgIlNumeroMobileEQuelloUsatoPer": "Il numero mobile è quello usato per WhatsApp.",
+  "msgIlPrimoDellaListaAltriDaGestisci": "Il primo della lista; altri da \"Gestisci i modelli\"",
+  "msgIlRipristinoNelBrowserRecuperaIDati": "Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall''app installata. Il ripristino sostituisce i dati attuali.",
+  "msgIlRipristinoSostituisceIDatiAttualiIncluse": "Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l''app può decifrarle. Conserva il file in un posto sicuro.",
+  "msgIlServizioDiRicercaVeterinariETemporaneamente": "Il servizio di ricerca veterinari è temporaneamente indisponibile. La mappa resta consultabile.",
+  "msgIlTelefonoCompareNelQRDiEmergenza": "Il telefono compare nel QR di emergenza e nel PDF solo se lo inserisci.",
+  "msgIlTuoPrimoAmicoA4Zampe": "Il tuo primo amico a 4 zampe",
+  "msgIlTuoVeterinario": "Il tuo veterinario",
+  "msgImmagineDallaGalleria": "Immagine dalla galleria",
+  "msgImpossibileAllegareIlFile": "Impossibile allegare il file",
+  "msgImpossibileAprirePayPal": "Impossibile aprire PayPal",
+  "msgImpossibileAprireIlContatto": "Impossibile aprire il contatto",
+  "msgImpossibileAprireIlLink": "Impossibile aprire il link",
+  "msgImpossibileAprireLaNavigazione": "Impossibile aprire la navigazione",
+  "msgImpossibileAvviareLaChiamata": "Impossibile avviare la chiamata",
+  "msgImpossibileCompletareIlSalvataggioRiprova": "Impossibile completare il salvataggio. Riprova.",
+  "msgImpossibileCompletareLaRichiestaRiprova": "Impossibile completare la richiesta. Riprova.",
+  "msgImpossibileCreareIlQRDiEmergenza": "Impossibile creare il QR di emergenza.",
+  "msgImpossibileLeggereIlFileSelezionatoE": "Impossibile leggere il file selezionato: {e}",
+  "@msgImpossibileLeggereIlFileSelezionatoE": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "msgImpossibileModificareQuestaImmagine": "Impossibile modificare questa immagine",
+  "msgImpossibileOttenereLaPosizioneRiprovaOCerca": "Impossibile ottenere la posizione. Riprova o cerca per località o CAP.",
+  "msgImpossibileSalvareLImmagine": "Impossibile salvare l''immagine",
+  "msgImpostaIlVeterinario": "Imposta il veterinario",
+  "msgImpostaLURLDelProviderOpenAICompatibile": "Imposta l''URL del provider OpenAI compatibile nel dialog del provider AI.",
+  "msgImpostaVeterinarioPerTutti": "Imposta veterinario per tutti",
+  "msgImpostazioni": "Impostazioni",
+  "msgImpostazioniESottopagineAdattiveSuSmartphoneTablet": "Impostazioni e sottopagine adattive su smartphone, tablet e browser.",
+  "msgIndicaAlmenoUnModelloDaUsareEs": "Indica almeno un modello da usare (es. gpt-4o-mini).",
+  "msgIndietro": "Indietro",
+  "msgIndirizzoNonDisponibile": "Indirizzo non disponibile",
+  "msgIndirizzoVeterinario": "Indirizzo veterinario",
+  "msgInformazioniSulBackup": "Informazioni sul backup",
+  "msgIngrandisciLaMappaPerCercareLeStrutture": "Ingrandisci la mappa per cercare le strutture visibili.",
+  "msgIniezione": "Iniezione",
+  "msgInizia": "Inizia",
+  "msgIniziaAUsareBauBook": "Inizia a usare BauBook",
+  "msgInizioTerapia": "Inizio terapia",
+  "msgInputVocale": "Input vocale",
+  "msgInquadraIlCodiceConUnAltroTelefono": "Inquadra il codice con un altro telefono per scaricare BauBook.",
+  "msgInquadraIlCodiceDelMicrochip": "Inquadra il codice del microchip",
+  "msgInserimentoA": "Inserimento {a}",
+  "@msgInserimentoA": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "msgInserisciIDatiDelTuoAmicoA": "Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.",
+  "msgInserisciIDatiDelTuoAnimalePotrai": "Inserisci i dati del tuo animale. Potrai aggiungerne altri in qualsiasi momento!",
+  "msgInserisciIDatiDelTuoVeterinarioDi": "Inserisci i dati del tuo veterinario di fiducia. È facoltativo e potrai aggiungerli o modificarli in qualsiasi momento.",
+  "msgInserisciITuoiDati": "Inserisci i tuoi dati",
+  "msgInserisciIlCostoNelleVociDiVaccini": "Inserisci il costo nelle voci di vaccini, visite, terapie e interventi.",
+  "msgInserisciIlFarmaco": "Inserisci il farmaco",
+  "msgInserisciLURLEndpointDelProvider": "Inserisci l''URL endpoint del provider.",
+  "msgInserisciLaChiaveAPIDelProvider": "Inserisci la chiave API del provider.",
+  "msgInserisciLaDataDiNascita": "Inserisci la data di nascita",
+  "msgInserisciUnCostoValido": "Inserisci un costo valido",
+  "msgInserisciUnPesoValido": "Inserisci un peso valido",
+  "msgInterfacciaInItalianoIngleseFranceseSpagnoloE": "Interfaccia in italiano, inglese, francese, spagnolo e tedesco.",
+  "msgIntervento": "Intervento",
+  "msgIscrizioneAnagrafe": "Iscrizione anagrafe",
+  "msgIscrizioneAnagrafeCaninaOpzionale": "Iscrizione anagrafe canina (opzionale)",
+  "msgIscrizioneAnagrafeFelina": "Iscrizione anagrafe felina",
+  "msgIscrizioneAnagrafeFelinaOpzionale": "Iscrizione anagrafe felina (opzionale)",
+  "msgLAssistenteLeggeLoStoricoRispondeAlle": "L''assistente legge lo storico, risponde alle domande e propone modifiche da confermare.",
+  "msgLAssistenteNonHaRispostoInTempo": "L''assistente non ha risposto in tempo. Riprova tra poco.",
+  "msgLAssistenteRispondeACosaPossoFare": "L''assistente risponde a «Cosa posso fare?» con l''elenco completo delle richieste.",
+  "msgLaDataDiFinePrecedeQuellaDi": "La data di fine precede quella di inizio",
+  "msgLaLocalizzazioneDelDispositivoEDisattivataAttivala": "La localizzazione del dispositivo è disattivata. Attivala oppure cerca per località o CAP.",
+  "msgLaRicercaSupplementareSiApreInGoogle": "La ricerca supplementare si apre in Google Maps. I risultati non vengono importati automaticamente in BauBook.",
+  "msgLaSaluteDiNameDatiDiBase": "La salute di {name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.",
+  "@msgLaSaluteDiNameDatiDiBase": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgLeCopieNellaCartellaPrivataNonSi": "Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall''app.",
+  "msgLeMieSpese": "Le mie spese",
+  "msgLeModificheRichiedonoSempreLaTuaConferma": "Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.",
+  "msgLePagineDegliAllegatiPDFEntranoNel": "Le pagine degli allegati PDF entrano nel libretto.",
+  "msgLeRisposteAIPossonoContenereErroriE": "Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.",
+  "msgLeSezioniModificateSarannoAggiornatePerTutti": "Le sezioni modificate saranno aggiornate per tutti gli animali.",
+  "msgLibrettoSanitarioPersonale": "Libretto sanitario personale",
+  "msgLingua": "Lingua",
+  "msgLocalitaNonTrovataControllaIlNomeO": "Località non trovata. Controlla il nome o il CAP.",
+  "msgLocalitaOCAP": "Località o CAP",
+  "msgMalattieCronicheEdEsigenzeParticolari": "Malattie croniche ed esigenze particolari",
+  "msgMantello": "Mantello",
+  "msgMantelloESegniParticolari": "Mantello e segni particolari",
+  "msgMaschio": "Maschio",
+  "msgMeticcio": "Meticcio",
+  "msgMettiAlSicuroIDatiDeiTuoi": "Metti al sicuro i dati dei tuoi animali con un backup!",
+  "msgMicrochipApplicatoIlD": "Microchip applicato il {d}",
+  "@msgMicrochipApplicatoIlD": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "msgMigliorataLaGestioneDeiPromemoriaEDelle": "Migliorata la gestione dei promemoria e delle notifiche.",
+  "msgMigliorataLaGestioneDiImmaginiAllegatiE": "Migliorata la gestione di immagini, allegati e PDF.",
+  "msgMigliorateLaPrivacyELaPrecisioneDell": "Migliorate la privacy e la precisione dell''Assistente AI.",
+  "msgModelliAI": "Modelli AI",
+  "msgModelliAIModificabiliPerProvider": "Modelli AI modificabili per provider.",
+  "msgModelliPredefinitiRipristinati": "Modelli predefiniti ripristinati",
+  "msgModello": "Modello *",
+  "msgModifica": "Modifica",
+  "msgModificaRuotaRitaglia": "Modifica (ruota / ritaglia)",
+  "msgModificaAnimale": "Modifica animale",
+  "msgModificaContatto": "Modifica contatto",
+  "msgModificaDati": "Modifica dati",
+  "msgModificaImmagine": "Modifica immagine",
+  "msgModificaImmagineRuotaRitaglia": "Modifica immagine (ruota / ritaglia)",
+  "msgModificaModello": "Modifica modello",
+  "msgModificaA": "Modifica {a}",
+  "@msgModificaA": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "msgMotivoFarmaco": "Motivo / farmaco",
+  "msgMotivoDellaVisita": "Motivo della visita",
+  "msgMuffinTiRicorda": "Muffin ti ricorda!",
+  "msgNataIl": "Nata il",
+  "msgNatoIl": "Nato il",
+  "msgNatoIlD": "Nato il {d}",
+  "@msgNatoIlD": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNavigazione": "Navigazione",
+  "msgNelBrowserIlBackupScaricaUnFile": "Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.",
+  "msgNelBrowserLaCopiaAutomaticaNonE": "Nel browser la copia automatica non è disponibile",
+  "msgNelBrowserLeCopieNonPartonoDa": "Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.",
+  "msgNelBrowserPuoiScaricareUnaCopiaQuando": "Nel browser puoi scaricare una copia quando vuoi",
+  "msgNelBrowserPuoiSimulareLimportazioneOScaricare": "Nel browser puoi simulare l’importazione o scaricare il file ZIP. Per installare gli sticker usa BauBook su Android o iOS.",
+  "msgNellaCartellaSceltaLeCopieRestanoAnche": "Nella cartella scelta le copie restano anche se disinstalli l''app.",
+  "msgNellaSchedaAnimaleIlMobileNonViene": "Nella scheda animale il mobile non viene duplicato quando coincide con il fisso.",
+  "msgNessunAnimaleAncora": "Nessun animale ancora",
+  "msgNessunContattoSalvato": "Nessun contatto salvato.",
+  "msgNessunDatoObbligatorio": "Nessun dato obbligatorio.",
+  "msgNessunDatoObbligatorioIlNumeroMobileE": "Nessun dato obbligatorio. Il numero mobile è quello usato per WhatsApp.",
+  "msgNessunDatoRegistrato": "Nessun dato registrato",
+  "msgNessunElemento": "Nessun elemento",
+  "msgNessunModelloConfiguratoPerPAggiungiloDa": "Nessun modello configurato per {p}: aggiungilo da \"Modelli AI\".",
+  "@msgNessunModelloConfiguratoPerPAggiungiloDa": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNessunModelloImpostatoPerProviderAggiungiloDa": "Nessun modello impostato per {provider}: aggiungilo da \"Modelli AI\" (icona memoria nella home).",
+  "@msgNessunModelloImpostatoPerProviderAggiungiloDa": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNessunModelloImpostatoPerPAggiungiloDa": "Nessun modello impostato per {p}: aggiungilo da \"Modelli AI\".",
+  "@msgNessunModelloImpostatoPerPAggiungiloDa": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNessunModelloAggiungineUnoPerUsareQuesto": "Nessun modello: aggiungine uno per usare questo provider.",
+  "msgNessunVeterinarioTrovato": "Nessun veterinario trovato.",
+  "msgNessunaCopiaAutomaticaFinora": "Nessuna copia automatica finora",
+  "msgNessunaScadenzaInProgramma": "Nessuna scadenza in programma",
+  "msgNessunaSpesaRegistrata": "Nessuna spesa registrata",
+  "msgNome": "Nome",
+  "msgNomeDellAnimale": "Nome dell''animale",
+  "msgNonIncludeLaVoceNeISuoi": "Non include la voce né i suoi allegati nel libretto PDF.",
+  "msgNonNoto": "Non noto",
+  "msgNonPerdereFotoEDatiToccaPer": "Non perdere foto e dati: tocca per salvarli ora.",
+  "msgNonRiescoAScrivereNellaCartellaScelta": "Non riesco a scrivere nella cartella scelta.",
+  "msgNonTroviIlTuoVeterinarioSuOpenStreetMap": "Non trovi il tuo veterinario su OpenStreetMap?",
+  "msgNonEStatoPossibileAggiungereGliSticker": "Non è stato possibile aggiungere gli sticker.",
+  "msgNonEStatoPossibileCaricareGliSticker": "Non è stato possibile caricare gli sticker.",
+  "msgNonEStatoPossibileProgrammareTuttiI": "Non è stato possibile programmare tutti i promemoria. Riapri BauBook per riprovare.",
+  "msgNonEStatoPossibileScaricareGliSticker": "Non è stato possibile scaricare gli sticker.",
+  "msgNote": "Note",
+  "msgNotificheDisattivateAbilitaLeNotificheDiBauBook": "Notifiche disattivate: abilita le notifiche di BauBook nelle impostazioni del dispositivo.",
+  "msgNovita": "Novità",
+  "msgNumeroDiMicrochip": "Numero di microchip",
+  "msgNumeroDiVersioneInHomeConChangelog": "Numero di versione in home con changelog.",
+  "msgNumeroMicrochip": "Numero microchip",
+  "msgNumeroNonValidoPerWhatsApp": "Numero non valido per WhatsApp",
+  "msgNuovo": "Nuovo",
+  "msgNuovoContatto": "Nuovo contatto",
+  "msgNuovoStileGraficoDellaHomeEstesoA": "Nuovo stile grafico della Home esteso a tutte le pagine e ai popup.",
+  "msgNuovoA": "Nuovo {a}",
+  "@msgNuovoA": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "msgObbligatorio": "Obbligatorio",
+  "msgOggi": "Oggi",
+  "msgOggiEPrevistoWhatPerName": "Oggi è previsto: {what} per {name}",
+  "@msgOggiEPrevistoWhatPerName": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgOgni2Settimane": "Ogni 2 settimane",
+  "msgOgniGiorno": "Ogni giorno",
+  "msgOgniMese": "Ogni mese",
+  "msgOgniQuanto": "Ogni quanto",
+  "msgOgniSettimana": "Ogni settimana",
+  "msgOgniNGiorni": "Ogni {n} giorni",
+  "@msgOgniNGiorni": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgOraPuoiIniziareAGestireLaSalute": "Ora puoi iniziare a gestire la salute, le scadenze e tutto ciò che riguarda i tuoi amici a 4 zampe.",
+  "msgOrari": "Orari",
+  "msgOrario": "Orario",
+  "msgPacchettoStickerSalvato": "Pacchetto sticker salvato.",
+  "msgPaginaNDiT": "Pagina {n} di {t}",
+  "@msgPaginaNDiT": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPassaggioNT": "Passaggio {n} / {t}",
+  "@msgPassaggioNT": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPassword": "Password",
+  "msgPasswordOpzionale": "Password (opzionale)",
+  "msgPasswordDelBackup": "Password del backup",
+  "msgPasswordErrataOFileDanneggiato": "Password errata o file danneggiato.",
+  "msgPasticca": "Pasticca",
+  "msgPatologie": "Patologie",
+  "msgPatologieCroniche": "Patologie croniche",
+  "msgPerRicevereLeTerapieAllOraEsatta": "Per ricevere le terapie all''ora esatta consenti \"Sveglie e promemoria\" a BauBook nelle impostazioni del dispositivo.",
+  "msgPerUsareLassistenteAIServeUnaChiave": "Per usare l’assistente AI serve una chiave API: puoi configurarla ora oppure più tardi dalle impostazioni.",
+  "msgPermessoDiPosizioneNegatoConsentiloNelleImpostazioni": "Permesso di posizione negato. Consentilo nelle impostazioni del dispositivo oppure cerca per località o CAP.",
+  "msgPeso": "Peso",
+  "msgPesoKg": "Peso (kg)",
+  "msgPesoWKgInserisciMgKg": "Peso {w} kg: inserisci mg/kg.",
+  "@msgPesoWKgInserisciMgKg": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPortaMuffinNelleTueConversazioni": "Porta Muffin nelle tue conversazioni!",
+  "msgPosizioneNonOttenutaInTempoRiprovaO": "Posizione non ottenuta in tempo. Riprova o cerca per località o CAP.",
+  "msgPosologia": "Posologia",
+  "msgPosologiaEs1CompressaOgni12Ore": "Posologia (es. 1 compressa ogni 12 ore)",
+  "msgPosologiaV": "Posologia: {v}",
+  "@msgPosologiaV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPossoRegistrareVaccinazioniAntiparassitariSverminazioniPesiAnalisi": "Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l''elenco completo.",
+  "msgPrimoAnimale": "Primo animale",
+  "msgProdotto": "Prodotto",
+  "msgProdottoAntiparassitario": "Prodotto antiparassitario",
+  "msgPromemoria": "Promemoria",
+  "msgPromemoriaRicorrentiIlRichiamoSuccessivoSiProgramma": "Promemoria ricorrenti: il richiamo successivo si programma da solo.",
+  "msgPromemoriaTerapia": "Promemoria terapia",
+  "msgProporreLaModificaOLEliminazioneDi": "Proporre la modifica o l''eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).",
+  "msgProprietario": "Proprietario",
+  "msgProprietarioOpzionale": "Proprietario (opzionale)",
+  "msgProprietarioEVeterinario": "Proprietario e veterinario",
+  "msgProprietarioEVeterinarioDiFiducia": "Proprietario e veterinario di fiducia",
+  "msgProssimaDoseD": "Prossima dose: {d}",
+  "@msgProssimaDoseD": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "msgProssimaScadenza": "Prossima scadenza",
+  "msgProssimaScadenzaOpzionale": "Prossima scadenza (opzionale)",
+  "msgProssimaVaccinazione": "Prossima vaccinazione",
+  "msgProssimaD": "Prossima: {d}",
+  "@msgProssimaD": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "msgProssimeAttivita": "Prossime attività",
+  "msgProssimoRichiamo": "Prossimo richiamo",
+  "msgProteggiIlBackup": "Proteggi il backup",
+  "msgProvider": "Provider",
+  "msgProviderAI": "Provider AI",
+  "msgProviderAIPersonalizzatoMantenutoVerificaURLE": "Provider AI personalizzato mantenuto: verifica URL e chiave nelle impostazioni",
+  "msgPulsanteAgentEBarraInferiorePiuCompatti": "Pulsante Agent e barra inferiore più compatti, anche nella scheda animale.",
+  "msgPulsanteDiEsportazionePDFPiuVisibileNella": "Pulsante di esportazione PDF più visibile nella scheda dell’animale.",
+  "msgPulsantePerSostenereLAppConUna": "Pulsante per sostenere l''app con una donazione.",
+  "msgPuoiScrivereCosaPossoFareInQualsiasi": "Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.",
+  "msgQRDiEmergenza": "QR di emergenza",
+  "msgQRDiEmergenzaDiName": "QR di emergenza di {name}",
+  "@msgQRDiEmergenzaDiName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgQRDiRiconoscimento": "QR di riconoscimento",
+  "msgQRSalvato": "QR salvato",
+  "msgQRScaricato": "QR scaricato",
+  "msgQualeIAVuoiUsare": "Quale IA vuoi usare?",
+  "msgQualsiasiServizioCompatibileConLAPIOpenAI": "Qualsiasi servizio compatibile con l''API OpenAI: URL e chiave restano solo su questo dispositivo.",
+  "msgQuanteCopieConservare": "Quante copie conservare",
+  "msgQuestoBackupECifratoInserisciLaPassword": "Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.",
+  "msgQuestoFileNonEUnBackupDi": "Questo file non è un backup di BauBook.",
+  "msgQuestoMese": "Questo mese",
+  "msgQuiPuoiInserireITuoiDatiE": "Qui puoi inserire i tuoi dati. È facoltativo, ma può essere utile, ad esempio nel QR code!",
+  "msgQuiPuoiPersonalizzareBauBookComePreferisci": "Qui puoi personalizzare BauBook come preferisci!",
+  "msgQuiPuoiRegistrareEConsultareLeAnalisi": "Qui puoi registrare e consultare le analisi del tuo animale!",
+  "msgQuiPuoiTenereTracciaDeiProgressiDel": "Qui puoi tenere traccia dei progressi del tuo animale!",
+  "msgQuiTroviAltreFunzionalitaELeImpostazioni": "Qui trovi altre funzionalità e le impostazioni per sfruttare al meglio BauBook",
+  "msgQuiTroviIContattiUtiliPerIl": "Qui trovi i contatti utili per il tuo animale!",
+  "msgQuiTroviTuttoCioCheRiguardaLa": "Qui trovi tutto ciò che riguarda la salute del tuo animale!",
+  "msgRaggioDiRicerca": "Raggio di ricerca",
+  "msgRazza": "Razza",
+  "msgRazzaNonIndicata": "Razza non indicata",
+  "msgRegalaUnBiscottoAMuffin": "Regala un biscotto a Muffin",
+  "msgRegistraQualcosaPerTuttiGliAnimali": "Registra qualcosa per tutti gli animali",
+  "msgRegistrareAntiparassitariTipoDataEScadenzaE": "Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.",
+  "msgRegistrarePerUnSoloAnimalePerPiu": "Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.",
+  "msgRegistrarePesiAnalisiTerapieFarmacoPosologiaInizio": "Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.",
+  "msgRegistrareVaccinazioniRichiamiEDateDiScadenza": "Registrare vaccinazioni, richiami e date di scadenza.",
+  "msgRegistratiSuU": "Registrati su {u}",
+  "@msgRegistratiSuU": {
+    "placeholders": {
+      "u": {
+        "type": "String"
+      }
+    }
+  },
+  "msgRestanoRiservatiSalvatiSulDispositivoENon": "Restano riservati, salvati sul dispositivo e non vengono inviati ai servizi AI.",
+  "msgRiapriBauBookPerAggiornareIPromemoriaCosi": "Ciao, sono Muffin! Riapri BauBook per permettermi di aggiornare i promemoria e non perdere nessuna scadenza.",
+  "msgRicercaVeterinari": "Ricerca Veterinari",
+  "msgRicercaVeterinariEClinicheInZona": "Ricerca Veterinari e Cliniche in zona",
+  "msgRicercaDiVeterinariEClinicheSuOpenStreetMap": "Ricerca di veterinari e cliniche su OpenStreetMap, con chiamata rapida, navigazione e assegnazione a tutti gli animali.",
+  "msgRicercaNonDisponibileVerificaLaConnessioneE": "Ricerca non disponibile. Verifica la connessione e riprova.",
+  "msgRicercaNonDisponibileVerificaLaLocalitaE": "Ricerca non disponibile. Verifica la località e la connessione, poi riprova.",
+  "msgRicercaVeterinariInCorso": "Ricerca veterinari in corso…",
+  "msgRichiamoOpzionale": "Richiamo (opzionale)",
+  "msgRiconoscimentoVocaleNonDisponibileOPermessoNegato": "Riconoscimento vocale non disponibile o permesso negato",
+  "msgRiepilogo": "Riepilogo",
+  "msgRimuoviAllegato": "Rimuovi allegato",
+  "msgRipetiOgniQuantiGiorni": "Ripeti ogni quanti giorni",
+  "msgRipetiTra": "Ripeti tra",
+  "msgRipristina": "Ripristina",
+  "msgRipristinaBackup": "Ripristina backup",
+  "msgRipristinaPredefiniti": "Ripristina predefiniti",
+  "msgRipristinaUnBackupEsistente": "Ripristina un backup esistente",
+  "msgRipristinareIlBackup": "Ripristinare il backup?",
+  "msgRipristinoCompletato": "Ripristino completato",
+  "msgRipristinoNonRiuscitoE": "Ripristino non riuscito: {e}",
+  "@msgRipristinoNonRiuscitoE": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "msgRispondereADomandeComeQuandoScadeL": "Rispondere a domande come «Quando scade l''ultima vaccinazione?» o «Mostrami le terapie in corso».",
+  "msgRuoloEsToelettatore": "Ruolo (es. Toelettatore)",
+  "msgRuotaADestra": "Ruota a destra",
+  "msgRuotaASinistra": "Ruota a sinistra",
+  "msgSalta": "Salta",
+  "msgSaltaWizard": "Salta wizard",
+  "msgSalute": "Salute",
+  "msgSalva": "Salva",
+  "msgSalvaPNG": "Salva PNG",
+  "msgSalvaBackup": "Salva backup",
+  "msgSalvaIDatiSulTuoCloud": "Salva i dati sul tuo cloud",
+  "msgSalvaIlQR": "Salva il QR",
+  "msgSalvaIlFileJsonSulComputer": "Salva il file .json sul computer",
+  "msgSalvaIlFileInUnaCartellaDel": "Salva il file in una cartella del dispositivo",
+  "msgSalvaModifiche": "Salva modifiche",
+  "msgSalvaORipristinaDatiEFoto": "Salva o ripristina dati e foto.",
+  "msgSalvaUnaCopiaDeiTuoiDatiE": "Salva una copia dei tuoi dati e ripristinala quando vuoi.",
+  "msgSalvaVeterinariToelettatoriPensioniEAltriNumeri": "Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.",
+  "msgSalvataggiPiuRapidiConIndicatoreDiAttesa": "Salvataggi più rapidi con indicatore di attesa e protezione dai duplicati.",
+  "msgSalvataggiPiuRapidiEAffidabiliConProtezione": "Salvataggi più rapidi e affidabili, con protezione dai duplicati.",
+  "msgSalvataggioInCorso": "Salvataggio in corso…",
+  "msgSalvataggioNonRiuscito": "Salvataggio non riuscito",
+  "msgSalvataggioNonRiuscitoE": "Salvataggio non riuscito: {e}",
+  "@msgSalvataggioNonRiuscitoE": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSblocca": "Sblocca",
+  "msgScadenza": "Scadenza",
+  "msgScadenzeDiVacciniEAntiparassitari": "Scadenze di vaccini e antiparassitari",
+  "msgScadutoDaNGiorniWhatPerName": "Scaduto da {n} giorni: {what} per {name}",
+  "@msgScadutoDaNGiorniWhatPerName": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgScadutoIeriWhatPerName": "Scaduto ieri: {what} per {name}",
+  "@msgScadutoIeriWhatPerName": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgScansionaQRCode": "Scansiona QR code",
+  "msgScansionaBarcode": "Scansiona barcode",
+  "msgScansionaConFotocamera": "Scansiona con fotocamera",
+  "msgScansionaMicrochip": "Scansiona microchip",
+  "msgScaricaPNG": "Scarica PNG",
+  "msgScaricaGliSticker": "Scarica gli sticker",
+  "msgScaricaIlBackup": "Scarica il backup",
+  "msgScaricaIlFileECaricaloSuDrive": "Scarica il file e caricalo su Drive, OneDrive o iCloud.",
+  "msgScaricaUnaCopiaOra": "Scarica una copia ora",
+  "msgScegliCartella": "Scegli cartella",
+  "msgScegliComeIniziare": "Scegli come iniziare:",
+  "msgScegliIModelliAIChePreferisci": "Scegli i modelli AI che preferisci",
+  "msgScegliIModelliAIChePreferisci_6df431f2": "Scegli i modelli AI che preferisci!",
+  "msgScegliIlFileDalCloudODalla": "Scegli il file dal cloud o dalla memoria del dispositivo",
+  "msgScegliIlTuoBiscottoPerMuffin": "Scegli il tuo biscotto per Muffin",
+  "msgScegliIlTuoRegalo": "Scegli il tuo regalo:",
+  "msgScegliLAnimaleDiCuiVuoiConsultare": "Scegli l''animale di cui vuoi consultare il libretto.",
+  "msgScegliUnProviderQuiSottoAccediO": "Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.",
+  "msgSceltaDellaLinguaAncheNellaPrimaPagina": "Scelta della lingua anche nella prima pagina della configurazione.",
+  "msgSceltaDellaLinguaNelleImpostazioniConSistema": "Scelta della lingua nelle Impostazioni, con «Sistema» predefinito.",
+  "msgSchedaAnimaleChiamaEWhatsAppComeIcone": "Scheda animale: Chiama e WhatsApp come icone accanto al numero, PDF sotto la foto.",
+  "msgSchedaSanitaria": "Scheda sanitaria",
+  "msgScriviUnComando": "Scrivi un comando…",
+  "msgSeIlTuoServizioNonEIn": "Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.",
+  "msgSeViPiaceLAppConsiderateUna": "Se vi piace l''app, considerate una piccola donazione per supportare gli sviluppi.",
+  "msgSeleziona": "Seleziona",
+  "msgSenzaNome": "Senza nome",
+  "msgServeUnPesoDellAnimalePerCalcolare": "Serve un peso dell''animale per calcolare la dose.",
+  "msgSesso": "Sesso",
+  "msgSessoMantelloAllergieEPatologie": "Sesso, mantello, allergie e patologie",
+  "msgSessoSterilizzatoSiNo": "Sesso, sterilizzato sì/no",
+  "msgShampoo": "Shampoo",
+  "msgSimulazioneWhatsApp": "Simulazione WhatsApp",
+  "msgSimulazioneCompletataNessunoStickerEStatoInstallato": "Simulazione completata. Nessuno sticker è stato installato.",
+  "msgSistema": "Sistema",
+  "msgSoloNote": "Solo note",
+  "msgSomministrataOggi": "Somministrata oggi",
+  "msgSomministrato": "Somministrato",
+  "msgSonoMuffin": "Sono Muffin!",
+  "msgSonoFacoltativiEModificabiliInQualsiasiMomento": "Sono facoltativi e modificabili in qualsiasi momento.",
+  "msgSonoServiziEsterniCheElaboranoIComandi": "Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.",
+  "msgSostieniBauBook": "Sostieni BauBook",
+  "msgSostieniLoSviluppoDiBauBook": "Sostieni lo sviluppo di BauBook",
+  "msgSostituireIDatiVeterinariDiTuttiGli": "Sostituire i dati veterinari di tutti gli animali?",
+  "msgSpecie": "Specie",
+  "msgSpecieERazza": "Specie e razza",
+  "msgSpese": "Spese",
+  "msgSpesePerTipologia": "Spese per tipologia",
+  "msgSpeseRecenti": "Spese recenti",
+  "msgSpostaEIngrandisci": "Sposta e ingrandisci",
+  "msgSpostaOIngrandisciLaMappaIRisultati": "Sposta o ingrandisci la mappa: i risultati si aggiornano automaticamente.",
+  "msgSpotOn": "Spot-On",
+  "msgSpray": "Spray",
+  "msgSterilizzazione": "Sterilizzazione",
+  "msgSterilizzazioneEInterstiti": "Sterilizzazione e interstiti",
+  "msgSterilizzazioneEInterventi": "Sterilizzazione e interventi",
+  "msgSterilizzazioneEInterventiChirurgici": "Sterilizzazione e interventi chirurgici",
+  "msgStickerAggiuntiAWhatsApp": "Sticker aggiunti a WhatsApp!",
+  "msgStickerDiMuffin": "Sticker di Muffin",
+  "msgSuIPhoneLeCopieFinisconoNellaCartella": "Su iPhone le copie finiscono nella cartella dell''app, che trovi in File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non disinstalli l''app.",
+  "msgSverminazione": "Sverminazione",
+  "msgSverminazioneConRichiamoPredefinito": "Sverminazione con richiamo predefinito.",
+  "msgTatuaggio": "Tatuaggio",
+  "msgTatuaggioOpzionale": "Tatuaggio (opzionale)",
+  "msgTelefono": "Telefono",
+  "msgTelefonoFisso": "Telefono (fisso)",
+  "msgTelefonoMobile": "Telefono (mobile)",
+  "msgTelefonoDelProprietario": "Telefono del proprietario",
+  "msgTelefonoProprietario": "Telefono proprietario",
+  "msgTelefonoVeterinario": "Telefono veterinario",
+  "msgTelefonoVeterinarioFisso": "Telefono veterinario (fisso)",
+  "msgTelefonoVeterinarioMobileWhatsApp": "Telefono veterinario (mobile/WhatsApp)",
+  "msgTerapia": "Terapia",
+  "msgTerapiaConclusaIPromemoriaSonoDisattivati": "Terapia conclusa: i promemoria sono disattivati.",
+  "msgTerapie": "Terapie",
+  "msgTerapieConFarmacoPeriodoEPosologia": "Terapie con farmaco, periodo e posologia",
+  "msgTerapieConcluse": "Terapie concluse",
+  "msgTerapieInCorso": "Terapie in corso",
+  "msgTestFIVFeLV": "Test FIV/FeLV",
+  "msgTestFIVFeLVConDataEdEsito": "Test FIV/FeLV con data ed esito",
+  "msgTiAiuteroAConfigurareBauBookPassoDopo": "Ti aiuterò a configurare BauBook passo dopo passo, per gestire al meglio i tuoi amici a 4 zampe!",
+  "msgTieniSottoControlloLeSpeseDelTuo": "Tieni sotto controllo le spese del tuo animale!",
+  "msgTipo": "Tipo",
+  "msgTipoDiAnalisi": "Tipo di analisi",
+  "msgTipoDiAnimale": "Tipo di animale",
+  "msgTipoDiAnimaleNomeRazzaMicrochipE": "Tipo di animale, nome, razza, microchip e date ufficiali",
+  "msgTipoDiSverminazioneEsVermifugo": "Tipo di sverminazione (es. Vermifugo)",
+  "msgTipoDataEProssimoRichiamo": "Tipo, data e prossimo richiamo",
+  "msgTipoV": "Tipo: {v}",
+  "@msgTipoV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTipologia": "Tipologia",
+  "msgTipologiaEsSterilizzazione": "Tipologia (es. Sterilizzazione)",
+  "msgToccaPerAggiungereLaPrimaVoceIn": "Tocca + per aggiungere la prima voce in {section}.",
+  "@msgToccaPerAggiungereLaPrimaVoceIn": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "msgToccaPerScegliereDallaGalleria": "Tocca per scegliere dalla galleria",
+  "msgToccaUnGiornoPerVedereIDettagli": "Tocca un giorno per vedere i dettagli",
+  "msgTokenGratuitiProviderTerminatiSuTuttiI": "Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.",
+  "@msgTokenGratuitiProviderTerminatiSuTuttiI": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTotale": "Totale",
+  "msgTotaleSpeso": "Totale speso",
+  "msgTotaliPerAnnoEDettaglio": "Totali per anno e dettaglio.",
+  "msgTraNGiorniEPrevistoWhatPer": "Tra {n} giorni è previsto: {what} per {name}",
+  "@msgTraNGiorniEPrevistoWhatPer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTraduzioniMigliorateNeiModuliSanitariNeiMessaggi": "Traduzioni migliorate nei moduli sanitari, nei messaggi e nel PDF.",
+  "msgTrascinaLaFotoPerSpostarlaPizzicaPer": "Trascina la foto per spostarla, pizzica per ingrandire.",
+  "msgTroppiDatiPerCreareIlQRDi": "Troppi dati per creare il QR di emergenza.",
+  "msgTuttiGliAnimaliSpeseRaggruppatePerTipologia": "Tutti gli animali, spese raggruppate per tipologia",
+  "msgTuttiIDatiRestanoSalvatiSoloSul": "Tutti i dati restano salvati solo sul tuo dispositivo: nessuna informazione viene condivisa o inviata a server esterni.",
+  "msgTuttoInRegola": "Tutto in regola",
+  "msgTuttoPronto": "Tutto pronto!",
+  "msgURLEndpoint": "URL endpoint *",
+  "msgURLNonValidoServeHttpOHttps": "URL non valido: serve http:// o https:// con un host.",
+  "msgUltimaD": "Ultima: {d}",
+  "@msgUltimaD": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "msgUltimi12Mesi": "Ultimi 12 mesi",
+  "msgUltimoAntiparassitario": "Ultimo antiparassitario",
+  "msgUltimoAntiparassitarioEProssimeScadenze": "Ultimo antiparassitario e prossime scadenze",
+  "msgUltimoPeso": "Ultimo peso",
+  "msgUnBiscottino": "Un biscottino",
+  "msgUnBiscottinoPerMe": "Un biscottino per me?",
+  "msgUnaScatolaDiBiscotti": "Una scatola di biscotti",
+  "msgUsa": "Usa",
+  "msgUsaLaMiaPosizione": "Usa la mia posizione",
+  "msgVaccinazione": "Vaccinazione",
+  "msgVaccinazioni": "Vaccinazioni",
+  "msgVaccini": "Vaccini",
+  "msgVaccino": "Vaccino",
+  "msgVariazione": "Variazione",
+  "msgVersioneProvvisoriaDiTest": "Versione provvisoria di test",
+  "msgVersioniECambiamentiDiBauBook": "Versioni e cambiamenti di BauBook",
+  "msgVeterinariEClinicheVeterinarie": "Veterinari e cliniche veterinarie",
+  "msgVeterinariEContatti": "Veterinari e contatti",
+  "msgVeterinariToelettatoriPensioniENumeriDiEmergenza": "Veterinari, toelettatori, pensioni e numeri di emergenza.",
+  "msgVeterinario": "Veterinario",
+  "msgVeterinarioOpzionale": "Veterinario (opzionale)",
+  "msgVeterinarioAggiornato": "Veterinario aggiornato",
+  "msgVeterinarioDiFiduciaEClinica": "Veterinario di fiducia e clinica",
+  "msgVisitaFarmaco": "Visita / farmaco",
+  "msgVisitaProgrammata": "Visita programmata",
+  "msgVisitaProgrammataSaraNelCalendarioConPromemoria": "Visita programmata: sarà nel calendario con promemoria 7 giorni prima.",
+  "msgVisitaVeterinaria": "Visita veterinaria",
+  "msgVisiteEFarmaci": "Visite e farmaci",
+  "msgVisiteVeterinarie": "Visite veterinarie",
+  "msgVisiteVeterinarieEFarmaci": "Visite veterinarie e farmaci",
+  "msgVuoiAggiungereIDatiDelTuoVeterinario": "Vuoi aggiungere i dati del tuo veterinario? Così potrai contattarlo rapidamente!",
+  "msgVuoiAggiungereIlPacchettoDiMuffinA": "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?",
+  "msgVuoiAttivareLAssistenteDiBauBookTiAiutera": "Vuoi attivare l’Assistente di BauBook? Ti aiuterà con consigli e informazioni utili sui tuoi animali.",
+  "msgWhatsAppNonEInstallatoONonSupporta": "WhatsApp non è installato o non supporta gli sticker.",
+  "msgAllegatiNonDisponibili": "allegati non disponibili",
+  "msgAllegatoNonDisponibile": "allegato non disponibile",
+  "msgAnimale_95a0c816": "animale",
+  "msgAnimali": "animali",
+  "msgAnni": "anni",
+  "msgAnno": "anno",
+  "msgCane_df392201": "cane",
+  "msgCani": "cani",
+  "msgChiaveAPI_279df770": "chiave API",
+  "msgChiaviAPI": "chiavi API",
+  "msgDaSomministrareOggi": "da somministrare oggi",
+  "msgDataV": "data {v}",
+  "@msgDataV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgDomani": "domani",
+  "msgE": "e",
+  "msgEntro7Giorni": "entro 7 giorni",
+  "msgEsGpt4oMini": "es. gpt-4o-mini",
+  "msgFineV": "fine {v}",
+  "@msgFineV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgFinoAl": "fino al",
+  "msgFinoAlV": "fino al {v}",
+  "@msgFinoAlV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgGatti": "gatti",
+  "msgGatto_aef5629b": "gatto",
+  "msgIRecord": "i record",
+  "msgIeri": "ieri",
+  "msgIlRecord": "il record",
+  "msgInScadenzaOggi": "in scadenza oggi",
+  "msgLibrettiSalvatiSulDispositivo": "libretti salvati sul dispositivo",
+  "msgLibrettoSalvatoSulDispositivo": "libretto salvato sul dispositivo",
+  "msgMese": "mese",
+  "msgMesi": "mesi",
+  "msgMgPerKg": "mg per kg",
+  "msgMgPerMl": "mg per ml",
+  "msgModifica_05903089": "modifica",
+  "msgModifiche": "modifiche",
+  "msgNonSterilizzato": "non sterilizzato",
+  "msgNoteAggiornate": "note aggiornate",
+  "msgOggi_7efe2090": "oggi",
+  "msgPosologiaV_46eb3c39": "posologia \"{v}\"",
+  "@msgPosologiaV_46eb3c39": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPosologiaV_ba80aff4": "posologia: {v}",
+  "@msgPosologiaV_ba80aff4": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgProgrammata": "programmata",
+  "msgProssimaV": "prossima {v}",
+  "@msgProssimaV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgProssimaV_e0b178d9": "prossima: {v}",
+  "@msgProssimaV_e0b178d9": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgRipristinate": "ripristinate",
+  "msgScadeDomani": "scade domani",
+  "msgScadenza_043ffcde": "scadenza",
+  "msgScadenze": "scadenze",
+  "msgScaduta": "scaduta",
+  "msgScadute": "scadute",
+  "msgScadutoDaNG": "scaduto da {n} g",
+  "@msgScadutoDaNG": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgScadutoDaNGiorni": "scaduto da {n} giorni",
+  "@msgScadutoDaNGiorni": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSterilizzata": "sterilizzata",
+  "msgSterilizzato": "sterilizzato",
+  "msgTatuaggio_f0fb81fd": "tatuaggio",
+  "msgTerapia_04841ef2": "terapia",
+  "msgTitoloV": "titolo \"{v}\"",
+  "@msgTitoloV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTra7Giorni": "tra 7 giorni",
+  "msgTraNG": "tra {n} g",
+  "@msgTraNG": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTraNGiorni": "tra {n} giorni",
+  "@msgTraNGiorni": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgValoreV": "valore {v}",
+  "@msgValoreV": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "msgVeterinario_506f84b5": "veterinario",
+  "msgVoceNonLeggibileSaltata": "voce non leggibile saltata",
+  "msgVociNonLeggibiliSaltate": "voci non leggibili saltate",
+  "msgBInScadenzaOggi": "{b} in scadenza oggi",
+  "@msgBInScadenzaOggi": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "msgBScadeDomani": "{b} scade domani",
+  "@msgBScadeDomani": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "msgBDomani": "{b}: domani",
+  "@msgBDomani": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "msgBOggi": "{b}: oggi",
+  "@msgBOggi": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "msgBTra7Giorni": "{b}: tra 7 giorni",
+  "@msgBTra7Giorni": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "msgDaysGiorniSomministrati": "{days} giorni somministrati",
+  "@msgDaysGiorniSomministrati": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNamesEliminaTypeTitleDelDate": "{names} — Elimina {type}{title} del {date}",
+  "@msgNamesEliminaTypeTitleDelDate": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNamesModificaTypeTitleChanges": "{names} — Modifica {type}{title}: {changes}",
+  "@msgNamesModificaTypeTitleChanges": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "changes": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNAnimaliAggiuntiNames": "{n} animali aggiunti: {names}",
+  "@msgNAnimaliAggiuntiNames": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNCopie": "{n} copie",
+  "@msgNCopie": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNGiorniSomministrati": "{n} giorni somministrati",
+  "@msgNGiorniSomministrati": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNT": "{n} · {t}",
+  "@msgNT": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNMGiorni": "{n}/{m} giorni",
+  "@msgNMGiorni": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNTerapia": "{n}: terapia",
+  "@msgNTerapia": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNT_35763ab9": "{n}: {t}",
+  "@msgNT_35763ab9": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTDaSomministrareOggi": "{t} — da somministrare oggi",
+  "@msgTDaSomministrareOggi": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "msgEUnCodiceSegretoCheIdentificaIl": "È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.",
+  "ageYears": "{count, plural, =0{{count} anni} =1{1 anno} other{{count} anni}}",
+  "@ageYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageMonths": "{count, plural, =0{{count} mesi} =1{1 mese} other{{count} mesi}}",
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEveryDays": "{count, plural, =0{Ogni {count} giorni} =1{Ogni giorno} other{Ogni {count} giorni}}",
+  "@repeatEveryDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCopies": "{count, plural, =0{{count} copie} =1{1 copia} other{{count} copie}}",
+  "@backupCopies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueInDays": "{count, plural, =0{tra {count} giorni} =1{tra 1 giorno} other{tra {count} giorni}}",
+  "@dueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueDays": "{count, plural, =0{scaduto da {count} giorni} =1{scaduto da 1 giorno} other{scaduto da {count} giorni}}",
+  "@overdueDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treatmentDays": "{count, plural, =0{{count} giorni somministrati} =1{1 giorno somministrato} other{{count} giorni somministrati}}",
+  "@treatmentDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "petsAdded": "{count, plural, =0{{count} animali aggiunti: {names}} =1{1 animale aggiunto: {names}} other{{count} animali aggiunti: {names}}}",
+  "@petsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dogCount": "{count, plural, =0{cani} =1{cane} other{cani}}",
+  "@dogCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catCount": "{count, plural, =0{gatti} =1{gatto} other{gatti}}",
+  "@catCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueCount": "{count, plural, =0{scadenze} =1{scadenza} other{scadenze}}",
+  "@dueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueCount": "{count, plural, =0{scadute} =1{scaduta} other{scadute}}",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localizedDate": "{date}",
+  "@localizedDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "stickerCount": "{count, plural, =0{{count} sticker} =1{1 sticker} other{{count} sticker}}",
+  "@stickerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localizedShortDate": "{date}",
+  "@localizedShortDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      }
+    }
+  },
+  "therapyFrom": "Dal {start}",
+  "@therapyFrom": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "therapyDateRange": "Dal {start} al {end}",
+  "@therapyDateRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantUnknownAnimals": "Non trovo questi animali: {names}.",
+  "@assistantUnknownAnimals": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantUnknownEntries": "Non trovo queste voci: {names}.",
+  "@assistantUnknownEntries": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantUpdated": "{count, plural, =0{Fatto! Ho aggiornato il libretto ({count} modifiche). ✅} =1{Fatto! Ho aggiornato il libretto ({count} modifica). ✅} other{Fatto! Ho aggiornato il libretto ({count} modifiche). ✅}}",
+  "@assistantUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseEntryCount": "{count, plural, =0{{count} voci} =1{{count} voce} other{{count} voci}}",
+  "@expenseEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoredAnimalCount": "{count, plural, =0{{count} animali} =1{{count} animale} other{{count} animali}}",
+  "@restoredAnimalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skippedEntryCount": "{count, plural, =0{{count} voci non leggibili saltate} =1{{count} voce non leggibile saltata} other{{count} voci non leggibili saltate}}",
+  "@skippedEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skippedFileCount": "{count, plural, =0{{count} allegati non disponibili} =1{{count} allegato non disponibile} other{{count} allegati non disponibili}}",
+  "@skippedFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoredKeyCount": "{count, plural, =0{{count} chiavi API ripristinate} =1{{count} chiave API ripristinata} other{{count} chiavi API ripristinate}}",
+  "@restoredKeyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAnimalConfirmation": "Eliminare {name} e tutti i suoi dati?",
+  "customAiProvider": "Altro provider OpenAI",
+  "@deleteAnimalConfirmation": {
+    "description": "Conferma prima di eliminare un animale e i suoi dati. Il nome è un valore personale.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@customAiProvider": {
+    "description": "Nome del provider AI compatibile OpenAI configurato manualmente."
+  },
+  "regionalTitle": "Lingua e formati",
+  "regionalWeight": "Unità di peso",
+  "regionalDistance": "Unità di distanza",
+  "regionalVolume": "Unità di volume",
+  "regionalCurrency": "Valuta",
+  "regionalHint": "Le unità e la valuta cambiano solo le etichette, anche per i dati già registrati. Nessun valore viene convertito. Le donazioni restano in euro.",
+  "regionalWeightLabel": "Peso ({unit})",
+  "@regionalWeightLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalWeightChart": "Andamento del peso ({unit})",
+  "@regionalWeightChart": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalMgPerUnit": "mg per {unit}",
+  "@regionalMgPerUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalDoseWeight": "Dose: {dose} · peso {weight}",
+  "@regionalDoseWeight": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalDoseHint": "Peso {weight}: inserisci {rate}.",
+  "@regionalDoseHint": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalCostLabel": "Costo in {currency} (opzionale)",
+  "@regionalCostLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalPounds": "Libbre (lb)",
+  "regionalMiles": "Miglia (mi)",
+  "regionalFlOz": "Once fluide statunitensi (US fl oz)",
+  "regionalDoseUnitsHint": "Verifica che il peso registrato e i valori prescritti siano espressi nelle unità indicate. Cambiare le etichette non converte i valori (mg/kg non equivale a mg/lb, né mg/mL a mg/US fl oz)."
+}

@@ -11,6 +11,7 @@ import '../store.dart';
 import '../theme.dart';
 import 'ai_models_screen.dart';
 import '../l10n.dart';
+import '../dictation.dart' show speechLocale;
 
 /// Pulsante tondo dell'assistente, come il chatbot di TernaPlace.
 class AssistantButton extends StatelessWidget {
@@ -44,10 +45,10 @@ void openAssistant(BuildContext context) {
         value: store,
         child: Scaffold(
           appBar: BauAppBar(
-            title: tr('Assistente'),
+            title: l10n.msgAssistente,
             actions: [
               BauRoundButton(
-                tooltip: tr('Modelli AI'),
+                tooltip: l10n.msgModelliAI,
                 icon: Icons.settings_outlined,
                 onTap: () => Navigator.push(
                   context,
@@ -108,7 +109,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
       context: context,
       barrierDismissible: !first,
       builder: (ctx) => AlertDialog(
-        title: Text(tr('Disclaimer — Assistente AI')),
+        title: Text(l10n.msgDisclaimerAssistenteAI),
         scrollable: true,
         content: Text(
           [
@@ -120,7 +121,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(tr('Ho capito')),
+            child: Text(l10n.msgHoCapito),
           ),
         ],
       ),
@@ -134,41 +135,29 @@ class _AssistantScreenState extends State<AssistantScreen> {
   Future<void> _showProviderHelp(BuildContext context) => showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(tr('Guida ai provider AI e alle chiavi API')),
+      title: Text(l10n.msgGuidaAiProviderAIEAlleChiavi),
       scrollable: true,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            tr('1. Cosa sono i provider AI?'),
+            l10n.msg1CosaSonoIProviderAI,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          Text(
-            tr(
-              'Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.',
-            ),
-          ),
+          Text(l10n.msgSonoServiziEsterniCheElaboranoIComandi),
           const SizedBox(height: 12),
           Text(
-            tr('2. Cos’è una chiave API?'),
+            l10n.msg2CoseUnaChiaveAPI,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          Text(
-            tr(
-              'È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.',
-            ),
-          ),
+          Text(l10n.msgEUnCodiceSegretoCheIdentificaIl),
           const SizedBox(height: 12),
           Text(
-            tr('3. Come ottenerla e configurarla'),
+            l10n.msg3ComeOttenerlaEConfigurarla,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          Text(
-            tr(
-              'Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.',
-            ),
-          ),
+          Text(l10n.msgScegliUnProviderQuiSottoAccediO),
           for (final p in AiProvider.values)
             if (p.keyUrl.isNotEmpty)
               ListTile(
@@ -182,30 +171,22 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 ),
               ),
           Text(
-            tr('4. Altro provider (compatibile OpenAI)'),
+            l10n.msg4AltroProviderCompatibileOpenAI,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          Text(
-            tr(
-              'Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.',
-            ),
-          ),
+          Text(l10n.msgSeIlTuoServizioNonEIn),
           const SizedBox(height: 12),
           Text(
-            tr('5. Se non funziona'),
+            l10n.msg5SeNonFunziona,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          Text(
-            tr(
-              'Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.',
-            ),
-          ),
+          Text(l10n.msgControllaCheLaChiaveSiaCompletaE),
         ],
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: Text(tr('Chiudi')),
+          child: Text(l10n.msgChiudi),
         ),
       ],
     ),
@@ -231,18 +212,21 @@ class _AssistantScreenState extends State<AssistantScreen> {
     if (!mounted) return;
     if (!ok) {
       msg.showSnackBar(
-        SnackBar(
+        muffinToast(
+          kind: BauToastKind.warning,
           content: Text(
-            tr('Riconoscimento vocale non disponibile o permesso negato'),
+            l10n.msgRiconoscimentoVocaleNonDisponibileOPermessoNegato,
           ),
         ),
       );
       return;
     }
+    final locale = await speechLocale(_speech);
+    if (!mounted) return;
     setState(() => _listening = true);
     await _speech.listen(
       listenOptions: stt.SpeechListenOptions(
-        localeId: 'it_IT',
+        localeId: locale,
         partialResults: true,
       ),
       onResult: (r) {
@@ -297,7 +281,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
     }
     if (store.dogs.isEmpty) {
       setState(
-        () => _msgs.add(_Msg(false, tr('Aggiungi prima almeno un animale.'))),
+        () => _msgs.add(_Msg(false, l10n.msgAggiungiPrimaAlmenoUnAnimale)),
       );
       return;
     }
@@ -342,9 +326,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
       _msgs.add(_Msg(false, error.message));
     } catch (error) {
       debugPrint('Assistant request failed: ${error.runtimeType}');
-      _msgs.add(
-        _Msg(false, tr('Impossibile completare la richiesta. Riprova.')),
-      );
+      _msgs.add(_Msg(false, l10n.msgImpossibileCompletareLaRichiestaRiprova));
     }
     if (!mounted) return;
     setState(() => _busy = false);
@@ -371,9 +353,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
           child: AlertDialog(
             title: Row(
               children: [
-                Expanded(child: Text(tr('Provider AI'))),
+                Expanded(child: Text(l10n.msgProviderAI)),
                 IconButton(
-                  tooltip: tr('Aiuto provider e chiavi API'),
+                  tooltip: l10n.msgAiutoProviderEChiaviAPI,
                   icon: const Icon(Icons.help_outline),
                   onPressed: saving ? null : () => _showProviderHelp(ctx),
                 ),
@@ -387,7 +369,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   children: [
                     DropdownButtonFormField<AiProvider>(
                       initialValue: prov,
-                      decoration: InputDecoration(labelText: tr('Provider')),
+                      decoration: InputDecoration(labelText: l10n.msgProvider),
                       items: [
                         for (final p in AiProvider.values)
                           DropdownMenuItem(value: p, child: Text(p.label)),
@@ -406,11 +388,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
                         keyboardType: TextInputType.url,
                         autocorrect: false,
                         decoration: InputDecoration(
-                          labelText: tr('URL endpoint *'),
+                          labelText: l10n.msgURLEndpoint,
                           hintText: 'https://host/v1',
-                          helperText: tr(
-                            'Base del servizio o endpoint …/chat/completions',
-                          ),
+                          helperText:
+                              l10n.msgBaseDelServizioOEndpointChatCompletions,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -418,21 +399,17 @@ class _AssistantScreenState extends State<AssistantScreen> {
                         controller: modelCtrl,
                         autocorrect: false,
                         decoration: InputDecoration(
-                          labelText: tr('Modello *'),
-                          hintText: tr('es. gpt-4o-mini'),
-                          helperText: tr(
-                            'Il primo della lista; altri da "Gestisci i modelli"',
-                          ),
+                          labelText: l10n.msgModello,
+                          hintText: l10n.msgEsGpt4oMini,
+                          helperText: l10n.msgIlPrimoDellaListaAltriDaGestisci,
                         ),
                       ),
                     ],
                     const SizedBox(height: 14),
                     Text(
-                      tr(
-                        prov == AiProvider.custom
-                            ? 'Qualsiasi servizio compatibile con l\'API OpenAI: URL e chiave restano solo su questo dispositivo.'
-                            : 'Crea la chiave gratis, resta salvata solo su questo dispositivo.',
-                      ),
+                      (prov == AiProvider.custom
+                          ? l10n.msgQualsiasiServizioCompatibileConLAPIOpenAI
+                          : l10n.msgCreaLaChiaveGratisRestaSalvataSolo),
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.4,
@@ -449,9 +426,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                             minimumSize: const Size(0, 32),
                           ),
                           icon: const Icon(Icons.open_in_new, size: 16),
-                          label: Text(
-                            trp('Registrati su {u}', {'u': prov.keyUrl}),
-                          ),
+                          label: Text(l10n.msgRegistratiSuU(prov.keyUrl)),
                           onPressed: () => launchUrl(
                             Uri.parse('https://${prov.keyUrl}'),
                             mode: LaunchMode.externalApplication,
@@ -465,8 +440,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
                       obscureText: true,
                       decoration: InputDecoration(
                         labelText: prov == AiProvider.custom
-                            ? 'API key *'
-                            : 'API key',
+                            ? '${l10n.msgChiaveAPI} *'
+                            : l10n.msgChiaveAPI,
                       ),
                     ),
                     if (err.isNotEmpty)
@@ -488,7 +463,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                           minimumSize: const Size(0, 32),
                         ),
                         icon: const Icon(Icons.memory, size: 16),
-                        label: Text(tr('Gestisci i modelli…')),
+                        label: Text(l10n.msgGestisciIModelli),
                         onPressed: () {
                           Navigator.pop(dialogCtx);
                           Navigator.push(
@@ -507,7 +482,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
             actions: [
               TextButton(
                 onPressed: saving ? null : () => Navigator.pop(dialogCtx),
-                child: Text(tr('Annulla')),
+                child: Text(l10n.msgAnnulla),
               ),
               TextButton(
                 onPressed: saving
@@ -562,14 +537,13 @@ class _AssistantScreenState extends State<AssistantScreen> {
                           if (ctx.mounted) {
                             setD(() {
                               saving = false;
-                              err = tr(
-                                'Impossibile completare il salvataggio. Riprova.',
-                              );
+                              err = l10n
+                                  .msgImpossibileCompletareIlSalvataggioRiprova;
                             });
                           }
                         }
                       },
-                child: BauSavingLabel(saving: saving, label: tr('Salva')),
+                child: BauSavingLabel(saving: saving, label: l10n.msgSalva),
               ),
             ],
           ),
@@ -604,12 +578,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
       setState(() {
         m.resolved = true;
         final n = m.actions.length;
-        _msgs.add(
-          _Msg(
-            false,
-            'Fatto! Ho aggiornato il libretto ($n ${n == 1 ? 'modifica' : 'modifiche'}). ✅',
-          ),
-        );
+        _msgs.add(_Msg(false, l10n.assistantUpdated(n)));
       });
     } catch (error) {
       if (mounted) showSaveError(context, error);
@@ -638,9 +607,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   child: Column(
                     children: [
                       Text(
-                        tr(
-                          'Ciao! Dimmi cosa registrare, ad esempio: "Aggiungi una vaccinazione a Remì per oggi" oppure "Antiparassitario per tutti gli animali ieri".',
-                        ),
+                        l10n.msgCiaoDimmiCosaRegistrareAdEsempioAggiungi,
                         textAlign: TextAlign.center,
                         style: BauDesign.body.copyWith(
                           fontSize: 14.5,
@@ -651,9 +618,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        tr(
-                          'Posso registrare vaccinazioni, antiparassitari, sverminazioni, pesi, analisi, terapie, visite e interventi; consultare storico e scadenze; correggere o eliminare voci. Scrivi «Cosa posso fare?» per l\'elenco completo.',
-                        ),
+                        l10n.msgPossoRegistrareVaccinazioniAntiparassitariSverminazioniPesiAnalisi,
                         textAlign: TextAlign.center,
                         style: BauDesign.body.copyWith(
                           fontSize: 13,
@@ -679,7 +644,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
           ),
           child: Text(
-            tr('Disclaimer'),
+            l10n.msgDisclaimer,
             style: BauDesign.body.copyWith(
               fontSize: 12,
               color: BauDesign.action,
@@ -701,7 +666,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     size: 21,
                     color: BauDesign.brown,
                   ),
-                  tooltip: tr('Chiave API'),
+                  tooltip: l10n.msgChiaveAPI,
                   onPressed: _askKey,
                 ),
                 Expanded(
@@ -710,7 +675,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     onSubmitted: (_) => _send(),
                     textInputAction: TextInputAction.send,
                     decoration: InputDecoration(
-                      hintText: tr('Scrivi un comando…'),
+                      hintText: l10n.msgScriviUnComando,
                       filled: false,
                       isDense: true,
                       border: InputBorder.none,
@@ -729,7 +694,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     size: 22,
                     color: _listening ? Pal.red : BauDesign.action,
                   ),
-                  tooltip: tr('Input vocale'),
+                  tooltip: l10n.msgInputVocale,
                   onPressed: _busy ? null : _toggleMic,
                 ),
                 const SizedBox(width: 2),
@@ -827,7 +792,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   children: [
                     Expanded(
                       child: BauPrimaryButton(
-                        label: tr('Conferma'),
+                        label: l10n.msgConferma,
                         busy: m.saving,
                         onTap: () => _confirm(m),
                       ),
@@ -835,7 +800,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: BauSecondaryButton(
-                        label: tr('Annulla'),
+                        label: l10n.msgAnnulla,
                         onTap: m.saving
                             ? null
                             : () => setState(() => m.resolved = true),

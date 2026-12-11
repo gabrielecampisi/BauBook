@@ -35,7 +35,9 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
           canPop: !saving,
           child: AlertDialog(
             title: Text(
-              existing == null ? tr('Nuovo contatto') : tr('Modifica contatto'),
+              existing == null
+                  ? l10n.msgNuovoContatto
+                  : l10n.msgModificaContatto,
             ),
             content: AbsorbPointer(
               absorbing: saving,
@@ -46,33 +48,33 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
                     TextField(
                       controller: name,
                       textCapitalization: TextCapitalization.words,
-                      decoration: InputDecoration(labelText: tr('Nome')),
+                      decoration: InputDecoration(labelText: l10n.msgNome),
                     ),
                     const SizedBox(height: 10),
                     TextField(
                       controller: role,
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
-                        labelText: tr('Ruolo (es. Toelettatore)'),
+                        labelText: l10n.msgRuoloEsToelettatore,
                       ),
                     ),
                     const SizedBox(height: 10),
                     TextField(
                       controller: phone,
                       keyboardType: TextInputType.phone,
-                      decoration: InputDecoration(labelText: tr('Telefono')),
+                      decoration: InputDecoration(labelText: l10n.msgTelefono),
                     ),
                     const SizedBox(height: 10),
                     TextField(
                       controller: email,
                       keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(labelText: tr('Email')),
+                      decoration: InputDecoration(labelText: l10n.msgEmail),
                     ),
                     const SizedBox(height: 10),
                     TextField(
                       controller: notes,
                       maxLines: 2,
-                      decoration: InputDecoration(labelText: tr('Note')),
+                      decoration: InputDecoration(labelText: l10n.msgNote),
                     ),
                   ],
                 ),
@@ -81,7 +83,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
             actions: [
               TextButton(
                 onPressed: saving ? null : () => Navigator.pop(ctx, false),
-                child: Text(tr('Annulla')),
+                child: Text(l10n.msgAnnulla),
               ),
               TextButton(
                 onPressed: saving
@@ -118,7 +120,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
                           }
                         }
                       },
-                child: BauSavingLabel(saving: saving, label: tr('Salva')),
+                child: BauSavingLabel(saving: saving, label: l10n.msgSalva),
               ),
             ],
           ),
@@ -132,16 +134,16 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(tr('Elimina contatto')),
-        content: Text(tr('Eliminare questo contatto?')),
+        title: Text(l10n.msgEliminaContatto),
+        content: Text(l10n.msgEliminareQuestoContatto),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(tr('Annulla')),
+            child: Text(l10n.msgAnnulla),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(tr('Elimina')),
+            child: Text(l10n.msgElimina),
           ),
         ],
       ),
@@ -194,7 +196,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          c.name.isEmpty ? tr('Senza nome') : c.name,
+                          c.name.isEmpty ? l10n.msgSenzaNome : c.name,
                           style: BauDesign.title.copyWith(fontSize: 18),
                         ),
                         if (c.role.isNotEmpty)
@@ -210,7 +212,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: tr('Elimina'),
+                    tooltip: l10n.msgElimina,
                     icon: const Icon(Icons.delete_outline, color: Pal.red),
                     onPressed: () => _delete(c),
                   ),
@@ -223,7 +225,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 10, right: 8),
                   child: BauSecondaryButton(
-                    label: tr('Chiama'),
+                    label: l10n.msgChiama,
                     icon: Icons.call_rounded,
                     onTap: () => _call(c.phone),
                   ),
@@ -239,7 +241,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
     return SettingsPageLayout(
-      title: tr('Contatti Utili'),
+      title: l10n.msgContattiUtili,
       bottomPadding: 96,
       floatingActionButton: FloatingActionButton(
         onPressed: () => _edit(),
@@ -257,15 +259,13 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
             child: Column(
               children: [
                 Text(
-                  tr('Qui trovi i contatti utili per il tuo animale!'),
+                  l10n.msgQuiTroviIContattiUtiliPerIl,
                   textAlign: TextAlign.center,
                   style: BauDesign.title.copyWith(fontSize: 16 * scale),
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  tr(
-                    'Salva veterinari, toelettatori, pensioni e altri numeri importanti: li avrai sempre a portata di mano.',
-                  ),
+                  l10n.msgSalvaVeterinariToelettatoriPensioniEAltriNumeri,
                   textAlign: TextAlign.center,
                   style: BauDesign.body.copyWith(
                     fontSize: 14 * scale,
@@ -282,7 +282,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
             color: Colors.transparent,
             child: ListTile(
               leading: const Icon(Icons.location_on),
-              title: Text(tr('Cerca Veterinari e Cliniche in zona')),
+              title: Text(l10n.msgCercaVeterinariEClinicheInZona),
               trailing: const BauChevron(),
               onTap: () => openNearbyVets(context),
             ),
@@ -294,7 +294,7 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
             child: BauPanel(
               padding: const EdgeInsets.all(24),
               child: Text(
-                tr('Nessun contatto salvato.'),
+                l10n.msgNessunContattoSalvato,
                 textAlign: TextAlign.center,
                 style: BauDesign.body.copyWith(color: Colors.grey.shade600),
               ),

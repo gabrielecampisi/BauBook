@@ -56,8 +56,12 @@ Future<void> _payPal(BuildContext context, [String amount = '']) async {
   );
   final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
   if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(tr('Impossibile aprire PayPal'))));
+    ScaffoldMessenger.of(context).showSnackBar(
+      muffinToast(
+        kind: BauToastKind.error,
+        content: Text(l10n.msgImpossibileAprirePayPal),
+      ),
+    );
   }
 }
 
@@ -83,7 +87,7 @@ class _DonationScreenState extends State<_DonationScreen> {
 
   @override
   Widget build(BuildContext context) => SettingsPageLayout(
-    title: tr('Sostieni BauBook'),
+    title: l10n.msgSostieniBauBook,
     children: (width, scale) {
       final heroSize = (width * .34).clamp(110.0, 204.0);
       final stacked =
@@ -105,9 +109,7 @@ class _DonationScreenState extends State<_DonationScreen> {
               14 * scale,
             ),
             child: Text(
-              tr(
-                'Ciao! Sono Muffin! BauBook è nata dall\'amore per gli animali e voglio che rimanga gratuita e senza pubblicità. Se ti va, puoi regalarmi un biscottino! Prometto di non mangiarli tutti insieme... forse!',
-              ),
+              l10n.msgCiaoSonoMuffinBauBookENataDall,
               textAlign: TextAlign.center,
               style: BauDesign.body.copyWith(
                 fontSize: 16 * scale,
@@ -137,7 +139,7 @@ class _DonationScreenState extends State<_DonationScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        tr('Scegli il tuo biscotto per Muffin'),
+                        l10n.msgScegliIlTuoBiscottoPerMuffin,
                         textAlign: TextAlign.center,
                         style: BauDesign.title.copyWith(
                           fontSize: 17.5 * scale,
@@ -179,7 +181,7 @@ class _DonationScreenState extends State<_DonationScreen> {
         SizedBox(height: 10 * scale),
         BauPrimaryButton(
           key: const ValueKey('donation-paypal'),
-          label: tr('Regala un biscotto a Muffin'),
+          label: l10n.msgRegalaUnBiscottoAMuffin,
           leading: Icons.card_giftcard_rounded,
           trailing: Icons.arrow_forward_rounded,
           onTap: () =>
@@ -334,7 +336,7 @@ Future<void> showChangelogDialog(BuildContext context) => showDialog(
       children: [
         const Icon(Icons.new_releases_outlined, size: 20, color: Pal.blue),
         const SizedBox(width: 8),
-        Expanded(child: Text(tr('Novità'))),
+        Expanded(child: Text(l10n.msgNovita)),
       ],
     ),
     content: SizedBox(
@@ -399,7 +401,7 @@ Future<void> showChangelogDialog(BuildContext context) => showDialog(
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(ctx),
-        child: Text(tr('Chiudi')),
+        child: Text(l10n.msgChiudi),
       ),
     ],
   ),
@@ -422,7 +424,7 @@ class _MoreSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SettingsPageLayout(
-    title: tr('Impostazioni'),
+    title: l10n.msgImpostazioni,
     children: (width, scale) => [
       SettingsHero(
         asset: 'assets/muffin_impostazioni.webp',
@@ -435,9 +437,7 @@ class _MoreSheet extends StatelessWidget {
           radius: 23 * scale,
           padding: EdgeInsets.all(14 * scale),
           child: Text(
-            tr(
-              'Qui trovi altre funzionalità e le impostazioni per sfruttare al meglio BauBook',
-            ),
+            l10n.msgQuiTroviAltreFunzionalitaELeImpostazioni,
             textAlign: TextAlign.center,
             style: BauDesign.body.copyWith(
               fontSize: 15 * scale,
@@ -456,15 +456,15 @@ class _MoreSheet extends StatelessWidget {
             key: const ValueKey('settings-first-panel'),
             icon: Icons.share,
             colors: const [Color(0xff33d3ff), Color(0xff0070d5)],
-            title: tr("Condividi l'app"),
-            subtitle: tr('Consiglia BauBook ai tuoi amici'),
+            title: l10n.msgCondividiLApp,
+            subtitle: l10n.msgConsigliaBauBookAiTuoiAmici,
             onTap: () => _showShare(context),
           ),
           _SettingsTile(
             scale: scale,
             icon: Icons.language,
             colors: const [Color(0xff7cc4ff), Color(0xff2a6fd6)],
-            title: tr('Lingua'),
+            title: l10n.msgLingua,
             subtitle: languageLabel(
               context.watch<AppStore>().languagePreference,
             ),
@@ -474,8 +474,8 @@ class _MoreSheet extends StatelessWidget {
             scale: scale,
             icon: Icons.cloud_sync,
             colors: const [Color(0xff75e58a), Color(0xff009b70)],
-            title: tr('Backup e ripristino'),
-            subtitle: tr('Salva o ripristina dati e foto.'),
+            title: l10n.msgBackupERipristino,
+            subtitle: l10n.msgSalvaORipristinaDatiEFoto,
             onTap: () => _openScreen(context, const BackupScreen()),
           ),
           _SettingsTile(
@@ -483,8 +483,8 @@ class _MoreSheet extends StatelessWidget {
             icon: Icons.cookie,
             colors: const [Color(0xffffdf54), Color(0xffefa307)],
             iconColor: const Color(0xff93500c),
-            title: tr('Regala un biscotto a Muffin'),
-            subtitle: tr('Sostieni lo sviluppo di BauBook'),
+            title: l10n.msgRegalaUnBiscottoAMuffin,
+            subtitle: l10n.msgSostieniLoSviluppoDiBauBook,
             heart: true,
             onTap: () => _openScreen(context, const _DonationScreen()),
           ),
@@ -492,34 +492,32 @@ class _MoreSheet extends StatelessWidget {
             scale: scale,
             icon: Icons.contacts_outlined,
             colors: const [Color(0xffaa8df9), Color(0xff6542b7)],
-            title: tr('Contatti Utili'),
-            subtitle: tr(
-              'Veterinari, toelettatori, pensioni e numeri di emergenza.',
-            ),
+            title: l10n.msgContattiUtili,
+            subtitle: l10n.msgVeterinariToelettatoriPensioniENumeriDiEmergenza,
             onTap: () => _openScreen(context, const UsefulContactsScreen()),
           ),
           _SettingsTile(
             scale: scale,
             icon: Icons.location_on_rounded,
             colors: const [Color(0xff32c8f5), Color(0xff006cbf)],
-            title: tr('Ricerca Veterinari'),
-            subtitle: tr('Ricerca Veterinari e Cliniche in zona'),
+            title: l10n.msgRicercaVeterinari,
+            subtitle: l10n.msgRicercaVeterinariEClinicheInZona,
             onTap: () => _openScreen(context, const NearbyVetsScreen()),
           ),
           _SettingsTile(
             scale: scale,
             icon: Icons.emoji_emotions_outlined,
             colors: const [Color(0xff75e58a), Color(0xff009b70)],
-            title: tr('Sticker di Muffin'),
-            subtitle: tr('Porta Muffin nelle tue conversazioni!'),
+            title: l10n.msgStickerDiMuffin,
+            subtitle: l10n.msgPortaMuffinNelleTueConversazioni,
             onTap: () => _openScreen(context, const StickersScreen()),
           ),
           _SettingsTile(
             scale: scale,
             icon: Icons.new_releases_outlined,
             colors: const [Color(0xff38c7ff), Color(0xff1178d0)],
-            title: tr('Novità'),
-            subtitle: tr('Versioni e cambiamenti di BauBook'),
+            title: l10n.msgNovita,
+            subtitle: l10n.msgVersioniECambiamentiDiBauBook,
             version: 'v$appVersion',
             onTap: () {
               final nav = Navigator.of(context);
@@ -687,7 +685,7 @@ class _SettingsTile extends StatelessWidget {
 
 Future<void> _shareUrl(String url) => SharePlus.instance.share(
   ShareParams(
-    text: '${tr('BauBook, il libretto sanitario per i tuoi animali')}: $url',
+    text: '${l10n.msgBauBookIlLibrettoSanitarioPerITuoi}: $url',
     subject: 'BauBook',
   ),
 );
@@ -698,9 +696,12 @@ Future<void> _openUrl(BuildContext context, String url) async {
     mode: LaunchMode.externalApplication,
   );
   if (!ok && context.mounted) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(tr('Impossibile aprire il link'))));
+    ScaffoldMessenger.of(context).showSnackBar(
+      muffinToast(
+        kind: BauToastKind.error,
+        content: Text(l10n.msgImpossibileAprireIlLink),
+      ),
+    );
   }
 }
 
@@ -718,7 +719,7 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
   Widget _qr(BuildContext context, String url, String label) {
     final side = (MediaQuery.sizeOf(context).width - 164).clamp(72.0, 176.0);
     return Semantics(
-      label: '${tr('Codice QR')}: $label',
+      label: '${l10n.msgCodiceQR}: $label',
       image: true,
       child: Container(
         padding: const EdgeInsets.all(10),
@@ -746,7 +747,7 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
         child: FilledButton.icon(
           onPressed: () => _shareUrl(url),
           icon: const Icon(Icons.ios_share, size: 19),
-          label: Text(tr('Condividi link')),
+          label: Text(l10n.msgCondividiLink),
         ),
       ),
       const SizedBox(width: 8),
@@ -754,7 +755,7 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
         child: FilledButton.icon(
           onPressed: () => _openUrl(context, url),
           icon: const Icon(Icons.open_in_new, size: 18),
-          label: Text(tr('Apri pagina')),
+          label: Text(l10n.msgApriPagina),
         ),
       ),
     ],
@@ -770,15 +771,13 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
   Widget _dialog(BuildContext context, bool ios) {
     return AlertDialog(
       backgroundColor: BauDesign.cream,
-      title: Text(tr('Condividi app'), style: BauDesign.title),
+      title: Text(l10n.msgCondividiApp, style: BauDesign.title),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              tr(
-                'Inquadra il codice con un altro telefono per scaricare BauBook.',
-              ),
+              l10n.msgInquadraIlCodiceConUnAltroTelefono,
               textAlign: TextAlign.center,
               style: BauDesign.body,
             ),
@@ -789,12 +788,12 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
             if (ios) ...[
               const SizedBox(height: 18),
               Text(
-                tr('Versione provvisoria di test'),
+                l10n.msgVersioneProvvisoriaDiTest,
                 textAlign: TextAlign.center,
                 style: BauDesign.body.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 10),
-              _qr(context, iosTestUrl, tr('Versione provvisoria di test')),
+              _qr(context, iosTestUrl, l10n.msgVersioneProvvisoriaDiTest),
               const SizedBox(height: 12),
               _buttons(context, iosTestUrl),
             ],
@@ -804,7 +803,7 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(tr('Chiudi')),
+          child: Text(l10n.msgChiudi),
         ),
       ],
     );

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:baubook/bau_design.dart';
 import 'package:baubook/l10n.dart';
+import 'package:baubook/regional_formats.dart';
 import 'package:baubook/screens/more_sheet.dart';
 import 'package:baubook/theme.dart';
 import 'package:flutter/rendering.dart';
@@ -15,6 +16,8 @@ void main() {
     t,
   ) async {
     final originalLang = L10n.code;
+    final originalFormats = RegionalFormats.current;
+    RegionalFormats.current = const RegionalFormats(currency: 'USD');
     final launches = <String>[];
     const channel = MethodChannel('plugins.flutter.io/url_launcher');
     final messenger =
@@ -30,6 +33,7 @@ void main() {
     addTearDown(() async {
       messenger.setMockMethodCallHandler(channel, null);
       L10n.code = originalLang;
+      RegionalFormats.current = originalFormats;
       t.view.resetPadding();
       t.view.resetViewPadding();
       await t.binding.setSurfaceSize(null);

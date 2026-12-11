@@ -6,6 +6,7 @@ import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../utils.dart';
+import '../regional_formats.dart';
 import 'dog_detail_screen.dart' show typeIcon;
 import '../l10n.dart';
 
@@ -27,31 +28,35 @@ class ExpensesScreen extends StatelessWidget {
     };
     final items = owners.keys.toList()
       ..sort((a, b) => b.date.compareTo(a.date));
-    final byYear = <int, double>{};
-    for (final e in items) {
-      byYear[e.date.year] = (byYear[e.date.year] ?? 0) + e.cost!;
+    final years = items.map((e) => e.date.year).toSet().toList()
+      ..sort((a, b) => b.compareTo(a));
+    final byYear = {
+      for (final y in years)
+        y: expenseTotals(items.where((e) => e.date.year == y)),
+    };
+    final total = expenseTotals(items);
+    final types = items.map((e) => e.type).toSet().toList();
+    final byType = {
+      for (final t in types) t: expenseTotals(items.where((e) => e.type == t)),
+    };
+    if (total.length <= 1) {
+      types.sort(
+        (a, b) => byType[b]!.values.first.compareTo(byType[a]!.values.first),
+      );
     }
-    final total = items.fold<double>(0, (s, e) => s + e.cost!);
-    final years = byYear.keys.toList()..sort((a, b) => b.compareTo(a));
-    final byType = <EntryType, double>{};
-    for (final e in items) {
-      byType[e.type] = (byType[e.type] ?? 0) + e.cost!;
-    }
-    final types = byType.keys.toList()
-      ..sort((a, b) => byType[b]!.compareTo(byType[a]!));
     final wide =
         MediaQuery.sizeOf(context).width >= 330 &&
         MediaQuery.textScalerOf(context).scale(10) <= 13;
     return Scaffold(
       appBar: BauAppBar(
-        title: d == null ? tr('Le mie spese') : '${tr('Spese')} · ${d.name}',
+        title: d == null ? l10n.msgLeMieSpese : '${l10n.msgSpese} · ${d.name}',
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           MuffinPerch(
             asset: 'assets/muffin_spese.webp',
-            message: tr('Tieni sotto controllo le spese del tuo animale!'),
+            message: l10n.msgTieniSottoControlloLeSpeseDelTuo,
             child: Container(
               padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
               decoration: BoxDecoration(
@@ -81,7 +86,7 @@ class ExpensesScreen extends StatelessWidget {
                               const SizedBox(width: 8),
                               Flexible(
                                 child: Text(
-                                  tr('Totale speso'),
+                                  l10n.msgTotaleSpeso,
                                   style: BauDesign.title.copyWith(
                                     color: Colors.white,
                                     fontSize: 17,
@@ -94,7 +99,11 @@ class ExpensesScreen extends StatelessWidget {
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              fmtEuro(total),
+                              total.length > 1
+                                  ? total.entries
+                                        .map((e) => formatMoney(e.value, e.key))
+                                        .join('\n')
+                                  : formatTotals(total),
                               style: BauDesign.title.copyWith(
                                 color: Colors.white,
                                 fontSize: 34,
@@ -138,7 +147,7 @@ class ExpensesScreen extends StatelessWidget {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      '$y · ${fmtEuro(byYear[y]!)}',
+                                      '$y · ${formatTotals(byYear[y]!)}',
                                       style: BauDesign.title.copyWith(
                                         color: BauDesign.action,
                                         fontSize: 15,
@@ -174,7 +183,7 @@ class ExpensesScreen extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            tr('Spese per tipologia'),
+                            l10n.msgSpesePerTipologia,
                             style: BauDesign.title.copyWith(fontSize: 18),
                           ),
                         ),
@@ -201,7 +210,7 @@ class ExpensesScreen extends StatelessWidget {
                                 fit: BoxFit.scaleDown,
                                 alignment: Alignment.centerRight,
                                 child: Text(
-                                  fmtEuro(byType[t]!),
+                                  formatTotals(byType[t]!),
                                   style: BauDesign.title.copyWith(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w800,
@@ -222,10 +231,8 @@ class ExpensesScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8),
               child: EmptyState(
                 icon: Icons.payments_outlined,
-                title: tr('Nessuna spesa registrata'),
-                message: tr(
-                  'Inserisci il costo nelle voci di vaccini, visite, terapie e interventi.',
-                ),
+                title: l10n.msgNessunaSpesaRegistrata,
+                message: l10n.msgInserisciIlCostoNelleVociDiVaccini,
               ),
             )
           else
@@ -259,7 +266,7 @@ class ExpensesScreen extends StatelessWidget {
                         border: Border.all(color: Colors.white, width: 1.5),
                       ),
                       child: Text(
-                        '${items.where((e) => e.date.year == y).length} voci · ${fmtEuro(byYear[y]!)}',
+                        '${l10n.expenseEntryCount(items.where((e) => e.date.year == y).length)} · ${formatTotals(byYear[y]!)}',
                         style: BauDesign.title.copyWith(
                           color: BauDesign.action,
                           fontSize: 15,
@@ -297,7 +304,7 @@ class ExpensesScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  e.title.isEmpty ? e.type.singular : e.title,
+                                  e.displayTitle,
                                   style: BauDesign.title.copyWith(fontSize: 17),
                                 ),
                                 Text(
@@ -312,13 +319,16 @@ class ExpensesScreen extends StatelessWidget {
                             margin: const EdgeInsets.symmetric(horizontal: 10),
                             color: BauDesign.stitch.withValues(alpha: .6),
                           ),
-                          Center(
-                            child: Text(
-                              fmtEuro(e.cost!),
-                              style: BauDesign.title.copyWith(
-                                color: BauDesign.action,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w800,
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                fmtCost(e),
+                                style: BauDesign.title.copyWith(
+                                  color: BauDesign.action,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ),

@@ -32,10 +32,10 @@ class _StickersScreenState extends State<StickersScreen> {
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);
 
-  void _message(String message) {
+  void _message(String message, BauToastKind kind) {
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(tr(message))));
+          .showSnackBar(muffinToast(content: Text(tr(message)), kind: kind));
     }
   }
 
@@ -45,7 +45,7 @@ class _StickersScreenState extends State<StickersScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(tr('Simulazione WhatsApp')),
+          title: Text(l10n.msgSimulazioneWhatsApp),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -53,26 +53,29 @@ class _StickersScreenState extends State<StickersScreen> {
                 Image.asset('${_folder}tray.png', width: 72, height: 72),
                 const SizedBox(height: 8),
                 Text(pack['name'] as String, style: BauDesign.title),
-                Text('${(pack['stickers'] as List).length} sticker'),
+                Text(l10n.stickerCount((pack['stickers'] as List).length)),
                 const SizedBox(height: 12),
-                Text(tr('Vuoi aggiungere il pacchetto di Muffin a WhatsApp?')),
+                Text(l10n.msgVuoiAggiungereIlPacchettoDiMuffinA),
               ],
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(tr('Annulla')),
+              child: Text(l10n.msgAnnulla),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(tr('Aggiungi')),
+              child: Text(l10n.msgAggiungi),
             ),
           ],
         ),
       );
       if (confirmed == true) {
-        _message('Simulazione completata. Nessuno sticker è stato installato.');
+        _message(
+          'Simulazione completata. Nessuno sticker è stato installato.',
+          BauToastKind.success,
+        );
       }
       return;
     }
@@ -85,14 +88,23 @@ class _StickersScreenState extends State<StickersScreen> {
             : null,
       );
       if (result == 'unavailable') {
-        _message('WhatsApp non è installato o non supporta gli sticker.');
+        _message(
+          'WhatsApp non è installato o non supporta gli sticker.',
+          BauToastKind.warning,
+        );
       } else if (result == 'failed') {
-        _message('Non è stato possibile aggiungere gli sticker.');
+        _message(
+          'Non è stato possibile aggiungere gli sticker.',
+          BauToastKind.error,
+        );
       } else if (result == 'added') {
-        _message('Sticker aggiunti a WhatsApp!');
+        _message('Sticker aggiunti a WhatsApp!', BauToastKind.success);
       }
     } catch (_) {
-      _message('Non è stato possibile aggiungere gli sticker.');
+      _message(
+        'Non è stato possibile aggiungere gli sticker.',
+        BauToastKind.error,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -131,11 +143,16 @@ class _StickersScreenState extends State<StickersScreen> {
         fileName: 'muffin_stickers.zip',
         bytes: data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
         mimeType: 'application/zip',
-        dialogTitle: tr('Scarica gli sticker'),
+        dialogTitle: l10n.msgScaricaGliSticker,
       );
-      if (path != null) _message('Pacchetto sticker salvato.');
+      if (path != null) {
+        _message('Pacchetto sticker salvato.', BauToastKind.success);
+      }
     } catch (_) {
-      _message('Non è stato possibile scaricare gli sticker.');
+      _message(
+        'Non è stato possibile scaricare gli sticker.',
+        BauToastKind.error,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -145,7 +162,7 @@ class _StickersScreenState extends State<StickersScreen> {
   Widget build(BuildContext context) => FutureBuilder<Map<String, dynamic>>(
     future: _pack,
     builder: (context, snapshot) => SettingsPageLayout(
-      title: tr('Sticker di Muffin'),
+      title: l10n.msgStickerDiMuffin,
       children: (width, scale) => [
         SettingsHero(
           asset: 'assets/muffin_home.webp',
@@ -155,7 +172,7 @@ class _StickersScreenState extends State<StickersScreen> {
             color: const Color(0xffdff2fd),
             stitch: const Color(0xff7fbbe0),
             child: Text(
-              tr('Porta Muffin nelle tue conversazioni!'),
+              l10n.msgPortaMuffinNelleTueConversazioni,
               textAlign: TextAlign.center,
               style: BauDesign.title,
             ),
@@ -163,9 +180,7 @@ class _StickersScreenState extends State<StickersScreen> {
         ),
         const SizedBox(height: 12),
         if (snapshot.hasError)
-          BauPanel(
-            child: Text(tr('Non è stato possibile caricare gli sticker.')),
-          )
+          BauPanel(child: Text(l10n.msgNonEStatoPossibileCaricareGliSticker))
         else if (!snapshot.hasData)
           const Center(child: CircularProgressIndicator())
         else ...[
@@ -174,30 +189,28 @@ class _StickersScreenState extends State<StickersScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  tr('Sticker di Muffin'),
+                  l10n.msgStickerDiMuffin,
                   textAlign: TextAlign.center,
                   style: BauDesign.title,
                 ),
                 const SizedBox(height: 8),
                 BauPrimaryButton(
-                  label: tr('Aggiungi a WhatsApp'),
+                  label: l10n.msgAggiungiAWhatsApp,
                   leading: Icons.chat_bubble_outline,
                   onTap: _busy ? null : () => _add(snapshot.data!),
                 ),
                 const SizedBox(height: 8),
                 BauSecondaryButton(
-                  label: tr('Scarica gli sticker'),
+                  label: l10n.msgScaricaGliSticker,
                   icon: Icons.download_rounded,
                   onTap: _busy ? null : _download,
                 ),
                 if (_busy) const LinearProgressIndicator(),
                 const SizedBox(height: 8),
                 Text(
-                  tr(
-                    _native
-                        ? 'Apri WhatsApp e conferma l’aggiunta del pacchetto.'
-                        : 'Nel browser puoi simulare l’importazione o scaricare il file ZIP. Per installare gli sticker usa BauBook su Android o iOS.',
-                  ),
+                  (_native
+                      ? l10n.msgApriWhatsAppEConfermaLaggiuntaDelPacchetto
+                      : l10n.msgNelBrowserPuoiSimulareLimportazioneOScaricare),
                   textAlign: TextAlign.center,
                   style: BauDesign.body,
                 ),

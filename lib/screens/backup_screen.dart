@@ -22,14 +22,15 @@ class _BackupScreenState extends State<BackupScreen> {
   bool _busy = false;
   bool _dialogOpen = false;
 
-  void _msg(String t) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
+  void _msg(String t, BauToastKind kind) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(muffinToast(content: Text(t), kind: kind));
 
   /// Messaggio d'errore leggibile: gli errori di backup hanno già un testo chiaro.
   String _clean(Object e) {
     if (e is BackupException) return e.message;
     debugPrint('Backup operation failed: ${e.runtimeType}');
-    return tr('Impossibile completare la richiesta. Riprova.');
+    return l10n.msgImpossibileCompletareLaRichiestaRiprova;
   }
 
   /// null = annullato, '' = senza password.
@@ -39,17 +40,15 @@ class _BackupScreenState extends State<BackupScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(
-          tr(required ? 'Password del backup' : 'Proteggi il backup'),
+          (required ? l10n.msgPasswordDelBackup : l10n.msgProteggiIlBackup),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              tr(
-                required
-                    ? 'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.'
-                    : 'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.',
-              ),
+              (required
+                  ? l10n.msgQuestoBackupECifratoInserisciLaPassword
+                  : l10n.msgConUnaPasswordIlFileVieneCifrato),
               style: TextStyle(
                 fontSize: 13,
                 height: 1.4,
@@ -62,7 +61,9 @@ class _BackupScreenState extends State<BackupScreen> {
               obscureText: true,
               autofocus: true,
               decoration: InputDecoration(
-                labelText: tr(required ? 'Password' : 'Password (opzionale)'),
+                labelText: (required
+                    ? l10n.msgPassword
+                    : l10n.msgPasswordOpzionale),
               ),
               onSubmitted: (v) => Navigator.pop(ctx, v),
             ),
@@ -71,11 +72,11 @@ class _BackupScreenState extends State<BackupScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(tr('Annulla')),
+            child: Text(l10n.msgAnnulla),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, c.text),
-            child: Text(tr(required ? 'Sblocca' : 'Continua')),
+            child: Text((required ? l10n.msgSblocca : l10n.msgContinua)),
           ),
         ],
       ),
@@ -109,7 +110,9 @@ class _BackupScreenState extends State<BackupScreen> {
       );
       if (r.status == ShareResultStatus.success) await store.markBackup();
     } catch (e) {
-      if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
+      if (mounted) {
+        _msg(l10n.msgBackupNonRiuscitoE(_clean(e)), BauToastKind.error);
+      }
     } finally {
       _dialogOpen = false;
       if (mounted) setState(() => _busy = false);
@@ -130,18 +133,23 @@ class _BackupScreenState extends State<BackupScreen> {
         fileName: name,
         bytes: bytes,
         mimeType: 'application/json',
-        dialogTitle: 'Salva backup',
+        dialogTitle: l10n.msgSalvaBackup,
       );
       if (uri != null) {
         await store.markBackup();
         if (mounted) {
           _msg(
-            tr(kIsWeb ? 'Backup scaricato' : 'Backup salvato sul dispositivo'),
+            (kIsWeb
+                ? l10n.msgBackupScaricato
+                : l10n.msgBackupSalvatoSulDispositivo),
+            BauToastKind.success,
           );
         }
       }
     } catch (e) {
-      if (mounted) _msg(trp('Backup non riuscito: {e}', {'e': _clean(e)}));
+      if (mounted) {
+        _msg(l10n.msgBackupNonRiuscitoE(_clean(e)), BauToastKind.error);
+      }
     } finally {
       _dialogOpen = false;
       if (mounted) setState(() => _busy = false);
@@ -155,7 +163,7 @@ class _BackupScreenState extends State<BackupScreen> {
       await _restoreInternal();
     } catch (error) {
       if (mounted) {
-        _msg(trp('Ripristino non riuscito: {e}', {'e': _clean(error)}));
+        _msg(l10n.msgRipristinoNonRiuscitoE(_clean(error)), BauToastKind.error);
       }
     } finally {
       _dialogOpen = false;
@@ -177,34 +185,31 @@ class _BackupScreenState extends State<BackupScreen> {
     } catch (e) {
       if (mounted) {
         _msg(
-          trp('Impossibile leggere il file selezionato: {e}', {'e': _clean(e)}),
+          l10n.msgImpossibileLeggereIlFileSelezionatoE(_clean(e)),
+          BauToastKind.error,
         );
       }
       return;
     }
     if (!mounted) return;
     if (bytes.isEmpty) {
-      _msg(tr('Il file selezionato è vuoto.'));
+      _msg(l10n.msgIlFileSelezionatoEVuoto, BauToastKind.warning);
       return;
     }
 
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(tr('Ripristinare il backup?')),
-        content: Text(
-          tr(
-            'I dati attuali dell\'app saranno sostituiti con quelli del file.',
-          ),
-        ),
+        title: Text(l10n.msgRipristinareIlBackup),
+        content: Text(l10n.msgIDatiAttualiDellAppSarannoSostituiti),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(tr('Annulla')),
+            child: Text(l10n.msgAnnulla),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(tr('Ripristina')),
+            child: Text(l10n.msgRipristina),
           ),
         ],
       ),
@@ -232,11 +237,24 @@ class _BackupScreenState extends State<BackupScreen> {
           final message = r.message;
           // Dopo il ripristino si torna subito alla Home con i nuovi dati.
           Navigator.of(context).popUntil((route) => route.isFirst);
-          messenger.showSnackBar(SnackBar(content: Text(message)));
+          messenger.showSnackBar(
+            muffinToast(
+              content: Text(message),
+              kind:
+                  r.skippedEntries > 0 ||
+                      r.skippedFiles > 0 ||
+                      r.preservedCustomProvider ||
+                      r.settingsRestoreFailed
+                  ? BauToastKind.warning
+                  : BauToastKind.success,
+            ),
+          );
         }
       }
     } catch (e) {
-      if (mounted) _msg(trp('Ripristino non riuscito: {e}', {'e': _clean(e)}));
+      if (mounted) {
+        _msg(l10n.msgRipristinoNonRiuscitoE(_clean(e)), BauToastKind.error);
+      }
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -246,7 +264,7 @@ class _BackupScreenState extends State<BackupScreen> {
     try {
       await context.read<AppStore>().setAutoBackup(enabled: enabled);
     } catch (e) {
-      if (mounted) _msg(_clean(e));
+      if (mounted) _msg(_clean(e), BauToastKind.error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -263,7 +281,7 @@ class _BackupScreenState extends State<BackupScreen> {
     return SettingsPageLayout(
       title: L10n.code == 'it'
           ? 'Backup e Ripristino'
-          : tr('Backup e ripristino'),
+          : l10n.msgBackupERipristino,
       children: (width, scale) => [
         _BackupHeader(scale: scale),
         if (_busy)
@@ -279,12 +297,10 @@ class _BackupScreenState extends State<BackupScreen> {
               icon: Icons.cloud_upload_outlined,
               color: const Color(0xff169b40),
               tint: const Color(0xffd5f3d4),
-              title: tr('Backup sul cloud'),
-              subtitle: tr(
-                kIsWeb
-                    ? 'Scarica il file e caricalo su Drive, OneDrive o iCloud.'
-                    : 'Condividi il file su Drive, OneDrive, iCloud…',
-              ),
+              title: l10n.msgBackupSulCloud,
+              subtitle: (kIsWeb
+                  ? l10n.msgScaricaIlFileECaricaloSuDrive
+                  : l10n.msgCondividiIlFileSuDriveOneDriveICloud),
               onTap: _busy ? null : _backup,
             ),
             _BackupTile(
@@ -292,12 +308,10 @@ class _BackupScreenState extends State<BackupScreen> {
               icon: Icons.storage_rounded,
               color: const Color(0xff0789df),
               tint: const Color(0xffd0f4ff),
-              title: tr(kIsWeb ? 'Scarica il backup' : 'Backup locale'),
-              subtitle: tr(
-                kIsWeb
-                    ? 'Salva il file .json sul computer'
-                    : 'Salva il file in una cartella del dispositivo',
-              ),
+              title: (kIsWeb ? l10n.msgScaricaIlBackup : l10n.msgBackupLocale),
+              subtitle: (kIsWeb
+                  ? l10n.msgSalvaIlFileJsonSulComputer
+                  : l10n.msgSalvaIlFileInUnaCartellaDel),
               onTap: _busy ? null : _backupLocal,
             ),
             _BackupTile(
@@ -305,10 +319,8 @@ class _BackupScreenState extends State<BackupScreen> {
               icon: Icons.cloud_download_outlined,
               color: const Color(0xffe77b00),
               tint: const Color(0xffffeabe),
-              title: tr('Ripristina backup'),
-              subtitle: tr(
-                'Scegli il file dal cloud o dalla memoria del dispositivo',
-              ),
+              title: l10n.msgRipristinaBackup,
+              subtitle: l10n.msgScegliIlFileDalCloudODalla,
               onTap: _busy ? null : _restore,
             ),
             _BackupTile(
@@ -316,10 +328,10 @@ class _BackupScreenState extends State<BackupScreen> {
               icon: Icons.event_repeat_rounded,
               color: const Color(0xff7851cd),
               tint: const Color(0xffe9e0ff),
-              title: tr('Copia automatica'),
+              title: l10n.msgCopiaAutomatica,
               subtitle: store.autoBackupSummary,
               detail: kIsWeb
-                  ? tr('Nel browser puoi scaricare una copia quando vuoi')
+                  ? l10n.msgNelBrowserPuoiScaricareUnaCopiaQuando
                   : store.autoBackupDirLabel,
               onTap: _busy ? null : _openAutomatic,
               configuration: Padding(
@@ -328,7 +340,7 @@ class _BackupScreenState extends State<BackupScreen> {
                   key: const ValueKey('automatic-backup-settings'),
                   onPressed: _busy ? null : _openAutomatic,
                   icon: const Icon(Icons.settings_outlined, size: 18),
-                  label: Text(tr('Impostazioni')),
+                  label: Text(l10n.msgImpostazioni),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(0, 38),
                     padding: const EdgeInsets.symmetric(
@@ -391,7 +403,7 @@ class _BackupHeader extends StatelessWidget {
         child: Row(
           children: [
             Tooltip(
-              message: tr('Informazioni sul backup'),
+              message: l10n.msgInformazioniSulBackup,
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
@@ -433,7 +445,7 @@ class _BackupHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    tr('Backup e ripristino'),
+                    l10n.msgBackupERipristino,
                     style: BauDesign.title.copyWith(
                       fontSize: 22 * scale,
                       height: 1.08,
@@ -442,9 +454,7 @@ class _BackupHeader extends StatelessWidget {
                   ),
                   SizedBox(height: 2 * scale),
                   Text(
-                    tr(
-                      'Salva una copia dei tuoi dati e ripristinala quando vuoi.',
-                    ),
+                    l10n.msgSalvaUnaCopiaDeiTuoiDatiE,
                     style: TextStyle(
                       color: const Color(0xff493b3b),
                       fontSize: 13.5 * scale,
@@ -691,27 +701,23 @@ class _BackupTile extends StatelessWidget {
 Future<void> _showBackupInformation(BuildContext context) => showDialog<void>(
   context: context,
   builder: (ctx) => AlertDialog(
-    title: Text(tr('Informazioni sul backup')),
+    title: Text(l10n.msgInformazioniSulBackup),
     scrollable: true,
     content: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          tr(
-            kIsWeb
-                ? 'Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'
-                : 'Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.',
-          ),
+          (kIsWeb
+              ? l10n.msgNelBrowserIlBackupScaricaUnFile
+              : l10n.msgIlBackupIncludeAnimaliVacciniTerapiePesi),
           style: TextStyle(color: Pal.ink, fontSize: 14, height: 1.35),
         ),
         const SizedBox(height: 8),
         Text(
-          tr(
-            kIsWeb
-                ? 'Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall\'app installata. Il ripristino sostituisce i dati attuali.'
-                : 'Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l\'app può decifrarle. Conserva il file in un posto sicuro.',
-          ),
+          (kIsWeb
+              ? l10n.msgIlRipristinoNelBrowserRecuperaIDati
+              : l10n.msgIlRipristinoSostituisceIDatiAttualiIncluse),
           style: TextStyle(color: Pal.ink, fontSize: 14, height: 1.35),
         ),
       ],
@@ -719,7 +725,7 @@ Future<void> _showBackupInformation(BuildContext context) => showDialog<void>(
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(ctx),
-        child: Text(tr('Chiudi')),
+        child: Text(l10n.msgChiudi),
       ),
     ],
   ),

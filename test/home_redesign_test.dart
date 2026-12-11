@@ -14,6 +14,8 @@ import 'package:baubook/models.dart';
 import 'package:baubook/l10n.dart';
 import 'package:baubook/screens/dog_list_screen.dart';
 
+import 'support/i18n_scan.dart';
+
 void main() {
   setUpAll(() => initializeDateFormatting('it'));
   testWidgets('Home adapts to records, languages and text sizes', (t) async {
@@ -149,6 +151,7 @@ void main() {
               ),
             );
             await t.pumpAndSettle();
+            expect(catalogLeaks(t, lang), isEmpty, reason: '$lang home');
             expect(
               find.text(tr('Benvenuto in BauBook')),
               count == 0 ? findsOneWidget : findsNothing,

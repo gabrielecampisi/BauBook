@@ -1,0 +1,7 @@
+"NSLocationWhenInUseUsageDescription" = "Der Standort wird nur auf Anfrage verwendet, um Tierärzte in der Nähe zu finden.";
+"NSCameraUsageDescription" = "Die Kamera dient zum Scannen von Mikrochips und Untersuchungsergebnissen.";
+"NSPhotoLibraryUsageDescription" = "Wähle ein Foto deines Hundes oder deiner Katze und füge Untersuchungsergebnisse hinzu.";
+"NSMicrophoneUsageDescription" = "Das Mikrofon dient zum Diktieren von Notizen, Dosierungen und Beschreibungen.";
+"NSSpeechRecognitionUsageDescription" = "Die Spracherkennung wandelt das Diktat in Text um.";
+"NSCalendarsUsageDescription" = "Fälligkeitstermine zum Telefonkalender hinzufügen.";
+"NSCalendarsFullAccessUsageDescription" = "Fälligkeitstermine zum Telefonkalender hinzufügen.";

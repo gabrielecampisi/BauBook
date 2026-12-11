@@ -1,4 +1,5 @@
 import 'package:baubook/l10n.dart';
+import 'package:baubook/regional_formats.dart';
 import 'package:baubook/main.dart' show DogApp;
 import 'package:baubook/screens/more_sheet.dart';
 import 'package:baubook/screens/wizard_screen.dart';
@@ -118,6 +119,20 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       expect(store.languagePreference, 'fr');
       expect(L10n.code, 'fr');
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.text(l10n.regionalTitle), findsOneWidget);
+      final weight = find.byType(DropdownButtonFormField<WeightUnit>);
+      await t.ensureVisible(weight);
+      await t.tap(weight);
+      await t.pumpAndSettle();
+      await t.tap(find.text(l10n.regionalPounds).last);
+      await t.pumpAndSettle();
+      expect(store.regionalFormats.weight, WeightUnit.lb);
+      expect(store.languagePreference, 'fr');
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await t.tap(find.text(l10n.msgChiudi));
+      await t.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
       expect(t.takeException(), isNull);
     });
   }
@@ -177,6 +192,10 @@ void main() {
         await t.tap(find.byKey(const ValueKey('language-en')));
         await t.pumpAndSettle();
         expect(store.languagePreference, 'en');
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(find.text(l10n.regionalTitle), findsOneWidget);
+        await t.tap(find.text(l10n.msgChiudi));
+        await t.pumpAndSettle();
         expect(t.state(wizard), same(state));
         expect(find.text('Restore an existing backup'), findsOneWidget);
         await t.tap(find.text(tr('Inizia')));
@@ -209,6 +228,9 @@ void main() {
         await t.pumpAndSettle();
         expect(store.languagePreference, L10n.system);
         expect(L10n.code, L10n.systemCode());
+        expect(find.byType(AlertDialog), findsOneWidget);
+        await t.tap(find.text(l10n.msgChiudi));
+        await t.pumpAndSettle();
         expect(t.state(wizard), same(state));
         t.platformDispatcher.localesTestValue = const [Locale('fr')];
         addTearDown(t.platformDispatcher.clearLocalesTestValue);

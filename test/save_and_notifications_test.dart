@@ -147,6 +147,13 @@ void main() {
         expect(scheduled, hasLength(4));
         expect(scheduled.last['title'], 'Luna: treatment');
         expect(scheduled.last['body'], contains('to be given today'));
+        for (final (i, lang) in ['fr', 'es', 'de', 'it'].indexed) {
+          L10n.code = lang;
+          await Notifications.refreshTherapies([dog]);
+          expect(scheduled, hasLength(6 + i * 2));
+          expect(scheduled.last['title'], l10n.msgNTerapia('Luna'));
+          expect(scheduled.last['body'], l10n.msgTDaSomministrareOggi('Test'));
+        }
         L10n.code = 'it';
         entry.reminders = [];
         await Notifications.refreshTherapies([dog]);
@@ -185,7 +192,7 @@ void main() {
     await tester.pumpAndSettle();
     final field = find.widgetWithText(TextField, 'Farmaco');
     await tester.ensureVisible(field);
-    await tester.enterText(field, 'Test');
+    await tester.enterText(field, 'Terapia');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     final save = find.widgetWithText(FilledButton, 'Salva');
@@ -208,6 +215,11 @@ void main() {
     store.gate.complete();
     await tester.pumpAndSettle();
     expect(dog.entries, hasLength(1));
+    expect(dog.entries.single.title, 'Terapia');
+    expect(dog.entries.single.titleIsPreset, false);
+    L10n.code = 'en';
+    expect(dog.entries.single.displayTitle, 'Terapia');
+    L10n.code = 'it';
     expect(find.text('Apri terapia'), findsOneWidget);
     expect(find.byType(EntrySheet), findsNothing);
   });

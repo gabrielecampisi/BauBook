@@ -13,6 +13,7 @@ import 'ai_backup.dart';
 import 'gemini_service.dart' show AiProvider, GeminiService;
 import 'l10n.dart';
 import 'models.dart';
+import 'regional_formats.dart';
 import 'utils.dart';
 import 'notifications.dart';
 
@@ -43,33 +44,22 @@ class RestoreResult {
 
   String get message {
     final b = StringBuffer(
-      '${tr('Ripristino completato')}: $dogs ${dogs == 1 ? tr('animale') : tr('animali')}',
+      '${l10n.msgRipristinoCompletato}: ${l10n.restoredAnimalCount(dogs)}',
     );
     if (skippedEntries > 0) {
-      b.write(
-        ', $skippedEntries '
-        '${skippedEntries == 1 ? tr('voce non leggibile saltata') : tr('voci non leggibili saltate')}',
-      );
+      b.write(', ${l10n.skippedEntryCount(skippedEntries)}');
     }
     if (skippedFiles > 0) {
-      b.write(
-        ', $skippedFiles '
-        '${skippedFiles == 1 ? tr('allegato non disponibile') : tr('allegati non disponibili')}',
-      );
+      b.write(', ${l10n.skippedFileCount(skippedFiles)}');
     }
     if (restoredKeys > 0) {
-      b.write(
-        ', $restoredKeys ${restoredKeys == 1 ? tr('chiave API') : tr('chiavi API')} '
-        '${tr('ripristinate')}',
-      );
+      b.write(', ${l10n.restoredKeyCount(restoredKeys)}');
     }
     if (preservedCustomProvider) {
-      b.write(
-        '. ${tr('Provider AI personalizzato mantenuto: verifica URL e chiave nelle impostazioni')}',
-      );
+      b.write('. ${l10n.msgProviderAIPersonalizzatoMantenutoVerificaURLE}');
     }
     if (settingsRestoreFailed) {
-      b.write('. ${tr('Alcune impostazioni non sono state ripristinate')}');
+      b.write('. ${l10n.msgAlcuneImpostazioniNonSonoStateRipristinate}');
     }
     return '$b.';
   }
@@ -77,7 +67,7 @@ class RestoreResult {
 
 /// Il backup è protetto da password: il ripristino deve chiederla.
 class BackupPasswordRequired extends BackupException {
-  BackupPasswordRequired() : super(tr('Il backup è protetto da password.'));
+  BackupPasswordRequired() : super(l10n.msgIlBackupEProtettoDaPassword);
 }
 
 class AppStore extends ChangeNotifier {
@@ -90,6 +80,7 @@ class AppStore extends ChangeNotifier {
   static const _autoBackupEnabledKey = 'auto_backup_enabled';
   static const _autoBackupDirKey = 'auto_backup_dir';
   static const _autoBackupDaysKey = 'auto_backup_days';
+  static const _regionalKey = 'regional_formats_v1';
   static const _languageKey = 'app_language_v1';
   static const _autoBackupKeepKey = 'auto_backup_keep';
   static const _contactsKey = 'useful_contacts_v1';
@@ -131,6 +122,7 @@ class AppStore extends ChangeNotifier {
 
   /// 'system' (predefinita) o un codice lingua supportato.
   String languagePreference = L10n.system;
+  RegionalFormats regionalFormats = const RegionalFormats();
 
   /// Giorni tra due copie automatiche.
   int autoBackupDays = 1;
@@ -158,7 +150,7 @@ class AppStore extends ChangeNotifier {
 
   Future<void> _writeString(String key, String value) async {
     if (!await _prefs.setString(key, value)) {
-      throw StateError(tr('Impossibile completare il salvataggio. Riprova.'));
+      throw StateError(l10n.msgImpossibileCompletareIlSalvataggioRiprova);
     }
   }
 
@@ -171,7 +163,7 @@ class AppStore extends ChangeNotifier {
       _ => throw ArgumentError('Unsupported preference type'),
     };
     if (!ok) {
-      throw StateError(tr('Impossibile completare il salvataggio. Riprova.'));
+      throw StateError(l10n.msgImpossibileCompletareIlSalvataggioRiprova);
     }
   }
 
@@ -355,6 +347,14 @@ class AppStore extends ChangeNotifier {
     autoBackupEnabled = _prefs.getBool(_autoBackupEnabledKey) ?? true;
     autoBackupDir = _prefs.getString(_autoBackupDirKey) ?? '';
     autoBackupDays = _prefs.getInt(_autoBackupDaysKey) ?? 1;
+    try {
+      regionalFormats = RegionalFormats.fromJson(
+        jsonDecode(_prefs.getString(_regionalKey) ?? '{}') as Map,
+      );
+    } catch (_) {
+      regionalFormats = const RegionalFormats();
+    }
+    RegionalFormats.current = regionalFormats;
     final savedLanguage = _prefs.getString(_languageKey);
     if (L10n.supported.contains(savedLanguage)) {
       languagePreference = savedLanguage!;
@@ -387,9 +387,9 @@ class AppStore extends ChangeNotifier {
 
   /// Cartella in cui finiscono le copie automatiche, in forma leggibile.
   String get autoBackupDirLabel {
-    if (_isIOS) return tr('File › Sul mio iPhone › BauBook › baubook_auto');
+    if (_isIOS) return l10n.msgFileSulMioIPhoneBauBookBaubookAuto;
     final dir = autoBackupDir;
-    if (dir.isEmpty) return tr("Cartella privata dell'app");
+    if (dir.isEmpty) return l10n.msgCartellaPrivataDellApp;
     if (dir.startsWith('content://') || dir.startsWith('file://')) {
       try {
         final segments = Uri.parse(dir).pathSegments;
@@ -400,20 +400,20 @@ class AppStore extends ChangeNotifier {
         if (name.isNotEmpty) return name;
       } catch (_) {}
     }
-    return tr('Cartella scelta');
+    return l10n.msgCartellaScelta;
   }
 
   /// "Ogni settimana · 7 copie".
   String get autoBackupSummary {
     final days = autoBackupDays;
     final every = switch (days) {
-      1 => tr('Ogni giorno'),
-      7 => tr('Ogni settimana'),
-      14 => tr('Ogni 2 settimane'),
-      30 => tr('Ogni mese'),
-      _ => trp('Ogni {n} giorni', {'n': '$days'}),
+      1 => l10n.msgOgniGiorno,
+      7 => l10n.msgOgniSettimana,
+      14 => l10n.msgOgni2Settimane,
+      30 => l10n.msgOgniMese,
+      _ => l10n.repeatEveryDays(days),
     };
-    return '$every · ${trp('{n} copie', {'n': '$autoBackupKeep'})}';
+    return '$every · ${l10n.backupCopies(autoBackupKeep)}';
   }
 
   /// Salva e applica subito la lingua; [L10n.system] segue il dispositivo.
@@ -424,6 +424,13 @@ class AppStore extends ChangeNotifier {
     L10n.apply(value);
     notifyListeners();
     unawaited(refreshNotifications());
+  }
+
+  Future<void> setRegionalFormats(RegionalFormats value) async {
+    await _persistSettings({_regionalKey: jsonEncode(value.toJson())});
+    regionalFormats = value;
+    RegionalFormats.current = value;
+    notifyListeners();
   }
 
   void updateSystemLanguage() {
@@ -594,11 +601,7 @@ class AppStore extends ChangeNotifier {
 
   Future<void> _persistDogs(String data, {bool restoring = false}) async {
     if (_unreadableArchive && !restoring) {
-      throw BackupException(
-        tr(
-          'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.',
-        ),
-      );
+      throw BackupException(l10n.msgIlFileEDanneggiatoOIncompletoJSON);
     }
     final previous = _lastGoodDogs;
     if (previous != null) await _writeString('${_key}_bak', previous);
@@ -749,6 +752,7 @@ class AppStore extends ChangeNotifier {
         'autoBackupEnabled': autoBackupEnabled,
         'autoBackupDays': autoBackupDays,
         'autoBackupKeep': autoBackupKeep,
+        'regionalFormats': regionalFormats.toJson(),
       },
       'defaults': {
         'ownerName': defaultOwnerName,
@@ -806,18 +810,16 @@ class AppStore extends ChangeNotifier {
       if (password == null || password.isEmpty) throw BackupPasswordRequired();
       final clear = await BackupCrypto.decrypt(password, data);
       if (clear == null) {
-        throw BackupException(tr('Password errata o file danneggiato.'));
+        throw BackupException(l10n.msgPasswordErrataOFileDanneggiato);
       }
       if (clear['app'] != 'baubook' && clear['app'] != 'libretto_digitale') {
-        throw BackupException(tr('Questo file non è un backup di BauBook.'));
+        throw BackupException(l10n.msgQuestoFileNonEUnBackupDi);
       }
       data = clear;
     }
     final rawDogs = data['dogs'];
     if (rawDogs is! List) {
-      throw BackupException(
-        tr('Il backup non contiene nessun animale da ripristinare.'),
-      );
+      throw BackupException(l10n.msgIlBackupNonContieneNessunAnimaleDa);
     }
 
     var declaredEntries = 0;
@@ -833,11 +835,7 @@ class AppStore extends ChangeNotifier {
       } catch (_) {}
     }
     if (restored.isEmpty && rawDogs.isNotEmpty) {
-      throw BackupException(
-        tr(
-          'Il backup non contiene animali leggibili: file danneggiato o troppo vecchio.',
-        ),
-      );
+      throw BackupException(l10n.msgIlBackupNonContieneAnimaliLeggibiliFile);
     }
     final skippedEntries =
         declaredEntries - restored.fold<int>(0, (s, d) => s + d.entries.length);
@@ -868,9 +866,7 @@ class AppStore extends ChangeNotifier {
     // Reject invalid names before writing anything, including unused files.
     final rawFiles = data['files'];
     if (rawFiles != null && rawFiles is! Map) {
-      throw BackupException(
-        tr('Il file non è leggibile: non sembra un backup di BauBook.'),
-      );
+      throw BackupException(l10n.msgIlFileNonELeggibileNonSembra);
     }
     final files = (rawFiles as Map?) ?? {};
     for (final key in files.keys) {
@@ -882,9 +878,7 @@ class AppStore extends ChangeNotifier {
           key.contains(r'\') ||
           key.contains(':') ||
           key.contains('\u0000')) {
-        throw BackupException(
-          tr('Il file non è leggibile: non sembra un backup di BauBook.'),
-        );
+        throw BackupException(l10n.msgIlFileNonELeggibileNonSembra);
       }
     }
     if (kIsWeb) {
@@ -1046,6 +1040,11 @@ class AppStore extends ChangeNotifier {
                 restoredProvider == AiProvider.custom)) {
           await setProvider(restoredProvider);
         }
+        if (preferences['regionalFormats'] is Map) {
+          await setRegionalFormats(
+            RegionalFormats.fromJson(preferences['regionalFormats'] as Map),
+          );
+        }
         int? positive(dynamic n) => n is int && n > 0 ? n : null;
         await setAutoBackup(
           enabled: preferences['autoBackupEnabled'] is bool
@@ -1128,28 +1127,22 @@ class AppStore extends ChangeNotifier {
 
   /// Decodifica e valida il file, con messaggi che dicono cosa non va.
   Map<String, dynamic> _decodeBackup(Uint8List bytes) {
-    if (bytes.isEmpty) throw BackupException(tr('Il file è vuoto.'));
+    if (bytes.isEmpty) throw BackupException(l10n.msgIlFileEVuoto);
     String text;
     try {
       text = utf8.decode(bytes);
     } catch (_) {
-      throw BackupException(
-        tr('Il file non è leggibile: non sembra un backup di BauBook.'),
-      );
+      throw BackupException(l10n.msgIlFileNonELeggibileNonSembra);
     }
     dynamic data;
     try {
       data = jsonDecode(text);
     } on FormatException {
-      throw BackupException(
-        tr(
-          'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.',
-        ),
-      );
+      throw BackupException(l10n.msgIlFileEDanneggiatoOIncompletoJSON);
     }
     if (data is! Map ||
         (data['app'] != 'baubook' && data['app'] != 'libretto_digitale')) {
-      throw BackupException(tr('Questo file non è un backup di BauBook.'));
+      throw BackupException(l10n.msgQuestoFileNonEUnBackupDi);
     }
     return Map<String, dynamic>.from(data);
   }
@@ -1264,7 +1257,10 @@ class AppStore extends ChangeNotifier {
     if (end is DateTime) e.endDate = end;
     if (patch.containsKey('endDate') && end == null) e.endDate = null;
     final title = patch['title'];
-    if (title is String && title.isNotEmpty) e.title = title;
+    if (title is String && title.isNotEmpty && title != e.title) {
+      e.title = title;
+      e.titleIsPreset = false;
+    }
     final dosage = patch['dosage'];
     if (dosage is String && dosage.isNotEmpty) e.dosage = dosage;
     final notes = patch['notes'];
@@ -1286,6 +1282,7 @@ class AppStore extends ChangeNotifier {
         type: template.type,
         date: template.date,
         title: template.title,
+        titleIsPreset: template.titleIsPreset,
         value: template.value,
         nextDate: template.nextDate,
         endDate: template.endDate,
@@ -1293,6 +1290,7 @@ class AppStore extends ChangeNotifier {
         kind: template.kind,
         notes: template.notes,
         cost: template.cost,
+        costCurrency: template.costCurrency,
         path: template.path,
         extraPaths: template.extraPaths,
         excludeFromPdf: template.excludeFromPdf,
@@ -1338,7 +1336,6 @@ class AppStore extends ChangeNotifier {
 
   Future<void> refreshTherapyNotifications() async {
     await Notifications.refreshTherapies(dogs);
-    await Notifications.syncReopenReminder(dogs);
   }
 
   Future<void> _queueNotification(Future<void> Function() action) {
@@ -1370,7 +1367,7 @@ class AppStore extends ChangeNotifier {
     if (e.type != EntryType.therapy && e.nextDate != null) {
       await Notifications.schedule(
         e.id,
-        trp('{n}: {t}', {'n': dog.name, 't': e.type.singular}),
+        l10n.msgNT_35763ab9(dog.name, e.type.singular),
         e.displayTitle,
         e.nextDate!,
         appointment: e.isAppointment,

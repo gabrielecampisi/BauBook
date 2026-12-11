@@ -32,15 +32,16 @@ class AutoBackupScreen extends StatefulWidget {
 class _AutoBackupScreenState extends State<AutoBackupScreen> {
   bool _busy = false;
 
-  void _msg(String t) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
+  void _msg(String t, BauToastKind kind) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(muffinToast(content: Text(t), kind: kind));
 
   Future<void> _chooseFolder() async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       final uri = await FilePicker.pickDirectory(
-        dialogTitle: tr('Scegli cartella'),
+        dialogTitle: l10n.msgScegliCartella,
         androidOptions: const FilePickerAndroidOptions(
           safOptions: AndroidSAFOptions(
             grant: AndroidSAFGrant.lifetime,
@@ -59,19 +60,22 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
       if (mounted) {
         _msg(
           ok
-              ? tr('Copia automatica creata')
-              : tr('Non riesco a scrivere nella cartella scelta.'),
+              ? l10n.msgCopiaAutomaticaCreata
+              : l10n.msgNonRiescoAScrivereNellaCartellaScelta,
+          ok ? BauToastKind.success : BauToastKind.error,
         );
       }
     } catch (_) {
-      if (mounted) _msg(tr('Non riesco a scrivere nella cartella scelta.'));
+      if (mounted) {
+        _msg(l10n.msgNonRiescoAScrivereNellaCartellaScelta, BauToastKind.error);
+      }
     }
     if (mounted) setState(() => _busy = false);
   }
 
   Future<void> _useAppFolder() async {
     await context.read<AppStore>().setAutoBackup(dir: '');
-    if (mounted) _msg(tr("Cartella privata dell'app"));
+    if (mounted) _msg(l10n.msgCartellaPrivataDellApp, BauToastKind.success);
   }
 
   Future<void> _backupNow() async {
@@ -82,8 +86,9 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
     if (mounted) {
       _msg(
         ok
-            ? tr('Copia automatica creata')
-            : tr('Non riesco a scrivere nella cartella scelta.'),
+            ? l10n.msgCopiaAutomaticaCreata
+            : l10n.msgNonRiescoAScrivereNellaCartellaScelta,
+        ok ? BauToastKind.success : BauToastKind.error,
       );
       setState(() => _busy = false);
     }
@@ -101,14 +106,16 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
         fileName: store.backupFileName,
         bytes: bytes,
         mimeType: 'application/json',
-        dialogTitle: tr('Salva backup'),
+        dialogTitle: l10n.msgSalvaBackup,
       );
       if (uri != null) {
         await store.markBackup();
-        if (mounted) _msg(tr('Backup scaricato'));
+        if (mounted) _msg(l10n.msgBackupScaricato, BauToastKind.success);
       }
     } catch (_) {
-      if (mounted) _msg(tr('Non riesco a scrivere nella cartella scelta.'));
+      if (mounted) {
+        _msg(l10n.msgNonRiescoAScrivereNellaCartellaScelta, BauToastKind.error);
+      }
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -153,11 +160,11 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
   );
 
   String _daysLabel(int d) => switch (d) {
-    1 => tr('Ogni giorno'),
-    7 => tr('Ogni settimana'),
-    14 => tr('Ogni 2 settimane'),
-    30 => tr('Ogni mese'),
-    _ => trp('Ogni {n} giorni', {'n': '$d'}),
+    1 => l10n.msgOgniGiorno,
+    7 => l10n.msgOgniSettimana,
+    14 => l10n.msgOgni2Settimane,
+    30 => l10n.msgOgniMese,
+    _ => l10n.repeatEveryDays(d),
   };
 
   Widget _title(String t) => Padding(
@@ -173,10 +180,10 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
     // condivisione dei documenti.
     final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
     final last = store.lastAutoBackup == null
-        ? tr('Nessuna copia automatica finora')
-        : trp('Ultima: {d}', {'d': fmtDate(store.lastAutoBackup!)});
+        ? l10n.msgNessunaCopiaAutomaticaFinora
+        : l10n.msgUltimaD(fmtDate(store.lastAutoBackup!));
     return SettingsPageLayout(
-      title: tr('Copia automatica'),
+      title: l10n.msgCopiaAutomatica,
       children: (width, scale) => [
         SettingsHero(
           asset: 'assets/muffin_backup.webp',
@@ -186,7 +193,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
             color: _blue,
             stitch: _blueStitch,
             child: Text(
-              tr('Metti al sicuro i dati dei tuoi animali con un backup!'),
+              l10n.msgMettiAlSicuroIDatiDeiTuoi,
               textAlign: TextAlign.center,
               style: BauDesign.body.copyWith(
                 fontSize: 15,
@@ -211,9 +218,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                 const SizedBox(width: 13),
                 Expanded(
                   child: Text(
-                    tr(
-                      'Nel browser le copie non partono da sole e non si salvano in una cartella: scarica una copia quando vuoi e conservala sul computer o nel cloud.',
-                    ),
+                    l10n.msgNelBrowserLeCopieNonPartonoDa,
                     style: _small,
                   ),
                 ),
@@ -234,7 +239,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(tr('Dove vengono salvate'), style: _label),
+                          Text(l10n.msgDoveVengonoSalvate, style: _label),
                           const SizedBox(height: 3),
                           Text(store.autoBackupDirLabel, style: _small),
                         ],
@@ -245,19 +250,10 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                 const SizedBox(height: 12),
                 Text(
                   isIOS
-                      ? tr(
-                          "Su iPhone le copie finiscono nella cartella dell'app, che trovi in "
-                          "File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non "
-                          "disinstalli l'app.",
-                        )
+                      ? l10n.msgSuIPhoneLeCopieFinisconoNellaCartella
                       : store.autoBackupDir.isEmpty
-                      ? tr(
-                          "Le copie nella cartella privata non si vedono dal file manager e si "
-                          "cancellano disinstallando: scegli una cartella per tenerle fuori dall'app.",
-                        )
-                      : tr(
-                          "Nella cartella scelta le copie restano anche se disinstalli l'app.",
-                        ),
+                      ? l10n.msgLeCopieNellaCartellaPrivataNonSi
+                      : l10n.msgNellaCartellaSceltaLeCopieRestanoAnche,
                   style: _small,
                 ),
                 if (!isIOS) ...[
@@ -268,13 +264,13 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       BauSecondaryButton(
-                        label: tr('Scegli cartella'),
+                        label: l10n.msgScegliCartella,
                         icon: Icons.folder_open,
                         onTap: _busy ? null : _chooseFolder,
                       ),
                       if (store.autoBackupDir.isNotEmpty)
                         BauSecondaryButton(
-                          label: tr("Cartella dell'app"),
+                          label: l10n.msgCartellaDellApp,
                           onTap: _busy ? null : _useAppFolder,
                         ),
                     ],
@@ -291,7 +287,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                 const Icon(Icons.autorenew, color: Pal.green, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(tr('Attiva la copia automatica'), style: _label),
+                  child: Text(l10n.msgAttivaLaCopiaAutomatica, style: _label),
                 ),
                 Switch(
                   value: store.autoBackupEnabled,
@@ -307,7 +303,7 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _title(tr('Ogni quanto')),
+                  _title(l10n.msgOgniQuanto),
                   _choice<int>(
                     value: store.autoBackupDays,
                     values: const [1, 3, 7, 14, 30],
@@ -320,11 +316,11 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _title(tr('Quante copie conservare')),
+                  _title(l10n.msgQuanteCopieConservare),
                   _choice<int>(
                     value: store.autoBackupKeep,
                     values: const [3, 5, 7, 10, 20],
-                    label: (k) => trp('{n} copie', {'n': '$k'}),
+                    label: (k) => l10n.backupCopies(k),
                     onChanged: (v) =>
                         context.read<AppStore>().setAutoBackup(keep: v),
                   ),
@@ -352,15 +348,13 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                       children: [
                         Text(
                           kIsWeb
-                              ? tr('Scarica una copia ora')
-                              : tr('Fai una copia ora'),
+                              ? l10n.msgScaricaUnaCopiaOra
+                              : l10n.msgFaiUnaCopiaOra,
                           style: _label,
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          kIsWeb
-                              ? tr('Salva il file .json sul computer')
-                              : last,
+                          kIsWeb ? l10n.msgSalvaIlFileJsonSulComputer : last,
                           style: _small,
                         ),
                       ],
@@ -371,8 +365,8 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
               const SizedBox(height: 12),
               BauPrimaryButton(
                 label: kIsWeb
-                    ? tr('Scarica una copia ora')
-                    : tr('Fai una copia ora'),
+                    ? l10n.msgScaricaUnaCopiaOra
+                    : l10n.msgFaiUnaCopiaOra,
                 leading: kIsWeb
                     ? Icons.download_rounded
                     : Icons.settings_backup_restore,

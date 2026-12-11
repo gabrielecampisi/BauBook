@@ -45,7 +45,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     final v = name.trim();
     if (v.isEmpty) return;
     if (list.contains(v)) {
-      _msg(trp('"{v}" è già nell\'elenco', {'v': v}));
+      _msg(l10n.msgVEGiaNellElenco(v), BauToastKind.warning);
       return;
     }
     list.add(v);
@@ -92,22 +92,22 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           return PopScope(
             canPop: !saving,
             child: AlertDialog(
-              title: Text(tr('Modifica modello')),
+              title: Text(l10n.msgModificaModello),
               content: TextField(
                 controller: c,
                 enabled: !saving,
                 autofocus: true,
-                decoration: InputDecoration(labelText: tr('ID modello')),
+                decoration: InputDecoration(labelText: l10n.msgIDModello),
                 onSubmitted: (_) => save(),
               ),
               actions: [
                 TextButton(
                   onPressed: saving ? null : () => Navigator.pop(ctx),
-                  child: Text(tr('Annulla')),
+                  child: Text(l10n.msgAnnulla),
                 ),
                 TextButton(
                   onPressed: saving ? null : save,
-                  child: BauSavingLabel(saving: saving, label: tr('Salva')),
+                  child: BauSavingLabel(saving: saving, label: l10n.msgSalva),
                 ),
               ],
             ),
@@ -123,18 +123,21 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     final list = List<String>.from(store.modelsFor(_prov))..remove(m);
     await store.setAiModels(_prov, list);
     if (list.isEmpty && mounted) {
-      _msg(tr('Elenco vuoto: torno ai modelli predefiniti'));
+      _msg(l10n.msgElencoVuotoTornoAiModelliPredefiniti, BauToastKind.warning);
     }
   }
 
   Future<void> _reset() async {
     final store = context.read<AppStore>();
     await store.setAiModels(_prov, const []);
-    if (mounted) _msg(tr('Modelli predefiniti ripristinati'));
+    if (mounted) {
+      _msg(l10n.msgModelliPredefinitiRipristinati, BauToastKind.success);
+    }
   }
 
-  void _msg(String t) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
+  void _msg(String t, BauToastKind kind) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(muffinToast(content: Text(t), kind: kind));
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +145,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
     final list = store.modelsFor(_prov);
     final custom = (store.aiModels[_prov] ?? const []).isNotEmpty;
     return Scaffold(
-      appBar: BauAppBar(title: tr('Modelli AI')),
+      appBar: BauAppBar(title: l10n.msgModelliAI),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
         children: [
@@ -156,7 +159,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    tr('Scegli i modelli AI che preferisci'),
+                    l10n.msgScegliIModelliAIChePreferisci,
                     textAlign: TextAlign.center,
                     style: BauDesign.title.copyWith(
                       fontSize: 18,
@@ -165,9 +168,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    tr(
-                      "I modelli sono i motori AI che l'assistente usa per capire ed eseguire i tuoi comandi. Per ogni provider puoi scegliere il modello preferito.",
-                    ),
+                    l10n.msgIModelliSonoIMotoriAIChe,
                     textAlign: TextAlign.center,
                     style: BauDesign.body.copyWith(
                       fontSize: 13,
@@ -187,9 +188,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          tr(
-                            "Attenzione: modificarli è un'operazione critica che potrebbe compromettere il funzionamento dell'agent. Cambiali solo se sai cosa stai facendo: i valori predefiniti sono i più sicuri.",
-                          ),
+                          l10n.msgAttenzioneModificarliEUnOperazioneCriticaChe,
                           style: BauDesign.body.copyWith(
                             fontSize: 12.5,
                             height: 1.4,
@@ -208,7 +207,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           DropdownButtonFormField<AiProvider>(
             isExpanded: true,
             initialValue: _prov,
-            decoration: InputDecoration(labelText: tr('Provider')),
+            decoration: InputDecoration(labelText: l10n.msgProvider),
             items: [
               for (final p in AiProvider.values)
                 DropdownMenuItem(value: p, child: Text(p.label)),
@@ -220,9 +219,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            tr(
-              'I modelli vengono provati in quest\'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.',
-            ),
+            l10n.msgIModelliVengonoProvatiInQuestOrdine,
             style: TextStyle(
               fontSize: 12.5,
               height: 1.4,
@@ -236,7 +233,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
                 child: TextField(
                   controller: _ctrl,
                   decoration: InputDecoration(
-                    labelText: tr('ID modello da aggiungere'),
+                    labelText: l10n.msgIDModelloDaAggiungere,
                   ),
                   onSubmitted: _add,
                 ),
@@ -244,7 +241,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
               const SizedBox(width: 8),
               FilledButton(
                 onPressed: _adding ? null : () => _add(_ctrl.text),
-                child: BauSavingLabel(saving: _adding, label: tr('Aggiungi')),
+                child: BauSavingLabel(saving: _adding, label: l10n.msgAggiungi),
               ),
             ],
           ),
@@ -252,14 +249,16 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           Row(
             children: [
               Text(
-                tr(custom ? 'Elenco personalizzato' : 'Elenco predefinito'),
+                (custom
+                    ? l10n.msgElencoPersonalizzato
+                    : l10n.msgElencoPredefinito),
                 style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
               ),
               const Spacer(),
               if (custom)
                 TextButton(
                   onPressed: _reset,
-                  child: Text(tr('Ripristina predefiniti')),
+                  child: Text(l10n.msgRipristinaPredefiniti),
                 ),
             ],
           ),
@@ -284,7 +283,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
                       ),
                     ),
                     IconButton(
-                      tooltip: tr('Elimina'),
+                      tooltip: l10n.msgElimina,
                       icon: const Icon(
                         Icons.delete_outline,
                         color: Pal.red,
@@ -300,7 +299,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 20),
               child: Text(
-                tr('Nessun modello: aggiungine uno per usare questo provider.'),
+                l10n.msgNessunModelloAggiungineUnoPerUsareQuesto,
                 style: TextStyle(fontSize: 12.5, color: Colors.grey.shade700),
               ),
             ),

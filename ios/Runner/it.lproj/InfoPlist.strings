@@ -1,0 +1,7 @@
+"NSLocationWhenInUseUsageDescription" = "La posizione serve per trovare veterinari nelle vicinanze solo quando lo chiedi.";
+"NSCameraUsageDescription" = "La fotocamera serve per scansionare il microchip e le analisi.";
+"NSPhotoLibraryUsageDescription" = "Serve per scegliere la foto del cane o del gatto e allegare analisi.";
+"NSMicrophoneUsageDescription" = "Il microfono serve per dettare note, posologie e descrizioni.";
+"NSSpeechRecognitionUsageDescription" = "Il riconoscimento vocale converte la dettatura in testo.";
+"NSCalendarsUsageDescription" = "Serve per aggiungere le scadenze al calendario del telefono.";
+"NSCalendarsFullAccessUsageDescription" = "Serve per aggiungere le scadenze al calendario del telefono.";

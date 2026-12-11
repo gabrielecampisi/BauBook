@@ -44,15 +44,15 @@ QrCode emergencyQrCode(String data) {
   );
   if (!result.isValid) {
     if (result.status == QrValidationStatus.contentTooLong) {
-      throw FormatException(tr('Troppi dati per creare il QR di emergenza.'));
+      throw FormatException(l10n.msgTroppiDatiPerCreareIlQRDi);
     }
-    throw StateError(tr('Impossibile creare il QR di emergenza.'));
+    throw StateError(l10n.msgImpossibileCreareIlQRDiEmergenza);
   }
   final qr = result.qrCode!;
   try {
     QrImage(qr);
   } on InputTooLongException {
-    throw FormatException(tr('Troppi dati per creare il QR di emergenza.'));
+    throw FormatException(l10n.msgTroppiDatiPerCreareIlQRDi);
   }
   return qr;
 }
@@ -112,8 +112,9 @@ class _QrScreenState extends State<QrScreen> {
     return 'qr_${safe.isEmpty ? 'animale' : safe}.png';
   }
 
-  void _msg(String t) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
+  void _msg(String t, BauToastKind kind) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(muffinToast(content: Text(t), kind: kind));
 
   Future<Uint8List> _bytes() => qrPngBytes(emergencyText(dog));
 
@@ -127,19 +128,20 @@ class _QrScreenState extends State<QrScreen> {
         ShareParams(
           files: [XFile.fromData(bytes, mimeType: 'image/png', name: name)],
           fileNameOverrides: [name],
-          text: trp('QR di emergenza di {name}', {'name': dog.name}),
+          text: l10n.msgQRDiEmergenzaDiName(dog.name),
         ),
       );
       if (!mounted) return;
       if (r.status == ShareResultStatus.unavailable) {
-        _msg(tr('Condivisione non disponibile: usa "Salva"'));
+        _msg(l10n.msgCondivisioneNonDisponibileUsaSalva, BauToastKind.warning);
       }
     } catch (e) {
       if (mounted) {
         _msg(
-          trp('Esportazione non riuscita: {e}', {
-            'e': e.toString().replaceFirst('Exception: ', ''),
-          }),
+          l10n.msgEsportazioneNonRiuscitaE(
+            e.toString().replaceFirst('Exception: ', ''),
+          ),
+          BauToastKind.error,
         );
       }
     }
@@ -155,16 +157,22 @@ class _QrScreenState extends State<QrScreen> {
         fileName: _fileName,
         bytes: bytes,
         mimeType: 'image/png',
-        dialogTitle: tr('Salva il QR'),
+        dialogTitle: l10n.msgSalvaIlQR,
       );
       if (!mounted) return;
-      if (uri != null) _msg(kIsWeb ? tr('QR scaricato') : tr('QR salvato'));
+      if (uri != null) {
+        _msg(
+          kIsWeb ? l10n.msgQRScaricato : l10n.msgQRSalvato,
+          BauToastKind.success,
+        );
+      }
     } catch (e) {
       if (mounted) {
         _msg(
-          trp('Salvataggio non riuscito: {e}', {
-            'e': e.toString().replaceFirst('Exception: ', ''),
-          }),
+          l10n.msgSalvataggioNonRiuscitoE(
+            e.toString().replaceFirst('Exception: ', ''),
+          ),
+          BauToastKind.error,
         );
       }
     }
@@ -189,7 +197,7 @@ class _QrScreenState extends State<QrScreen> {
       children: [dash(18), const SizedBox(height: 7), dash(12)],
     );
     return Scaffold(
-      appBar: BauAppBar(title: '${tr('QR di emergenza')} · ${dog.name}'),
+      appBar: BauAppBar(title: '${l10n.msgQRDiEmergenza} · ${dog.name}'),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
@@ -200,9 +208,7 @@ class _QrScreenState extends State<QrScreen> {
               color: blue,
               stitch: blueStitch,
               child: Text(
-                tr(
-                  'Il QR di emergenza aiuta chi trova il tuo animale a contattarti!',
-                ),
+                l10n.msgIlQRDiEmergenzaAiutaChiTrova,
                 textAlign: TextAlign.center,
                 style: BauDesign.body.copyWith(
                   fontSize: 15,
@@ -299,7 +305,7 @@ class _QrScreenState extends State<QrScreen> {
           ),
           const SizedBox(height: 16),
           BauPrimaryButton(
-            label: kIsWeb ? tr('Scarica PNG') : tr('Salva PNG'),
+            label: kIsWeb ? l10n.msgScaricaPNG : l10n.msgSalvaPNG,
             leading: Icons.download_rounded,
             onTap: _busy ? null : _save,
           ),
@@ -307,7 +313,7 @@ class _QrScreenState extends State<QrScreen> {
             const SizedBox(height: 10),
             Align(
               child: BauSecondaryButton(
-                label: tr('Condividi'),
+                label: l10n.msgCondividi,
                 icon: Icons.ios_share,
                 onTap: _busy ? null : _share,
               ),
@@ -324,7 +330,7 @@ class _QrScreenState extends State<QrScreen> {
             child: Column(
               children: [
                 Text(
-                  tr('Cosa vede chi lo inquadra'),
+                  l10n.msgCosaVedeChiLoInquadra,
                   textAlign: TextAlign.center,
                   style: BauDesign.title.copyWith(
                     fontSize: 19,
@@ -332,7 +338,7 @@ class _QrScreenState extends State<QrScreen> {
                   ),
                 ),
                 Text(
-                  tr('Dati essenziali, leggibili senza app'),
+                  l10n.msgDatiEssenzialiLeggibiliSenzaApp,
                   textAlign: TextAlign.center,
                   style: BauDesign.body.copyWith(
                     fontSize: 12.5,
@@ -388,9 +394,7 @@ class _QrScreenState extends State<QrScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    tr(
-                      "Condividi o salva il QR come PNG: puoi stamparlo o applicarlo al collare, così chi trova l'animale ha subito i contatti.",
-                    ),
+                    l10n.msgCondividiOSalvaIlQRComePNG,
                     style: BauDesign.body.copyWith(
                       fontSize: 12.5,
                       height: 1.4,

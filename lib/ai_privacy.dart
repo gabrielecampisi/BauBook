@@ -1,4 +1,5 @@
 import 'models.dart';
+import 'regional_formats.dart';
 
 /// Confine dei dati in uscita: solo vocabolario funzionale, date, misure e
 /// identificativi temporanei. Qualsiasi altro testo resta in una mappa locale
@@ -64,7 +65,7 @@ dimenticato dose dosi dosaggio dosage dovuta due durata e ed elimina eliminare
 eliminato elenco esame esami eseguito è era fa fatto fai febbraio farmaco farmaci
 felv fiv fiv/felv fine fino fra giorno giorni giornaliero gennaio giovedì giugno
 gli goccia gocce grammi ha ho i il in indica inserisci inserire intervento interventi
-ieri kg g mg ml mcg ui l la le li lo loro luglio lunedì ma maggio marzo martedì
+ieri kg lb lbs libbra libbre pound pounds livres pfund libras g mg ml mcg ui l la le li lo loro luglio lunedì ma maggio marzo martedì
 mercoledì mese mesi metti modifica modificare mostra NEL nel nella nelle no non
 note novembre nuovo nuova ogni oggi ottobre ora ore orario passato dal per
 peso pesi pesava pesato pillola pillole posologia precedente prenota prima prossimo
@@ -203,7 +204,7 @@ domenica mattina sera mezzogiorno notte minuti
         b.writeln(
           '[$id] ${Entry.dayKey(e.date)} — ${e.type.name}'
           ' · ${encode(e.title)}'
-          '${e.type == EntryType.weight && e.value != null && e.value!.isFinite && e.value! > 0 && e.value! <= 5000 ? ' · ${e.value}' : ''}'
+          '${e.type == EntryType.weight && e.value != null && e.value!.isFinite && e.value! > 0 && e.value! <= 5000 ? ' · ${e.value} ${RegionalFormats.current.weight.symbol}' : ''}'
           '${e.dosage.isNotEmpty ? ' · ${encode(e.dosage)}' : ''}'
           '${e.endDate != null ? ' · fino al ${Entry.dayKey(e.endDate!)}' : ''}'
           '${e.nextDate != null ? ' · richiamo ${Entry.dayKey(e.nextDate!)}' : ''}'

@@ -39,10 +39,7 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || Notifications.issue.value != issue) return;
       _messenger.currentState?.showSnackBar(
-        SnackBar(
-          content: Text(tr(issue)),
-          duration: const Duration(seconds: 8),
-        ),
+        muffinToast(kind: BauToastKind.error, content: Text(tr(issue))),
       );
     });
     WidgetsBinding.instance.scheduleFrame();
@@ -100,14 +97,11 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
       theme: buildTheme(false),
       themeMode: ThemeMode.light,
       locale: Locale(L10n.code),
-      supportedLocales: const [
-        Locale('it'),
-        Locale('en'),
-        Locale('fr'),
-        Locale('es'),
-        Locale('de'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Lo sfondo acquerello vive dietro al Navigator: tutte le pagine e i
       // popup trasparenti lo mostrano senza doverlo ridisegnare.
       builder: (context, child) => Stack(

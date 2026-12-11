@@ -300,9 +300,9 @@ class _WizardScreenState extends State<WizardScreen> {
     if (_step == 0) {
       return Row(
         children: [
-          Flexible(child: _pill(tr('Salta wizard'), _finish)),
+          Flexible(child: _pill(l10n.msgSaltaWizard, _finish)),
           const SizedBox(width: 12),
-          Flexible(child: _primaryButton(tr('Inizia'), () => _go(1))),
+          Flexible(child: _primaryButton(l10n.msgInizia, () => _go(1))),
         ],
       );
     }
@@ -311,7 +311,7 @@ class _WizardScreenState extends State<WizardScreen> {
         children: [
           Flexible(
             child: _pill(
-              tr('Indietro'),
+              l10n.msgIndietro,
               () => _go(_step - 1),
               icon: Icons.arrow_back,
             ),
@@ -331,26 +331,26 @@ class _WizardScreenState extends State<WizardScreen> {
         if (_step < _steps - 1)
           BauRoundButton(
             icon: Icons.arrow_back,
-            tooltip: tr('Indietro'),
+            tooltip: l10n.msgIndietro,
             onTap: () => _go(_step - 1),
           )
         else
           Flexible(
             child: _pill(
-              tr('Indietro'),
+              l10n.msgIndietro,
               () => _go(_step - 1),
               icon: Icons.arrow_back,
             ),
           ),
         const SizedBox(width: 8),
         if (_step < _steps - 1) ...[
-          Flexible(child: _pill(tr('Salta'), _finish)),
+          Flexible(child: _pill(l10n.msgSalta, _finish)),
           const SizedBox(width: 8),
         ],
         Flexible(
           flex: 3,
           child: _primaryButton(
-            tr(_step == _steps - 1 ? 'Fine' : 'Avanti'),
+            (_step == _steps - 1 ? l10n.msgFine : l10n.msgAvanti),
             next,
           ),
         ),
@@ -405,7 +405,7 @@ class _WizardScreenState extends State<WizardScreen> {
                             child: TextButton.icon(
                               onPressed: _restore,
                               icon: const Icon(Icons.cloud_download_outlined),
-                              label: Text(tr('Ripristina un backup esistente')),
+                              label: Text(l10n.msgRipristinaUnBackupEsistente),
                             ),
                           ),
                         if (_step == 0)
@@ -414,7 +414,7 @@ class _WizardScreenState extends State<WizardScreen> {
                               key: const ValueKey('wizard-language'),
                               onPressed: () => chooseLanguage(context),
                               icon: const Icon(Icons.language),
-                              label: Text(tr('Lingua')),
+                              label: Text(l10n.msgLingua),
                             ),
                           ),
                       ],
@@ -452,7 +452,7 @@ class _WizardScreenState extends State<WizardScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                tr('Ciao!'),
+                l10n.msgCiao_6119ce5b,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 32,
@@ -461,7 +461,7 @@ class _WizardScreenState extends State<WizardScreen> {
                 ),
               ),
               Text(
-                tr('Sono Muffin!'),
+                l10n.msgSonoMuffin,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 30,
@@ -471,9 +471,7 @@ class _WizardScreenState extends State<WizardScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                tr(
-                  'Ti aiuterò a configurare BauBook passo dopo passo, per gestire al meglio i tuoi amici a 4 zampe!',
-                ),
+                l10n.msgTiAiuteroAConfigurareBauBookPassoDopo,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 16,
@@ -651,7 +649,7 @@ class _WizardScreenState extends State<WizardScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                tr('I tuoi dati'),
+                l10n.msgITuoiDati,
                 style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
@@ -661,26 +659,20 @@ class _WizardScreenState extends State<WizardScreen> {
               const SizedBox(height: 8),
               _infoRow(
                 Image.asset('assets/paw_dog.png', height: 20),
-                tr(
-                  'I tuoi dati aiutano a personalizzare i libretti e a identificarti come proprietario.',
-                ),
+                l10n.msgITuoiDatiAiutanoAPersonalizzareI,
               ),
               _infoRow(
                 const Icon(Icons.lock_outline, size: 20, color: blue),
-                tr(
-                  'Restano riservati, salvati sul dispositivo e non vengono inviati ai servizi AI.',
-                ),
+                l10n.msgRestanoRiservatiSalvatiSulDispositivoENon,
                 highlight: true,
               ),
               _infoRow(
                 const Icon(Icons.info_outline, size: 20, color: blue),
-                tr('Sono facoltativi e modificabili in qualsiasi momento.'),
+                l10n.msgSonoFacoltativiEModificabiliInQualsiasiMomento,
               ),
               _infoRow(
                 const Icon(Icons.qr_code_2, size: 20, color: blue),
-                tr(
-                  'Il telefono compare nel QR di emergenza e nel PDF solo se lo inserisci.',
-                ),
+                l10n.msgIlTelefonoCompareNelQRDiEmergenza,
               ),
             ],
           );
@@ -706,7 +698,7 @@ class _WizardScreenState extends State<WizardScreen> {
                   controller: _ownerName,
                   textCapitalization: TextCapitalization.words,
                   decoration: _creamDeco(
-                    tr('Proprietario'),
+                    l10n.msgProprietario,
                     Icons.person_outline,
                   ),
                 ),
@@ -717,7 +709,7 @@ class _WizardScreenState extends State<WizardScreen> {
                   controller: _ownerPhone,
                   keyboardType: TextInputType.phone,
                   decoration: _creamDeco(
-                    tr('Telefono proprietario'),
+                    l10n.msgTelefonoProprietario,
                     Icons.phone_android_outlined,
                   ),
                 ),
@@ -744,7 +736,7 @@ class _WizardScreenState extends State<WizardScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                tr('Il tuo veterinario'),
+                l10n.msgIlTuoVeterinario,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 24,
@@ -754,9 +746,7 @@ class _WizardScreenState extends State<WizardScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                tr(
-                  'Inserisci i dati del tuo veterinario di fiducia. È facoltativo e potrai aggiungerli o modificarli in qualsiasi momento.',
-                ),
+                l10n.msgInserisciIDatiDelTuoVeterinarioDi,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 15,
@@ -773,7 +763,7 @@ class _WizardScreenState extends State<WizardScreen> {
               controller: _vetPhone,
               keyboardType: TextInputType.phone,
               decoration: _creamDeco(
-                tr('Telefono veterinario (fisso)'),
+                l10n.msgTelefonoVeterinarioFisso,
                 Icons.phone_outlined,
               ),
             ),
@@ -783,7 +773,7 @@ class _WizardScreenState extends State<WizardScreen> {
               controller: _vetMobile,
               keyboardType: TextInputType.phone,
               decoration: _creamDeco(
-                tr('Telefono veterinario (mobile/WhatsApp)'),
+                l10n.msgTelefonoVeterinarioMobileWhatsApp,
                 Icons.phone_android_outlined,
               ),
             ),
@@ -810,7 +800,7 @@ class _WizardScreenState extends State<WizardScreen> {
                   controller: _vetName,
                   textCapitalization: TextCapitalization.words,
                   decoration: _creamDeco(
-                    tr('Veterinario (opzionale)'),
+                    l10n.msgVeterinarioOpzionale,
                     Icons.local_hospital_outlined,
                   ),
                 ),
@@ -835,7 +825,7 @@ class _WizardScreenState extends State<WizardScreen> {
                   controller: _vetAddress,
                   keyboardType: TextInputType.streetAddress,
                   decoration: _creamDeco(
-                    tr('Indirizzo veterinario'),
+                    l10n.msgIndirizzoVeterinario,
                     Icons.location_on_outlined,
                   ),
                 ),
@@ -844,7 +834,7 @@ class _WizardScreenState extends State<WizardScreen> {
               OutlinedButton.icon(
                 onPressed: _scanVet,
                 icon: const Icon(Icons.qr_code_scanner),
-                label: Text(tr('Scansiona QR code')),
+                label: Text(l10n.msgScansionaQRCode),
               ),
             ],
           );
@@ -867,7 +857,7 @@ class _WizardScreenState extends State<WizardScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                tr('Assistente AI'),
+                l10n.msgAssistenteAI,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 26,
@@ -877,9 +867,7 @@ class _WizardScreenState extends State<WizardScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                tr(
-                  'Vuoi attivare l’Assistente di BauBook? Ti aiuterà con consigli e informazioni utili sui tuoi animali.',
-                ),
+                l10n.msgVuoiAttivareLAssistenteDiBauBookTiAiutera,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 15,
@@ -919,7 +907,7 @@ class _WizardScreenState extends State<WizardScreen> {
                       color: BauDesign.action,
                     ),
                     title: Text(
-                      tr('Attiva l’Assistente AI'),
+                      l10n.msgAttivaLAssistenteAI,
                       style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -932,7 +920,7 @@ class _WizardScreenState extends State<WizardScreen> {
                     initialValue: _aiProv,
                     isExpanded: true,
                     decoration: _creamDeco(
-                      tr('Quale IA vuoi usare?'),
+                      l10n.msgQualeIAVuoiUsare,
                       Icons.hub_outlined,
                     ),
                     items: [
@@ -964,8 +952,11 @@ class _WizardScreenState extends State<WizardScreen> {
                     obscureText: _aiHide,
                     autocorrect: false,
                     enableSuggestions: false,
-                    decoration: _creamDeco('API key', Icons.key_outlined)
-                        .copyWith(
+                    decoration:
+                        _creamDeco(
+                          l10n.msgChiaveAPI,
+                          Icons.key_outlined,
+                        ).copyWith(
                           suffixIcon: IconButton(
                             icon: Icon(
                               _aiHide
@@ -999,9 +990,8 @@ class _WizardScreenState extends State<WizardScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              trp(
-                                'Come ottenere una API key gratuita? Registrati su {u}',
-                                {'u': _aiProv.keyUrl},
+                              l10n.msgComeOttenereUnaAPIKeyGratuitaRegistrati(
+                                _aiProv.keyUrl,
                               ),
                               style: const TextStyle(
                                 fontSize: 14,
@@ -1051,15 +1041,15 @@ class _WizardScreenState extends State<WizardScreen> {
   Widget _doneStep() {
     final store = context.watch<AppStore>();
     final items = [
-      (Icons.pets, tr('Primo animale'), store.dogs.isNotEmpty),
+      (Icons.pets, l10n.msgPrimoAnimale, store.dogs.isNotEmpty),
       (
         Icons.person_outline,
-        tr('Proprietario (opzionale)'),
+        l10n.msgProprietarioOpzionale,
         _ownerName.text.trim().isNotEmpty || _ownerPhone.text.trim().isNotEmpty,
       ),
       (
         Icons.local_hospital_outlined,
-        tr('Veterinario (opzionale)'),
+        l10n.msgVeterinarioOpzionale,
         _vetName.text.trim().isNotEmpty ||
             _vetPhone.text.trim().isNotEmpty ||
             _vetMobile.text.trim().isNotEmpty ||
@@ -1067,7 +1057,7 @@ class _WizardScreenState extends State<WizardScreen> {
       ),
       (
         Icons.smart_toy_outlined,
-        tr('Assistente AI (opzionale)'),
+        l10n.msgAssistenteAIOpzionale,
         store.apiKeys.values.any((k) => k.trim().isNotEmpty),
       ),
     ];
@@ -1085,7 +1075,7 @@ class _WizardScreenState extends State<WizardScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                tr('Tutto pronto!'),
+                l10n.msgTuttoPronto,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 28,
@@ -1095,7 +1085,7 @@ class _WizardScreenState extends State<WizardScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                tr('Hai completato la configurazione iniziale di BauBook!'),
+                l10n.msgHaiCompletatoLaConfigurazioneInizialeDiBauBook,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 15,
@@ -1107,9 +1097,7 @@ class _WizardScreenState extends State<WizardScreen> {
               const Icon(Icons.favorite_border, color: Color(0xffd83a3a)),
               const SizedBox(height: 6),
               Text(
-                tr(
-                  'Ora puoi iniziare a gestire la salute, le scadenze e tutto ciò che riguarda i tuoi amici a 4 zampe.',
-                ),
+                l10n.msgOraPuoiIniziareAGestireLaSalute,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 14, height: 1.25),
               ),
@@ -1125,7 +1113,7 @@ class _WizardScreenState extends State<WizardScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tr('Cosa hai impostato:'),
+                  l10n.msgCosaHaiImpostato,
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -1175,10 +1163,10 @@ class _WizardScreenState extends State<WizardScreen> {
               const SizedBox(height: 14),
               summary,
               const SizedBox(height: 14),
-              _primaryButton(tr('Inizia a usare BauBook'), _finish),
+              _primaryButton(l10n.msgIniziaAUsareBauBook, _finish),
               const SizedBox(height: 10),
               _pill(
-                tr('Aggiungi un altro animale'),
+                l10n.msgAggiungiUnAltroAnimale,
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const DogFormScreen()),
@@ -1207,7 +1195,7 @@ class _WizardScreenState extends State<WizardScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                tr('Il tuo primo amico a 4 zampe'),
+                l10n.msgIlTuoPrimoAmicoA4Zampe,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 24,
@@ -1217,9 +1205,7 @@ class _WizardScreenState extends State<WizardScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                tr(
-                  'Inserisci i dati del tuo animale. Potrai aggiungerne altri in qualsiasi momento!',
-                ),
+                l10n.msgInserisciIDatiDelTuoAnimalePotrai,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 16,
@@ -1248,7 +1234,7 @@ class _WizardScreenState extends State<WizardScreen> {
                   ],
                 ),
               const SizedBox(height: 16),
-              _primaryButtonCompact(tr('Aggiungi animale'), Icons.add, () {
+              _primaryButtonCompact(l10n.msgAggiungiAnimale, Icons.add, () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const DogFormScreen()),
@@ -1267,10 +1253,10 @@ class _WizardScreenState extends State<WizardScreen> {
                       size: 20,
                     ),
                     Text(
-                      trp('{n} animali aggiunti: {names}', {
-                        'n': '${dogs.length}',
-                        'names': dogs.map((d) => d.name).join(', '),
-                      }),
+                      l10n.petsAdded(
+                        dogs.length,
+                        dogs.map((d) => d.name).join(', '),
+                      ),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 15,

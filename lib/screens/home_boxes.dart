@@ -6,6 +6,7 @@ import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../utils.dart';
+import '../regional_formats.dart';
 import 'dog_detail_screen.dart';
 
 const _kName = '\u0001';
@@ -15,25 +16,19 @@ void _openDog(BuildContext context, Dog dog) => Navigator.push(
   MaterialPageRoute(builder: (_) => DogDetailScreen(dogId: dog.id)),
 );
 
-String _entryLabel(Entry e) => e.title.isEmpty ? e.type.singular : e.title;
+String _entryLabel(Entry e) => e.displayTitle;
 
 int _daysFromToday(DateTime date) {
   final now = DateTime.now();
-  return DateTime(
-    date.year,
-    date.month,
-    date.day,
-  ).difference(DateTime(now.year, now.month, now.day)).inDays;
+  return calendarDaysBetween(now, date);
 }
 
 String _when(DateTime date) {
   final days = _daysFromToday(date);
-  if (days == 0) return tr('oggi');
-  if (days == 1) return tr('domani');
-  if (days == -1) return tr('ieri');
-  return trp(days < 0 ? 'scaduto da {n} giorni' : 'tra {n} giorni', {
-    'n': days.abs().toString(),
-  });
+  if (days == 0) return l10n.msgOggi_7efe2090;
+  if (days == 1) return l10n.msgDomani;
+  if (days == -1) return l10n.msgIeri;
+  return days < 0 ? l10n.overdueDays(-days) : l10n.dueInDays(days);
 }
 
 /// Box sotto le statistiche della home: promemoria di Muffin, prossime
@@ -58,8 +53,8 @@ class HomeBoxes extends StatelessWidget {
     ]..sort((a, b) => a.$2.nextDate!.compareTo(b.$2.nextDate!));
     final reminder = upcoming.firstOrNull;
 
-    var month = 0.0;
-    var year = 0.0;
+    final month = <String, double>{};
+    final year = <String, double>{};
     var any = false;
     final yearAgo = DateTime(now.year - 1, now.month, now.day);
     for (final d in store.dogs) {
@@ -67,9 +62,19 @@ class HomeBoxes extends StatelessWidget {
         if (e.cost == null || e.cost! <= 0) continue;
         any = true;
         if (e.date.year == now.year && e.date.month == now.month) {
-          month += e.cost!;
+          month.update(
+            RegionalFormats.current.currency,
+            (v) => v + e.cost!,
+            ifAbsent: () => e.cost!,
+          );
         }
-        if (e.date.isAfter(yearAgo) && !e.date.isAfter(now)) year += e.cost!;
+        if (e.date.isAfter(yearAgo) && !e.date.isAfter(now)) {
+          year.update(
+            RegionalFormats.current.currency,
+            (v) => v + e.cost!,
+            ifAbsent: () => e.cost!,
+          );
+        }
       }
     }
 
@@ -127,16 +132,12 @@ class _ReminderBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final days = _daysFromToday(entry.nextDate!);
-    final template = switch (days) {
-      0 => 'Oggi è previsto: {what} per {name}',
-      1 => 'Domani è previsto: {what} per {name}',
-      _ => 'Tra {n} giorni è previsto: {what} per {name}',
+    final what = _entryLabel(entry);
+    final text = switch (days) {
+      0 => l10n.msgOggiEPrevistoWhatPerName(what, _kName),
+      1 => l10n.msgDomaniEPrevistoWhatPerName(what, _kName),
+      _ => l10n.msgTraNGiorniEPrevistoWhatPer('${days.abs()}', what, _kName),
     };
-    final text = trp(template, {
-      'what': _entryLabel(entry),
-      'name': _kName,
-      'n': days.abs().toString(),
-    });
     final parts = text.split(_kName);
     return Semantics(
       button: true,
@@ -172,7 +173,7 @@ class _ReminderBox extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            tr('Muffin ti ricorda!'),
+                            l10n.msgMuffinTiRicorda,
                             style: const TextStyle(
                               fontFamily: 'Baloo2',
                               fontSize: 17,
@@ -278,7 +279,7 @@ class _ActivitiesBox extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _BoxTitle(icon: Icons.calendar_month, title: tr('Prossime attività')),
+        _BoxTitle(icon: Icons.calendar_month, title: l10n.msgProssimeAttivita),
         const SizedBox(height: 6),
         for (final (dog, e) in items)
           InkWell(
@@ -346,8 +347,8 @@ class _ActivitiesBox extends StatelessWidget {
 }
 
 class _RecentExpensesBox extends StatelessWidget {
-  final double month;
-  final double year;
+  final Map<String, double> month;
+  final Map<String, double> year;
   final VoidCallback onTap;
   const _RecentExpensesBox({
     required this.month,
@@ -355,7 +356,7 @@ class _RecentExpensesBox extends StatelessWidget {
     required this.onTap,
   });
 
-  Widget _value(String label, double v) => Column(
+  Widget _value(String label, Map<String, double> v) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
@@ -367,21 +368,25 @@ class _RecentExpensesBox extends StatelessWidget {
           color: BauDesign.body.color,
         ),
       ),
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Text(
-          fmtEuro(v),
-          maxLines: 1,
-          style: const TextStyle(
-            fontFamily: 'Baloo2',
-            fontSize: 19,
-            height: 1.15,
-            fontWeight: FontWeight.w800,
-            color: BauDesign.action,
+      for (final amount
+          in v.isEmpty
+              ? [formatTotals(v)]
+              : v.entries.map((e) => formatMoney(e.value, e.key)))
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            amount,
+            maxLines: 1,
+            style: const TextStyle(
+              fontFamily: 'Baloo2',
+              fontSize: 19,
+              height: 1.15,
+              fontWeight: FontWeight.w800,
+              color: BauDesign.action,
+            ),
           ),
         ),
-      ),
     ],
   );
 
@@ -395,8 +400,8 @@ class _RecentExpensesBox extends StatelessWidget {
       children: [
         _BoxTitle(
           icon: Icons.account_balance_wallet_outlined,
-          title: tr('Spese recenti'),
-          link: tr('Dettaglio'),
+          title: l10n.msgSpeseRecenti,
+          link: l10n.msgDettaglio,
           onLink: onTap,
         ),
         const SizedBox(height: 6),
@@ -408,14 +413,14 @@ class _RecentExpensesBox extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: Row(
                   children: [
-                    Expanded(child: _value(tr('Questo mese'), month)),
+                    Expanded(child: _value(l10n.msgQuestoMese, month)),
                     Container(
                       width: 1.5,
                       height: 38,
                       margin: const EdgeInsets.symmetric(horizontal: 10),
                       color: BauDesign.stitch,
                     ),
-                    Expanded(child: _value(tr('Ultimi 12 mesi'), year)),
+                    Expanded(child: _value(l10n.msgUltimi12Mesi, year)),
                   ],
                 ),
               ),

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'l10n.dart';
+import 'bau_design.dart';
 
 class VetPlace {
   const VetPlace(
@@ -244,7 +245,10 @@ Future<void> openVetNavigation(BuildContext context, String destination) async {
   } catch (_) {}
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr('Impossibile aprire la navigazione'))),
+      muffinToast(
+        kind: BauToastKind.error,
+        content: Text(l10n.msgImpossibileAprireLaNavigazione),
+      ),
     );
   }
 }
@@ -260,7 +264,10 @@ Future<void> callVet(BuildContext context, String number) async {
   } catch (_) {}
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr('Impossibile avviare la chiamata'))),
+      muffinToast(
+        kind: BauToastKind.error,
+        content: Text(l10n.msgImpossibileAvviareLaChiamata),
+      ),
     );
   }
 }

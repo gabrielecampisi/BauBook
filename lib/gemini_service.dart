@@ -7,6 +7,7 @@ import 'l10n.dart';
 import 'models.dart';
 import 'ai_privacy.dart';
 import 'utils.dart';
+import 'regional_formats.dart';
 
 enum ActionKind { add, update, delete }
 
@@ -38,52 +39,57 @@ class ProposedAction {
     final names = dogs.map((d) => d.name).join(', ');
     if (kind == ActionKind.delete) {
       final t = target!;
-      return trp('{names} — Elimina {type}{title} del {date}', {
-        'names': names,
-        'type': t.type.singular,
-        'title': t.title.isEmpty ? '' : ' ${t.displayTitle}',
-        'date': fmtDate(t.date),
-      });
+      return l10n.msgNamesEliminaTypeTitleDelDate(
+        names,
+        t.type.singular,
+        t.title.isEmpty ? '' : ' ${t.displayTitle}',
+        fmtDate(t.date),
+      );
     }
     if (kind == ActionKind.update) {
       final t = target!;
       final changes = <String>[
         if (patch['date'] != null)
-          trp('data {v}', {'v': fmtDate(patch['date'] as DateTime)}),
+          l10n.msgDataV(fmtDate(patch['date'] as DateTime)),
         if (patch['nextDate'] != null)
-          trp('prossima {v}', {'v': fmtDate(patch['nextDate'] as DateTime)}),
+          l10n.msgProssimaV(fmtDate(patch['nextDate'] as DateTime)),
         if (patch['endDate'] != null)
-          trp('fine {v}', {'v': fmtDate(patch['endDate'] as DateTime)}),
-        if (patch['title'] != null)
-          trp('titolo "{v}"', {'v': '${patch['title']}'}),
+          l10n.msgFineV(fmtDate(patch['endDate'] as DateTime)),
+        if (patch['title'] != null) l10n.msgTitoloV('${patch['title']}'),
         if (patch['dosage'] != null)
-          trp('posologia "{v}"', {'v': '${patch['dosage']}'}),
-        if (patch['notes'] != null) tr('note aggiornate'),
+          l10n.msgPosologiaV_46eb3c39('${patch['dosage']}'),
+        if (patch['notes'] != null) l10n.msgNoteAggiornate,
         if (patch['value'] != null)
-          trp('valore {v}', {'v': '${patch['value']}'}),
+          l10n.msgValoreV(
+            t.type == EntryType.weight
+                ? RegionalFormats.current.weightText(
+                    (patch['value'] as num).toDouble(),
+                  )
+                : '${patch['value']}',
+          ),
       ];
-      return trp('{names} — Modifica {type}{title}: {changes}', {
-        'names': names,
-        'type': t.type.singular,
-        'title': t.title.isEmpty ? '' : ' ${t.displayTitle}',
-        'changes': changes.join(', '),
-      });
+      return l10n.msgNamesModificaTypeTitleChanges(
+        names,
+        t.type.singular,
+        t.title.isEmpty ? '' : ' ${t.displayTitle}',
+        changes.join(', '),
+      );
     }
     final t = template;
     final parts = <String>[
       t.type.singular,
       if (t.type == EntryType.weight)
-        '${t.value} kg'
+        RegionalFormats.current.weightText(t.value ?? 0)
       else if (t.title.isNotEmpty)
         t.displayTitle,
       fmtDate(t.date),
-      if (t.endDate != null) trp('fino al {v}', {'v': fmtDate(t.endDate!)}),
+      if (t.endDate != null) l10n.msgFinoAlV(fmtDate(t.endDate!)),
       if (t.kind.isNotEmpty)
         t.type == EntryType.parasite
             ? displayKnownValue(t.kind, parasiteKinds)
             : t.kind,
-      if (t.dosage.isNotEmpty) trp('posologia: {v}', {'v': t.dosage}),
-      if (t.nextDate != null) trp('prossima: {v}', {'v': fmtDate(t.nextDate!)}),
+      if (t.dosage.isNotEmpty) l10n.msgPosologiaV_ba80aff4(t.dosage),
+      if (t.nextDate != null) l10n.msgProssimaV_e0b178d9(fmtDate(t.nextDate!)),
     ];
     return '$names — ${parts.join(' · ')}';
   }
@@ -104,9 +110,12 @@ enum AiProvider {
   tokenharbor('TokenHarbor', 'tokenharbor.ai/dashboard'),
   custom('Altro provider OpenAI', '');
 
-  final String label;
+  final String _label;
   final String keyUrl;
-  const AiProvider(this.label, this.keyUrl);
+  const AiProvider(this._label, this.keyUrl);
+
+  String get label =>
+      this == AiProvider.custom ? l10n.customAiProvider : _label;
 }
 
 class GeminiService {
@@ -175,7 +184,10 @@ class GeminiService {
               'type': 'STRING',
               'description': 'Nome del vaccino, prodotto, farmaco, analisi o motivo della visita. Per type=deworming indica il tipo di sverminazione (es. Vermifugo).',
             },
-            'weight_kg': {'type': 'NUMBER'},
+            'weight': {
+              'type': 'NUMBER',
+              'description': 'Valore numerico del peso come inserito, senza conversioni di unità.',
+            },
             'next_date': {
               'type': 'STRING',
               'description': 'Prossima scadenza YYYY-MM-DD (opzionale).',
@@ -232,7 +244,10 @@ class GeminiService {
             'title': {'type': 'STRING'},
             'dosage': {'type': 'STRING'},
             'notes': {'type': 'STRING'},
-            'weight_kg': {'type': 'NUMBER'},
+            'weight': {
+              'type': 'NUMBER',
+              'description': 'Valore numerico del peso come inserito, senza conversioni di unità.',
+            },
           },
           'required': ['entry_id'],
         },
@@ -356,34 +371,18 @@ class GeminiService {
   }
 
   static String get supportedCapabilities => [
-    tr('Ecco cosa posso fare con il libretto di BauBook:'),
+    l10n.msgEccoCosaPossoFareConIlLibretto,
     [
-      tr('Registrare vaccinazioni, richiami e date di scadenza.'),
-      tr(
-        'Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.',
-      ),
-      tr(
-        'Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.',
-      ),
-      tr(
-        'Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.',
-      ),
-      tr(
-        "Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).",
-      ),
-      tr(
-        'Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.',
-      ),
-      tr(
-        "Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».",
-      ),
+      l10n.msgRegistrareVaccinazioniRichiamiEDateDiScadenza,
+      l10n.msgRegistrareAntiparassitariTipoDataEScadenzaE,
+      l10n.msgRegistrarePesiAnalisiTerapieFarmacoPosologiaInizio,
+      l10n.msgConsultareLoStoricoDiOgniCategoriaUltime,
+      l10n.msgProporreLaModificaOLEliminazioneDi,
+      l10n.msgRegistrarePerUnSoloAnimalePerPiu,
+      l10n.msgRispondereADomandeComeQuandoScadeL,
     ].map((line) => '• $line').join('\n'),
-    tr(
-      'Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.',
-    ),
-    tr(
-      'Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.',
-    ),
+    l10n.msgPuoiScrivereCosaPossoFareInQualsiasi,
+    l10n.msgLeModificheRichiedonoSempreLaTuaConferma,
   ].join('\n\n');
 
   /// Riconosce la richiesta esplicita dell'elenco delle capacità.
@@ -410,7 +409,7 @@ class GeminiService {
     if (answer.length > 100) return false;
     if (dogs.any((d) => d.name.trim().toLowerCase() == answer)) return true;
     return RegExp(
-      r'^(oggi|ieri|domani|tutti|tutte|all|today|yesterday|tomorrow|sì|si|no|yes|\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2}|\d+(?:[.,]\d+)?(?:\s*(?:mg|kg|ml|g))?)$',
+      r'^(oggi|ieri|domani|tutti|tutte|all|today|yesterday|tomorrow|sì|si|no|yes|\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2}|\d+(?:[.,]\d+)?(?:\s*(?:mg|kg|lb|lbs|ml|g))?)$',
     ).hasMatch(answer);
   }
 
@@ -443,9 +442,7 @@ class GeminiService {
         privateValues: privateValues,
       ).timeout(const Duration(seconds: 60));
     } on TimeoutException {
-      throw AssistantException(
-        tr("L'assistente non ha risposto in tempo. Riprova tra poco."),
-      );
+      throw AssistantException(l10n.msgLAssistenteNonHaRispostoInTempo);
     }
   }
 
@@ -495,6 +492,7 @@ class GeminiService {
         '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     final system =
         'Sei l\'assistente di un libretto sanitario per cani e gatti. Oggi è $today. '
+        'Unità di peso preferita: ${RegionalFormats.current.weight.symbol}. Conserva il numero del peso esattamente come indicato in weight, senza conversioni; l’unità selezionata è solo una label. '
         'Animali disponibili: ${privacy.animals.keys.join(', ')}. '
         'Quando l\'utente chiede di registrare qualcosa, chiama add_entry. '
         'Sverminazione (sverminare, vermifugo, sverminazione) va registrata con type="deworming": '
@@ -508,7 +506,7 @@ class GeminiService {
         'Usa solo i dati dello storico, non inventare; se un dato non c\'è, dillo chiaramente. '
         'I nomi ANIMALE_n, VOCE_n e TESTO_n sono alias locali: restituiscili esattamente come appaiono, senza interpretarli o cambiarli. '
         'Se il comando non è pertinente o non riconoscibile rispondi soltanto BAUBOOK_UNSUPPORTED. '
-        'Rispondi sempre in italiano, in modo breve.';
+        'Rispondi nella lingua dell’app (codice ISO: ${L10n.code}), in modo breve. Non tradurre i dati personali o i valori inseriti dall’utente.';
     final fullSystem =
         '$system${safeHistory.trim().isEmpty ? '' : '\n\nSTORICO DEL LIBRETTO (dal più recente):\n$safeHistory'}${safePrevious.isEmpty ? '' : '\n\nRICHIESTA PRECEDENTE DA CHIARIRE (pseudonimizzata):\n$safePrevious'}';
 
@@ -521,10 +519,7 @@ class GeminiService {
           : freeModels[provider] ?? const <String>[];
       if (models.isEmpty) {
         throw AssistantException(
-          trp(
-            'Nessun modello impostato per {provider}: aggiungilo da "Modelli AI" (icona memoria nella home).',
-            {'provider': provider.label},
-          ),
+          l10n.msgNessunModelloImpostatoPerProviderAggiungiloDa(provider.label),
         );
       }
       final rawBase = provider == AiProvider.custom
@@ -532,9 +527,7 @@ class GeminiService {
           : (baseUrls[provider] ?? '');
       if (rawBase.trim().isEmpty) {
         throw AssistantException(
-          tr(
-            'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.',
-          ),
+          l10n.msgImpostaLURLDelProviderOpenAICompatibile,
         );
       }
       final uri = Uri.parse(_endpoint(rawBase));
@@ -580,14 +573,11 @@ class GeminiService {
       if (ok == null) {
         throw AssistantException(
           quotaExhausted
-              ? trp(
-                  'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.',
-                  {'provider': provider.label, 'models': models.join(', ')},
+              ? l10n.msgTokenGratuitiProviderTerminatiSuTuttiI(
+                  provider.label,
+                  models.join(', '),
                 )
-              : trp('Errore {provider} — codice HTTP {code}', {
-                  'provider': provider.label,
-                  'code': lastError,
-                }),
+              : l10n.msgErroreProviderCodiceHTTPCode(provider.label, lastError),
         );
       }
       final res = ok;
@@ -648,14 +638,11 @@ class GeminiService {
       if (ok == null) {
         throw AssistantException(
           quotaExhausted
-              ? trp(
-                  'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.',
-                  {'provider': 'Gemini', 'models': models.join(', ')},
+              ? l10n.msgTokenGratuitiProviderTerminatiSuTuttiI(
+                  'Gemini',
+                  models.join(', '),
                 )
-              : trp('Errore {provider} — codice HTTP {code}', {
-                  'provider': 'Gemini',
-                  'code': lastError,
-                }),
+              : l10n.msgErroreProviderCodiceHTTPCode('Gemini', lastError),
         );
       }
       final parts =
@@ -718,8 +705,8 @@ class GeminiService {
             'dosage': privacy.decode(a['dosage'].toString().trim()),
           if ((a['notes'] ?? '').toString().trim().isNotEmpty)
             'notes': privacy.decode(a['notes'].toString().trim()),
-          if (a['weight_kg'] is num)
-            'value': (a['weight_kg'] as num).toDouble(),
+          if ((a['weight'] ?? a['weight_kg']) is num)
+            'value': ((a['weight'] ?? a['weight_kg']) as num).toDouble(),
         };
         final proposedWeight = patch['value'];
         if (proposedWeight is double &&
@@ -770,7 +757,7 @@ class GeminiService {
       final type = _parseType(a['type']);
       final date = _d(a['date']);
       if (selected.isEmpty || type == null || date == null) continue;
-      final weight = finiteNumber(a['weight_kg']);
+      final weight = finiteNumber(a['weight'] ?? a['weight_kg']);
       final title = privacy.decode((a['title'] ?? '').toString());
       final end = _d(a['end_date']);
       if (type == EntryType.weight && (weight == null || weight <= 0)) continue;
@@ -794,6 +781,7 @@ class GeminiService {
             type: type,
             date: date,
             title: title,
+            titleIsPreset: false,
             value: weight,
             nextDate: next,
             endDate: end,
@@ -812,11 +800,11 @@ class GeminiService {
     var text = privacy.decode(texts.join('\n').trim());
     if (misses.isNotEmpty) {
       text =
-          '${text.isEmpty ? '' : '$text\n'}Non trovo questi animali: ${misses.join(', ')}.';
+          '${text.isEmpty ? '' : '$text\n'}${l10n.assistantUnknownAnimals(misses.join(', '))}';
     }
     if (notFound.isNotEmpty) {
       text =
-          '${text.isEmpty ? '' : '$text\n'}Non trovo queste voci: ${notFound.join(', ')}.';
+          '${text.isEmpty ? '' : '$text\n'}${l10n.assistantUnknownEntries(notFound.join(', '))}';
     }
     if (actions.isEmpty &&
         (text.isEmpty ||

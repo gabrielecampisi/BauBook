@@ -30,6 +30,7 @@ import '../pdf_export.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../utils.dart';
+import '../regional_formats.dart';
 import 'assistant_screen.dart';
 import 'dog_form_screen.dart';
 import 'expenses_screen.dart';
@@ -157,7 +158,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
         ),
         actions: [
           Tooltip(
-            message: tr('Esporta libretto PDF'),
+            message: l10n.msgEsportaLibrettoPDF,
             child: Semantics(
               button: true,
               child: Material(
@@ -207,14 +208,14 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: PopupMenuButton<String>(
-              tooltip: tr('Altre azioni'),
+              tooltip: l10n.msgAltreAzioni,
               onSelected: (v) async {
                 if (v == 'edit') {
                   edit();
                 } else if (v == 'delete') {
                   final ok = await confirmDelete(
                     context,
-                    'Eliminare ${dog.name} e tutti i suoi dati?',
+                    l10n.deleteAnimalConfirmation(dog.name),
                   );
                   if (ok && context.mounted) {
                     await store.deleteDog(dog);
@@ -225,11 +226,11 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
               itemBuilder: (_) => [
                 PopupMenuItem(
                   value: 'edit',
-                  child: Text(trp('Modifica {a}', {'a': dog.type.one})),
+                  child: Text(l10n.msgModificaA(dog.type.one)),
                 ),
                 PopupMenuItem(
                   value: 'delete',
-                  child: Text(trp('Elimina {a}', {'a': dog.type.one})),
+                  child: Text(l10n.msgEliminaA(dog.type.one)),
                 ),
               ],
               child: BauRoundButton(icon: Icons.more_horiz),
@@ -342,22 +343,22 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
       NavigationDestination(
         icon: Icon(Icons.pets_outlined),
         selectedIcon: Icon(Icons.pets, color: Pal.blue),
-        label: tr('Riepilogo'),
+        label: l10n.msgRiepilogo,
       ),
       NavigationDestination(
         icon: Icon(Icons.health_and_safety_outlined),
         selectedIcon: Icon(Icons.health_and_safety, color: Pal.blue),
-        label: tr('Salute'),
+        label: l10n.msgSalute,
       ),
       NavigationDestination(
         icon: Icon(Icons.monitor_weight_outlined),
         selectedIcon: Icon(Icons.monitor_weight, color: Pal.blue),
-        label: tr('Peso'),
+        label: l10n.msgPeso,
       ),
       NavigationDestination(
         icon: Icon(Icons.science_outlined),
         selectedIcon: Icon(Icons.science, color: Pal.blue),
-        label: tr('Analisi'),
+        label: l10n.msgAnalisi,
       ),
     ],
   );
@@ -367,16 +368,16 @@ Future<bool> confirmDelete(BuildContext context, String msg) async {
   final r = await showDialog<bool>(
     context: context,
     builder: (_) => AlertDialog(
-      title: Text(tr('Conferma eliminazione')),
+      title: Text(l10n.msgConfermaEliminazione),
       content: Text(tr(msg)),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(tr('Annulla')),
+          child: Text(l10n.msgAnnulla),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          child: Text(tr('Elimina'), style: TextStyle(color: Pal.red)),
+          child: Text(l10n.msgElimina, style: TextStyle(color: Pal.red)),
         ),
       ],
     ),
@@ -388,17 +389,16 @@ Future<bool> confirmDelete(BuildContext context, String msg) async {
 
 List<String> _healthRows(Dog d) => [
   if (d.sex.isNotEmpty)
-    '${tr('Sesso')}: ${displayKnownValue(d.sex, const ['Maschio', 'Femmina'])}${d.neutered ? ' (${tr('sterilizzato')})' : ''}',
-  if (d.coat.isNotEmpty) '${tr('Mantello')}: ${d.coat}',
-  if (d.tattoo.isNotEmpty) '${tr('Tatuaggio')}: ${d.tattoo}',
+    '${l10n.msgSesso}: ${displayKnownValue(d.sex, const ['Maschio', 'Femmina'])}${d.neutered ? ' (${l10n.msgSterilizzato})' : ''}',
+  if (d.coat.isNotEmpty) '${l10n.msgMantello}: ${d.coat}',
+  if (d.tattoo.isNotEmpty) '${l10n.msgTatuaggio}: ${d.tattoo}',
   if (d.bloodType.isNotEmpty)
-    '${tr('Gruppo sanguigno')}: ${displayKnownValue(d.bloodType, bloodTypesFor(d.type))}',
-  if (d.allergies.isNotEmpty) '${tr('Allergie')}: ${d.allergies}',
-  if (d.conditions.isNotEmpty) '${tr('Patologie')}: ${d.conditions}',
-  if (d.chipDate != null)
-    trp('Microchip applicato il {d}', {'d': fmtDate(d.chipDate!)}),
+    '${l10n.msgGruppoSanguigno}: ${displayKnownValue(d.bloodType, bloodTypesFor(d.type))}',
+  if (d.allergies.isNotEmpty) '${l10n.msgAllergie}: ${d.allergies}',
+  if (d.conditions.isNotEmpty) '${l10n.msgPatologie}: ${d.conditions}',
+  if (d.chipDate != null) l10n.msgMicrochipApplicatoIlD(fmtDate(d.chipDate!)),
   if (d.registryDate != null)
-    '${tr(d.isCat ? 'Iscrizione anagrafe felina' : 'Iscrizione anagrafe')}: ${fmtDate(d.registryDate!)}',
+    '${(d.isCat ? l10n.msgIscrizioneAnagrafeFelina : l10n.msgIscrizioneAnagrafe)}: ${fmtDate(d.registryDate!)}',
 ];
 
 bool _hasHealth(Dog d) => _healthRows(d).isNotEmpty;
@@ -595,7 +595,10 @@ class _SummaryState extends State<_Summary> {
       }
       if (!ok && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('Impossibile aprire il contatto'))),
+          muffinToast(
+            kind: BauToastKind.error,
+            content: Text(l10n.msgImpossibileAprireIlContatto),
+          ),
         );
       }
     }
@@ -650,7 +653,7 @@ class _SummaryState extends State<_Summary> {
           const SizedBox(width: 8),
           contactIcon(
             (c) => Icon(Icons.call, color: c, size: 22),
-            tr(mobile ? 'Chiama cellulare' : 'Chiama fisso'),
+            (mobile ? l10n.msgChiamaCellulare : l10n.msgChiamaFisso),
             () => launchContact(Uri(scheme: 'tel', path: number)),
           ),
           if (mobile) ...[
@@ -699,7 +702,7 @@ class _SummaryState extends State<_Summary> {
                       ),
                     ),
                     Text(
-                      dog.breed.isEmpty ? tr('Razza non indicata') : dog.breed,
+                      dog.breed.isEmpty ? l10n.msgRazzaNonIndicata : dog.breed,
                       style: BauDesign.body.copyWith(
                         color: white,
                         fontSize: 16,
@@ -717,13 +720,13 @@ class _SummaryState extends State<_Summary> {
                       line(
                         Icons.monitor_weight_outlined,
                         'Ultimo peso',
-                        '${lastWeight.value} kg · ${fmtDate(lastWeight.date)}',
+                        '${lastWeight.value == null ? '—' : RegionalFormats.current.weightText(lastWeight.value!)} · ${fmtDate(lastWeight.date)}',
                       ),
                     if (lastPar != null)
                       line(
                         Icons.bug_report_outlined,
                         'Ultimo antiparassitario',
-                        '${lastPar.title.isEmpty ? tr('Somministrato') : lastPar.title} · ${fmtDate(lastPar.date)}',
+                        '${lastPar.title.isEmpty ? l10n.msgSomministrato : lastPar.title} · ${fmtDate(lastPar.date)}',
                       ),
                   ],
                 ),
@@ -780,7 +783,7 @@ class _SummaryState extends State<_Summary> {
                   child: Text.rich(
                     TextSpan(
                       children: [
-                        TextSpan(text: tr('Veterinario')),
+                        TextSpan(text: l10n.msgVeterinario),
                         if (dog.vetName.isNotEmpty) ...[
                           const TextSpan(text: ': '),
                           TextSpan(
@@ -807,7 +810,7 @@ class _SummaryState extends State<_Summary> {
                     ),
                   ),
                   IconButton(
-                    tooltip: tr('Navigazione'),
+                    tooltip: l10n.msgNavigazione,
                     onPressed: () => openVetNavigation(context, dog.vetAddress),
                     icon: const Icon(Icons.directions, color: white),
                   ),
@@ -903,7 +906,7 @@ class _SummaryState extends State<_Summary> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          tr('Scheda sanitaria'),
+                          l10n.msgSchedaSanitaria,
                           style: const TextStyle(
                             color: BauDesign.brown,
                             fontSize: 21,
@@ -914,7 +917,7 @@ class _SummaryState extends State<_Summary> {
                       ),
                       BauRoundButton(
                         icon: Icons.edit_outlined,
-                        tooltip: tr('Modifica dati'),
+                        tooltip: l10n.msgModificaDati,
                         onTap: widget.onEdit,
                       ),
                     ],
@@ -978,7 +981,7 @@ class _SummaryState extends State<_Summary> {
               _LinkCard(
                 icon: Icons.qr_code_2_outlined,
                 title: 'QR di emergenza',
-                subtitle: tr("Dati essenziali dell'animale in un codice."),
+                subtitle: l10n.msgDatiEssenzialiDellAnimaleInUnCodice,
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => QrScreen(dog: dog)),
@@ -986,7 +989,7 @@ class _SummaryState extends State<_Summary> {
               ),
               _LinkCard(
                 icon: Icons.payments_outlined,
-                title: tr('Spese'),
+                title: l10n.msgSpese,
                 subtitle: 'Totali per anno e dettaglio.',
                 onTap: () => Navigator.push(
                   context,
@@ -1002,7 +1005,7 @@ class _SummaryState extends State<_Summary> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                tr('Prossime attività'),
+                l10n.msgProssimeAttivita,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
@@ -1011,7 +1014,7 @@ class _SummaryState extends State<_Summary> {
               ),
               const SizedBox(height: 2),
               Text(
-                tr('Scadenze di vaccini e antiparassitari'),
+                l10n.msgScadenzeDiVacciniEAntiparassitari,
                 style: TextStyle(
                   fontSize: 12.5,
                   color: Theme.of(context).hintColor,
@@ -1034,7 +1037,7 @@ class _SummaryState extends State<_Summary> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          tr('Nessuna scadenza in programma'),
+                          l10n.msgNessunaScadenzaInProgramma,
                           style: TextStyle(
                             fontSize: 13,
                             color: Theme.of(context).hintColor,
@@ -1063,7 +1066,7 @@ class _SummaryState extends State<_Summary> {
               if (active.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 Text(
-                  tr('Terapie in corso'),
+                  l10n.msgTerapieInCorso,
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
@@ -1079,7 +1082,7 @@ class _SummaryState extends State<_Summary> {
                       icon: typeIcon(EntryType.therapy),
                       title: t.displayTitle,
                       subtitle:
-                          '${t.dosage.isEmpty ? '' : '${t.dosage} · '}${tr('fino al')} ${t.endDate == null ? '—' : fmtDate(t.endDate!)}',
+                          '${t.dosage.isEmpty ? '' : '${t.dosage} · '}${l10n.msgFinoAl} ${t.endDate == null ? '—' : fmtDate(t.endDate!)}',
                     ),
                   ),
                 ),
@@ -1088,7 +1091,7 @@ class _SummaryState extends State<_Summary> {
           ),
         ),
         NavyBand(
-          title: tr('Calendario'),
+          title: l10n.msgCalendario,
           subtitle: 'Tocca un giorno per vedere i dettagli',
           child: Card(
             child: Padding(
@@ -1545,8 +1548,8 @@ class _HealthPage extends StatelessWidget {
         _tabTop(
           inset,
           Icons.health_and_safety_outlined,
-          tr('Salute'),
-          subtitle: tr('Gestisci le cure e i controlli del tuo animale'),
+          l10n.msgSalute,
+          subtitle: l10n.msgGestisciLeCureEIControlliDel,
         ),
         const SizedBox(height: 16),
         for (final t in types)
@@ -1680,14 +1683,14 @@ class _EntryListState extends State<EntryList> {
                   _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
                 ),
               ),
-              TextButton(onPressed: _exit, child: Text(tr('Fine'))),
+              TextButton(onPressed: _exit, child: Text(l10n.msgFine)),
             ],
           )
         : selectable
         ? TextButton.icon(
             onPressed: () => setState(() => _selecting = true),
             icon: const Icon(Icons.checklist),
-            label: Text(tr('Seleziona')),
+            label: Text(l10n.msgSeleziona),
           )
         : null;
     return Scaffold(
@@ -1697,7 +1700,7 @@ class _EntryListState extends State<EntryList> {
               heroTag: '${dog.id}share',
               onPressed: _sel.isEmpty ? null : _share,
               icon: const Icon(Icons.ios_share),
-              label: Text(trp('Condividi ({n})', {'n': '${_sel.length}'})),
+              label: Text(l10n.msgCondividiN('${_sel.length}')),
             )
           : type == EntryType.analysis
           ? _AnalysisFab(dog: dog)
@@ -1724,21 +1727,17 @@ class _EntryListState extends State<EntryList> {
                   ? Icons.science_outlined
                   : Icons.monitor_weight_outlined,
               type.label,
-              subtitle: tr(
-                type == EntryType.analysis
-                    ? 'Esami e referti'
-                    : "Controlla l'andamento del peso",
-              ),
+              subtitle: (type == EntryType.analysis
+                  ? l10n.msgEsamiEReferti
+                  : l10n.msgControllaLAndamentoDelPeso),
               trailing: selectHeader,
             )
           else
             MuffinPerch(
               asset: 'assets/muffin_wizard_2.webp',
-              message: tr(
-                type == EntryType.analysis
-                    ? 'Qui puoi registrare e consultare le analisi del tuo animale!'
-                    : 'Qui puoi tenere traccia dei progressi del tuo animale!',
-              ),
+              message: (type == EntryType.analysis
+                  ? l10n.msgQuiPuoiRegistrareEConsultareLeAnalisi
+                  : l10n.msgQuiPuoiTenereTracciaDeiProgressiDel),
               child: BauPanel(
                 padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
                 child: Row(
@@ -1753,7 +1752,7 @@ class _EntryListState extends State<EntryList> {
                       TextButton.icon(
                         onPressed: () => setState(() => _selecting = true),
                         icon: const Icon(Icons.checklist),
-                        label: Text(tr('Seleziona')),
+                        label: Text(l10n.msgSeleziona),
                       ),
                     if (_selecting) ...[
                       TextButton(
@@ -1768,7 +1767,7 @@ class _EntryListState extends State<EntryList> {
                           _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
                         ),
                       ),
-                      TextButton(onPressed: _exit, child: Text(tr('Fine'))),
+                      TextButton(onPressed: _exit, child: Text(l10n.msgFine)),
                     ],
                   ],
                 ),
@@ -1785,15 +1784,15 @@ class _EntryListState extends State<EntryList> {
                   IconBadge(typeIcon(type), Pal.of(type.name), size: 52),
                   const SizedBox(height: 12),
                   Text(
-                    tr('Nessun elemento'),
+                    l10n.msgNessunElemento,
                     textAlign: TextAlign.center,
                     style: BauDesign.title,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    trp('Tocca + per aggiungere la prima voce in {section}.', {
-                      'section': type.label.toLowerCase(),
-                    }),
+                    l10n.msgToccaPerAggiungereLaPrimaVoceIn(
+                      type.label.toLowerCase(),
+                    ),
                     textAlign: TextAlign.center,
                     style: BauDesign.body.copyWith(fontSize: 14),
                   ),
@@ -1803,10 +1802,9 @@ class _EntryListState extends State<EntryList> {
           else if (items.isEmpty)
             EmptyState(
               icon: typeIcon(type),
-              title: tr('Nessun elemento'),
-              message: trp(
-                'Tocca + per aggiungere la prima voce in {section}.',
-                {'section': type.label.toLowerCase()},
+              title: l10n.msgNessunElemento,
+              message: l10n.msgToccaPerAggiungereLaPrimaVoceIn(
+                type.label.toLowerCase(),
               ),
             ),
           for (final e in items)
@@ -1904,7 +1902,7 @@ class _TherapyTracker extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  trp('{n}/{m} giorni', {'n': '$done', 'm': '$total'}),
+                  l10n.msgNMGiorni('$done', '$total'),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -1914,7 +1912,7 @@ class _TherapyTracker extends StatelessWidget {
             ),
           ] else
             Text(
-              trp('{days} giorni somministrati', {'days': '$done'}),
+              l10n.treatmentDays(done),
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
           if (active)
@@ -1922,7 +1920,7 @@ class _TherapyTracker extends StatelessWidget {
               dense: true,
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
-              title: Text(tr('Somministrata oggi')),
+              title: Text(l10n.msgSomministrataOggi),
               value: entry.doneOn(today),
               onChanged: (v) => context.read<AppStore>().setDone(
                 dog,
@@ -1949,14 +1947,20 @@ class _EntryCard extends StatelessWidget {
 
   String get _title {
     final e = entry;
-    if (e.type == EntryType.weight) return '${e.value} kg';
+    if (e.type == EntryType.weight) {
+      return e.value == null
+          ? '—'
+          : RegionalFormats.current.weightText(e.value!);
+    }
     return e.displayTitle;
   }
 
   String get _dates {
     final e = entry;
     if (e.type == EntryType.therapy) {
-      return 'Dal ${fmtDate(e.date)}${e.endDate == null ? '' : ' al ${fmtDate(e.endDate!)}'}';
+      return e.endDate == null
+          ? l10n.therapyFrom(fmtDate(e.date))
+          : l10n.therapyDateRange(fmtDate(e.date), fmtDate(e.endDate!));
     }
     return fmtDate(e.date);
   }
@@ -1998,14 +2002,14 @@ class _EntryCard extends StatelessWidget {
                   child: Image.file(
                     File(p),
                     errorBuilder: (_, _, _) =>
-                        Center(child: Text(tr('Anteprima non disponibile'))),
+                        Center(child: Text(l10n.msgAnteprimaNonDisponibile)),
                   ),
                 ),
               ),
               if (isImagePath(p))
                 TextButton.icon(
                   icon: const Icon(Icons.crop_rotate),
-                  label: Text(tr('Modifica (ruota / ritaglia)')),
+                  label: Text(l10n.msgModificaRuotaRitaglia),
                   onPressed: () async {
                     Navigator.pop(ctx);
                     final store = context.read<AppStore>();
@@ -2113,26 +2117,26 @@ class _EntryCard extends StatelessWidget {
                   ),
                   if (e.kind.isNotEmpty)
                     Text(
-                      trp('Tipo: {v}', {
-                        'v': e.type == EntryType.parasite
+                      l10n.msgTipoV(
+                        e.type == EntryType.parasite
                             ? displayKnownValue(e.kind, parasiteKinds)
                             : e.kind,
-                      }),
+                      ),
                       style: const TextStyle(fontSize: 13),
                     ),
                   if (e.dosage.isNotEmpty)
                     Text(
-                      trp('Posologia: {v}', {'v': e.dosage}),
+                      l10n.msgPosologiaV(e.dosage),
                       style: const TextStyle(fontSize: 13),
                     ),
                   if (e.nextDate != null && !e.isAppointment)
                     Text(
-                      trp('Prossima: {d}', {'d': fmtDate(e.nextDate!)}),
+                      l10n.msgProssimaD(fmtDate(e.nextDate!)),
                       style: const TextStyle(fontSize: 13),
                     ),
                   if (e.cost != null)
                     Text(
-                      trp('Costo: {v}', {'v': fmtEuro(e.cost!)}),
+                      l10n.msgCostoV(fmtCost(e)),
                       style: const TextStyle(fontSize: 13),
                     ),
                   if (e.notes.isNotEmpty)
@@ -2143,7 +2147,7 @@ class _EntryCard extends StatelessWidget {
           ),
           if (e.type == EntryType.analysis && e.excludeFromPdf)
             Text(
-              tr('Esclusa dal PDF'),
+              l10n.msgEsclusaDalPDF,
               style: const TextStyle(fontSize: 12, color: Pal.blue),
             ),
           if (e.type == EntryType.therapy) _TherapyTracker(dog: dog, entry: e),
@@ -2158,17 +2162,16 @@ class _EntryCard extends StatelessWidget {
                     child: TextButton.icon(
                       style: _entryActionStyle(Pal.green),
                       icon: const Icon(Icons.check_circle_outline, size: 18),
-                      label: Text(tr('Somministrato')),
+                      label: Text(l10n.msgSomministrato),
                       onPressed: () async {
                         final next = await context
                             .read<AppStore>()
                             .advanceEntry(dog, e);
                         if (!context.mounted || next == null) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              trp('Prossima dose: {d}', {'d': fmtDate(next)}),
-                            ),
+                          muffinToast(
+                            kind: BauToastKind.success,
+                            content: Text(l10n.msgProssimaDoseD(fmtDate(next))),
                           ),
                         );
                       },
@@ -2185,14 +2188,15 @@ class _EntryCard extends StatelessWidget {
                         Icons.event_available_outlined,
                         size: 18,
                       ),
-                      label: Text(tr('Calendario')),
+                      label: Text(l10n.msgCalendario),
                       onPressed: () async {
                         final ok = await addToSystemCalendar(dog.name, e);
                         if (!ok && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
+                            muffinToast(
+                              kind: BauToastKind.error,
                               content: Text(
-                                tr('Evento non aggiunto al calendario'),
+                                l10n.msgEventoNonAggiuntoAlCalendario,
                               ),
                             ),
                           );
@@ -2207,7 +2211,7 @@ class _EntryCard extends StatelessWidget {
                   child: TextButton.icon(
                     style: _entryActionStyle(),
                     icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: Text(tr('Modifica')),
+                    label: Text(l10n.msgModifica),
                     onPressed: () =>
                         showEntrySheet(context, dog, e.type, entry: e),
                   ),
@@ -2219,7 +2223,7 @@ class _EntryCard extends StatelessWidget {
                   child: TextButton.icon(
                     style: _entryActionStyle(Pal.red),
                     icon: const Icon(Icons.delete_outline, size: 18),
-                    label: Text(tr('Elimina')),
+                    label: Text(l10n.msgElimina),
                     onPressed: () async {
                       if (await confirmDelete(
                             context,
@@ -2284,22 +2288,22 @@ class _AnalysisFab extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.document_scanner_outlined),
-              title: Text(tr('Scansiona con fotocamera')),
+              title: Text(l10n.msgScansionaConFotocamera),
               onTap: () => Navigator.pop(ctx, 'camera'),
             ),
             ListTile(
               leading: const Icon(Icons.photo_outlined),
-              title: Text(tr('Immagine dalla galleria')),
+              title: Text(l10n.msgImmagineDallaGalleria),
               onTap: () => Navigator.pop(ctx, 'gallery'),
             ),
             ListTile(
               leading: const Icon(Icons.attach_file),
-              title: Text(tr('Allega PDF / file')),
+              title: Text(l10n.msgAllegaPDFFile),
               onTap: () => Navigator.pop(ctx, 'file'),
             ),
             ListTile(
               leading: const Icon(Icons.edit_note),
-              title: Text(tr('Solo note')),
+              title: Text(l10n.msgSoloNote),
               onTap: () => Navigator.pop(ctx, 'manual'),
             ),
           ],
@@ -2347,7 +2351,7 @@ class _WeightChart extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 12, bottom: 12),
               child: Text(
-                tr('Andamento del peso (kg)'),
+                l10n.regionalWeightChart(RegionalFormats.current.weight.symbol),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
@@ -2385,7 +2389,7 @@ class _WeightChart extends StatelessWidget {
                           return Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
-                              '${d.day}/${d.month}/${d.year % 100}',
+                              l10n.localizedShortDate(d),
                               style: const TextStyle(fontSize: 10),
                             ),
                           );
@@ -2520,7 +2524,10 @@ class _EntrySheetState extends State<EntrySheet> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('Impossibile allegare il file'))),
+          muffinToast(
+            kind: BauToastKind.error,
+            content: Text(l10n.msgImpossibileAllegareIlFile),
+          ),
         );
       }
     } finally {
@@ -2537,7 +2544,7 @@ class _EntrySheetState extends State<EntrySheet> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, update) => AlertDialog(
-          title: Text(tr('Promemoria terapia')),
+          title: Text(l10n.msgPromemoriaTerapia),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -2545,12 +2552,12 @@ class _EntrySheetState extends State<EntrySheet> {
                 controller: days,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: tr('Ripeti ogni quanti giorni'),
+                  labelText: l10n.msgRipetiOgniQuantiGiorni,
                 ),
                 onChanged: (_) => update(() {}),
               ),
               ListTile(
-                title: Text(tr('Orario')),
+                title: Text(l10n.msgOrario),
                 trailing: Text(time.format(ctx)),
                 onTap: () async {
                   final picked = await showTimePicker(
@@ -2567,7 +2574,7 @@ class _EntrySheetState extends State<EntrySheet> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text(tr('Annulla')),
+              child: Text(l10n.msgAnnulla),
             ),
             TextButton(
               onPressed:
@@ -2586,7 +2593,7 @@ class _EntrySheetState extends State<EntrySheet> {
                         ),
                       );
                     },
-              child: Text(tr('Salva')),
+              child: Text(l10n.msgSalva),
             ),
           ],
         ),
@@ -2605,9 +2612,12 @@ class _EntrySheetState extends State<EntrySheet> {
   }
 
   static const _surgeryPresets = ['Sterilizzazione', 'Castrazione'];
-  late String? _surgeryPreset = _surgeryPresets.contains(widget.entry?.title)
+  late String? _surgeryPreset =
+      widget.entry?.titleIsPreset != false &&
+          _surgeryPresets.contains(widget.entry?.title)
       ? widget.entry!.title
       : null;
+  bool _pickedSurgeryPreset = false;
   late final _title = TextEditingController(
     text: widget.type == EntryType.surgery && _surgeryPreset != null
         ? tr(_surgeryPreset!)
@@ -2623,16 +2633,33 @@ class _EntrySheetState extends State<EntrySheet> {
         : text;
   }
 
+  bool? get _savedTitleIsPreset {
+    final preset = _surgeryPreset;
+    if (widget.type == EntryType.surgery &&
+        preset != null &&
+        _title.text.trim() == tr(preset)) {
+      return _pickedSurgeryPreset ? true : widget.entry?.titleIsPreset;
+    }
+    if (widget.entry != null && _savedTitle == widget.entry!.title) {
+      return widget.entry!.titleIsPreset;
+    }
+    return false;
+  }
+
   late final _notes = TextEditingController(text: widget.entry?.notes);
   late final _dosage = TextEditingController(text: widget.entry?.dosage);
   final _mgKg = TextEditingController();
   final _mgMl = TextEditingController();
-  late final _cost = TextEditingController(
-    text: widget.entry?.cost?.toStringAsFixed(2).replaceAll('.', ','),
-  );
-  late final _value = TextEditingController(
-    text: widget.entry?.value?.toString().replaceAll('.', ','),
-  );
+  late final _formats = RegionalFormats.current;
+  late final _currency = _formats.currency;
+  late final _initialCost = widget.entry?.cost == null
+      ? ''
+      : _formats.number(widget.entry!.cost!, decimals: 8);
+  late final _initialWeight = widget.entry?.value == null
+      ? ''
+      : _formats.number(widget.entry!.value!, decimals: 8);
+  late final _cost = TextEditingController(text: _initialCost);
+  late final _value = TextEditingController(text: _initialWeight);
   late String _kind = widget.entry?.kind ?? '';
   late bool _nextCleared =
       widget.entry?.nextDateExplicit == true && widget.entry?.nextDate == null;
@@ -2685,7 +2712,7 @@ class _EntrySheetState extends State<EntrySheet> {
     return list.isEmpty ? null : list.first.value;
   }
 
-  /// Posologia calcolata da mg/kg e dal peso; se c'è la concentrazione, in ml.
+  /// Dose in mg dalla unità di peso scelta; volume dalla concentrazione scelta.
   String _dosePreview() {
     final w = _dogWeight;
     final perKg = finiteNumber(_mgKg.text.replaceAll(',', '.'));
@@ -2697,13 +2724,13 @@ class _EntrySheetState extends State<EntrySheet> {
         .toStringAsPrecision(8)
         .replaceFirst(RegExp(r'\.0+(?=e|$)'), '')
         .replaceAllMapped(RegExp(r'(\.\d*?[1-9])0+(?=e|$)'), (m) => m[1]!)
-        .replaceAll('.', ',');
+        .replaceAll('.', L10n.code == 'en' ? '.' : ',');
     final mgTxt = format(mg);
     if (_mgMl.text.trim().isNotEmpty) {
       if (conc == null || conc <= 0) return '';
-      final ml = mg / conc;
-      if (!ml.isFinite || ml <= 0) return '';
-      return '$mgTxt mg (${format(ml)} ml)';
+      final volume = mg / conc;
+      if (!volume.isFinite || volume <= 0) return '';
+      return '$mgTxt mg (${format(volume)} ${_formats.volume.symbol})';
     }
     return '$mgTxt mg';
   }
@@ -2725,39 +2752,56 @@ class _EntrySheetState extends State<EntrySheet> {
     if (widget.type == EntryType.weight) {
       v = finiteNumber(_value.text.replaceAll(',', '.'));
       if (v == null || v <= 0) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(tr('Inserisci un peso valido'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          muffinToast(
+            kind: BauToastKind.warning,
+            content: Text(l10n.msgInserisciUnPesoValido),
+          ),
+        );
         return;
       }
+      v = _value.text.trim() == _initialWeight && widget.entry?.value != null
+          ? widget.entry!.value
+          : v;
+      if (v == null || !v.isFinite || v <= 0) return;
     }
-    final cost = finiteNumber(_cost.text.replaceAll(',', '.'));
+    final cost = _cost.text.trim() == _initialCost && widget.entry?.cost != null
+        ? widget.entry!.cost
+        : finiteNumber(_cost.text.replaceAll(',', '.'));
     if (widget.type != EntryType.weight &&
         _cost.text.trim().isNotEmpty &&
         (cost == null || cost < 0)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(tr('Inserisci un costo valido'))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        muffinToast(
+          kind: BauToastKind.warning,
+          content: Text(l10n.msgInserisciUnCostoValido),
+        ),
+      );
       return;
     }
     if (widget.type == EntryType.therapy && _dosage.text.trim().isEmpty) {
       final calc = _dosePreview();
       if (calc.isNotEmpty) {
         _dosage.text =
-            '${calc.replaceAll('.', ',')} (${_mgKg.text.replaceAll(',', '.')} mg/kg)';
+            '$calc (${_mgKg.text.trim()} mg/${_formats.weight.symbol})';
       }
     }
     if (widget.type == EntryType.therapy) {
       if (_title.text.trim().isEmpty) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(tr('Inserisci il farmaco'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          muffinToast(
+            kind: BauToastKind.warning,
+            content: Text(l10n.msgInserisciIlFarmaco),
+          ),
+        );
         return;
       }
       if (_end != null &&
           Entry.dayKey(_end!).compareTo(Entry.dayKey(_date)) < 0) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(tr('La data di fine precede quella di inizio')),
+          muffinToast(
+            kind: BauToastKind.warning,
+            content: Text(l10n.msgLaDataDiFinePrecedeQuellaDi),
           ),
         );
         return;
@@ -2775,9 +2819,11 @@ class _EntrySheetState extends State<EntrySheet> {
             date: _date,
             path: widget.attachment,
           ));
+      final titleIsPreset = _savedTitleIsPreset;
       e
         ..date = _date
         ..title = _savedTitle
+        ..titleIsPreset = titleIsPreset
         ..value = v
         ..nextDate = _appointment ? _date : (_hasNext ? _next : null)
         ..nextDateExplicit = _hasNext && (_next != null || _nextCleared)
@@ -2806,6 +2852,7 @@ class _EntrySheetState extends State<EntrySheet> {
                   path: extra,
                 )
                 ..title = e.title
+                ..titleIsPreset = e.titleIsPreset
                 ..notes = e.notes
                 ..cost = null
                 ..excludeFromPdf = e.excludeFromPdf;
@@ -2864,7 +2911,7 @@ class _EntrySheetState extends State<EntrySheet> {
                     ),
                     Expanded(
                       child: Text(
-                        '${widget.entry == null ? tr('Nuovo') : tr('Modifica')}: ${t.singular}',
+                        '${widget.entry == null ? l10n.msgNuovo : l10n.msgModifica}: ${t.singular}',
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -2897,9 +2944,7 @@ class _EntrySheetState extends State<EntrySheet> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            tr(
-                              'Attenzione: molti antiparassitari per cani contengono permetrina, tossica per i gatti. Usa solo prodotti specifici per gatti.',
-                            ),
+                            l10n.msgAttenzioneMoltiAntiparassitariPerCaniContengonoPermetrina,
                             style: const TextStyle(
                               fontSize: 12,
                               height: 1.35,
@@ -2915,7 +2960,7 @@ class _EntrySheetState extends State<EntrySheet> {
                 if (t == EntryType.parasite && widget.entry == null && multi)
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(tr('Applica a tutti gli animali')),
+                    title: Text(l10n.msgApplicaATuttiGliAnimali),
                     value: _all,
                     onChanged: widget.forAll
                         ? null
@@ -2925,7 +2970,7 @@ class _EntrySheetState extends State<EntrySheet> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      tr('Tipo'),
+                      l10n.msgTipo,
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.grey.shade700,
@@ -2965,7 +3010,9 @@ class _EntrySheetState extends State<EntrySheet> {
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
-                    decoration: InputDecoration(labelText: tr('Peso (kg)')),
+                    decoration: InputDecoration(
+                      labelText: _formats.weightLabel,
+                    ),
                   )
                 else
                   TextField(
@@ -2991,6 +3038,7 @@ class _EntrySheetState extends State<EntrySheet> {
                             ),
                             onPressed: () => setState(() {
                               _surgeryPreset = k;
+                              _pickedSurgeryPreset = true;
                               _title.text = tr(k);
                             }),
                           ),
@@ -3004,39 +3052,56 @@ class _EntrySheetState extends State<EntrySheet> {
                     controller: _dosage,
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
-                      labelText: tr('Posologia (es. 1 compressa ogni 12 ore)'),
+                      labelText: l10n.msgPosologiaEs1CompressaOgni12Ore,
                       suffixIcon: MicButton(controller: _dosage),
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _mgKg,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          onChanged: (_) => setState(() {}),
-                          decoration: InputDecoration(
-                            labelText: tr('mg per kg'),
-                          ),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final stack =
+                          constraints.maxWidth < 340 &&
+                          (_formats.volume != VolumeUnit.ml ||
+                              MediaQuery.textScalerOf(context).scale(14) > 18);
+                      Widget input(
+                        TextEditingController controller,
+                        String label,
+                      ) => TextField(
+                        controller: controller,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: TextField(
-                          controller: _mgMl,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          onChanged: (_) => setState(() {}),
-                          decoration: InputDecoration(
-                            labelText: tr('mg per ml'),
-                          ),
-                        ),
-                      ),
-                    ],
+                        onChanged: (_) => setState(() {}),
+                        decoration: InputDecoration(labelText: label),
+                      );
+                      final rate = input(_mgKg, _formats.dosageRateLabel);
+                      final concentration = input(
+                        _mgMl,
+                        _formats.concentrationLabel,
+                      );
+                      return stack
+                          ? Column(
+                              children: [
+                                rate,
+                                const SizedBox(height: 10),
+                                concentration,
+                              ],
+                            )
+                          : Row(
+                              children: [
+                                Expanded(child: rate),
+                                const SizedBox(width: 10),
+                                Expanded(child: concentration),
+                              ],
+                            );
+                    },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      l10n.regionalDoseUnitsHint,
+                      style: BauDesign.body.copyWith(fontSize: 12),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Row(
@@ -3050,21 +3115,16 @@ class _EntrySheetState extends State<EntrySheet> {
                       Expanded(
                         child: Text(
                           _dogWeight == null
-                              ? tr(
-                                  "Serve un peso dell'animale per calcolare la dose.",
-                                )
+                              ? l10n.msgServeUnPesoDellAnimalePerCalcolare
                               : _dosePreview().isEmpty
-                              ? trp('Peso {w} kg: inserisci mg/kg.', {
-                                  'w': _dogWeight!
-                                      .toStringAsFixed(1)
-                                      .replaceAll('.', ','),
-                                })
-                              : trp('Dose: {d} · peso {w} kg', {
-                                  'd': _dosePreview(),
-                                  'w': _dogWeight!
-                                      .toStringAsFixed(1)
-                                      .replaceAll('.', ','),
-                                }),
+                              ? l10n.regionalDoseHint(
+                                  _formats.weightText(_dogWeight!),
+                                  'mg/${_formats.weight.symbol}',
+                                )
+                              : l10n.regionalDoseWeight(
+                                  _dosePreview(),
+                                  _formats.weightText(_dogWeight!),
+                                ),
                           style: TextStyle(
                             fontSize: 12.5,
                             height: 1.35,
@@ -3076,9 +3136,9 @@ class _EntrySheetState extends State<EntrySheet> {
                         TextButton(
                           onPressed: () => setState(
                             () => _dosage.text =
-                                '${_dosePreview()} (${_mgKg.text.replaceAll(',', '.')} mg/kg)',
+                                '${_dosePreview()} (${_mgKg.text.trim()} mg/${_formats.weight.symbol})',
                           ),
-                          child: Text(tr('Usa')),
+                          child: Text(l10n.msgUsa),
                         ),
                     ],
                   ),
@@ -3096,7 +3156,7 @@ class _EntrySheetState extends State<EntrySheet> {
                 if (t == EntryType.therapy) ...[
                   const SizedBox(height: 12),
                   DateField(
-                    label: tr('Al (opzionale)'),
+                    label: l10n.msgAlOpzionale,
                     value: _end,
                     onChanged: (d) => setState(() => _end = d),
                     onClear: () => setState(() => _end = null),
@@ -3113,9 +3173,7 @@ class _EntrySheetState extends State<EntrySheet> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          tr(
-                            'Visita programmata: sarà nel calendario con promemoria 7 giorni prima.',
-                          ),
+                          l10n.msgVisitaProgrammataSaraNelCalendarioConPromemoria,
                           style: TextStyle(
                             fontSize: 12,
                             color: Colors.grey.shade700,
@@ -3153,7 +3211,7 @@ class _EntrySheetState extends State<EntrySheet> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            tr('Ripeti tra'),
+                            l10n.msgRipetiTra,
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.grey.shade700,
@@ -3162,9 +3220,7 @@ class _EntrySheetState extends State<EntrySheet> {
                           for (final m in const [1, 3, 6, 12])
                             ChoiceChip(
                               label: Text(
-                                m == 12
-                                    ? tr('1 anno')
-                                    : '$m ${tr(m == 1 ? 'mese' : 'mesi')}',
+                                m == 12 ? l10n.msg1Anno : l10n.ageMonths(m),
                                 style: const TextStyle(color: Pal.navy),
                               ),
                               selected: _repeat == m,
@@ -3189,8 +3245,10 @@ class _EntrySheetState extends State<EntrySheet> {
                       decimal: true,
                     ),
                     decoration: InputDecoration(
-                      labelText: tr('Costo in € (opzionale)'),
-                      prefixIcon: Icon(Icons.euro),
+                      labelText: l10n.regionalCostLabel(
+                        _currency == 'EUR' ? '€' : _currency,
+                      ),
+                      prefixIcon: const Icon(Icons.payments_outlined),
                     ),
                   ),
                 ],
@@ -3200,19 +3258,15 @@ class _EntrySheetState extends State<EntrySheet> {
                   maxLines: 2,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(
-                    labelText: tr('Note'),
+                    labelText: l10n.msgNote,
                     suffixIcon: MicButton(controller: _notes),
                   ),
                 ),
                 if (t == EntryType.analysis)
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(tr('Escludi questa analisi dal PDF')),
-                    subtitle: Text(
-                      tr(
-                        'Non include la voce né i suoi allegati nel libretto PDF.',
-                      ),
-                    ),
+                    title: Text(l10n.msgEscludiQuestaAnalisiDalPDF),
+                    subtitle: Text(l10n.msgNonIncludeLaVoceNeISuoi),
                     value: _exclude,
                     onChanged: (v) => setState(() => _exclude = v ?? false),
                   ),
@@ -3221,7 +3275,7 @@ class _EntrySheetState extends State<EntrySheet> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      tr('Promemoria'),
+                      l10n.msgPromemoria,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -3230,11 +3284,11 @@ class _EntrySheetState extends State<EntrySheet> {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.notifications_active_outlined),
                       title: Text(
-                        '${_reminders[i].everyDays == 1 ? tr('Ogni giorno') : trp('Ogni {n} giorni', {'n': '${_reminders[i].everyDays}'})} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
+                        '${l10n.repeatEveryDays(_reminders[i].everyDays)} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
                       ),
                       onTap: () => _editReminder(i),
                       trailing: IconButton(
-                        tooltip: tr('Elimina promemoria'),
+                        tooltip: l10n.msgEliminaPromemoria,
                         icon: const Icon(Icons.delete_outline),
                         onPressed: () => setState(() => _reminders.removeAt(i)),
                       ),
@@ -3242,7 +3296,7 @@ class _EntrySheetState extends State<EntrySheet> {
                   OutlinedButton.icon(
                     onPressed: () => _editReminder(null),
                     icon: const Icon(Icons.add_alarm),
-                    label: Text(tr('Aggiungi promemoria')),
+                    label: Text(l10n.msgAggiungiPromemoria),
                   ),
                   Text(
                     tr(
@@ -3250,12 +3304,8 @@ class _EntrySheetState extends State<EntrySheet> {
                               Entry.dayKey(_end!)
                                       .compareTo(Entry.dayKey(DateTime.now())) <
                                   0
-                          ? tr(
-                              'Terapia conclusa: i promemoria sono disattivati.',
-                            )
-                          : tr(
-                              'I promemoria terminano automaticamente alla data di fine terapia.',
-                            ),
+                          ? l10n.msgTerapiaConclusaIPromemoriaSonoDisattivati
+                          : l10n.msgIPromemoriaTerminanoAutomaticamenteAllaDataDi,
                     ),
                   ),
                 ],
@@ -3276,7 +3326,7 @@ class _EntrySheetState extends State<EntrySheet> {
                       children: [
                         if (isImagePath(path) && File(path).existsSync())
                           IconButton(
-                            tooltip: tr('Modifica immagine (ruota / ritaglia)'),
+                            tooltip: l10n.msgModificaImmagineRuotaRitaglia,
                             icon: const Icon(Icons.crop_rotate),
                             onPressed: () async {
                               final store = context.read<AppStore>();
@@ -3294,7 +3344,7 @@ class _EntrySheetState extends State<EntrySheet> {
                             },
                           ),
                         IconButton(
-                          tooltip: tr('Rimuovi allegato'),
+                          tooltip: l10n.msgRimuoviAllegato,
                           icon: const Icon(Icons.close),
                           onPressed: () =>
                               setState(() => _attachments.remove(path)),
@@ -3305,14 +3355,17 @@ class _EntrySheetState extends State<EntrySheet> {
                 OutlinedButton.icon(
                   onPressed: _picking ? null : _pickAttachments,
                   icon: const Icon(Icons.attach_file),
-                  label: Text(tr('Aggiungi allegati')),
+                  label: Text(l10n.msgAggiungiAllegati),
                 ),
                 const SizedBox(height: 20),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton(
                     onPressed: _picking || _saving ? null : _save,
-                    child: BauSavingLabel(saving: _saving, label: tr('Salva')),
+                    child: BauSavingLabel(
+                      saving: _saving,
+                      label: l10n.msgSalva,
+                    ),
                   ),
                 ),
               ],

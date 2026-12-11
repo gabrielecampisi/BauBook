@@ -208,8 +208,8 @@ lib/
   utils.dart                date localizzate, ricorrenze, ICS
   gemini_service.dart       assistente AI, provider e fallback dei modelli
   ai_backup.dart            cifratura: backup con password, chiavi API
-  l10n.dart                 traduzioni statiche it/en/fr/es/de
-  l10n_extra.dart           traduzioni di testi dinamici, PDF, notifiche
+  l10n.dart                 accesso ai cataloghi generati e lingua attiva
+  l10n/app_*.arb            cataloghi it/en/fr/es/de (gen_l10n)
   notifications.dart        promemoria locali
   pdf_export.dart           libretto PDF
   changelog.dart            versione e note di rilascio
@@ -241,3 +241,21 @@ logo sono di proprietà dell'autore. Non è consentito copiare, modificare o rid
 senza un permesso scritto.
 
 Copyright © 2026 Gabriele Campisi — testo completo della licenza in [LICENSE](LICENSE).
+
+
+### Traduzioni
+
+I cataloghi ufficiali sono in `lib/l10n/app_{it,en,fr,es,de}.arb`.
+Per nuove stringhe usa una chiave semantica stabile (non il testo italiano)
+e aggiungi la traduzione in tutte e cinque le lingue. Non rinominare una
+chiave quando cambia il testo. Usa i metadati ICU per parametri, plurali e date.
+Non modificare a mano i file Dart generati. Le associazioni legacy servono
+solo per etichette dinamiche e valori predefiniti già salvati; non tradurre
+nomi, note, razze o altri testi liberi.
+
+```sh
+flutter gen-l10n
+flutter test test/translations_audit_test.dart
+```
+
+Il test verifica anche la parità delle chiavi e il report dei messaggi mancanti.

@@ -1,0 +1,7 @@
+"NSLocationWhenInUseUsageDescription" = "Location is used to find nearby veterinarians only when you request it.";
+"NSCameraUsageDescription" = "The camera is used to scan microchips and test results.";
+"NSPhotoLibraryUsageDescription" = "Choose a photo of your dog or cat and attach test results.";
+"NSMicrophoneUsageDescription" = "The microphone is used to dictate notes, dosages and descriptions.";
+"NSSpeechRecognitionUsageDescription" = "Speech recognition converts dictation to text.";
+"NSCalendarsUsageDescription" = "Add due dates to your phone calendar.";
+"NSCalendarsFullAccessUsageDescription" = "Add due dates to your phone calendar.";

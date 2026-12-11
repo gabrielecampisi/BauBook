@@ -8,6 +8,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'support/i18n_scan.dart';
+
 void main() {
   setUpAll(() => initializeDateFormatting());
   tearDown(() => L10n.code = 'it');
@@ -97,6 +99,47 @@ void main() {
       }
     }
   });
+  testWidgets('tutti i moduli: testi, label, hint, tooltip e semantica', (
+    t,
+  ) async {
+    final dog = Dog(
+      id: 'd',
+      name: 'Fido',
+      breed: '',
+      microchip: '',
+      birthDate: DateTime(2020),
+    );
+    final store = AppStore()..dogs = [dog];
+    for (final lang in L10n.supported) {
+      L10n.code = lang;
+      for (final type in EntryType.values) {
+        await t.pumpWidget(const SizedBox());
+        await t.pumpWidget(
+          ChangeNotifierProvider.value(
+            value: store,
+            child: MaterialApp(
+              locale: Locale(lang),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              theme: buildTheme(false),
+              home: Scaffold(
+                body: EntrySheet(dog: dog, type: type),
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        // Catalog comparison catches Italian labels even when a short word
+        // is not included in the heuristic scan.
+        expect(catalogLeaks(t, lang), isEmpty, reason: '$lang $type');
+        expect(t.takeException(), isNull);
+      }
+    }
+  });
+
   testWidgets('visite, procedure e promemoria in tutte le lingue', (t) async {
     final dog = Dog(
       id: 'd',
@@ -150,8 +193,9 @@ void main() {
             scrollable: find.byType(Scrollable).first,
           );
           expect(reminder, findsOneWidget);
-          if (lang != 'it')
+          if (lang != 'it') {
             expect(find.textContaining('Ogni giorno'), findsNothing);
+          }
         }
         expect(t.takeException(), isNull);
       }

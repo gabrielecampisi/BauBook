@@ -1,0 +1,7 @@
+"NSLocationWhenInUseUsageDescription" = "La ubicación se utiliza para buscar veterinarios cercanos solo cuando lo solicitas.";
+"NSCameraUsageDescription" = "La cámara sirve para escanear microchips y resultados de análisis.";
+"NSPhotoLibraryUsageDescription" = "Elige la foto de tu perro o gato y adjunta resultados de análisis.";
+"NSMicrophoneUsageDescription" = "El micrófono sirve para dictar notas, dosis y descripciones.";
+"NSSpeechRecognitionUsageDescription" = "El reconocimiento de voz convierte el dictado en texto.";
+"NSCalendarsUsageDescription" = "Añadir vencimientos al calendario del teléfono.";
+"NSCalendarsFullAccessUsageDescription" = "Añadir vencimientos al calendario del teléfono.";

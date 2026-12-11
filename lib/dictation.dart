@@ -3,6 +3,27 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import 'theme.dart';
 import 'l10n.dart';
+import 'bau_design.dart';
+
+/// Select a supported speech recognizer locale matching the app language.
+/// Prefer the system variant (e.g. en_GB) when it has the same language.
+Future<String?> speechLocale(stt.SpeechToText speech) async {
+  final lang = L10n.code;
+  String language(String id) => id.split(RegExp('[-_]')).first.toLowerCase();
+  try {
+    final system = await speech.systemLocale();
+    if (system != null && language(system.localeId) == lang) {
+      return system.localeId;
+    }
+    final locales = await speech.locales();
+    return locales
+        .where((l) => language(l.localeId) == lang)
+        .firstOrNull
+        ?.localeId;
+  } catch (_) {
+    return null;
+  }
+}
 
 /// Pulsante microfono da usare come `suffixIcon`: detta il testo e lo accoda al campo.
 class MicButton extends StatefulWidget {
@@ -34,22 +55,21 @@ class _MicButtonState extends State<MicButton> {
     if (!mounted) return;
     if (!ok) {
       msg.showSnackBar(
-        SnackBar(
-          content: Text(
-            tr(
-              'Dettatura non disponibile: controlla il permesso del microfono',
-            ),
-          ),
+        muffinToast(
+          kind: BauToastKind.warning,
+          content: Text(l10n.msgDettaturaNonDisponibileControllaIlPermessoDel),
         ),
       );
       return;
     }
+    final locale = await speechLocale(_speech);
+    if (!mounted) return;
     final base = widget.controller.text.trim();
     _active = this;
     setState(() => _listening = true);
     await _speech.listen(
       listenOptions: stt.SpeechListenOptions(
-        localeId: 'it_IT',
+        localeId: locale,
         partialResults: true,
       ),
       onResult: (r) {
@@ -78,7 +98,7 @@ class _MicButtonState extends State<MicButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: _listening ? tr('Ferma dettatura') : tr('Detta'),
+    tooltip: _listening ? l10n.msgFermaDettatura : l10n.msgDetta,
     icon: Icon(
       _listening ? Icons.stop_circle : Icons.mic_none,
       color: _listening ? Colors.red : Pal.cyan,

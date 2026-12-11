@@ -103,24 +103,20 @@ class Notifications {
     await _one(
       id,
       title,
-      appointment
-          ? trp('{b}: oggi', {'b': body})
-          : trp('{b} in scadenza oggi', {'b': body}),
+      appointment ? l10n.msgBOggi(body) : l10n.msgBInScadenzaOggi(body),
       day,
     );
     await _one(
       '${id}_pre',
       title,
-      appointment
-          ? trp('{b}: domani', {'b': body})
-          : trp('{b} scade domani', {'b': body}),
+      appointment ? l10n.msgBDomani(body) : l10n.msgBScadeDomani(body),
       day.subtract(const Duration(days: 1)),
     );
     if (appointment) {
       await _one(
         '${id}_wk',
         title,
-        trp('{b}: tra 7 giorni', {'b': body}),
+        l10n.msgBTra7Giorni(body),
         day.subtract(const Duration(days: 7)),
       );
     }
@@ -148,7 +144,7 @@ class Notifications {
           notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               'reminders',
-              tr('Promemoria'),
+              l10n.msgPromemoria,
               importance: Importance.high,
               priority: Priority.high,
             ),
@@ -213,11 +209,16 @@ class Notifications {
 
   /// Pianifica in ordine cronologico tutte le terapie, rispettando la capacità
   /// del dispositivo invece di saturarla con la prima terapia.
-  static Future<void> refreshTherapies(List<Dog> dogs) {
+  static Future<void> refreshTherapies(List<Dog> dogs, {DateTime? now}) {
     final work = _therapyQueue.then((_) async {
       if (!_ready) return;
       try {
-        final pending = await _plugin.pendingNotificationRequests();
+        // Remove the previous reminder on every refresh, including app resume.
+        // Its slot is reserved again only if future therapy doses cannot all fit.
+        await _plugin.cancel(id: _id(reopenKey));
+        final pending = (await _plugin.pendingNotificationRequests())
+            .where((n) => n.id != _id(reopenKey))
+            .toList();
         final old = {
           for (final n in pending)
             if (n.payload?.startsWith('therapy:') == true) n.payload!: n,
@@ -225,14 +226,14 @@ class Notifications {
         final other = pending.length - old.length;
         final cap = defaultTargetPlatform == TargetPlatform.iOS ? 64 : 480;
         final available = (cap - other).clamp(0, cap);
-        final now = DateTime.now();
+        final current = now ?? DateTime.now();
         final upcoming = <({Entry e, Dog dog, DateTime at})>[
           for (final dog in dogs)
             for (final e in dog.entries)
               if (e.type == EntryType.therapy)
                 for (final at in therapyOccurrences(
                   e,
-                  now,
+                  current,
                   limit: available + 1,
                 ))
                   (e: e, dog: dog, at: at),
@@ -244,16 +245,20 @@ class Notifications {
         final exact =
             android != null &&
             (await android.canScheduleExactNotifications() ?? false);
+        final overflow = upcoming.length > available;
+        final therapySlots = overflow && available > 0
+            ? available - 1
+            : available;
+        final covered = upcoming.take(therapySlots).toList();
         final desired = <String, ({String title, String body, DateTime at})>{};
-        for (final item in upcoming.take(available)) {
+        for (final item in covered) {
           final key =
               'therapy:${item.e.id}:${item.at.toUtc().toIso8601String()}:v2:${exact ? 'exact' : 'inexact'}';
           desired[key] = (
-            title: trp('{n}: terapia', {'n': item.dog.name}),
-            body: trp('{t} — da somministrare oggi', {
-              't':
-                  '${item.e.displayTitle}${item.e.dosage.isEmpty ? '' : ' · ${item.e.dosage}'}',
-            }),
+            title: l10n.msgNTerapia(item.dog.name),
+            body: l10n.msgTDaSomministrareOggi(
+              '${item.e.displayTitle}${item.e.dosage.isEmpty ? '' : ' · ${item.e.dosage}'}',
+            ),
             at: item.at,
           );
         }
@@ -280,6 +285,24 @@ class Notifications {
             payload: item.key,
           );
         }
+        if (overflow && available > 0) {
+          // Do not displace existing non-therapy reminders. If only one slot
+          // remains, the first omitted dose determines the warning deadline.
+          final coverageEnds = covered.isEmpty
+              ? upcoming.first.at
+              : covered.last.at;
+          await _one(
+            reopenKey,
+            'Muffin · BauBook',
+            l10n.msgRiapriBauBookPerAggiornareIPromemoriaCosi,
+            reopenAt(coverageEnds, current),
+            exactTime: true,
+            payload: reopenKey,
+          );
+        } else if (overflow && available == 0) {
+          // No slot even for the safety notification: a real scheduling failure.
+          _scheduleFailed = true;
+        }
         if (android != null && !exact && upcoming.isNotEmpty) {
           unawaited(_requestExactOnce(dogs));
         }
@@ -292,7 +315,7 @@ class Notifications {
                     e.type != EntryType.therapy &&
                     e.nextDate != null &&
                     !e.nextDate!.isBefore(
-                      DateTime(now.year, now.month, now.day),
+                      DateTime(current.year, current.month, current.day),
                     ),
               ),
             );
@@ -304,8 +327,6 @@ class Notifications {
             ? 'Non è stato possibile programmare tutti i promemoria. Riapri BauBook per riprovare.'
             : android != null && !exact && upcoming.isNotEmpty
             ? 'Per ricevere le terapie all\'ora esatta consenti "Sveglie e promemoria" a BauBook nelle impostazioni del dispositivo.'
-            : upcoming.length > available
-            ? 'Alcuni promemoria sono oltre il limite del dispositivo. Riapri BauBook periodicamente per aggiornarli.'
             : null;
         _scheduleFailed = false;
       } catch (error) {
@@ -320,44 +341,19 @@ class Notifications {
   static const _maxDaily = 30;
 
   static const reopenKey = 'reopen_reminder';
-  static const reopenAfterDays = 21;
+  static const reopenLeadDays = 3;
 
-  /// True se esiste almeno un promemoria futuro (scadenza o terapia).
+  /// Three calendar days before the end of the scheduled coverage, at 09:00.
+  /// If capacity is exhausted sooner, notify as soon as possible instead.
   @visibleForTesting
-  static bool hasActiveReminders(List<Dog> dogs, DateTime now) {
-    for (final dog in dogs) {
-      for (final e in dog.entries) {
-        if (e.type == EntryType.therapy) {
-          if (therapyOccurrences(e, now, limit: 1).isNotEmpty) return true;
-        } else if (e.nextDate != null && !e.nextDate!.isBefore(now)) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-
-  /// Notifica di sicurezza: invita a riaprire l'app prima che finiscano le
-  /// notifiche programmate. Viene spostata a ogni refresh e rimossa se non ci
-  /// sono promemoria attivi.
-  static Future<void> syncReopenReminder(
-    List<Dog> dogs, {
-    DateTime? now,
-  }) async {
-    if (!_ready) return;
-    final t = now ?? DateTime.now();
-    try {
-      await _plugin.cancel(id: _id(reopenKey));
-      if (!hasActiveReminders(dogs, t)) return;
-      await _one(
-        reopenKey,
-        'BauBook',
-        tr(
-          'Riapri BauBook per aggiornare i promemoria: così non ti perdi nessuna scadenza.',
-        ),
-        t.add(const Duration(days: reopenAfterDays)),
-      );
-    } catch (_) {}
+  static DateTime reopenAt(DateTime coverageEnds, DateTime now) {
+    final at = DateTime(
+      coverageEnds.year,
+      coverageEnds.month,
+      coverageEnds.day - reopenLeadDays,
+      9,
+    );
+    return at.isAfter(now) ? at : now.add(const Duration(minutes: 1));
   }
 
   static Future<void> cancel(String id) async {

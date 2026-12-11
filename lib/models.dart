@@ -1,4 +1,5 @@
 import 'l10n.dart';
+import 'regional_formats.dart';
 
 String displayKnownValue(String value, Iterable<String> knownValues) =>
     knownValues.contains(value) ? tr(value) : value;
@@ -28,50 +29,50 @@ enum EntryType {
 }
 
 extension EntryTypeX on EntryType {
-  String get label => tr(switch (this) {
-    EntryType.vaccine => 'Vaccini',
-    EntryType.parasite => 'Antiparassitari',
-    EntryType.deworming => 'Sverminazione',
-    EntryType.weight => 'Peso',
-    EntryType.analysis => 'Analisi',
-    EntryType.therapy => 'Terapie',
-    EntryType.visit => 'Visite e farmaci',
-    EntryType.surgery => 'Sterilizzazione e interventi',
-    EntryType.fivfelv => 'Test FIV/FeLV',
-  });
-  String get singular => tr(switch (this) {
-    EntryType.vaccine => 'Vaccinazione',
-    EntryType.parasite => 'Antiparassitario',
-    EntryType.deworming => 'Sverminazione',
-    EntryType.weight => 'Peso',
-    EntryType.analysis => 'Analisi',
-    EntryType.therapy => 'Terapia',
-    EntryType.visit => 'Visita / farmaco',
-    EntryType.surgery => 'Intervento',
-    EntryType.fivfelv => 'Test FIV/FeLV',
-  });
+  String get label => switch (this) {
+    EntryType.vaccine => l10n.msgVaccini,
+    EntryType.parasite => l10n.msgAntiparassitari,
+    EntryType.deworming => l10n.msgSverminazione,
+    EntryType.weight => l10n.msgPeso,
+    EntryType.analysis => l10n.msgAnalisi,
+    EntryType.therapy => l10n.msgTerapie,
+    EntryType.visit => l10n.msgVisiteEFarmaci,
+    EntryType.surgery => l10n.msgSterilizzazioneEInterventi,
+    EntryType.fivfelv => l10n.msgTestFIVFeLV,
+  };
+  String get singular => switch (this) {
+    EntryType.vaccine => l10n.msgVaccinazione,
+    EntryType.parasite => l10n.msgAntiparassitario,
+    EntryType.deworming => l10n.msgSverminazione,
+    EntryType.weight => l10n.msgPeso,
+    EntryType.analysis => l10n.msgAnalisi,
+    EntryType.therapy => l10n.msgTerapia,
+    EntryType.visit => l10n.msgVisitaFarmaco,
+    EntryType.surgery => l10n.msgIntervento,
+    EntryType.fivfelv => l10n.msgTestFIVFeLV,
+  };
 }
 
 enum AnimalType { dog, cat }
 
 extension AnimalTypeX on AnimalType {
   /// Etichetta della specie: Cane / Gatto.
-  String get label => tr(switch (this) {
-    AnimalType.dog => 'Cane',
-    AnimalType.cat => 'Gatto',
-  });
+  String get label => switch (this) {
+    AnimalType.dog => l10n.msgCane,
+    AnimalType.cat => l10n.msgGatto,
+  };
 
   /// Parola dopo l'articolo già presente (del, al, un): cane / gatto.
-  String get one => tr(switch (this) {
-    AnimalType.dog => 'cane',
-    AnimalType.cat => 'gatto',
-  });
+  String get one => switch (this) {
+    AnimalType.dog => l10n.msgCane_df392201,
+    AnimalType.cat => l10n.msgGatto_aef5629b,
+  };
 
   /// Plurale: cani / gatti.
-  String get many => tr(switch (this) {
-    AnimalType.dog => 'cani',
-    AnimalType.cat => 'gatti',
-  });
+  String get many => switch (this) {
+    AnimalType.dog => l10n.msgCani,
+    AnimalType.cat => l10n.msgGatti,
+  };
 }
 
 /// Gruppi sanguigni riconosciuti per specie.
@@ -127,6 +128,10 @@ class Entry {
   final EntryType type;
   DateTime date;
   String title;
+
+  /// Null for legacy records where the original title source is unknown.
+  /// False marks a personal title; true marks an explicitly selected preset.
+  bool? titleIsPreset;
   double? value;
   DateTime? nextDate;
   bool nextDateExplicit;
@@ -168,10 +173,13 @@ class Entry {
   /// non cambia mai.
   String get displayTitle {
     if (title.isEmpty) return type.singular;
-    return defaultTitles.contains(title) ? tr(title) : title;
+    return titleIsPreset != false && defaultTitles.contains(title)
+        ? tr(title)
+        : title;
   }
 
   double? cost;
+  String costCurrency;
   List<String> doneDays;
 
   Entry({
@@ -179,6 +187,7 @@ class Entry {
     required this.type,
     required this.date,
     this.title = '',
+    this.titleIsPreset,
     this.value,
     this.nextDate,
     this.nextDateExplicit = false,
@@ -192,6 +201,7 @@ class Entry {
     this.excludeFromPdf = false,
     List<TherapyReminder>? reminders,
     this.cost,
+    this.costCurrency = 'EUR',
     List<String>? doneDays,
   }) : doneDays = doneDays ?? [],
        extraPaths = List.of(extraPaths ?? []),
@@ -203,6 +213,7 @@ class Entry {
   void restoreFrom(Entry saved) {
     date = saved.date;
     title = saved.title;
+    titleIsPreset = saved.titleIsPreset;
     value = saved.value;
     nextDate = saved.nextDate;
     nextDateExplicit = saved.nextDateExplicit;
@@ -216,6 +227,7 @@ class Entry {
     excludeFromPdf = saved.excludeFromPdf;
     reminders = List.of(saved.reminders);
     cost = saved.cost;
+    costCurrency = saved.costCurrency;
     doneDays = List.of(saved.doneDays);
   }
 
@@ -239,6 +251,7 @@ class Entry {
     'type': type.name,
     'date': date.toIso8601String(),
     'title': title,
+    if (titleIsPreset != null) 'titleIsPreset': titleIsPreset,
     'value': value,
     'nextDate': nextDate?.toIso8601String(),
     if (nextDateExplicit) 'nextDateExplicit': true,
@@ -252,6 +265,7 @@ class Entry {
     'excludeFromPdf': excludeFromPdf,
     'reminders': reminders.map((r) => r.toJson()).toList(),
     'cost': cost,
+    if (cost != null) 'costCurrency': costCurrency,
     'doneDays': doneDays,
   };
 
@@ -271,6 +285,9 @@ class Entry {
           EntryType.visit,
       date: d(j['date']) ?? DateTime.now(),
       title: (j['title'] ?? '').toString(),
+      titleIsPreset: j['titleIsPreset'] is bool
+          ? j['titleIsPreset'] as bool
+          : null,
       value: finiteNumber(j['value']),
       nextDate: d(j['nextDate']),
       nextDateExplicit: j['nextDateExplicit'] == true,
@@ -289,6 +306,7 @@ class Entry {
                 .toList()
           : null,
       cost: finiteNumber(j['cost']),
+      costCurrency: RegionalFormats.validCurrency(j['costCurrency']),
       doneDays: (j['doneDays'] as List? ?? const [])
           .whereType<String>()
           .toList(),
@@ -469,11 +487,11 @@ class Dog {
     if (now.day < birthDate.day) months--;
     if (months < 0) months = 0;
     final y = months ~/ 12, m = months % 12;
-    final ys = '$y ${tr(y == 1 ? 'anno' : 'anni')}';
-    final ms = '$m ${tr(m == 1 ? 'mese' : 'mesi')}';
+    final ys = l10n.ageYears(y);
+    final ms = l10n.ageMonths(m);
     if (y == 0) return ms;
     if (m == 0) return ys;
-    return '$ys ${tr('e')} $ms';
+    return '$ys ${l10n.msgE} $ms';
   }
 
   Map<String, dynamic> toJson() => {

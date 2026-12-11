@@ -27,7 +27,7 @@ class _BarcodeScanPageState extends State<BarcodeScanPage> {
   bool _done = false;
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: BauAppBar(title: tr('Scansiona microchip')),
+    appBar: BauAppBar(title: l10n.msgScansionaMicrochip),
     body: Stack(
       children: [
         MobileScanner(
@@ -52,7 +52,7 @@ class _BarcodeScanPageState extends State<BarcodeScanPage> {
               borderRadius: BorderRadius.circular(14),
             ),
             child: Text(
-              tr('Inquadra il codice del microchip'),
+              l10n.msgInquadraIlCodiceDelMicrochip,
               style: TextStyle(color: Colors.white, fontSize: 13),
             ),
           ),
@@ -183,7 +183,10 @@ class _DogFormScreenState extends State<DogFormScreen> {
     if (!_form.currentState!.validate()) return;
     if (_birth == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr('Inserisci la data di nascita'))),
+        muffinToast(
+          kind: BauToastKind.warning,
+          content: Text(l10n.msgInserisciLaDataDiNascita),
+        ),
       );
       return;
     }
@@ -258,8 +261,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
   Widget build(BuildContext context) {
     final editing = widget.dog != null;
     final title = editing
-        ? trp('Modifica {a}', {'a': _type.one})
-        : trp('Inserimento {a}', {'a': _type.one});
+        ? l10n.msgModificaA(_type.one)
+        : l10n.msgInserimentoA(_type.one);
     return PopScope(
       canPop: !_saving,
       child: Theme(
@@ -297,9 +300,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
                                   const SizedBox(height: 14),
                                   _MuffinIntro(
                                     panel: _anagraficaPanel(),
-                                    message: tr(
-                                      'Inserisci i dati del tuo amico a 4 zampe. Potrai modificarli in qualsiasi momento.',
-                                    ),
+                                    message: l10n.msgInserisciIDatiDelTuoAmicoA,
                                   ),
                                   _sanitaryPanel(),
                                   _contactsPanel(),
@@ -326,7 +327,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
   }
 
   Widget _saveButton() => BauPrimaryButton(
-    label: tr('Salva'),
+    label: l10n.msgSalva,
     onTap: _save,
     busy: _saving,
     trailing: Icons.check_rounded,
@@ -338,12 +339,12 @@ class _DogFormScreenState extends State<DogFormScreen> {
       segments: [
         ButtonSegment(
           value: AnimalType.dog,
-          label: Text(tr('Cane')),
+          label: Text(l10n.msgCane),
           icon: Image.asset('assets/paw_dog.png', width: 20, height: 20),
         ),
         ButtonSegment(
           value: AnimalType.cat,
-          label: Text(tr('Gatto')),
+          label: Text(l10n.msgGatto),
           icon: Image.asset('assets/paw_cat.png', width: 20, height: 20),
         ),
       ],
@@ -358,15 +359,15 @@ class _DogFormScreenState extends State<DogFormScreen> {
       controller: _name,
       textCapitalization: TextCapitalization.words,
       decoration: InputDecoration(
-        labelText: tr('Nome'),
+        labelText: l10n.msgNome,
         prefixIcon: Icon(Icons.pets),
       ),
       validator: (v) =>
-          v == null || v.trim().isEmpty ? tr('Obbligatorio') : null,
+          v == null || v.trim().isEmpty ? l10n.msgObbligatorio : null,
     );
     return FormSection(
-      tr('Anagrafica'),
-      subtitle: tr('Tipo di animale, nome, razza, microchip e date ufficiali'),
+      l10n.msgAnagrafica,
+      subtitle: l10n.msgTipoDiAnimaleNomeRazzaMicrochipE,
       children: [
         LayoutBuilder(
           builder: (context, box) {
@@ -411,7 +412,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
           controller: _breed,
           textCapitalization: TextCapitalization.words,
           decoration: InputDecoration(
-            labelText: tr('Razza'),
+            labelText: l10n.msgRazza,
             prefixIcon: Icon(Icons.category_outlined),
           ),
         ),
@@ -419,17 +420,17 @@ class _DogFormScreenState extends State<DogFormScreen> {
           controller: _chip,
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            labelText: tr('Numero microchip'),
+            labelText: l10n.msgNumeroMicrochip,
             prefixIcon: const Icon(Icons.memory),
             suffixIcon: IconButton(
-              tooltip: tr('Scansiona barcode'),
+              tooltip: l10n.msgScansionaBarcode,
               icon: const Icon(Icons.qr_code_scanner, color: Pal.cyan),
               onPressed: _scan,
             ),
           ),
         ),
         DateField(
-          label: tr('Data applicazione microchip (opzionale)'),
+          label: l10n.msgDataApplicazioneMicrochipOpzionale,
           value: _chipDate,
           lastDate: DateTime.now(),
           onChanged: (d) => setState(() => _chipDate = d),
@@ -437,8 +438,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
         ),
         DateField(
           label: _type == AnimalType.cat
-              ? tr('Iscrizione anagrafe felina (opzionale)')
-              : tr('Iscrizione anagrafe canina (opzionale)'),
+              ? l10n.msgIscrizioneAnagrafeFelinaOpzionale
+              : l10n.msgIscrizioneAnagrafeCaninaOpzionale,
           value: _registryDate,
           lastDate: DateTime.now(),
           onChanged: (d) => setState(() => _registryDate = d),
@@ -455,8 +456,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
   }
 
   Widget _sanitaryPanel() => FormSection(
-    tr('Dati sanitari'),
-    subtitle: tr('Sesso, mantello, allergie e patologie'),
+    l10n.msgDatiSanitari,
+    subtitle: l10n.msgSessoMantelloAllergieEPatologie,
     children: [
       SegmentedButton<String>(
         emptySelectionAllowed: true,
@@ -464,12 +465,12 @@ class _DogFormScreenState extends State<DogFormScreen> {
         segments: [
           ButtonSegment(
             value: 'Maschio',
-            label: Text(tr('Maschio')),
+            label: Text(l10n.msgMaschio),
             icon: const Icon(Icons.male),
           ),
           ButtonSegment(
             value: 'Femmina',
-            label: Text(tr('Femmina')),
+            label: Text(l10n.msgFemmina),
             icon: const Icon(Icons.female),
           ),
         ],
@@ -493,7 +494,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         controller: _coat,
         textCapitalization: TextCapitalization.sentences,
         decoration: InputDecoration(
-          labelText: tr('Colore del mantello e segni particolari'),
+          labelText: l10n.msgColoreDelMantelloESegniParticolari,
           prefixIcon: const Icon(Icons.palette_outlined),
           suffixIcon: MicButton(controller: _coat),
         ),
@@ -501,7 +502,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
       TextFormField(
         controller: _tattoo,
         decoration: InputDecoration(
-          labelText: tr('Tatuaggio (opzionale)'),
+          labelText: l10n.msgTatuaggioOpzionale,
           prefixIcon: const Icon(Icons.edit_outlined),
         ),
       ),
@@ -509,7 +510,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         key: ValueKey('blood_${_type.name}'),
         initialValue: _blood.isEmpty ? null : _blood,
         decoration: InputDecoration(
-          labelText: tr('Gruppo sanguigno'),
+          labelText: l10n.msgGruppoSanguigno,
           prefixIcon: const Icon(Icons.bloodtype_outlined),
         ),
         items: [
@@ -523,7 +524,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         maxLines: 2,
         textCapitalization: TextCapitalization.sentences,
         decoration: InputDecoration(
-          labelText: tr('Allergie'),
+          labelText: l10n.msgAllergie,
           prefixIcon: const Icon(Icons.warning_amber_outlined),
           suffixIcon: MicButton(controller: _allergies),
         ),
@@ -533,7 +534,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         maxLines: 2,
         textCapitalization: TextCapitalization.sentences,
         decoration: InputDecoration(
-          labelText: tr('Patologie croniche'),
+          labelText: l10n.msgPatologieCroniche,
           prefixIcon: const Icon(Icons.monitor_heart_outlined),
           suffixIcon: MicButton(controller: _conditions),
         ),
@@ -542,14 +543,14 @@ class _DogFormScreenState extends State<DogFormScreen> {
   );
 
   Widget _contactsPanel() => FormSection(
-    tr('Contatti'),
-    subtitle: tr('Proprietario e veterinario di fiducia'),
+    l10n.msgContatti,
+    subtitle: l10n.msgProprietarioEVeterinarioDiFiducia,
     children: [
       TextFormField(
         controller: _owner,
         textCapitalization: TextCapitalization.words,
         decoration: InputDecoration(
-          labelText: tr('Proprietario'),
+          labelText: l10n.msgProprietario,
           prefixIcon: Icon(Icons.person_outline),
         ),
       ),
@@ -557,14 +558,14 @@ class _DogFormScreenState extends State<DogFormScreen> {
         controller: _ownerPhone,
         keyboardType: TextInputType.phone,
         decoration: InputDecoration(
-          labelText: tr('Telefono proprietario'),
+          labelText: l10n.msgTelefonoProprietario,
           prefixIcon: const Icon(Icons.phone_android_outlined),
         ),
       ),
       TextFormField(
         controller: _vet,
         decoration: InputDecoration(
-          labelText: tr('Veterinario (opzionale)'),
+          labelText: l10n.msgVeterinarioOpzionale,
           prefixIcon: const Icon(Icons.local_hospital_outlined),
         ),
       ),
@@ -572,10 +573,10 @@ class _DogFormScreenState extends State<DogFormScreen> {
         controller: _vetAddress,
         keyboardType: TextInputType.streetAddress,
         decoration: InputDecoration(
-          labelText: tr('Indirizzo veterinario'),
+          labelText: l10n.msgIndirizzoVeterinario,
           prefixIcon: const Icon(Icons.location_on_outlined),
           suffixIcon: IconButton(
-            tooltip: tr('Navigazione'),
+            tooltip: l10n.msgNavigazione,
             onPressed: () => openVetNavigation(context, _vetAddress.text),
             icon: const Icon(Icons.directions),
           ),
@@ -585,7 +586,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         controller: _vetPhone,
         keyboardType: TextInputType.phone,
         decoration: InputDecoration(
-          labelText: tr('Telefono veterinario (fisso)'),
+          labelText: l10n.msgTelefonoVeterinarioFisso,
           prefixIcon: const Icon(Icons.phone_outlined),
         ),
       ),
@@ -593,7 +594,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         controller: _vetMobile,
         keyboardType: TextInputType.phone,
         decoration: InputDecoration(
-          labelText: tr('Telefono veterinario (mobile/WhatsApp)'),
+          labelText: l10n.msgTelefonoVeterinarioMobileWhatsApp,
           prefixIcon: const Icon(Icons.phone_android_outlined),
         ),
       ),
@@ -913,7 +914,7 @@ class _PhotoPicker extends StatelessWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                tr('Aggiungi foto'),
+                                l10n.msgAggiungiFoto,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontSize: 12.5,

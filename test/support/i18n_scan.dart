@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:baubook/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,4 +67,27 @@ List<String> leaks(
     }
   }
   return found.toList()..sort();
+}
+
+// Exact catalog comparison, ignoring terms legitimately shared by languages.
+List<String> catalogLeaks(WidgetTester t, String lang) {
+  if (lang == 'it') return [];
+  final keys = jsonDecode(
+    File('lib/l10n/legacy_ids.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final translated = jsonDecode(
+    File('lib/l10n/app_$lang.arb').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final localizedValues = translated.entries
+      .where((e) => !e.key.startsWith('@'))
+      .map((e) => e.value.toString().replaceAll("''", "'"))
+      .toSet();
+  return visibleTexts(t)
+      .where((s) {
+        final id = keys[s];
+        return id != null && !localizedValues.contains(s);
+      })
+      .toSet()
+      .toList()
+    ..sort();
 }

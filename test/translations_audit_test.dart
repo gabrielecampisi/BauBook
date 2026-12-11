@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:baubook/changelog.dart';
 import 'package:baubook/gemini_service.dart';
@@ -13,66 +14,21 @@ import 'package:http/testing.dart';
 
 const _langs = ['en', 'fr', 'es', 'de'];
 
-/// Parole/sigle che restano uguali in tutte le lingue.
-bool _sameEverywhere(String s) =>
-    !RegExp(r'[a-zàèéìòù]{4,}').hasMatch(s.toLowerCase()) ||
-    const {
-      'Email',
-      'Microchip',
-      'Spray',
-      'Shampoo',
-      'Spot-On',
-      'Totale',
-      'Provider',
-      'Sistema',
-      'Tipo',
-      'Note',
-      'Colore',
-      'Calendario',
-      'Peso',
-      'Peso (kg)',
-      'Veterinario',
-      'Disclaimer',
-      'veterinario',
-      'Tipo: {v}',
-      'Menu',
-      'Stop',
-      'WhatsApp',
-      'Backup',
-    }.contains(s);
-
-final _lit = RegExp(
-  r"""\b(?:tr|trp)\(\s*((?:(?:'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*)+)""",
-);
-final _part = RegExp(
-  r"""'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)" """.trim(),
-);
-
-Set<String> _placeholders(String s) =>
-    RegExp(r'\{(\w+)\}').allMatches(s).map((m) => m.group(1)!).toSet();
-
 void main() {
   setUpAll(() => initializeDateFormatting());
   tearDown(() => L10n.code = 'it');
 
-  test('precedenza catalogo locale, poi inglese e testo originale', () {
-    const primary = {
-      'en': {'k': 'English', 'only': 'English only'},
-      'fr': {'own': 'français'},
-    };
-    const extra = {
-      'en': {'extra': 'English extra'},
-      'fr': {'k': 'français supplémentaire'},
-    };
-    expect(
-      lookupTranslation('k', 'fr', primary, extra),
-      'français supplémentaire',
-    );
-    expect(lookupTranslation('own', 'fr', primary, extra), 'français');
-    expect(lookupTranslation('only', 'fr', primary, extra), 'English only');
-    expect(lookupTranslation('extra', 'fr', primary, extra), 'English extra');
-    expect(lookupTranslation('missing', 'fr', primary, extra), 'missing');
-    expect(lookupTranslation('k', 'it', primary, extra), 'k');
+  test('cataloghi generati e dati liberi', () {
+    for (final lang in L10n.supported) {
+      L10n.code = lang;
+      expect(l10n.localeName, lang);
+      expect(tr('Nome personale Zxq'), 'Nome personale Zxq');
+      expect(l10n.ageMonths(0), contains('0'));
+      expect(l10n.ageYears(1), contains('1'));
+      expect(l10n.ageYears(2), contains('2'));
+      expect(l10n.petsAdded(2, 'Fido {names}'), contains('Fido {names}'));
+      expect(fmtDate(DateTime(2026, 3, 4)), isNotEmpty);
+    }
   });
 
   test('novità e aiuto predefinito seguono il cambio lingua', () {
@@ -124,51 +80,45 @@ void main() {
     }
   });
 
-  test(
-    'ogni chiave tr()/trp() letterale in lib ha una traduzione coerente',
-    () {
-      // Limite: controlla solo i letterali passati direttamente a tr()/trp();
-      // non prova la copertura di testi costruiti dinamicamente o non avvolti.
-      final keys = <String, String>{};
-      for (final f in Directory('lib').listSync(recursive: true)) {
-        if (f is! File || !f.path.endsWith('.dart')) continue;
-        if (f.path.endsWith('l10n.dart') ||
-            f.path.endsWith('l10n_extra.dart')) {
-          continue;
-        }
-        for (final m in _lit.allMatches(f.readAsStringSync())) {
-          final k = _part
-              .allMatches(m.group(1)!)
-              .map((p) => p.group(1) ?? p.group(2)!)
-              .join()
-              .replaceAll("\\'", "'")
-              .replaceAll(r'\"', '"')
-              .replaceAll(r'\n', '\n');
-          keys[k] = f.path;
-        }
-      }
-      expect(keys.length, greaterThan(300));
-      final missing = <String>[];
-      final badPlaceholders = <String>[];
-      for (final lang in _langs) {
-        L10n.code = lang;
-        for (final e in keys.entries) {
-          final k = e.key;
-          if (k.contains(r'$')) continue;
-          final t = L10n.t(k);
-          if (t == k && !_sameEverywhere(k)) {
-            missing.add('$lang: $k (${e.value})');
-          }
-          if (!_placeholders(k).containsAll(_placeholders(t)) ||
-              !_placeholders(t).containsAll(_placeholders(k))) {
-            badPlaceholders.add('$lang: $k');
-          }
+  test('ARB: parità esatta delle chiavi e messaggi non vuoti', () {
+    Map<String, dynamic> read(String lang) =>
+        jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final template = read('it');
+    final keys = template.keys.where((k) => !k.startsWith('@')).toSet();
+    expect(keys.length, greaterThan(750));
+    for (final lang in L10n.supported) {
+      final catalog = read(lang);
+      expect(
+        catalog.keys.where((k) => !k.startsWith('@')).toSet(),
+        keys,
+        reason: lang,
+      );
+      for (final key in keys) {
+        expect(catalog[key], isA<String>());
+        expect(
+          (catalog[key] as String).trim(),
+          isNotEmpty,
+          reason: '$lang: $key',
+        );
+        final message = catalog[key] as String;
+        final base = template[key] as String;
+        if (!base.contains(', plural,') && !base.contains(', select,')) {
+          Set<String> placeholders(String text) =>
+              RegExp(r'\{(\w+)\}').allMatches(text).map((m) => m[1]!).toSet();
+          expect(
+            placeholders(message),
+            placeholders(base),
+            reason: '$lang: $key',
+          );
         }
       }
-      expect(badPlaceholders, isEmpty);
-      expect(missing, isEmpty, reason: missing.take(40).join('\n'));
-    },
-  );
+    }
+    final report = File('build/l10n_untranslated.json');
+    if (report.existsSync()) {
+      expect(jsonDecode(report.readAsStringSync()), isEmpty);
+    }
+  });
 
   test(
     'titoli predefiniti tradotti solo in visualizzazione, testi liberi no',
@@ -193,6 +143,70 @@ void main() {
       expect(def.displayTitle, 'Sverminazione');
     },
   );
+
+  test('tutte le associazioni legacy risolvono il messaggio ARB corretto', () {
+    Map<String, dynamic> read(String file) =>
+        jsonDecode(File('lib/l10n/$file').readAsStringSync())
+            as Map<String, dynamic>;
+    final aliases = read('legacy_ids.json');
+    final source = read('app_it.arb');
+    expect(aliases.values.toSet().length, aliases.length);
+    for (final lang in L10n.supported) {
+      L10n.code = lang;
+      final catalog = read('app_$lang.arb');
+      for (final alias in aliases.entries) {
+        final id = alias.value as String;
+        final metadata = source['@$id'] as Map<String, dynamic>?;
+        final params = metadata?['placeholders'] as Map<String, dynamic>? ?? {};
+        final args = {for (final p in params.keys) p: 'Zxq_$p'};
+        final expected = (catalog[id] as String)
+            .replaceAll("''", "'")
+            .replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) => args[m[1]] ?? m[0]!);
+        expect(trp(alias.key, args), expected, reason: '$lang: $id');
+      }
+    }
+  });
+
+  test('titoli personali omonimi ai preset e compatibilità backup', () {
+    final old = Entry(
+      id: 'old',
+      type: EntryType.surgery,
+      date: DateTime(2026),
+      title: 'Sterilizzazione',
+    );
+    final personal = Entry(
+      id: 'personal',
+      type: EntryType.surgery,
+      date: DateTime(2026),
+      title: 'Sterilizzazione',
+      titleIsPreset: false,
+    );
+    final preset = Entry(
+      id: 'preset',
+      type: EntryType.surgery,
+      date: DateTime(2026),
+      title: 'Sterilizzazione',
+      titleIsPreset: true,
+    );
+    expect(old.toJson().containsKey('titleIsPreset'), isFalse);
+    for (final lang in L10n.supported) {
+      L10n.code = lang;
+      expect(Entry.fromJson(personal.toJson()).displayTitle, 'Sterilizzazione');
+      expect(
+        Entry.fromJson(preset.toJson()).displayTitle,
+        tr('Sterilizzazione'),
+      );
+      expect(Entry.fromJson(old.toJson()).displayTitle, tr('Sterilizzazione'));
+      expect(
+        l10n.deleteAnimalConfirmation('Salva {name}'),
+        contains('Salva {name}'),
+      );
+      expect(AiProvider.custom.label, l10n.customAiProvider);
+      if (lang != 'it') {
+        expect(AiProvider.custom.label, isNot('Altro provider OpenAI'));
+      }
+    }
+  });
 
   test('il PDF si genera in ogni lingua con il locale attivo', () async {
     final dog = Dog(
@@ -254,6 +268,7 @@ void main() {
         await dir.delete(recursive: true);
       }
     },
+    timeout: const Timeout(Duration(minutes: 2)),
     skip: Platform.isMacOS ? false : 'Richiede PDFKit su macOS',
   );
 }

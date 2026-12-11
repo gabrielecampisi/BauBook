@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../bau_design.dart';
 import '../l10n.dart';
+import '../regional_formats.dart';
 import '../store.dart';
 import '../vet_maps.dart';
 import 'settings_layout.dart';
@@ -58,9 +59,12 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     } catch (_) {}
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(tr('Impossibile aprire il link'))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        muffinToast(
+          kind: BauToastKind.error,
+          content: Text(l10n.msgImpossibileAprireIlLink),
+        ),
+      );
     }
   }
 
@@ -68,7 +72,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
     final area = _area;
     if (area == null) return;
     final uris = vetMapSearchUris(
-      term: tr('veterinario'),
+      term: l10n.msgVeterinario_506f84b5,
       lat: area.center.$1,
       lon: area.center.$2,
       latitudeSpan: area.north - area.south,
@@ -82,9 +86,12 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
       } catch (_) {}
     }
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(tr('Impossibile aprire il link'))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        muffinToast(
+          kind: BauToastKind.error,
+          content: Text(l10n.msgImpossibileAprireIlLink),
+        ),
+      );
     }
   }
 
@@ -178,7 +185,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
       _area = area;
       _places = _places.where(area.contains).toList();
       _error = area.radius > 50
-          ? tr('Ingrandisci la mappa per cercare le strutture visibili.')
+          ? l10n.msgIngrandisciLaMappaPerCercareLeStrutture
           : null;
       _busy = area.radius <= 50;
     });
@@ -219,17 +226,13 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
       ]);
       if (mounted && revision == _generation && osmFailed && _places.isEmpty) {
         setState(
-          () => _error = tr(
-            'Il servizio di ricerca veterinari è temporaneamente indisponibile. La mappa resta consultabile.',
-          ),
+          () => _error = l10n.msgIlServizioDiRicercaVeterinariETemporaneamente,
         );
       }
     } catch (_) {
       if (mounted && revision == _generation && _places.isEmpty) {
         setState(
-          () => _error = tr(
-            'Ricerca non disponibile. Verifica la località e la connessione, poi riprova.',
-          ),
+          () => _error = l10n.msgRicercaNonDisponibileVerificaLaLocalitaE,
         );
       }
     } finally {
@@ -242,22 +245,20 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
   Future<bool> _assign(VetPlace place) async {
     if (_saving) return false;
     final store = context.read<AppStore>();
-    final name = place.name.isEmpty ? tr('Veterinario') : place.name;
+    final name = place.name.isEmpty ? l10n.msgVeterinario : place.name;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(tr('Imposta veterinario per tutti')),
-        content: Text(
-          '$name\n${tr('Sostituire i dati veterinari di tutti gli animali?')}',
-        ),
+        title: Text(l10n.msgImpostaVeterinarioPerTutti),
+        content: Text('$name\n${l10n.msgSostituireIDatiVeterinariDiTuttiGli}'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(tr('Annulla')),
+            child: Text(l10n.msgAnnulla),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(tr('Conferma')),
+            child: Text(l10n.msgConferma),
           ),
         ],
       ),
@@ -278,16 +279,22 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
         vetAddress: place.savedAddress,
       );
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(tr('Veterinario aggiornato'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          muffinToast(
+            kind: BauToastKind.success,
+            content: Text(l10n.msgVeterinarioAggiornato),
+          ),
+        );
       }
       return true;
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(tr('Salvataggio non riuscito'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          muffinToast(
+            kind: BauToastKind.error,
+            content: Text(l10n.msgSalvataggioNonRiuscito),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -335,7 +342,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
             (_area?.center ?? _center!).$2,
             p.lat,
             p.lon,
-          ).toStringAsFixed(1);
+          );
     final hasMobile = p.mobile.isNotEmpty && p.mobile != p.phone;
     return BauPanel(
       padding: const EdgeInsets.all(14),
@@ -362,7 +369,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  p.name.isEmpty ? tr('Veterinario') : p.name,
+                  p.name.isEmpty ? l10n.msgVeterinario : p.name,
                   style: BauDesign.title.copyWith(fontSize: 17),
                 ),
               ),
@@ -383,7 +390,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    '$km km',
+                    RegionalFormats.current.distanceText(km),
                     style: BauDesign.body.copyWith(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
@@ -395,10 +402,10 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
             ),
           _info(
             Icons.place_outlined,
-            p.address.isEmpty ? tr('Indirizzo non disponibile') : p.address,
+            p.address.isEmpty ? l10n.msgIndirizzoNonDisponibile : p.address,
           ),
           if (p.hours.isNotEmpty)
-            _info(Icons.schedule, '${tr('Orari')}: ${p.hours}'),
+            _info(Icons.schedule, '${l10n.msgOrari}: ${p.hours}'),
           if (p.phone.isNotEmpty) _info(Icons.call_outlined, p.phone),
           if (hasMobile) _info(Icons.phone_android, p.mobile),
           const SizedBox(height: 10),
@@ -412,23 +419,23 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
               if (p.phone.isNotEmpty)
                 _VetCardAction(
                   icon: Icons.call_rounded,
-                  tooltip: tr('Chiama'),
+                  tooltip: l10n.msgChiama,
                   onTap: () => callVet(context, p.phone),
                 ),
               if (hasMobile)
                 _VetCardAction(
                   icon: Icons.phone_android_rounded,
-                  tooltip: tr('Cellulare'),
+                  tooltip: l10n.msgCellulare,
                   onTap: () => callVet(context, p.mobile),
                 ),
               _VetCardAction(
                 icon: Icons.directions_rounded,
-                tooltip: tr('Navigazione'),
+                tooltip: l10n.msgNavigazione,
                 onTap: () => openVetNavigation(context, p.destination),
               ),
               _VetCardAction(
                 icon: Icons.pets_rounded,
-                tooltip: tr('Imposta veterinario per tutti'),
+                tooltip: l10n.msgImpostaVeterinarioPerTutti,
                 primary: true,
                 onTap: _saving
                     ? null
@@ -448,7 +455,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
 
   @override
   Widget build(BuildContext context) => SettingsPageLayout(
-    title: tr('Ricerca Veterinari'),
+    title: l10n.msgRicercaVeterinari,
     scrollPhysics: _mapInteracting
         ? const NeverScrollableScrollPhysics()
         : null,
@@ -462,15 +469,11 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                tr('Ricerca Veterinari e Cliniche in zona'),
+                l10n.msgRicercaVeterinariEClinicheInZona,
                 style: BauDesign.title,
               ),
               const SizedBox(height: 4),
-              Text(
-                tr(
-                  'Sposta o ingrandisci la mappa: i risultati si aggiornano automaticamente.',
-                ),
-              ),
+              Text(l10n.msgSpostaOIngrandisciLaMappaIRisultati),
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -480,14 +483,14 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                       enabled: !_locating,
                       onSubmitted: (_) => _search(),
                       decoration: InputDecoration(
-                        labelText: tr('Località o CAP'),
+                        labelText: l10n.msgLocalitaOCAP,
                         prefixIcon: const Icon(Icons.place),
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   _MapActionButton(
-                    tooltip: tr('Usa la mia posizione'),
+                    tooltip: l10n.msgUsaLaMiaPosizione,
                     icon: Icons.my_location_rounded,
                     onTap: _locating ? null : () => _search(current: true),
                   ),
@@ -496,7 +499,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
               const SizedBox(height: 8),
               BauPrimaryButton(
                 leading: _locating ? Icons.hourglass_top_rounded : Icons.search,
-                label: tr('Cerca'),
+                label: l10n.msgCerca,
                 onTap: _locating ? null : _search,
               ),
               const SizedBox(height: 12),
@@ -513,7 +516,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                     children: [
                       TextSpan(
                         text:
-                            '${tr('I risultati dipendono dai dati OpenStreetMap; telefono e orari possono mancare o essere non aggiornati.')} ',
+                            '${l10n.msgIRisultatiDipendonoDaiDatiOpenStreetMapTelefono} ',
                       ),
                       WidgetSpan(
                         alignment: PlaceholderAlignment.baseline,
@@ -564,7 +567,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                 const SizedBox(height: 8),
                 BauSecondaryButton(
                   icon: Icons.settings_outlined,
-                  label: tr('Apri Impostazioni'),
+                  label: l10n.msgApriImpostazioni,
                   onTap: () => _openUrl(Uri.parse('app-settings:')),
                 ),
               ],
@@ -576,11 +579,11 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
         Semantics(
           container: true,
           hint: _area == null
-              ? tr('Disponibile quando la ricerca individua un\'area.')
+              ? l10n.msgDisponibileQuandoLaRicercaIndividuaUnArea
               : null,
           child: BauSecondaryButton(
             icon: Icons.map_outlined,
-            label: tr('Apri ricerca in Maps'),
+            label: l10n.msgApriRicercaInMaps,
             onTap: _area == null ? null : _openMaps,
           ),
         ),
@@ -588,7 +591,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              tr('Disponibile quando la ricerca individua un\'area.'),
+              l10n.msgDisponibileQuandoLaRicercaIndividuaUnArea,
               textAlign: TextAlign.center,
               style: BauDesign.body.copyWith(fontSize: 12),
             ),
@@ -623,7 +626,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 10),
-                Expanded(child: Text(tr('Ricerca veterinari in corso…'))),
+                Expanded(child: Text(l10n.msgRicercaVeterinariInCorso)),
               ],
             ),
           )
@@ -631,11 +634,11 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
           BauPanel(
             child: Column(
               children: [
-                Text(_error ?? tr('Nessun veterinario trovato.')),
+                Text(_error ?? l10n.msgNessunVeterinarioTrovato),
                 if (_area != null && _area!.radius <= 50)
                   TextButton(
                     onPressed: () => _viewportChanged(_area!),
-                    child: Text(tr('Cerca')),
+                    child: Text(l10n.msgCerca),
                   ),
               ],
             ),
@@ -883,7 +886,7 @@ class _VetMapState extends State<_VetMap> {
                           top: o.dy - 34,
                           child: IconButton(
                             tooltip: p.name.isEmpty
-                                ? tr('Veterinario')
+                                ? l10n.msgVeterinario
                                 : p.name,
                             onPressed: () => widget.onSelect(p),
                             icon: const Icon(

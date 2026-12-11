@@ -6,6 +6,7 @@ import 'package:baubook/gemini_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:baubook/models.dart';
+import 'package:baubook/regional_formats.dart';
 import 'package:baubook/notifications.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -81,6 +82,44 @@ void main() {
   tearDown(() async {
     PathProviderPlatform.instance = oldPath;
     await temp.delete(recursive: true);
+  });
+
+  test('backup regionale: ripristino preferenze, peso e valute', () async {
+    final store = AppStore();
+    await store.load();
+    const formats = RegionalFormats(
+      weight: WeightUnit.lb,
+      distance: DistanceUnit.mi,
+      volume: VolumeUnit.usFlOz,
+      currency: 'USD',
+    );
+    await store.setRegionalFormats(formats);
+    final dog = _dog('test');
+    dog.entries.addAll([
+      Entry(
+        id: 'w',
+        type: EntryType.weight,
+        date: DateTime(2026),
+        value: 10.123456789,
+      ),
+      Entry(
+        id: 'c',
+        type: EntryType.visit,
+        date: DateTime(2026),
+        cost: 15.5,
+        costCurrency: 'USD',
+      ),
+    ]);
+    await store.saveDog(dog);
+    final bytes = await store.createBackupBytes();
+    await store.setRegionalFormats(const RegionalFormats());
+    final restored = await store.restoreBackupBytes(bytes);
+    expect(restored.settingsRestoreFailed, false);
+    expect(store.regionalFormats.toJson(), formats.toJson());
+    expect(store.dogs.single.entries.first.value, 10.123456789);
+    expect(store.dogs.single.entries.last.costCurrency, 'USD');
+    expect(store.dogs.single.entries.last.cost, 15.5);
+    await store.setRegionalFormats(const RegionalFormats());
   });
 
   test('backup: percorsi non validi rifiutati prima di scrivere', () async {
@@ -306,7 +345,10 @@ void main() {
     try {
       await Notifications.init();
       await store.refreshNotifications();
-      expect(scheduled, hasLength(3));
+      expect(
+        scheduled,
+        hasLength(2),
+      ); // due scadenze coperte, nessun avviso di riapertura
     } finally {
       messenger.setMockMethodCallHandler(channel, null);
       debugDefaultTargetPlatformOverride = null;

@@ -14,11 +14,15 @@ import 'package:baubook/theme.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import 'support/i18n_scan.dart';
+
 void main() {
+  setUpAll(() => initializeDateFormatting());
   testWidgets(
     'Impostazioni: grafica, asset, navigazione e funzioni originali',
     (t) async {
@@ -282,6 +286,7 @@ void main() {
         await t.tap(find.text(route));
         await t.pumpAndSettle();
         expect(find.byType(SettingsPageLayout), findsOneWidget);
+        expect(catalogLeaks(t, locale), isEmpty, reason: '$route $locale');
         final rect = t.getRect(find.byType(ListView));
         expect(rect.width, closeTo(width, 1));
         expect((rect.center.dx - width / 2).abs(), lessThan(1));

@@ -509,7 +509,7 @@ class BauBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BauRoundButton(
     icon: Icons.arrow_back_rounded,
-    tooltip: tr('Indietro'),
+    tooltip: l10n.msgIndietro,
     color: BauDesign.action,
     onTap: onTap ?? () => Navigator.maybePop(context),
   );
@@ -556,16 +556,108 @@ class BauSavingLabel extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
             const SizedBox(width: 8),
-            Flexible(child: Text(tr('Salvataggio in corso…'))),
+            Flexible(child: Text(l10n.msgSalvataggioInCorso)),
           ],
         )
       : Text(label);
 }
 
+/// Palette condivisa con le pillole di stato della Home.
+enum BauToastKind {
+  success(Color(0xffe7f6da), Color(0xffaed891), Color(0xff2d7b1d)),
+  warning(Color(0xffffeccb), Color(0xffe8960c), Color(0xff805000)),
+  error(Color(0xfffbdfe2), Color(0xfff0b0b7), Color(0xffab1010));
+
+  const BauToastKind(this.background, this.border, this.foreground);
+  final Color background;
+  final Color border;
+  final Color foreground;
+
+  Duration get duration => Duration(seconds: this == success ? 8 : 12);
+
+  IconData get icon => switch (this) {
+    success => Icons.check_circle_rounded,
+    warning => Icons.warning_amber_rounded,
+    error => Icons.error_rounded,
+  };
+}
+
+/// Messaggi di Muffin, con gravità esplicita indipendente dalla lingua.
+SnackBar muffinToast({required Widget content, required BauToastKind kind}) =>
+    SnackBar(
+      duration: kind.duration,
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: kind.background,
+      elevation: 12,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: kind.foreground, width: 2.5),
+      ),
+      padding: EdgeInsets.zero,
+      content: Builder(
+        builder: (context) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              key: const ValueKey('muffin-toast'),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image.asset(
+                  'assets/muffin_home.webp',
+                  width: 58,
+                  height: 58,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DefaultTextStyle(
+                    style: BauDesign.body.copyWith(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                      color: kind.foreground,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(kind.icon, size: 20, color: kind.foreground),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                'Muffin',
+                                style: BauDesign.title.copyWith(
+                                  fontSize: 17,
+                                  color: kind.foreground,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        content,
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(Icons.close_rounded, color: kind.foreground, size: 20),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
 void showSaveError(BuildContext context, Object error) {
   ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(tr('Impossibile completare il salvataggio. Riprova.')),
+    muffinToast(
+      kind: BauToastKind.error,
+      content: Text(l10n.msgImpossibileCompletareIlSalvataggioRiprova),
     ),
   );
 }
@@ -627,7 +719,7 @@ class BauPrimaryButton extends StatelessWidget {
                 ],
                 Flexible(
                   child: Text(
-                    busy ? tr('Salvataggio in corso…') : label,
+                    busy ? l10n.msgSalvataggioInCorso : label,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontFamily: 'Baloo2',
