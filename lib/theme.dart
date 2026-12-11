@@ -2,6 +2,8 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
+import 'l10n.dart';
+
 import 'bau_design.dart';
 
 // Palette ispirata a TernaPlace (valori stimati dagli screenshot).
@@ -450,7 +452,7 @@ class SectionHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  tr(title),
                   style: BauDesign.title.copyWith(
                     fontFamily: 'Baloo2',
                     fontSize: 19,
@@ -460,7 +462,7 @@ class SectionHeader extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 3),
                     child: Text(
-                      subtitle!,
+                      tr(subtitle!),
                       style: TextStyle(
                         fontSize: 12.5,
                         height: 1.35,
@@ -768,7 +770,7 @@ class NavyBand extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            tr(title),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 17,
@@ -779,7 +781,7 @@ class NavyBand extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 3),
               child: Text(
-                subtitle!,
+                tr(subtitle!),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: .78),
                   fontSize: 12.5,

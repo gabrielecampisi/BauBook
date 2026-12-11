@@ -26,9 +26,11 @@ class _BackupScreenState extends State<BackupScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
 
   /// Messaggio d'errore leggibile: gli errori di backup hanno già un testo chiaro.
-  String _clean(Object e) => e is BackupException
-      ? e.message
-      : e.toString().replaceFirst('Exception: ', '');
+  String _clean(Object e) {
+    if (e is BackupException) return e.message;
+    debugPrint('Backup operation failed: ${e.runtimeType}');
+    return tr('Impossibile completare la richiesta. Riprova.');
+  }
 
   /// null = annullato, '' = senza password.
   Future<String?> _askPassword({bool required = false}) async {
@@ -36,14 +38,18 @@ class _BackupScreenState extends State<BackupScreen> {
     final res = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(required ? 'Password del backup' : 'Proteggi il backup'),
+        title: Text(
+          tr(required ? 'Password del backup' : 'Proteggi il backup'),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              required
-                  ? 'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.'
-                  : 'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.',
+              tr(
+                required
+                    ? 'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.'
+                    : 'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.',
+              ),
               style: TextStyle(
                 fontSize: 13,
                 height: 1.4,
@@ -56,7 +62,7 @@ class _BackupScreenState extends State<BackupScreen> {
               obscureText: true,
               autofocus: true,
               decoration: InputDecoration(
-                labelText: required ? 'Password' : 'Password (opzionale)',
+                labelText: tr(required ? 'Password' : 'Password (opzionale)'),
               ),
               onSubmitted: (v) => Navigator.pop(ctx, v),
             ),
@@ -69,7 +75,7 @@ class _BackupScreenState extends State<BackupScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, c.text),
-            child: Text(required ? 'Sblocca' : 'Continua'),
+            child: Text(tr(required ? 'Sblocca' : 'Continua')),
           ),
         ],
       ),
@@ -129,7 +135,9 @@ class _BackupScreenState extends State<BackupScreen> {
       if (uri != null) {
         await store.markBackup();
         if (mounted) {
-          _msg(kIsWeb ? 'Backup scaricato' : 'Backup salvato sul dispositivo');
+          _msg(
+            tr(kIsWeb ? 'Backup scaricato' : 'Backup salvato sul dispositivo'),
+          );
         }
       }
     } catch (e) {
@@ -690,16 +698,20 @@ Future<void> _showBackupInformation(BuildContext context) => showDialog<void>(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          kIsWeb
-              ? 'Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'
-              : 'Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.',
+          tr(
+            kIsWeb
+                ? 'Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'
+                : 'Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.',
+          ),
           style: TextStyle(color: Pal.ink, fontSize: 14, height: 1.35),
         ),
         const SizedBox(height: 8),
         Text(
-          kIsWeb
-              ? 'Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall\'app installata. Il ripristino sostituisce i dati attuali.'
-              : 'Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l\'app può decifrarle. Conserva il file in un posto sicuro.',
+          tr(
+            kIsWeb
+                ? 'Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall\'app installata. Il ripristino sostituisce i dati attuali.'
+                : 'Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l\'app può decifrarle. Conserva il file in un posto sicuro.',
+          ),
           style: TextStyle(color: Pal.ink, fontSize: 14, height: 1.35),
         ),
       ],

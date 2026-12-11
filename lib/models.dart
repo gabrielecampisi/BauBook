@@ -1,5 +1,8 @@
 import 'l10n.dart';
 
+String displayKnownValue(String value, Iterable<String> knownValues) =>
+    knownValues.contains(value) ? tr(value) : value;
+
 /// Numeri serializzabili in JSON: NaN e infinito non sono dati validi.
 double? finiteNumber(Object? value) {
   final number = double.tryParse('${value ?? ''}');
@@ -137,6 +140,37 @@ class Entry {
   bool excludeFromPdf;
   List<TherapyReminder> reminders;
   List<String> get attachments => [?path, ...extraPaths];
+
+  /// Titoli predefiniti che l'app (o versioni precedenti) salvava in italiano.
+  static const defaultTitles = {
+    'Vaccini',
+    'Vaccinazione',
+    'Antiparassitari',
+    'Antiparassitario',
+    'Sverminazione',
+    'Peso',
+    'Analisi',
+    'Terapie',
+    'Terapia',
+    'Visite e farmaci',
+    'Visita / farmaco',
+    'Visita veterinaria',
+    'Sterilizzazione e interventi',
+    'Intervento',
+    'Sterilizzazione',
+    'Castrazione',
+    'Test FIV/FeLV',
+    'Somministrato',
+  };
+
+  /// Titolo da mostrare: vuoto → etichetta del tipo; uguale a un predefinito
+  /// italiano → tradotto; qualunque altro testo resta com'è. Il dato salvato
+  /// non cambia mai.
+  String get displayTitle {
+    if (title.isEmpty) return type.singular;
+    return defaultTitles.contains(title) ? tr(title) : title;
+  }
+
   double? cost;
   List<String> doneDays;
 
@@ -317,6 +351,7 @@ class Dog {
   String vetName;
   String vetPhone;
   String vetMobile;
+  String vetAddress;
   String sex;
   bool neutered;
   String coat;
@@ -341,6 +376,7 @@ class Dog {
     this.vetName = '',
     this.vetPhone = '',
     this.vetMobile = '',
+    this.vetAddress = '',
     this.sex = '',
     this.neutered = false,
     this.coat = '',
@@ -365,6 +401,7 @@ class Dog {
     vetName = saved.vetName;
     vetPhone = saved.vetPhone;
     vetMobile = saved.vetMobile;
+    vetAddress = saved.vetAddress;
     sex = saved.sex;
     neutered = saved.neutered;
     coat = saved.coat;
@@ -432,9 +469,11 @@ class Dog {
     if (now.day < birthDate.day) months--;
     if (months < 0) months = 0;
     final y = months ~/ 12, m = months % 12;
-    if (y == 0) return '$m ${m == 1 ? 'mese' : 'mesi'}';
-    if (m == 0) return '$y ${y == 1 ? 'anno' : 'anni'}';
-    return '$y ${y == 1 ? 'anno' : 'anni'} e $m ${m == 1 ? 'mese' : 'mesi'}';
+    final ys = '$y ${tr(y == 1 ? 'anno' : 'anni')}';
+    final ms = '$m ${tr(m == 1 ? 'mese' : 'mesi')}';
+    if (y == 0) return ms;
+    if (m == 0) return ys;
+    return '$ys ${tr('e')} $ms';
   }
 
   Map<String, dynamic> toJson() => {
@@ -448,6 +487,7 @@ class Dog {
     'vetName': vetName,
     'vetPhone': vetPhone,
     'vetMobile': vetMobile,
+    'vetAddress': vetAddress,
     'sex': sex,
     'neutered': neutered,
     'coat': coat,
@@ -496,6 +536,7 @@ class Dog {
       vetName: (j['vetName'] ?? '').toString(),
       vetPhone: (j['vetPhone'] ?? '').toString(),
       vetMobile: (j['vetMobile'] ?? '').toString(),
+      vetAddress: (j['vetAddress'] ?? '').toString(),
       sex: (j['sex'] ?? '').toString(),
       neutered: j['neutered'] == true,
       coat: (j['coat'] ?? '').toString(),

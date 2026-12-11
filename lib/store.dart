@@ -90,6 +90,7 @@ class AppStore extends ChangeNotifier {
   static const _autoBackupEnabledKey = 'auto_backup_enabled';
   static const _autoBackupDirKey = 'auto_backup_dir';
   static const _autoBackupDaysKey = 'auto_backup_days';
+  static const _languageKey = 'app_language_v1';
   static const _autoBackupKeepKey = 'auto_backup_keep';
   static const _contactsKey = 'useful_contacts_v1';
   static const _wizardDoneKey = 'wizard_done';
@@ -98,6 +99,7 @@ class AppStore extends ChangeNotifier {
   static const _defaultVetNameKey = 'default_vet_name';
   static const _defaultVetPhoneKey = 'default_vet_phone';
   static const _defaultVetMobileKey = 'default_vet_mobile';
+  static const _defaultVetAddressKey = 'default_vet_address';
 
   /// Canale nativo (Android) che scrive in una cartella scelta dall'utente.
   static const _safChannel = MethodChannel('it.baubook.app/saf');
@@ -112,6 +114,7 @@ class AppStore extends ChangeNotifier {
   String defaultVetName = '';
   String defaultVetPhone = '';
   String defaultVetMobile = '';
+  String defaultVetAddress = '';
 
   /// Chiavi API per provider (salvate nello storage cifrato).
   final Map<AiProvider, String> apiKeys = {};
@@ -125,6 +128,9 @@ class AppStore extends ChangeNotifier {
   /// Cartella delle copie automatiche: `content://` (Android) o `file://`.
   /// Vuota = cartella privata dell'app.
   String autoBackupDir = '';
+
+  /// 'system' (predefinita) o un codice lingua supportato.
+  String languagePreference = L10n.system;
 
   /// Giorni tra due copie automatiche.
   int autoBackupDays = 1;
@@ -349,6 +355,11 @@ class AppStore extends ChangeNotifier {
     autoBackupEnabled = _prefs.getBool(_autoBackupEnabledKey) ?? true;
     autoBackupDir = _prefs.getString(_autoBackupDirKey) ?? '';
     autoBackupDays = _prefs.getInt(_autoBackupDaysKey) ?? 1;
+    final savedLanguage = _prefs.getString(_languageKey);
+    if (L10n.supported.contains(savedLanguage)) {
+      languagePreference = savedLanguage!;
+      L10n.apply(languagePreference);
+    }
     autoBackupKeep = _prefs.getInt(_autoBackupKeepKey) ?? 7;
     wizardCompleted = _prefs.getBool(_wizardDoneKey) ?? false;
     defaultOwnerName = _prefs.getString(_defaultOwnerNameKey) ?? '';
@@ -356,6 +367,7 @@ class AppStore extends ChangeNotifier {
     defaultVetName = _prefs.getString(_defaultVetNameKey) ?? '';
     defaultVetPhone = _prefs.getString(_defaultVetPhoneKey) ?? '';
     defaultVetMobile = _prefs.getString(_defaultVetMobileKey) ?? '';
+    defaultVetAddress = _prefs.getString(_defaultVetAddressKey) ?? '';
     // Il servizio notifiche viene inizializzato dopo load(), da main().
     // Copia di sicurezza giornaliera in background, non blocca l'avvio.
     unawaited(autoBackupIfDue());
@@ -402,6 +414,25 @@ class AppStore extends ChangeNotifier {
       _ => trp('Ogni {n} giorni', {'n': '$days'}),
     };
     return '$every · ${trp('{n} copie', {'n': '$autoBackupKeep'})}';
+  }
+
+  /// Salva e applica subito la lingua; [L10n.system] segue il dispositivo.
+  Future<void> setLanguage(String pref) async {
+    final value = L10n.supported.contains(pref) ? pref : L10n.system;
+    await _persistSettings({_languageKey: value});
+    languagePreference = value;
+    L10n.apply(value);
+    notifyListeners();
+    unawaited(refreshNotifications());
+  }
+
+  void updateSystemLanguage() {
+    if (languagePreference != L10n.system) return;
+    final oldCode = L10n.code;
+    L10n.apply(L10n.system);
+    if (oldCode == L10n.code) return;
+    notifyListeners();
+    unawaited(refreshNotifications());
   }
 
   /// Salva le preferenze della copia automatica.
@@ -536,6 +567,7 @@ class AppStore extends ChangeNotifier {
     String? vetName,
     String? vetPhone,
     String? vetMobile,
+    String? vetAddress,
   }) async {
     await _persistSettings({
       _defaultOwnerNameKey: ?ownerName,
@@ -543,12 +575,14 @@ class AppStore extends ChangeNotifier {
       _defaultVetNameKey: ?vetName,
       _defaultVetPhoneKey: ?vetPhone,
       _defaultVetMobileKey: ?vetMobile,
+      _defaultVetAddressKey: ?vetAddress,
     });
     defaultOwnerName = ownerName ?? defaultOwnerName;
     defaultOwnerPhone = ownerPhone ?? defaultOwnerPhone;
     defaultVetName = vetName ?? defaultVetName;
     defaultVetPhone = vetPhone ?? defaultVetPhone;
     defaultVetMobile = vetMobile ?? defaultVetMobile;
+    defaultVetAddress = vetAddress ?? defaultVetAddress;
     notifyListeners();
   }
 
@@ -722,6 +756,7 @@ class AppStore extends ChangeNotifier {
         'vetName': defaultVetName,
         'vetPhone': defaultVetPhone,
         'vetMobile': defaultVetMobile,
+        'vetAddress': defaultVetAddress,
       },
       'files': files,
       'ai': {
@@ -823,6 +858,7 @@ class AppStore extends ChangeNotifier {
           ('vetName', _defaultVetNameKey),
           ('vetPhone', _defaultVetPhoneKey),
           ('vetMobile', _defaultVetMobileKey),
+          ('vetAddress', _defaultVetAddressKey),
         ])
           if (defaults[source] is String) key: defaults[source] as String,
       },
@@ -965,6 +1001,8 @@ class AppStore extends ChangeNotifier {
             restoredDefaults[_defaultVetPhoneKey] ?? defaultVetPhone;
         defaultVetMobile =
             restoredDefaults[_defaultVetMobileKey] ?? defaultVetMobile;
+        defaultVetAddress =
+            restoredDefaults[_defaultVetAddressKey] ?? defaultVetAddress;
         notifyListeners();
       });
     } catch (_) {
@@ -1104,7 +1142,9 @@ class AppStore extends ChangeNotifier {
       data = jsonDecode(text);
     } on FormatException {
       throw BackupException(
-        'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.',
+        tr(
+          'Il file è danneggiato o incompleto (JSON non valido). Se l\'hai scaricato dal cloud, verifica che il download sia terminato.',
+        ),
       );
     }
     if (data is! Map ||
@@ -1127,6 +1167,7 @@ class AppStore extends ChangeNotifier {
   Future<void> setContactsForAll({
     (String, String)? owner,
     (String, String, String)? vet,
+    String? vetAddress,
   }) async {
     for (final dog in dogs) {
       if (owner != null) {
@@ -1137,6 +1178,7 @@ class AppStore extends ChangeNotifier {
         dog.vetName = vet.$1;
         dog.vetPhone = vet.$2;
         dog.vetMobile = vet.$3;
+        if (vetAddress != null) dog.vetAddress = vetAddress;
       }
     }
     await _save();
@@ -1150,11 +1192,17 @@ class AppStore extends ChangeNotifier {
     await _save();
   }
 
-  Future<void> setVetForAll(String name, String phone, String mobile) async {
+  Future<void> setVetForAll(
+    String name,
+    String phone,
+    String mobile, {
+    String? address,
+  }) async {
     for (final d in dogs) {
       d.vetName = name;
       d.vetPhone = phone;
       d.vetMobile = mobile;
+      if (address != null) d.vetAddress = address;
     }
     await _save();
   }
@@ -1323,7 +1371,7 @@ class AppStore extends ChangeNotifier {
       await Notifications.schedule(
         e.id,
         trp('{n}: {t}', {'n': dog.name, 't': e.type.singular}),
-        e.title.isEmpty ? e.type.singular : e.title,
+        e.displayTitle,
         e.nextDate!,
         appointment: e.isAppointment,
       );

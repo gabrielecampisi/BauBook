@@ -180,7 +180,7 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
           if (mounted) {
             setState(() => _busy = false);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Impossibile salvare l\'immagine')),
+              SnackBar(content: Text(tr('Impossibile salvare l\'immagine'))),
             );
           }
       }
@@ -196,7 +196,7 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: BauAppBar(
-        title: widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine',
+        title: tr(widget.square ? 'Sposta e ingrandisci' : 'Modifica immagine'),
       ),
       body: _loadFailed
           ? Center(child: Text(tr('Impossibile modificare questa immagine')))
@@ -211,7 +211,9 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                           child: Text(
-                            'Trascina la foto per spostarla, pizzica per ingrandire.',
+                            tr(
+                              'Trascina la foto per spostarla, pizzica per ingrandire.',
+                            ),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 12.5,

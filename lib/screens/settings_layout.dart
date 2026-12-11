@@ -11,12 +11,14 @@ class SettingsPageLayout extends StatelessWidget {
     required this.children,
     this.floatingActionButton,
     this.bottomPadding = 32,
+    this.scrollPhysics,
   });
 
   final String title;
   final List<Widget> Function(double width, double scale) children;
   final Widget? floatingActionButton;
   final double bottomPadding;
+  final ScrollPhysics? scrollPhysics;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -34,6 +36,7 @@ class SettingsPageLayout extends StatelessWidget {
               // Come la Home: margini adattivi, nessun limite da smartphone.
               final inset = width >= 700 ? 24.0 : 10.0 * scale;
               return ListView(
+                physics: scrollPhysics,
                 padding: EdgeInsets.fromLTRB(inset, 4, inset, bottomPadding),
                 children: [
                   Row(

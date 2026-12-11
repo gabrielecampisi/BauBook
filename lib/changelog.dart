@@ -11,12 +11,30 @@ class Release {
 }
 
 /// Cronologia delle versioni, dalla più recente. Le voci passano da tr().
-final changelog = <Release>[
+List<Release> get changelog => <Release>[
   Release('1.0.5', '10 dicembre 2026', [
+    tr('Il QR di emergenza mostra le etichette in italiano e inglese.'),
+    tr(
+      "Ricerca di veterinari e cliniche su OpenStreetMap, con chiamata rapida, navigazione e assegnazione a tutti gli animali.",
+    ),
+    tr("Aggiunto l’indirizzo del veterinario, anche nei backup e nel PDF."),
+    tr("Pulsante di esportazione PDF più visibile nella scheda dell’animale."),
     tr(
       'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.',
     ),
     tr('Impostazioni e sottopagine adattive su smartphone, tablet e browser.'),
+    tr(
+      "Scheda animale: Chiama e WhatsApp come icone accanto al numero, PDF sotto la foto.",
+    ),
+    tr(
+      "Pulsante Agent e barra inferiore più compatti, anche nella scheda animale.",
+    ),
+    tr("Scelta della lingua nelle Impostazioni, con «Sistema» predefinito."),
+    tr('Scelta della lingua anche nella prima pagina della configurazione.'),
+    tr('Traduzioni migliorate nei moduli sanitari, nei messaggi e nel PDF.'),
+    tr(
+      "Condivisione dell'app: collegamento a Google Play e versione di test per iPhone.",
+    ),
   ]),
   Release('1.0.4', '9 dicembre 2026', [
     tr('Salvataggi più rapidi e affidabili, con protezione dai duplicati.'),

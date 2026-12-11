@@ -18,6 +18,8 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>La posizione serve per trovare veterinari nelle vicinanze solo quando lo chiedi.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>La fotocamera serve per scansionare il microchip e le analisi.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

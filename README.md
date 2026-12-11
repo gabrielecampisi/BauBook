@@ -187,9 +187,9 @@ Serve Flutter 3.50+ e l'Android SDK.
 
 ```bash
 flutter pub get
-flutter run                                                      # debug su dispositivo
-flutter build apk --release --no-tree-shake-icons                # APK universale
-flutter build apk --release --split-per-abi --no-tree-shake-icons # un APK per architettura
+flutter run                                                        # debug su dispositivo
+flutter build apk --release --no-tree-shake-icons
+flutter build apk --release --split-per-abi --no-tree-shake-icons
 ```
 
 `--no-tree-shake-icons` è necessario con le versioni di Flutter/AGP usate qui: senza, l'APK di

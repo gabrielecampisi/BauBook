@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:baubook/models.dart';
+import 'package:baubook/l10n.dart';
 import 'package:baubook/notifications.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -141,6 +142,12 @@ void main() {
           hasLength(2),
           reason: 'nessuna nuova pianificazione identica',
         );
+        L10n.code = 'en';
+        await Notifications.refreshTherapies([dog]);
+        expect(scheduled, hasLength(4));
+        expect(scheduled.last['title'], 'Luna: treatment');
+        expect(scheduled.last['body'], contains('to be given today'));
+        L10n.code = 'it';
         entry.reminders = [];
         await Notifications.refreshTherapies([dog]);
         expect(pending, isEmpty);

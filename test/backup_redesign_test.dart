@@ -174,4 +174,36 @@ void main() {
       expect(t.takeException(), isNull);
     }
   });
+  testWidgets('dialog password del backup tradotto', (t) async {
+    addTearDown(() => L10n.code = 'it');
+    for (final lang in L10n.supported) {
+      L10n.code = lang;
+      await t.pumpWidget(const SizedBox());
+      await t.pumpWidget(
+        ChangeNotifierProvider<AppStore>.value(
+          value: _BackupStore(),
+          child: MaterialApp(
+            theme: buildTheme(false),
+            home: const BackupScreen(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text(tr('Backup locale')));
+      await t.tap(find.text(tr('Backup locale')));
+      await t.pumpAndSettle();
+      for (final key in [
+        'Proteggi il backup',
+        'Continua',
+        'Password (opzionale)',
+        'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.',
+      ]) {
+        expect(find.text(tr(key)), findsWidgets, reason: '$lang: $key');
+        if (lang != 'it') expect(tr(key), isNot(key));
+      }
+      await t.tap(find.text(tr('Annulla')));
+      await t.pumpAndSettle();
+      await t.pump(const Duration(milliseconds: 600));
+    }
+  });
 }

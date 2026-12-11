@@ -61,3 +61,7 @@ key.properties
 .env.*
 tools/.venv/
 __pycache__/
+
+/ios/Flutter/Maps.local.xcconfig
+
+/dist

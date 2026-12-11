@@ -1,3 +1,5 @@
+import '../vet_maps.dart';
+
 import 'dart:io';
 
 import 'package:image_picker/image_picker.dart';
@@ -101,6 +103,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
         return store.defaultVetPhone;
       case 'vetMobile':
         return store.defaultVetMobile;
+      case 'vetAddress':
+        return store.defaultVetAddress;
     }
     return '';
   }
@@ -113,6 +117,9 @@ class _DogFormScreenState extends State<DogFormScreen> {
   );
   late final _vetMobile = TextEditingController(
     text: _pre(widget.dog?.vetMobile, (d) => d.vetMobile, 'vetMobile'),
+  );
+  late final _vetAddress = TextEditingController(
+    text: _pre(widget.dog?.vetAddress, (d) => d.vetAddress, 'vetAddress'),
   );
   late final _owner = TextEditingController(
     text: _pre(widget.dog?.ownerName, (d) => d.ownerName, 'ownerName'),
@@ -203,6 +210,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         ..vetName = _vet.text.trim()
         ..vetPhone = _vetPhone.text.trim()
         ..vetMobile = _vetMobile.text.trim()
+        ..vetAddress = _vetAddress.text.trim()
         ..sex = _sex
         ..neutered = _neutered
         ..coat = _coat.text.trim()
@@ -233,6 +241,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
       _vet,
       _vetPhone,
       _vetMobile,
+      _vetAddress,
       _owner,
       _ownerPhone,
       _coat,
@@ -352,11 +361,12 @@ class _DogFormScreenState extends State<DogFormScreen> {
         labelText: tr('Nome'),
         prefixIcon: Icon(Icons.pets),
       ),
-      validator: (v) => v == null || v.trim().isEmpty ? 'Obbligatorio' : null,
+      validator: (v) =>
+          v == null || v.trim().isEmpty ? tr('Obbligatorio') : null,
     );
     return FormSection(
-      'Anagrafica',
-      subtitle: 'Tipo di animale, nome, razza, microchip e date ufficiali',
+      tr('Anagrafica'),
+      subtitle: tr('Tipo di animale, nome, razza, microchip e date ufficiali'),
       children: [
         LayoutBuilder(
           builder: (context, box) {
@@ -419,7 +429,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
           ),
         ),
         DateField(
-          label: 'Data applicazione microchip (opzionale)',
+          label: tr('Data applicazione microchip (opzionale)'),
           value: _chipDate,
           lastDate: DateTime.now(),
           onChanged: (d) => setState(() => _chipDate = d),
@@ -428,7 +438,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         DateField(
           label: _type == AnimalType.cat
               ? tr('Iscrizione anagrafe felina (opzionale)')
-              : 'Iscrizione anagrafe canina (opzionale)',
+              : tr('Iscrizione anagrafe canina (opzionale)'),
           value: _registryDate,
           lastDate: DateTime.now(),
           onChanged: (d) => setState(() => _registryDate = d),
@@ -445,8 +455,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
   }
 
   Widget _sanitaryPanel() => FormSection(
-    'Dati sanitari',
-    subtitle: 'Sesso, mantello, allergie e patologie',
+    tr('Dati sanitari'),
+    subtitle: tr('Sesso, mantello, allergie e patologie'),
     children: [
       SegmentedButton<String>(
         emptySelectionAllowed: true,
@@ -504,7 +514,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         ),
         items: [
           for (final b in bloodTypesFor(_type))
-            DropdownMenuItem(value: b, child: Text(b)),
+            DropdownMenuItem(value: b, child: Text(tr(b))),
         ],
         onChanged: (v) => setState(() => _blood = v ?? ''),
       ),
@@ -532,8 +542,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
   );
 
   Widget _contactsPanel() => FormSection(
-    'Contatti',
-    subtitle: 'Proprietario e veterinario di fiducia',
+    tr('Contatti'),
+    subtitle: tr('Proprietario e veterinario di fiducia'),
     children: [
       TextFormField(
         controller: _owner,
@@ -556,6 +566,19 @@ class _DogFormScreenState extends State<DogFormScreen> {
         decoration: InputDecoration(
           labelText: tr('Veterinario (opzionale)'),
           prefixIcon: const Icon(Icons.local_hospital_outlined),
+        ),
+      ),
+      TextFormField(
+        controller: _vetAddress,
+        keyboardType: TextInputType.streetAddress,
+        decoration: InputDecoration(
+          labelText: tr('Indirizzo veterinario'),
+          prefixIcon: const Icon(Icons.location_on_outlined),
+          suffixIcon: IconButton(
+            tooltip: tr('Navigazione'),
+            onPressed: () => openVetNavigation(context, _vetAddress.text),
+            icon: const Icon(Icons.directions),
+          ),
         ),
       ),
       TextFormField(

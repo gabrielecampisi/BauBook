@@ -1,3 +1,5 @@
+import '../vet_maps.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -33,6 +35,7 @@ import 'dog_form_screen.dart';
 import 'expenses_screen.dart';
 import 'qr_screen.dart';
 import '../dictation.dart';
+import '../whatsapp_icon.dart';
 import '../l10n.dart';
 
 /// Stile compatto per i pulsanti azione delle schede (Calendario/Modifica/Elimina).
@@ -53,7 +56,7 @@ ButtonStyle _entryActionStyle([Color? color]) => TextButton.styleFrom(
 /// Su web/desktop condivide invece un file .ics. Restituisce false se annullato.
 Future<bool> addToSystemCalendar(String dogName, Entry e) async {
   final day = e.nextDate!;
-  final what = e.title.isEmpty ? e.type.singular : e.title;
+  final what = e.displayTitle;
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
     final start = DateTime(day.year, day.month, day.day, 9);
     try {
@@ -153,16 +156,58 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
           ),
         ),
         actions: [
-          BauRoundButton(
-            icon: Icons.picture_as_pdf_outlined,
-            tooltip: tr('Esporta libretto PDF'),
-            onTap: () => exportDogPdf(dog),
+          Tooltip(
+            message: tr('Esporta libretto PDF'),
+            child: Semantics(
+              button: true,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(22),
+                  onTap: () => exportDogPdf(dog),
+                  child: Ink(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFFF74736), Color(0xFFB3261E)],
+                      ),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: Colors.white, width: 2),
+                      boxShadow: const [BauDesign.shadow],
+                    ),
+                    child: const Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.picture_as_pdf,
+                          color: Colors.white,
+                          size: 19,
+                        ),
+                        Text(
+                          'PDF',
+                          textScaler: TextScaler.noScaling,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                            height: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
           const SizedBox(width: 12),
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: PopupMenuButton<String>(
-              tooltip: 'Altre azioni',
+              tooltip: tr('Altre azioni'),
               onSelected: (v) async {
                 if (v == 'edit') {
                   edit();
@@ -223,7 +268,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(right: 10, bottom: 6),
+                padding: const EdgeInsets.only(right: 10, bottom: 4),
                 child: _AgentBubble(onTap: () => openAssistant(context)),
               ),
             ],
@@ -278,6 +323,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
   }
 
   Widget _nav() => NavigationBar(
+    height: 68,
     selectedIndex: _tab,
     onDestinationSelected: (i) => setState(() => _tab = i),
     backgroundColor: Pal.cream,
@@ -322,7 +368,7 @@ Future<bool> confirmDelete(BuildContext context, String msg) async {
     context: context,
     builder: (_) => AlertDialog(
       title: Text(tr('Conferma eliminazione')),
-      content: Text(msg),
+      content: Text(tr(msg)),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
@@ -341,15 +387,18 @@ Future<bool> confirmDelete(BuildContext context, String msg) async {
 // ---------------------------------------------------------------- Riepilogo
 
 List<String> _healthRows(Dog d) => [
-  if (d.sex.isNotEmpty) 'Sesso: ${d.sex}${d.neutered ? ' (sterilizzato)' : ''}',
-  if (d.coat.isNotEmpty) 'Mantello: ${d.coat}',
-  if (d.tattoo.isNotEmpty) 'Tatuaggio: ${d.tattoo}',
-  if (d.bloodType.isNotEmpty) 'Gruppo sanguigno: ${d.bloodType}',
-  if (d.allergies.isNotEmpty) 'Allergie: ${d.allergies}',
-  if (d.conditions.isNotEmpty) 'Patologie: ${d.conditions}',
-  if (d.chipDate != null) 'Microchip applicato il ${fmtDate(d.chipDate!)}',
+  if (d.sex.isNotEmpty)
+    '${tr('Sesso')}: ${displayKnownValue(d.sex, const ['Maschio', 'Femmina'])}${d.neutered ? ' (${tr('sterilizzato')})' : ''}',
+  if (d.coat.isNotEmpty) '${tr('Mantello')}: ${d.coat}',
+  if (d.tattoo.isNotEmpty) '${tr('Tatuaggio')}: ${d.tattoo}',
+  if (d.bloodType.isNotEmpty)
+    '${tr('Gruppo sanguigno')}: ${displayKnownValue(d.bloodType, bloodTypesFor(d.type))}',
+  if (d.allergies.isNotEmpty) '${tr('Allergie')}: ${d.allergies}',
+  if (d.conditions.isNotEmpty) '${tr('Patologie')}: ${d.conditions}',
+  if (d.chipDate != null)
+    trp('Microchip applicato il {d}', {'d': fmtDate(d.chipDate!)}),
   if (d.registryDate != null)
-    '${d.isCat ? 'Iscrizione anagrafe felina' : 'Iscrizione anagrafe'}: ${fmtDate(d.registryDate!)}',
+    '${tr(d.isCat ? 'Iscrizione anagrafe felina' : 'Iscrizione anagrafe')}: ${fmtDate(d.registryDate!)}',
 ];
 
 bool _hasHealth(Dog d) => _healthRows(d).isNotEmpty;
@@ -382,10 +431,10 @@ Widget _tabPanel(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: BauDesign.title.copyWith(fontSize: 22)),
+            Text(tr(title), style: BauDesign.title.copyWith(fontSize: 22)),
             if (subtitle != null)
               Text(
-                subtitle,
+                tr(subtitle),
                 style: BauDesign.body.copyWith(
                   fontSize: 13,
                   color: BauDesign.brown,
@@ -509,7 +558,7 @@ class _SummaryState extends State<_Summary> {
             child: Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: '$label: '),
+                  TextSpan(text: '${tr(label)}: '),
                   TextSpan(
                     text: value,
                     style: const TextStyle(fontWeight: FontWeight.w800),
@@ -535,6 +584,7 @@ class _SummaryState extends State<_Summary> {
     final hasVet =
         dog.vetName.isNotEmpty ||
         dog.vetPhone.isNotEmpty ||
+        dog.vetAddress.isNotEmpty ||
         dog.vetMobile.isNotEmpty;
     Future<void> launchContact(Uri? uri) async {
       bool ok = false;
@@ -550,82 +600,69 @@ class _SummaryState extends State<_Summary> {
       }
     }
 
+    Widget contactIcon(
+      Widget Function(Color color) icon,
+      String tooltip,
+      VoidCallback onTap, {
+      Color color = const Color(0xff1b5fb4),
+    }) => Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        label: tooltip,
+        excludeSemantics: true,
+        child: Material(
+          color: Colors.white,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Center(child: icon(color)),
+            ),
+          ),
+        ),
+      ),
+    );
+
     Widget phone(String number, {bool mobile = false}) => Padding(
       padding: const EdgeInsets.only(top: 10),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          const gap = 8.0;
-          final big = MediaQuery.textScalerOf(context).scale(10) > 11.5;
-          final buttons = mobile ? 2 : 1;
-          final narrow = big || box.maxWidth < 2 * 140 + gap;
-          final stacked = buttons == 2 && narrow;
-          final w = stacked ? box.maxWidth : (narrow ? box.maxWidth : 140.0);
-          final call = SizedBox(
-            width: w,
-            child: Tooltip(
-              message: tr(mobile ? 'Chiama cellulare' : 'Chiama fisso'),
-              child: BauSecondaryButton(
-                label: tr('Chiama'),
-                icon: Icons.call,
-                onTap: () => launchContact(Uri(scheme: 'tel', path: number)),
+      child: Row(
+        children: [
+          Icon(
+            mobile ? Icons.phone_android_outlined : Icons.phone_outlined,
+            color: white,
+            size: 20,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              _mask(number),
+              style: BauDesign.body.copyWith(
+                color: white,
+                fontWeight: FontWeight.w800,
+                fontSize: 15,
               ),
             ),
-          );
-          final wa = SizedBox(
-            width: w,
-            child: Tooltip(
-              message: 'WhatsApp',
-              child: BauSecondaryButton(
-                label: 'WhatsApp',
-                icon: Icons.chat_outlined,
-                onTap: () => launchContact(whatsappUri(number)),
-              ),
+          ),
+          const SizedBox(width: 8),
+          contactIcon(
+            (c) => Icon(Icons.call, color: c, size: 22),
+            tr(mobile ? 'Chiama cellulare' : 'Chiama fisso'),
+            () => launchContact(Uri(scheme: 'tel', path: number)),
+          ),
+          if (mobile) ...[
+            const SizedBox(width: 8),
+            contactIcon(
+              (c) => WhatsAppIcon(size: 24, color: c),
+              'WhatsApp',
+              () => launchContact(whatsappUri(number)),
+              color: const Color(0xff128c7e),
             ),
-          );
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    mobile
-                        ? Icons.phone_android_outlined
-                        : Icons.phone_outlined,
-                    color: white,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      _mask(number),
-                      style: BauDesign.body.copyWith(
-                        color: white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              if (stacked)
-                Column(
-                  children: [
-                    call,
-                    const SizedBox(height: gap),
-                    wa,
-                  ],
-                )
-              else
-                Row(
-                  children: [
-                    call,
-                    if (mobile) ...[const SizedBox(width: gap), wa],
-                  ],
-                ),
-            ],
-          );
-        },
+          ],
+        ],
       ),
     );
 
@@ -662,7 +699,7 @@ class _SummaryState extends State<_Summary> {
                       ),
                     ),
                     Text(
-                      dog.breed.isEmpty ? 'Razza non indicata' : dog.breed,
+                      dog.breed.isEmpty ? tr('Razza non indicata') : dog.breed,
                       style: BauDesign.body.copyWith(
                         color: white,
                         fontSize: 16,
@@ -686,18 +723,44 @@ class _SummaryState extends State<_Summary> {
                       line(
                         Icons.bug_report_outlined,
                         'Ultimo antiparassitario',
-                        '${lastPar.title.isEmpty ? 'Somministrato' : lastPar.title} · ${fmtDate(lastPar.date)}',
+                        '${lastPar.title.isEmpty ? tr('Somministrato') : lastPar.title} · ${fmtDate(lastPar.date)}',
                       ),
                   ],
                 ),
               ),
               const SizedBox(width: 12),
-              _PetPhoto(
-                dog: dog,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => DogFormScreen(dog: dog)),
-                ),
+              Column(
+                children: [
+                  _PetPhoto(
+                    dog: dog,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DogFormScreen(dog: dog),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: MediaQuery.sizeOf(context).width < 370
+                        ? 96.0
+                        : 112.0,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: const Color(0xffb3261e),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 8,
+                        ),
+                        minimumSize: const Size(0, 44),
+                      ),
+                      icon: const Icon(Icons.picture_as_pdf_rounded, size: 19),
+                      label: const Text('PDF'),
+                      onPressed: () => exportDogPdf(dog),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -732,6 +795,24 @@ class _SummaryState extends State<_Summary> {
                 ),
               ],
             ),
+            if (dog.vetAddress.trim().isNotEmpty)
+              Row(
+                children: [
+                  const Icon(Icons.place, color: white),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _mask(dog.vetAddress),
+                      style: BauDesign.body.copyWith(color: white),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Navigazione'),
+                    onPressed: () => openVetNavigation(context, dog.vetAddress),
+                    icon: const Icon(Icons.directions, color: white),
+                  ),
+                ],
+              ),
             if (dog.vetPhone.trim().isNotEmpty &&
                 dog.vetPhone.trim() != dog.vetMobile.trim())
               phone(dog.vetPhone),
@@ -887,19 +968,13 @@ class _SummaryState extends State<_Summary> {
           ),
         const SectionHeader(
           'Strumenti',
-          subtitle: 'Documenti, codice di emergenza e spese',
+          subtitle: 'Codice di emergenza e spese',
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _LinkCard(
-                icon: Icons.picture_as_pdf_outlined,
-                title: tr('Esporta libretto PDF'),
-                subtitle: 'Genera e condividi il libretto completo.',
-                onTap: () => exportDogPdf(dog),
-              ),
               _LinkCard(
                 icon: Icons.qr_code_2_outlined,
                 title: 'QR di emergenza',
@@ -978,7 +1053,7 @@ class _SummaryState extends State<_Summary> {
                         child: ServiceCard(
                           color: Pal.of(e.type.name),
                           icon: typeIcon(e.type),
-                          title: e.title.isEmpty ? e.type.singular : e.title,
+                          title: e.displayTitle,
                           subtitle:
                               '${e.type.singular} · ${fmtDate(e.nextDate!)}',
                           trailing: _DaysChip(e.nextDate!),
@@ -1002,9 +1077,9 @@ class _SummaryState extends State<_Summary> {
                     child: ServiceCard(
                       color: Pal.of('therapy'),
                       icon: typeIcon(EntryType.therapy),
-                      title: t.title,
+                      title: t.displayTitle,
                       subtitle:
-                          '${t.dosage.isEmpty ? '' : '${t.dosage} · '}fino al ${t.endDate == null ? '—' : fmtDate(t.endDate!)}',
+                          '${t.dosage.isEmpty ? '' : '${t.dosage} · '}${tr('fino al')} ${t.endDate == null ? '—' : fmtDate(t.endDate!)}',
                     ),
                   ),
                 ),
@@ -1023,7 +1098,7 @@ class _SummaryState extends State<_Summary> {
                   legacy.Material(
                     type: legacy.MaterialType.transparency,
                     child: TableCalendar<Object>(
-                      locale: 'it_IT',
+                      locale: L10n.code == 'it' ? 'it_IT' : L10n.code,
                       firstDay: DateTime(2000),
                       lastDay: DateTime(2100),
                       focusedDay: _focused,
@@ -1083,10 +1158,8 @@ class _SummaryState extends State<_Summary> {
                     ListTile(
                       dense: true,
                       leading: TypeIcon(ev.e.type),
-                      title: Text(
-                        ev.e.title.isEmpty ? ev.e.type.singular : ev.e.title,
-                      ),
-                      subtitle: Text(ev.label),
+                      title: Text(ev.e.displayTitle),
+                      subtitle: Text(tr(ev.label)),
                     ),
                 ],
               ),
@@ -1134,8 +1207,8 @@ class _AgentBubble extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: const SizedBox(
-            width: 76,
-            height: 76,
+            width: 60,
+            height: 60,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -1145,27 +1218,27 @@ class _AgentBubble extends StatelessWidget {
                     Icon(
                       Icons.chat_bubble_outline,
                       color: Colors.white,
-                      size: 31,
+                      size: 24,
                     ),
                     Positioned(
-                      right: -6,
-                      top: -4,
+                      right: -5,
+                      top: -3,
                       child: Icon(
                         Icons.auto_awesome,
                         color: Color(0xffffd447),
-                        size: 12,
+                        size: 10,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 2),
+                SizedBox(height: 1),
                 Text(
                   'Agent',
                   textScaler: TextScaler.noScaling,
                   style: TextStyle(
                     fontFamily: 'Baloo2',
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                     height: 1.05,
                   ),
@@ -1306,7 +1379,7 @@ class _LinkCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                title,
+                tr(title),
                 style: const TextStyle(
                   color: Pal.ink,
                   fontWeight: FontWeight.w700,
@@ -1315,7 +1388,7 @@ class _LinkCard extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                subtitle,
+                tr(subtitle),
                 style: TextStyle(
                   fontSize: 12,
                   height: 1.35,
@@ -1483,7 +1556,7 @@ class _HealthPage extends StatelessWidget {
               color: Pal.of(t.name),
               icon: typeIcon(t),
               title: '${t.label} (${dog.of(t).length})',
-              subtitle: desc[t]!,
+              subtitle: tr(desc[t]!),
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -1718,7 +1791,9 @@ class _EntryListState extends State<EntryList> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Tocca + per aggiungere la prima voce in ${type.label.toLowerCase()}.',
+                    trp('Tocca + per aggiungere la prima voce in {section}.', {
+                      'section': type.label.toLowerCase(),
+                    }),
                     textAlign: TextAlign.center,
                     style: BauDesign.body.copyWith(fontSize: 14),
                   ),
@@ -1728,9 +1803,11 @@ class _EntryListState extends State<EntryList> {
           else if (items.isEmpty)
             EmptyState(
               icon: typeIcon(type),
-              title: 'Nessun elemento',
-              message:
-                  'Tocca + per aggiungere la prima voce in ${type.label.toLowerCase()}.',
+              title: tr('Nessun elemento'),
+              message: trp(
+                'Tocca + per aggiungere la prima voce in {section}.',
+                {'section': type.label.toLowerCase()},
+              ),
             ),
           for (final e in items)
             Padding(
@@ -1873,7 +1950,7 @@ class _EntryCard extends StatelessWidget {
   String get _title {
     final e = entry;
     if (e.type == EntryType.weight) return '${e.value} kg';
-    return e.title.isEmpty ? e.type.singular : e.title;
+    return e.displayTitle;
   }
 
   String get _dates {
@@ -2036,7 +2113,11 @@ class _EntryCard extends StatelessWidget {
                   ),
                   if (e.kind.isNotEmpty)
                     Text(
-                      trp('Tipo: {v}', {'v': e.kind}),
+                      trp('Tipo: {v}', {
+                        'v': e.type == EntryType.parasite
+                            ? displayKnownValue(e.kind, parasiteKinds)
+                            : e.kind,
+                      }),
                       style: const TextStyle(fontSize: 13),
                     ),
                   if (e.dosage.isNotEmpty)
@@ -2523,7 +2604,25 @@ class _EntrySheetState extends State<EntrySheet> {
     }
   }
 
-  late final _title = TextEditingController(text: widget.entry?.title);
+  static const _surgeryPresets = ['Sterilizzazione', 'Castrazione'];
+  late String? _surgeryPreset = _surgeryPresets.contains(widget.entry?.title)
+      ? widget.entry!.title
+      : null;
+  late final _title = TextEditingController(
+    text: widget.type == EntryType.surgery && _surgeryPreset != null
+        ? tr(_surgeryPreset!)
+        : widget.entry?.title,
+  );
+  String get _savedTitle {
+    final text = _title.text.trim();
+    final preset = _surgeryPreset;
+    return widget.type == EntryType.surgery &&
+            preset != null &&
+            text == tr(preset)
+        ? preset
+        : text;
+  }
+
   late final _notes = TextEditingController(text: widget.entry?.notes);
   late final _dosage = TextEditingController(text: widget.entry?.dosage);
   final _mgKg = TextEditingController();
@@ -2678,7 +2777,7 @@ class _EntrySheetState extends State<EntrySheet> {
           ));
       e
         ..date = _date
-        ..title = _title.text.trim()
+        ..title = _savedTitle
         ..value = v
         ..nextDate = _appointment ? _date : (_hasNext ? _next : null)
         ..nextDateExplicit = _hasNext && (_next != null || _nextCleared)
@@ -2843,7 +2942,7 @@ class _EntrySheetState extends State<EntrySheet> {
                         for (final k in parasiteKinds)
                           ChoiceChip(
                             label: Text(
-                              k,
+                              tr(k),
                               style: const TextStyle(color: Pal.navy),
                             ),
                             selected: _kind == k,
@@ -2873,7 +2972,7 @@ class _EntrySheetState extends State<EntrySheet> {
                     controller: _title,
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
-                      labelText: _titleLabel,
+                      labelText: tr(_titleLabel),
                       suffixIcon: MicButton(controller: _title),
                     ),
                   ),
@@ -2884,16 +2983,16 @@ class _EntrySheetState extends State<EntrySheet> {
                     child: Wrap(
                       spacing: 8,
                       children: [
-                        for (final k in const [
-                          'Sterilizzazione',
-                          'Castrazione',
-                        ])
+                        for (final k in _surgeryPresets)
                           ActionChip(
                             label: Text(
-                              k,
+                              tr(k),
                               style: const TextStyle(color: Pal.navy),
                             ),
-                            onPressed: () => setState(() => _title.text = k),
+                            onPressed: () => setState(() {
+                              _surgeryPreset = k;
+                              _title.text = tr(k);
+                            }),
                           ),
                       ],
                     ),
@@ -2955,8 +3054,17 @@ class _EntrySheetState extends State<EntrySheet> {
                                   "Serve un peso dell'animale per calcolare la dose.",
                                 )
                               : _dosePreview().isEmpty
-                              ? 'Peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg: inserisci mg/kg.'
-                              : 'Dose: ${_dosePreview()} · peso ${_dogWeight!.toStringAsFixed(1).replaceAll('.', ',')} kg',
+                              ? trp('Peso {w} kg: inserisci mg/kg.', {
+                                  'w': _dogWeight!
+                                      .toStringAsFixed(1)
+                                      .replaceAll('.', ','),
+                                })
+                              : trp('Dose: {d} · peso {w} kg', {
+                                  'd': _dosePreview(),
+                                  'w': _dogWeight!
+                                      .toStringAsFixed(1)
+                                      .replaceAll('.', ','),
+                                }),
                           style: TextStyle(
                             fontSize: 12.5,
                             height: 1.35,
@@ -3055,8 +3163,8 @@ class _EntrySheetState extends State<EntrySheet> {
                             ChoiceChip(
                               label: Text(
                                 m == 12
-                                    ? '1 anno'
-                                    : '$m ${m == 1 ? 'mese' : 'mesi'}',
+                                    ? tr('1 anno')
+                                    : '$m ${tr(m == 1 ? 'mese' : 'mesi')}',
                                 style: const TextStyle(color: Pal.navy),
                               ),
                               selected: _repeat == m,
@@ -3122,7 +3230,7 @@ class _EntrySheetState extends State<EntrySheet> {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.notifications_active_outlined),
                       title: Text(
-                        'Ogni ${_reminders[i].everyDays} ${_reminders[i].everyDays == 1 ? 'giorno' : 'giorni'} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
+                        '${_reminders[i].everyDays == 1 ? tr('Ogni giorno') : trp('Ogni {n} giorni', {'n': '${_reminders[i].everyDays}'})} · ${TimeOfDay(hour: _reminders[i].hour, minute: _reminders[i].minute).format(context)}',
                       ),
                       onTap: () => _editReminder(i),
                       trailing: IconButton(
@@ -3142,8 +3250,12 @@ class _EntrySheetState extends State<EntrySheet> {
                               Entry.dayKey(_end!)
                                       .compareTo(Entry.dayKey(DateTime.now())) <
                                   0
-                          ? 'Terapia conclusa: i promemoria sono disattivati.'
-                          : 'I promemoria terminano automaticamente alla data di fine terapia.',
+                          ? tr(
+                              'Terapia conclusa: i promemoria sono disattivati.',
+                            )
+                          : tr(
+                              'I promemoria terminano automaticamente alla data di fine terapia.',
+                            ),
                     ),
                   ),
                 ],

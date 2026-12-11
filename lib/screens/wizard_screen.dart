@@ -10,6 +10,7 @@ import 'backup_screen.dart';
 import 'dog_list_screen.dart' show BauHeaderBlock;
 import 'dog_form_screen.dart';
 import '../l10n.dart';
+import 'language_selector.dart';
 
 class WizardScreen extends StatefulWidget {
   const WizardScreen({super.key});
@@ -26,6 +27,7 @@ class _WizardScreenState extends State<WizardScreen> {
   final _vetName = TextEditingController();
   final _vetPhone = TextEditingController();
   final _vetMobile = TextEditingController();
+  final _vetAddress = TextEditingController();
   final _aiKey = TextEditingController();
   bool _saving = false;
 
@@ -64,6 +66,7 @@ class _WizardScreenState extends State<WizardScreen> {
     _vetName.dispose();
     _vetPhone.dispose();
     _vetMobile.dispose();
+    _vetAddress.dispose();
     _aiKey.dispose();
     super.dispose();
   }
@@ -131,6 +134,7 @@ class _WizardScreenState extends State<WizardScreen> {
       vetName: _vetName.text.trim(),
       vetPhone: _vetPhone.text.trim(),
       vetMobile: _vetMobile.text.trim(),
+      vetAddress: _vetAddress.text.trim(),
     );
     if (mounted) setState(() => _step = 4);
   });
@@ -356,6 +360,7 @@ class _WizardScreenState extends State<WizardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<AppStore>().languagePreference;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -401,6 +406,15 @@ class _WizardScreenState extends State<WizardScreen> {
                               onPressed: _restore,
                               icon: const Icon(Icons.cloud_download_outlined),
                               label: Text(tr('Ripristina un backup esistente')),
+                            ),
+                          ),
+                        if (_step == 0)
+                          Center(
+                            child: TextButton.icon(
+                              key: const ValueKey('wizard-language'),
+                              onPressed: () => chooseLanguage(context),
+                              icon: const Icon(Icons.language),
+                              label: Text(tr('Lingua')),
                             ),
                           ),
                       ],
@@ -816,6 +830,17 @@ class _WizardScreenState extends State<WizardScreen> {
                 mobile,
               ],
               const SizedBox(height: 12),
+              _cream(
+                TextField(
+                  controller: _vetAddress,
+                  keyboardType: TextInputType.streetAddress,
+                  decoration: _creamDeco(
+                    tr('Indirizzo veterinario'),
+                    Icons.location_on_outlined,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _scanVet,
                 icon: const Icon(Icons.qr_code_scanner),
@@ -1037,7 +1062,8 @@ class _WizardScreenState extends State<WizardScreen> {
         tr('Veterinario (opzionale)'),
         _vetName.text.trim().isNotEmpty ||
             _vetPhone.text.trim().isNotEmpty ||
-            _vetMobile.text.trim().isNotEmpty,
+            _vetMobile.text.trim().isNotEmpty ||
+            _vetAddress.text.trim().isNotEmpty,
       ),
       (
         Icons.smart_toy_outlined,

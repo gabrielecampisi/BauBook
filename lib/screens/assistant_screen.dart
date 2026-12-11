@@ -111,11 +111,11 @@ class _AssistantScreenState extends State<AssistantScreen> {
         title: Text(tr('Disclaimer — Assistente AI')),
         scrollable: true,
         content: Text(
-          tr(
-            'BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.\n\n'
-            'BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.\n\n'
+          [
+            'BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.',
+            'BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.',
             'Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.',
-          ),
+          ].map(tr).join('\n\n'),
         ),
         actions: [
           TextButton(
@@ -297,7 +297,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
     }
     if (store.dogs.isEmpty) {
       setState(
-        () => _msgs.add(_Msg(false, 'Aggiungi prima almeno un animale.')),
+        () => _msgs.add(_Msg(false, tr('Aggiungi prima almeno un animale.'))),
       );
       return;
     }
@@ -322,6 +322,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
           store.defaultVetName,
           store.defaultVetPhone,
           store.defaultVetMobile,
+          store.defaultVetAddress,
           for (final c in store.usefulContacts) ...[
             c.name,
             c.phone,
@@ -337,8 +338,13 @@ class _AssistantScreenState extends State<AssistantScreen> {
           ? (clarification.isEmpty ? text : '$clarification $text')
           : '';
       _msgs.add(_Msg(false, r.text, r.actions));
-    } catch (e) {
-      _msgs.add(_Msg(false, e.toString().replaceFirst('Exception: ', '')));
+    } on AssistantException catch (error) {
+      _msgs.add(_Msg(false, error.message));
+    } catch (error) {
+      debugPrint('Assistant request failed: ${error.runtimeType}');
+      _msgs.add(
+        _Msg(false, tr('Impossibile completare la richiesta. Riprova.')),
+      );
     }
     if (!mounted) return;
     setState(() => _busy = false);
@@ -402,8 +408,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
                         decoration: InputDecoration(
                           labelText: tr('URL endpoint *'),
                           hintText: 'https://host/v1',
-                          helperText:
-                              'Base del servizio o endpoint …/chat/completions',
+                          helperText: tr(
+                            'Base del servizio o endpoint …/chat/completions',
+                          ),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -412,16 +419,20 @@ class _AssistantScreenState extends State<AssistantScreen> {
                         autocorrect: false,
                         decoration: InputDecoration(
                           labelText: tr('Modello *'),
-                          hintText: 'es. gpt-4o-mini',
-                          helperText: 'Il primo della lista; altri da "Gestisci i modelli"',
+                          hintText: tr('es. gpt-4o-mini'),
+                          helperText: tr(
+                            'Il primo della lista; altri da "Gestisci i modelli"',
+                          ),
                         ),
                       ),
                     ],
                     const SizedBox(height: 14),
                     Text(
-                      prov == AiProvider.custom
-                          ? 'Qualsiasi servizio compatibile con l\'API OpenAI: URL e chiave restano solo su questo dispositivo.'
-                          : 'Crea la chiave gratis, resta salvata solo su questo dispositivo.',
+                      tr(
+                        prov == AiProvider.custom
+                            ? 'Qualsiasi servizio compatibile con l\'API OpenAI: URL e chiave restano solo su questo dispositivo.'
+                            : 'Crea la chiave gratis, resta salvata solo su questo dispositivo.',
+                      ),
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.4,
@@ -462,7 +473,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
                         child: Text(
-                          err,
+                          tr(err),
                           style: const TextStyle(
                             fontSize: 12.5,
                             color: Pal.red,

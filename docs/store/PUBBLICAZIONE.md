@@ -215,11 +215,29 @@ Con `--status inProgress` parte subito la revisione.
 - Ogni nuova versione: alza `version: x.y.z+N` in `pubspec.yaml`, poi
   `flutter build appbundle --release --no-tree-shake-icons`.
 
+## 7-bis. Pubblicazione completa con uno script
+
+`./release.command` fa tutta la sequenza. Di default la versione resta la stessa e
+cresce solo il codice build di 1 (oppure `--build 2030`); con `--patch`, `--minor`,
+`--major` o `--version 1.2.3` alza anche la versione. Poi compila gli APK, l'App
+Bundle e l'IPA, committa, fa il push, crea o aggiorna la release GitHub e carica
+l'AAB sul Play Store. Alla fine chiede se spegnere il pc e, senza risposta per 5
+minuti, lo spegne.
+
+Prima di lanciarlo servono le note in `changelog.md` con l'intestazione
+`## Versione x.y.z`: se mancano, lo script si ferma subito senza toccare nulla.
+Opzioni: `--yes` (nessuna domanda sul commit), `--no-play`, `--track beta`,
+`--status draft`, `--no-shutdown`, `--dry-run` (mostra solo la versione scelta).
+
 ## 8. Comandi utili
 
 ```bash
 # App bundle firmato per il Play Store
 .tooling/flutter/bin/flutter build appbundle --release --no-tree-shake-icons
+
+# APK universale e split per ABI
+.tooling/flutter/bin/flutter build apk --release --no-tree-shake-icons
+.tooling/flutter/bin/flutter build apk --release --split-per-abi --no-tree-shake-icons
 
 # Controlla la firma dell'AAB (deve dire CN=BauBook)
 keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab

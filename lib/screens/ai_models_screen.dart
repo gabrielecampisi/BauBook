@@ -220,7 +220,9 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            'I modelli vengono provati in quest\'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.',
+            tr(
+              'I modelli vengono provati in quest\'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.',
+            ),
             style: TextStyle(
               fontSize: 12.5,
               height: 1.4,
@@ -250,7 +252,7 @@ class _AiModelsScreenState extends State<AiModelsScreen> {
           Row(
             children: [
               Text(
-                custom ? 'Elenco personalizzato' : 'Elenco predefinito',
+                tr(custom ? 'Elenco personalizzato' : 'Elenco predefinito'),
                 style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
               ),
               const Spacer(),

@@ -222,7 +222,7 @@ class ExpensesScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8),
               child: EmptyState(
                 icon: Icons.payments_outlined,
-                title: 'Nessuna spesa registrata',
+                title: tr('Nessuna spesa registrata'),
                 message: tr(
                   'Inserisci il costo nelle voci di vaccini, visite, terapie e interventi.',
                 ),

@@ -1,0 +1,166 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "category": "cani",
+      "fact": "a dog has the soul of a philosopher.",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 2,
+      "category": "cani",
+      "fact": "from his nose to his tail.), %(The average dog can run about 19 mph. Greyhounds are the fastest dogs on Earth and can run at speeds of 45 mph.), %(One female dog and her female children could produce 4,372 puppies in seven years.), %(The most popular dog breed in Canada, U.S., and Great Britain is the Labrador retriever.), %(Greyhounds appear to be the most ancient dog breed.",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 3,
+      "category": "cani",
+      "fact": "comes from a mistake in translating the early German name Greishund, which means",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 4,
+      "category": "cani",
+      "fact": "not from the color gray.), %(The oldest dog on record was an Australian cattle dog named Bluey who lived 29 years and 5 months. In human years, that is more than 160 years old.), %(Most experts believe humans domesticated dogs before donkeys, horses, sheep, goats, cattle, cats, or chickens.), %(A person standing still 300 yards away is almost invisible to a dog. But a dog can easily identify its owner standing a mile away if the owner is waving his arms.), %(Dogs with big, square heads and large ears (like the Saint Bernard) are the best at hearing subsonic sounds.), %(Dogs can smell about 1,000 times better than humans. While humans have 5 million smell-detecting cells, dogs have more than 220 million. The part of the brain that interprets smell is also four times larger in dogs than in humans.), %(Some dogs can smell dead bodies under water, where termites are hiding, and natural gas buried under 40 feet of dirt. They can even detect cancer that is too small to be detected by a doctor and can find lung cancer by sniffing a person’s breath.), %(Dogs have a wet nose to collect more of the tiny droplets of smelling chemicals in the air.), %(Dogs like sweets a lot more than cats do. While cats have around only 473 taste buds, dogs have about 1,700 taste buds. Humans have approximately 9,000.), %(Different smells in the a dog’s urine can tell other dogs whether the dog leaving the message is female or male, old or young, sick or healthy, happy or angry.), %(Male dogs will raise their legs while urinating to aim higher on a tree or lamppost because they want to leave a message that they are tall and intimidating. Some wild dogs in Africa try to run up tree trunks while they are urinating to appear to be very large.), %(In Croatia, scientists discovered that lampposts were falling down because a chemical in the urine of male dogs was rotting the metal.), %(Dogs are about as smart as a two- or three-year-old child. This means they can understand about 150-200 words, including signals and hand movements with the same meaning as words.), %(Countess Karlotta Libenstein of Germany left approximately $106 million to her Alsatin, Gunther III, when she died in 1992.), %(A lost Dachshund was found swallowed whole in the stomach of a giant catfish in Berlin on July 2003.), %(In Australia, a man who was arrested for drug possession argued his civil rights were violated when the drug-sniffing dog nuzzled his crotch. While the judge dismissed the charges, they were later reinstated when a prosecutor pointed out that in the animal kingdom, crotch nuzzling was a friendly gesture.), %(The Beagle came into prominence in the 1300s and 1400s during the days of King Henry VII of England. Elizabeth I was fond of Pocket Beagles, which were only 9",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 5,
+      "category": "cani",
+      "fact": "t enjoy being hugged as much as humans and other primates. Canines interpret putting a limb over another animal as a sign of dominance.), %(Two stray dogs in Afghanistan saved 50 American soliders. A Facebook group raised $21,000 to bring the dogs back to the US and reunite them with the soldiers.), %(The Beatles song \"A day in the Life\" has an extra high-pitched whistle, audible only to dogs. It was recorded by Paul McCartney for the enjoyment of his Shetland sheepdog.), %(This pup, Nesbit, earned over one million Delta airline miles in his life and had his own frequent flier card.), %(One of Michael Vick",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 6,
+      "category": "cani",
+      "fact": "s business time. When you take it off, the pups immediately become playful and energetic.), %(Tiger Woods stuttered as a child and used to talk to his dog until he fell asleep in an effort to get rid of it.), %(Seeing eye dogs pee and poo on command so that their owners can clean up after them. (The command is usually \"Get busy!\" and pups will pace back and forth until they do their business.) Male dogs are also trained to do their business without lifting their leg.), %(n ancient China, an emperor",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 7,
+      "category": "cani",
+      "fact": "s San Francisco, two stray dogs who were best friends became local celebrities. Their exploits were celebrated in local papers and they were granted immunity from the city",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 8,
+      "category": "cani",
+      "fact": "o, lost all of his legs to frostbite in Colorado, but now has four prosthetic legs and can run around like normal.), %(The wetness of a dog",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 9,
+      "category": "cani",
+      "fact": "t actually dogs. They are more closely related to cats.), %(Spiked dog collars were invented in ancient Greece and were originally designed to protect dogs throats from wolf attacks.), %(Baks the blind boxer has a seeing eye goose named Buttons. Buttons the four-year-old goose leads her pup around everywhere either by hanging onto him with her neck, or by honking to tell him which way to go.), %(",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 10,
+      "category": "cani",
+      "fact": "is the name of the phenomenon in which the bacteria on a dog",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 11,
+      "category": "cani",
+      "fact": "s feet are in constant contact with the ground, they pick up tons of microorganisms in their paws. When dogs cool off by sweating through the pads of their feet, the combo of moisture and bacteria releaces a nutty, popcorn-like aroma. Basically it",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 12,
+      "category": "cani",
+      "fact": "s name so she can try to find you.), %(Dogs can learn more than 1000 words.), %(Big happy \"helicopter\" tail wagging is one sign of a really nice dog), %(Upright, stiff, rapid tail movement is not wagging or \"friendly\" but indicates a dog who",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 13,
+      "category": "cani",
+      "fact": "s oldest breed, the Saluki, originated in Egypt around 329 B.C.), %(According to a study shared by Cornell University, dogs were domesticated between 9,000 and 34,000 years ago.), %(Thomas Jefferson helped enact a dog tax in Virginia, because he was annoyed that dogs were killing his sheep.), %(Stroking dogs and gazing into their eyes releases the \"feel good\" hormone oxytocin for both people and dogs.), %(Dogs are omnivores -- they eat meat, grains and vegetables.), %(The heaviest breed, the Mastiff, weighs about 200 pounds.), %(More than half of all U.S. presidents have owned dogs.), %(President Calvin Coolidge owned at least a dozen dogs.), %(Just like human fingerprints, no two dogs",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 14,
+      "category": "cani",
+      "fact": "t colorblind but their eyes don",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 15,
+      "category": "cani",
+      "fact": "s sense of smell is reduced by up to 40 percent when he",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 16,
+      "category": "cani",
+      "fact": "s Cruella De Vil was aware, Dalmatian puppies are born pure white and develop spots as they grow older.), %(Dogs sweat through the pads of their feet.), %(Dogs have three eyelids, including one to keep their eyes moist and protected.), %(Chow Chows are born with pink tongues, which turn blue-black at 8 to 10 weeks.), %(Dogs are pack animals -- they don",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 17,
+      "category": "cani",
+      "fact": "s capital city, the laws have been relaxed.), %(President Lyndon Johnson",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 18,
+      "category": "cani",
+      "fact": "s sense of smell is 10,000 times stronger than a human",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 19,
+      "category": "cani",
+      "fact": "s whiskers are used as sensing devices.), %(Three of the 12 dogs on the Titanic survived.), %(Your pup reaches his full size between 12 and 24 months.), %(The U.S. has the highest dog population in the world.), %(Rin Tin Tin was the first Hollywood dog star.), %(A dog",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 20,
+      "category": "cani",
+      "fact": "throats from wolf attacks in ancient Greece.), %(Walt Disney",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 21,
+      "category": "cani",
+      "fact": "s Dr. Brady Barr measured a dog",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 22,
+      "category": "cani",
+      "fact": "s Bull Terrier Pete ripped the pants off French Ambassador Jules Jusserand.), %(The Border Collie, Poodle and Golden Retriever are considered the world",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    },
+    {
+      "id": 23,
+      "category": "cani",
+      "fact": "of or like a dog, relating to or characteristic of dogs",
+      "language": "en",
+      "source": "kinduff/dog-api db/seeds.rb"
+    }
+  ],
+  "count": 23
+}

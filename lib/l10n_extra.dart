@@ -2,24 +2,194 @@
 /// del PDF e del changelog. Chiave = testo italiano del codice.
 const extraTranslations = <String, Map<String, String>>{
   'en': {
-    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.':
-        'Added a pack of 30 Muffin stickers for WhatsApp, with preview and ZIP download.',
+    'Il QR di emergenza mostra le etichette in italiano e inglese.':
+        'The emergency QR code shows labels in Italian and English.',
+    'Troppi dati per creare il QR di emergenza.':
+        'Too much data to create the emergency QR code.',
+    'Impossibile creare il QR di emergenza.':
+        'Unable to create the emergency QR code.',
+    "Motivo / farmaco": "Reason / medicine",
+    "Tipologia (es. Sterilizzazione)": "Type (e.g. sterilization)",
+    "Sterilizzazione": "Sterilization",
+    "Castrazione": "Castration",
+    "Esito (es. Positivo / Negativo)": "Result (e.g. positive / negative)",
+    "Continua": "Continue",
+    "Chiama cellulare": "Call mobile",
+    "Chiama fisso": "Call landline",
+    "Visita programmata": "Scheduled visit",
+    "Eseguito": "Completed",
+    "Inizio terapia": "Treatment start",
+    "Fine terapia": "Treatment end",
+    "Scadenza": "Due date",
+    "Nessuna spesa registrata": "No expenses recorded",
+    "Dati sanitari": "Health details",
+    "Sesso, mantello, allergie e patologie":
+        "Sex, coat, allergies and conditions",
+    "Elenco personalizzato": "Custom list",
+    "Elenco predefinito": "Default list",
+    "Eliminare questo elemento?": "Delete this item?",
+    "Inserisci l'URL endpoint del provider.":
+        "Enter the provider endpoint URL.",
+    "URL non valido: serve http:// o https:// con un host.":
+        "Invalid URL: use http:// or https:// with a host.",
+    "Inserisci la chiave API del provider.": "Enter the provider API key.",
+    "Indica almeno un modello da usare (es. gpt-4o-mini).":
+        "Specify at least one model to use (e.g. gpt-4o-mini).",
+    "Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.": "In the browser, backup downloads a file containing pets, vaccines, treatments, weights, tests, encrypted API keys and AI models. Photos and attachments remain on the device where they were added.",
+    "Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.": "Backup includes pets, vaccines, treatments, weights, tests, photos, attachments, encrypted API keys and AI models. Choose Google Drive, OneDrive, iCloud or another installed cloud service from the share sheet.",
+    "Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall'app installata. Il ripristino sostituisce i dati attuali.": "Browser restore recovers data; photos and attachments must be restored in the installed app. Restoring replaces current data.",
+    "Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l'app può decifrarle. Conserva il file in un posto sicuro.": "Restoring replaces current data, including API keys and AI models. Keys in the file are encrypted: they cannot be read by opening the backup, but anyone with the app can decrypt them. Keep the file in a safe place.",
+    'Scelta della lingua anche nella prima pagina della configurazione.':
+        'Choose the language on the first setup screen too.',
+    'Altre azioni': 'More actions',
+    'Tocca + per aggiungere la prima voce in {section}.':
+        'Tap + to add the first entry in {section}.',
+    'Password (opzionale)': 'Password (optional)',
+    'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.':
+        'This backup is encrypted: enter the password chosen when saving it.',
+    'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.': 'A password encrypts the file (AES-GCM): it cannot be restored without it. Leave blank for a regular backup.',
+    'Base del servizio o endpoint …/chat/completions':
+        'Service base URL or …/chat/completions endpoint',
+    'es. gpt-4o-mini': 'e.g. gpt-4o-mini',
+    'Il primo della lista; altri da "Gestisci i modelli"':
+        'First in the list; add others under "Manage models"',
+    "Qualsiasi servizio compatibile con l'API OpenAI: URL e chiave restano solo su questo dispositivo.":
+        'Any OpenAI-compatible service: the URL and key stay on this device.',
+    'Crea la chiave gratis, resta salvata solo su questo dispositivo.':
+        'Create a free key; it is saved only on this device.',
+    'QR di emergenza di {name}': '{name}’s emergency QR',
+    'Traduzioni migliorate nei moduli sanitari, nei messaggi e nel PDF.':
+        'Improved translations in health forms, messages and the PDF.',
+    "Condivisione dell'app: collegamento a Google Play e versione di test per iPhone.":
+        'Share the app: Google Play link and test version for iPhone.',
+    'Impossibile completare la richiesta. Riprova.':
+        'Could not complete the request. Please try again.',
+    'Sposta e ingrandisci': 'Move and zoom',
+    'Modifica immagine': 'Edit image',
+    "Impossibile salvare l'immagine": 'Unable to save the image',
+    'Aggiungi prima almeno un animale.': 'Add at least one pet first.',
+    '{names} — Elimina {type}{title} del {date}':
+        '{names} — Delete {type}{title} dated {date}',
+    '{names} — Modifica {type}{title}: {changes}':
+        '{names} — Edit {type}{title}: {changes}',
+    'data {v}': 'date {v}',
+    'prossima {v}': 'next {v}',
+    'fine {v}': 'end {v}',
+    'titolo "{v}"': 'title "{v}"',
+    'posologia "{v}"': 'dosage "{v}"',
+    'note aggiornate': 'notes updated',
+    'valore {v}': 'value {v}',
+    'fino al {v}': 'until {v}',
+    'posologia: {v}': 'dosage: {v}',
+    'prossima: {v}': 'next: {v}',
+    'Nessun modello impostato per {provider}: aggiungilo da "Modelli AI" (icona memoria nella home).': 'No model configured for {provider}: add one under "AI Models" (memory icon on the home screen).',
+    'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.': 'Free {provider} tokens exhausted for all models ({models}). Try again when the limit resets or change provider in settings.',
+    'Errore {provider} — codice HTTP {code}':
+        '{provider} error — HTTP status {code}',
+    'Ecco cosa posso fare con il libretto di BauBook:':
+        'Here is what I can do with the BauBook health record:',
+    'Registrare vaccinazioni, richiami e date di scadenza.':
+        'Record vaccinations, boosters and due dates.',
+    'Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.': 'Record parasite treatments (type, date and due date) and deworming with follow-up.',
+    'Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.': 'Record weights, tests, treatments (medicine, dosage, start and end), visits, medicines, appointments, neutering, surgery and FIV/FeLV tests.',
+    'Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.': 'Review each category’s history, including records, dates, due dates, boosters, weight trends, treatments and their dates, recorded allergies and conditions.',
+    "Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).": 'Suggest editing or deleting an existing entry (date, title, weight, due date, end date, dosage, notes).',
+    'Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.': 'Record for one, several or all pets, including relative dates such as today, yesterday and tomorrow.',
+    "Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».": 'Answer questions such as “When is the latest vaccination due?” or “Show me ongoing treatments”.',
+    'Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.':
+        'Type “What can I do?” at any time to see this list again.',
+    'Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.': 'Changes always require your confirmation. I cannot edit personal details, make calls, manage attachments or replace a vet.',
+    "Scheda animale: Chiama e WhatsApp come icone accanto al numero, PDF sotto la foto.": "Pet card: Call and WhatsApp as icons next to the number, PDF under the photo.",
+    "Pulsante Agent e barra inferiore più compatti, anche nella scheda animale.":
+        "Smaller Agent button and bottom bar, also in the pet card.",
+    "Scelta della lingua nelle Impostazioni, con «Sistema» predefinito.":
+        "Language selection in Settings, with “System” as default.",
+    "veterinario": "veterinarian",
+    "Cerca": "Search",
+    "Cellulare": "Mobile",
+    "Salvataggio non riuscito": "Save failed",
+    "Permesso di posizione negato. Consentilo nelle impostazioni del dispositivo oppure cerca per località o CAP.": "Location permission denied. Allow it in device settings or search by locality or postcode.",
+    "La localizzazione del dispositivo è disattivata. Attivala oppure cerca per località o CAP.": "Device location is turned off. Turn it on or search by locality or postcode.",
+    "Posizione non ottenuta in tempo. Riprova o cerca per località o CAP.": "Location not obtained in time. Try again or search by locality or postcode.",
+    "Impossibile ottenere la posizione. Riprova o cerca per località o CAP.": "Unable to get your location. Try again or search by locality or postcode.",
+    "Località non trovata. Controlla il nome o il CAP.":
+        "Locality not found. Check the name or postcode.",
+    "Ricerca non disponibile. Verifica la connessione e riprova.":
+        "Search unavailable. Check your connection and try again.",
+    "Apri Impostazioni": "Open Settings",
+    "Ricerca Veterinari": "Find vets",
+    "Ricerca Veterinari e Cliniche in zona": "Find nearby vets and clinics",
+    "Cerca veterinari in Maps": "Search vets in Maps",
+    "Apri ricerca in Maps": "Open search in Maps",
+    "Sistema": "System",
+    "Lingua": "Language",
+
+    "Codice di emergenza e spese": "Emergency code and expenses",
+
+    "Disponibile quando la ricerca individua un'area.":
+        "Available once the search finds an area.",
+
+    "Ingrandisci la mappa per cercare le strutture visibili.":
+        "Zoom in to search the visible area.",
+    "Sposta o ingrandisci la mappa: i risultati si aggiornano automaticamente.":
+        "Move or zoom the map: results update automatically.",
+    "I risultati dipendono dai dati OpenStreetMap; telefono e orari possono mancare o essere non aggiornati.": "Results depend on OpenStreetMap data; phone numbers and opening hours may be missing or outdated.",
+    "Veterinari e cliniche veterinarie": "Veterinarians and veterinary clinics",
+    "Non trovi il tuo veterinario su OpenStreetMap?":
+        "Can’t find your vet on OpenStreetMap?",
+    "La ricerca supplementare si apre in Google Maps. I risultati non vengono importati automaticamente in BauBook.": "The additional search opens in Google Maps. Results are not automatically imported into BauBook.",
+    "Cerca anche su Google Maps": "Also search on Google Maps",
+    "Il servizio di ricerca veterinari è temporaneamente indisponibile. La mappa resta consultabile.": "The vet search service is temporarily unavailable. The map is still available.",
+    "Ricerca veterinari in corso…": "Searching for vets…",
+    "Ricerca di veterinari e cliniche su OpenStreetMap, con chiamata rapida, navigazione e assegnazione a tutti gli animali.": "Find vets and clinics on OpenStreetMap, with quick calling, directions and assignment to all pets.",
+    "Aggiunto l’indirizzo del veterinario, anche nei backup e nel PDF.":
+        "Added the veterinarian’s address, including in backups and the PDF.",
+    "Pulsante di esportazione PDF più visibile nella scheda dell’animale.":
+        "More prominent PDF export button in pet profiles.",
+    "Cerca Veterinari e Cliniche in zona": "Find nearby vets and clinics",
+    "Indirizzo veterinario": "Veterinarian address",
+    "Navigazione": "Directions",
+    "Usa la mia posizione": "Use my location",
+    "Cerca veterinari e cliniche su OpenStreetMap":
+        "Find vets and clinics on OpenStreetMap",
+    "Località o CAP": "Town or postcode",
+    "Raggio di ricerca": "Search radius",
+    "Imposta veterinario per tutti": "Set vet for all pets",
+    "Sostituire i dati veterinari di tutti gli animali?":
+        "Replace vet details for all pets?",
+    "Veterinario aggiornato": "Vet updated",
+    "Indirizzo non disponibile": "Address unavailable",
+    "Nessun veterinario trovato.": "No veterinarians found.",
+    "I risultati dipendono dai dati disponibili su OpenStreetMap.":
+        "Results depend on available OpenStreetMap data.",
+    "Ricerca non disponibile. Verifica la località e la connessione, poi riprova.": "Search unavailable. Check the location and internet connection, then retry.",
+    "Impossibile aprire la navigazione": "Unable to open directions",
+    "Impossibile avviare la chiamata": "Unable to start a call",
+    "Orari": "Opening hours",
+    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.': 'Added a pack of 30 Muffin stickers for WhatsApp, with preview and ZIP download.',
     "Simulazione WhatsApp": "WhatsApp simulation",
-    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?": "Add Muffin’s sticker pack to WhatsApp?",
-    "Simulazione completata. Nessuno sticker è stato installato.": "Simulation complete. No stickers were installed.",
+    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?":
+        "Add Muffin’s sticker pack to WhatsApp?",
+    "Simulazione completata. Nessuno sticker è stato installato.":
+        "Simulation complete. No stickers were installed.",
     "Nel browser puoi simulare l’importazione o scaricare il file ZIP. Per installare gli sticker usa BauBook su Android o iOS.": "In the browser you can simulate the import or download the ZIP. Install the stickers using BauBook on Android or iOS.",
     "Aggiungi": "Add",
     "Sticker di Muffin": "Muffin stickers",
     "Porta Muffin nelle tue conversazioni!": "Bring Muffin into your chats!",
     "Aggiungi a WhatsApp": "Add to WhatsApp",
     "Scarica gli sticker": "Download stickers",
-    "WhatsApp non è installato o non supporta gli sticker.": "WhatsApp is not installed or does not support stickers.",
-    "Non è stato possibile aggiungere gli sticker.": "Could not add the stickers.",
+    "WhatsApp non è installato o non supporta gli sticker.":
+        "WhatsApp is not installed or does not support stickers.",
+    "Non è stato possibile aggiungere gli sticker.":
+        "Could not add the stickers.",
     "Sticker aggiunti a WhatsApp!": "Stickers added to WhatsApp!",
     "Pacchetto sticker salvato.": "Sticker pack saved.",
-    "Non è stato possibile scaricare gli sticker.": "Could not download the stickers.",
-    "Non è stato possibile caricare gli sticker.": "Could not load the stickers.",
-    "Apri WhatsApp e conferma l’aggiunta del pacchetto.": "Open WhatsApp and confirm that you want to add the pack.",
+    "Non è stato possibile scaricare gli sticker.":
+        "Could not download the stickers.",
+    "Non è stato possibile caricare gli sticker.":
+        "Could not load the stickers.",
+    "Apri WhatsApp e conferma l’aggiunta del pacchetto.":
+        "Open WhatsApp and confirm that you want to add the pack.",
     'Impostazioni e sottopagine adattive su smartphone, tablet e browser.':
         'Responsive settings and subpages on phones, tablets and browsers.',
     "Riapri BauBook per aggiornare i promemoria: così non ti perdi nessuna scadenza.": "Reopen BauBook to refresh your reminders so you don’t miss any deadline.",
@@ -278,28 +448,348 @@ const extraTranslations = <String, Map<String, String>>{
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Copies in the private folder are not visible in the file manager and are deleted when the app is uninstalled: choose a folder to keep them outside the app.',
     'Nella cartella scelta le copie restano anche se disinstalli l\'app.':
         'In the chosen folder copies stay even if you uninstall the app.',
+    "Versione provvisoria di test": "Provisional test version",
+    "Codice QR": "QR code",
+    "anno": "year",
+    "anni": "years",
+    "mese": "month",
+    "mesi": "months",
+    "e": "and",
+    "fino al": "until",
+    "Visita veterinaria": "Vet visit",
+    "Somministrato": "Given",
+    "Date di vaccinazione e richiami": "Vaccination dates and boosters",
+    "Ultimo antiparassitario e prossime scadenze":
+        "Latest parasite treatment and upcoming due dates",
+    "Tipo, data e prossimo richiamo": "Type, date and next booster",
+    "Terapie con farmaco, periodo e posologia":
+        "Therapies with drug, period and dosage",
+    "Visite veterinarie e farmaci": "Vet visits and medicines",
+    "Sterilizzazione e interventi chirurgici": "Neutering and surgeries",
+    "Tocca un giorno per vedere i dettagli": "Tap a day to see the details",
+    "Totali per anno e dettaglio.": "Totals by year and details.",
+    "QR di emergenza": "Emergency QR",
+    "Salvataggi più rapidi e affidabili, con protezione dai duplicati.":
+        "Faster, more reliable saving, with protection against duplicates.",
+    "Migliorata la gestione dei promemoria e delle notifiche.":
+        "Improved handling of reminders and notifications.",
+    "Backup automatici e ripristino dei dati più sicuri.":
+        "Safer automatic backups and data restore.",
+    "Migliorate la privacy e la precisione dell'Assistente AI.":
+        "Improved privacy and accuracy of the AI Assistant.",
+    "Corretti il calcolo delle posologie e la gestione delle scadenze.":
+        "Fixed dosage calculation and due-date handling.",
+    "Migliorata la gestione di immagini, allegati e PDF.":
+        "Improved handling of images, attachments and PDFs.",
+    "Correzioni di errori e ottimizzazioni delle prestazioni.":
+        "Bug fixes and performance improvements.",
+    "Impossibile aprire il contatto": "Unable to open the contact",
+    "Modifica dati": "Edit details",
+    "Nessun elemento": "No items",
+    "Anteprima non disponibile": "Preview not available",
+    "Esclusa dal PDF": "Excluded from the PDF",
+    "Impossibile allegare il file": "Unable to attach the file",
+    "Promemoria terapia": "Therapy reminder",
+    "Ripeti ogni quanti giorni": "Repeat every how many days",
+    "Orario": "Time",
+    "Escludi questa analisi dal PDF": "Exclude this analysis from the PDF",
+    "Elimina promemoria": "Delete reminder",
+    "Aggiungi promemoria": "Add reminder",
+    "Rimuovi allegato": "Remove attachment",
+    "Aggiungi allegati": "Add attachments",
+    "Impossibile modificare questa immagine": "Unable to edit this image",
+    "Ripristina backup": "Restore backup",
+    "Informazioni sul backup": "About the backup",
+    "Disclaimer — Assistente AI": "Disclaimer — AI Assistant",
+    "Ho capito": "Got it",
+    "Guida ai provider AI e alle chiavi API":
+        "Guide to AI providers and API keys",
+    "1. Cosa sono i provider AI?": "1. What are AI providers?",
+    "2. Cos’è una chiave API?": "2. What is an API key?",
+    "3. Come ottenerla e configurarla": "3. How to get and set it up",
+    "4. Altro provider (compatibile OpenAI)":
+        "4. Other provider (OpenAI-compatible)",
+    "5. Se non funziona": "5. If it doesn't work",
+    "Aiuto provider e chiavi API": "Help with providers and API keys",
+    "Disclaimer": "Disclaimer",
+    "Cosa vede chi lo inquadra": "What people see when they scan it",
+    "Dati essenziali, leggibili senza app":
+        "Essential details, readable without an app",
+    "Aggiungi foto": "Add photo",
+    "Salva backup": "Save backup",
+    "Salva il file .json sul computer": "Save the .json file on the computer",
+    "Nato il": "Born on",
+    "Nata il": "Born on",
+    "Ultimo peso": "Latest weight",
+    "Ultimo antiparassitario": "Latest parasite treatment",
+    "Razza non indicata": "Breed not specified",
+    "Anagrafica": "Registry details",
+    "Contatti": "Contacts",
+    "Tipo di animale, nome, razza, microchip e date ufficiali":
+        "Animal type, name, breed, microchip and official dates",
+    "Proprietario e veterinario di fiducia": "Owner and trusted vet",
+    "Data applicazione microchip (opzionale)":
+        "Microchip implant date (optional)",
+    "Iscrizione anagrafe canina (opzionale)":
+        "Dog registry enrolment (optional)",
+    "Peso {w} kg: inserisci mg/kg.": "Weight {w} kg: enter mg/kg.",
+    "Dose: {d} · peso {w} kg": "Dose: {d} · weight {w} kg",
+    "Terapia conclusa: i promemoria sono disattivati.":
+        "Therapy ended: reminders are turned off.",
+    "I promemoria terminano automaticamente alla data di fine terapia.":
+        "Reminders stop automatically on the therapy end date.",
+    "I modelli vengono provati in quest'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.": "Models are tried in this order: it stops at the first that answers. If one has run out of quota (or no longer exists), the next one is used.",
+    "BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.": "BauBook uses external AI services, including free plans. Requests are processed by the chosen provider: data processing, retention and any changes to the service terms are outside BauBook's control.",
+    "BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.": "BauBook does not send personal registry data, names or contact details of owners and vets, nor photos or attachments. The necessary health information is sent with temporary identifiers; free text is masked locally. Still, avoid writing personal data, addresses, contact details or confidential information in your commands.",
+    "Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.": "AI answers may contain errors and do not replace your vet's opinion. Always check proposed changes before confirming them. The provider may impose limits, change the free plan or charge costs if you enabled paid services.",
+    "Condividi il file su Drive, OneDrive, iCloud…":
+        "Share the file to Drive, OneDrive, iCloud…",
+    "Salva il file in una cartella del dispositivo":
+        "Save the file to a folder on the device",
+    "Scegli il file dal cloud o dalla memoria del dispositivo":
+        "Choose the file from the cloud or the device storage",
+    "Salva una copia dei tuoi dati e ripristinala quando vuoi.":
+        "Save a copy of your data and restore it whenever you want.",
+    "Non noto": "Unknown",
+    "Sesso": "Sex",
+    "sterilizzato": "neutered",
+    "sterilizzata": "spayed",
+    "Patologie": "Conditions",
+    "Microchip applicato il {d}": "Microchip implanted on {d}",
+    "Iscrizione anagrafe felina": "Cat registry enrolment",
+    "Iscrizione anagrafe": "Registry enrolment",
+    "DEA 1 positivo": "DEA 1 positive",
+    "DEA 1 negativo": "DEA 1 negative",
+    "Spot-On": "Spot-on",
+    "Collare": "Collar",
+    "Pasticca": "Tablet",
+    "Spray": "Spray",
+    "Shampoo": "Shampoo",
+    "Iniezione": "Injection",
+    "1 anno": "1 year",
+    "Allegato": "Attachment",
+    "Allergie e malattie croniche": "Allergies and chronic conditions",
+    "Allergie: alimenti, farmaci, altro": "Allergies: food, medicines, other",
+    "Animale e proprietario": "Animal and owner",
+    "Data di nascita": "Date of birth",
+    "Esami e documenti": "Tests and documents",
+    "Farmaci in corso": "Current medications",
+    "La salute di {name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.": "{name}'s health: basic data, ongoing care, vaccinations, visits, weight and tests.",
+    "Malattie croniche ed esigenze particolari":
+        "Chronic conditions and special needs",
+    "Mantello e segni particolari": "Coat and distinguishing marks",
+    "Numero di microchip": "Microchip number",
+    "Pagina {n} di {t}": "Page {n} of {t}",
+    "Sesso, sterilizzato sì/no": "Sex, neutered yes/no",
+    "Telefono del proprietario": "Owner's phone",
+    "Terapie concluse": "Completed therapies",
+    "Vaccinazioni": "Vaccinations",
+    "Variazione": "Change",
+    "Veterinari e contatti": "Vets and contacts",
+    "Veterinario di fiducia e clinica": "Trusted vet and clinic",
+    "Visite veterinarie": "Vet visits",
+    "non sterilizzato": "not neutered",
+    "tatuaggio": "tattoo",
+    "programmata": "scheduled",
+    "Il file è danneggiato o incompleto (JSON non valido). Se l'hai scaricato dal cloud, verifica che il download sia terminato.": "The file is damaged or incomplete (invalid JSON). If you downloaded it from the cloud, check that the download has finished.",
+    "Le sezioni modificate saranno aggiornate per tutti gli animali.":
+        "The edited sections will be updated for all animals.",
+    "Non include la voce né i suoi allegati nel libretto PDF.":
+        "Does not include the item or its attachments in the PDF booklet.",
+    "Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.": "These are external services that process commands and return a response. BauBook does not manage their servers. Some offer models with a free plan or limited credits: check availability, limits, privacy and terms in your account. “Free” does not mean unlimited.",
+    "È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.": "It is a secret code that identifies your account with the provider and lets BauBook make requests. It is not your account password. Do not share it; you can revoke it and create a new one on the provider's site. It is stored on the device and sent to the provider to authenticate requests.",
+    "Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.": "Choose a provider below, sign in or register on its site, open the API Keys section and create a new key (Create API Key or Generate Key). Copy it right away: some services show it only once. Return to BauBook, select the same provider, paste the key and save. If asked, select a free model that supports function calls.",
+    "Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.": "If your service is not listed, choose Other OpenAI provider. Enter the API HTTPS URL, the exact model name and your account key. Check that the model supports function calls (tool calling). Do not use URLs or keys of unknown services.",
+    "Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.": "Check that the key is complete and not revoked, that the model exists and that the plan has requests available. A 401 error usually indicates an authentication problem; 429 indicates exhausted limits or credits. Do not enable payments if you only want to use free services.",
+    "Su iPhone le copie finiscono nella cartella dell'app, che trovi in File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non disinstalli l'app.": "On iPhone the copies go to the app folder, found in Files > On My iPhone > BauBook > baubook_auto. They stay until you uninstall the app.",
   },
   'fr': {
-    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.':
-        'Ajout d’un pack de 30 stickers de Muffin pour WhatsApp, avec aperçu et téléchargement ZIP.',
+    'Il QR di emergenza mostra le etichette in italiano e inglese.':
+        'Le QR d’urgence affiche les libellés en italien et en anglais.',
+    'Troppi dati per creare il QR di emergenza.':
+        'Trop de données pour créer le QR d’urgence.',
+    'Impossibile creare il QR di emergenza.':
+        'Impossible de créer le QR d’urgence.',
+    "Motivo / farmaco": "Motif / médicament",
+    "Tipologia (es. Sterilizzazione)": "Type (ex. stérilisation)",
+    "Sterilizzazione": "Stérilisation",
+    "Castrazione": "Castration",
+    "Esito (es. Positivo / Negativo)": "Résultat (ex. positif / négatif)",
+    "Continua": "Continuer",
+    "Chiama cellulare": "Appeler le mobile",
+    "Chiama fisso": "Appeler le fixe",
+    "Visita programmata": "Visite programmée",
+    "Eseguito": "Effectué",
+    "Inizio terapia": "Début du traitement",
+    "Fine terapia": "Fin du traitement",
+    "Scadenza": "Échéance",
+    "Nessuna spesa registrata": "Aucune dépense enregistrée",
+    "Dati sanitari": "Données de santé",
+    "Sesso, mantello, allergie e patologie":
+        "Sexe, pelage, allergies et pathologies",
+    "Elenco personalizzato": "Liste personnalisée",
+    "Elenco predefinito": "Liste par défaut",
+    "Eliminare questo elemento?": "Supprimer cet élément ?",
+    "Inserisci l'URL endpoint del provider.":
+        "Saisissez l’URL du point de terminaison du fournisseur.",
+    "URL non valido: serve http:// o https:// con un host.":
+        "URL non valide : utilisez http:// ou https:// avec un hôte.",
+    "Inserisci la chiave API del provider.":
+        "Saisissez la clé API du fournisseur.",
+    "Indica almeno un modello da usare (es. gpt-4o-mini).":
+        "Indiquez au moins un modèle à utiliser (ex. gpt-4o-mini).",
+    "Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.": "Dans le navigateur, la sauvegarde télécharge un fichier contenant les animaux, vaccins, traitements, poids, analyses, clés API chiffrées et modèles IA. Les photos et pièces jointes restent sur leur appareil d’origine.",
+    "Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.": "La sauvegarde inclut les animaux, vaccins, traitements, poids, analyses, photos, pièces jointes, clés API chiffrées et modèles IA. Choisissez Google Drive, OneDrive, iCloud ou un autre service cloud installé dans le menu de partage.",
+    "Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall'app installata. Il ripristino sostituisce i dati attuali.": "La restauration dans le navigateur récupère les données ; les photos et pièces jointes doivent être restaurées depuis l’application installée. La restauration remplace les données actuelles.",
+    "Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l'app può decifrarle. Conserva il file in un posto sicuro.": "La restauration remplace les données actuelles, y compris les clés API et les modèles IA. Les clés sont chiffrées dans le fichier : elles ne sont pas lisibles en ouvrant la sauvegarde, mais l’application peut les déchiffrer. Conservez le fichier en lieu sûr.",
+    'Scelta della lingua anche nella prima pagina della configurazione.':
+        'Choisissez aussi la langue sur la première page de configuration.',
+    'Altre azioni': 'Autres actions',
+    'Tocca + per aggiungere la prima voce in {section}.':
+        'Touchez + pour ajouter la première entrée dans {section}.',
+    'Password (opzionale)': 'Mot de passe (facultatif)',
+    'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.': 'Cette sauvegarde est chiffrée : saisissez le mot de passe choisi lors de son enregistrement.',
+    'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.': 'Un mot de passe chiffre le fichier (AES-GCM) : il est indispensable pour le restaurer. Laissez vide pour une sauvegarde normale.',
+    'Base del servizio o endpoint …/chat/completions':
+        'URL de base du service ou point d’accès …/chat/completions',
+    'es. gpt-4o-mini': 'ex. gpt-4o-mini',
+    'Il primo della lista; altri da "Gestisci i modelli"':
+        'Premier de la liste ; ajoutez les autres dans « Gérer les modèles »',
+    "Qualsiasi servizio compatibile con l'API OpenAI: URL e chiave restano solo su questo dispositivo.": 'Tout service compatible avec l’API OpenAI : l’URL et la clé restent sur cet appareil.',
+    'Crea la chiave gratis, resta salvata solo su questo dispositivo.':
+        'Créez une clé gratuite, enregistrée uniquement sur cet appareil.',
+    'QR di emergenza di {name}': 'QR d’urgence de {name}',
+    'Traduzioni migliorate nei moduli sanitari, nei messaggi e nel PDF.': 'Traductions améliorées dans les formulaires de santé, les messages et le PDF.',
+    "Condivisione dell'app: collegamento a Google Play e versione di test per iPhone.": 'Partager l’application : lien Google Play et version de test pour iPhone.',
+    'Impossibile completare la richiesta. Riprova.':
+        'Impossible de traiter la demande. Réessayez.',
+    'Sposta e ingrandisci': 'Déplacer et agrandir',
+    'Modifica immagine': "Modifier l’image",
+    "Impossibile salvare l'immagine": "Impossible d’enregistrer l’image",
+    'Aggiungi prima almeno un animale.': 'Ajoutez d’abord au moins un animal.',
+    '{names} — Elimina {type}{title} del {date}':
+        '{names} — Supprimer {type}{title} du {date}',
+    '{names} — Modifica {type}{title}: {changes}':
+        '{names} — Modifier {type}{title} : {changes}',
+    'data {v}': 'date {v}',
+    'prossima {v}': 'prochaine {v}',
+    'fine {v}': 'fin {v}',
+    'titolo "{v}"': 'titre « {v} »',
+    'posologia "{v}"': 'posologie « {v} »',
+    'note aggiornate': 'notes mises à jour',
+    'valore {v}': 'valeur {v}',
+    'fino al {v}': "jusqu’au {v}",
+    'posologia: {v}': 'posologie : {v}',
+    'prossima: {v}': 'prochaine : {v}',
+    'Nessun modello impostato per {provider}: aggiungilo da "Modelli AI" (icona memoria nella home).': 'Aucun modèle configuré pour {provider} : ajoutez-en un dans « Modèles IA » (icône mémoire sur l’accueil).',
+    'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.': 'Les jetons gratuits {provider} sont épuisés pour tous les modèles ({models}). Réessayez après la réinitialisation ou changez de fournisseur dans les paramètres.',
+    'Errore {provider} — codice HTTP {code}':
+        'Erreur {provider} — code HTTP {code}',
+    'Ecco cosa posso fare con il libretto di BauBook:':
+        'Voici ce que je peux faire avec le carnet BauBook :',
+    'Registrare vaccinazioni, richiami e date di scadenza.':
+        'Enregistrer les vaccinations, rappels et échéances.',
+    'Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.': 'Enregistrer les antiparasitaires (type, date et échéance) et les vermifuges avec rappel.',
+    'Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.': 'Enregistrer poids, analyses, traitements (médicament, posologie, début et fin), visites, médicaments, rendez-vous, stérilisations, interventions et tests FIV/FeLV.',
+    'Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.': 'Consulter l’historique de chaque catégorie : entrées, dates, échéances, rappels, évolution du poids, traitements et périodes, allergies et pathologies enregistrées.',
+    "Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).": 'Proposer la modification ou la suppression d’une entrée existante (date, titre, poids, échéance, fin, posologie, notes).',
+    'Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.': 'Enregistrer pour un, plusieurs ou tous les animaux, avec des dates relatives comme aujourd’hui, hier et demain.',
+    "Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».": 'Répondre à des questions comme « Quand expire le dernier vaccin ? » ou « Montre-moi les traitements en cours ».',
+    'Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.': 'Écrivez « Que puis-je faire ? » à tout moment pour revoir cette liste.',
+    'Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.': 'Les modifications nécessitent toujours votre confirmation. Je ne peux pas modifier les données personnelles, téléphoner, gérer les pièces jointes ni remplacer le vétérinaire.',
+    "Scheda animale: Chiama e WhatsApp come icone accanto al numero, PDF sotto la foto.": "Fiche animal : Appeler et WhatsApp en icônes près du numéro, PDF sous la photo.",
+    "Pulsante Agent e barra inferiore più compatti, anche nella scheda animale.": "Bouton Agent et barre inférieure plus compacts, aussi dans la fiche animal.",
+    "Scelta della lingua nelle Impostazioni, con «Sistema» predefinito.":
+        "Choix de la langue dans les Paramètres, avec « Système » par défaut.",
+    "veterinario": "vétérinaire",
+    "Cerca": "Rechercher",
+    "Cellulare": "Mobile",
+    "Salvataggio non riuscito": "Échec de l’enregistrement",
+    "Permesso di posizione negato. Consentilo nelle impostazioni del dispositivo oppure cerca per località o CAP.": "Autorisation de localisation refusée. Autorisez-la dans les réglages ou cherchez par localité ou code postal.",
+    "La localizzazione del dispositivo è disattivata. Attivala oppure cerca per località o CAP.": "La localisation de l’appareil est désactivée. Activez-la ou cherchez par localité ou code postal.",
+    "Posizione non ottenuta in tempo. Riprova o cerca per località o CAP.": "Position non obtenue à temps. Réessayez ou cherchez par localité ou code postal.",
+    "Impossibile ottenere la posizione. Riprova o cerca per località o CAP.": "Impossible d’obtenir la position. Réessayez ou cherchez par localité ou code postal.",
+    "Località non trovata. Controlla il nome o il CAP.":
+        "Localité introuvable. Vérifiez le nom ou le code postal.",
+    "Ricerca non disponibile. Verifica la connessione e riprova.":
+        "Recherche indisponible. Vérifiez la connexion et réessayez.",
+    "Apri Impostazioni": "Ouvrir les Réglages",
+    "Ricerca Veterinari": "Recherche vétérinaires",
+    "Ricerca Veterinari e Cliniche in zona":
+        "Rechercher des vétérinaires et cliniques à proximité",
+    "Cerca veterinari in Maps": "Chercher des vétérinaires dans Maps",
+    "Apri ricerca in Maps": "Ouvrir la recherche dans Maps",
+    "Sistema": "Système",
+    "Lingua": "Langue",
+
+    "Codice di emergenza e spese": "Code d'urgence et dépenses",
+
+    "Disponibile quando la ricerca individua un'area.":
+        "Disponible lorsque la recherche trouve une zone.",
+
+    "Ingrandisci la mappa per cercare le strutture visibili.":
+        "Zoomez pour rechercher les structures visibles.",
+    "Sposta o ingrandisci la mappa: i risultati si aggiornano automaticamente.": "Déplacez ou zoomez la carte : les résultats se mettent à jour automatiquement.",
+    "I risultati dipendono dai dati OpenStreetMap; telefono e orari possono mancare o essere non aggiornati.": "Les résultats dépendent des données OpenStreetMap ; téléphone et horaires peuvent manquer ou être obsolètes.",
+    "Veterinari e cliniche veterinarie":
+        "Vétérinaires et cliniques vétérinaires",
+    "Non trovi il tuo veterinario su OpenStreetMap?":
+        "Vous ne trouvez pas votre vétérinaire sur OpenStreetMap ?",
+    "La ricerca supplementare si apre in Google Maps. I risultati non vengono importati automaticamente in BauBook.": "La recherche complémentaire s’ouvre dans Google Maps. Les résultats ne sont pas importés automatiquement dans BauBook.",
+    "Cerca anche su Google Maps": "Rechercher aussi sur Google Maps",
+    "Il servizio di ricerca veterinari è temporaneamente indisponibile. La mappa resta consultabile.": "Le service de recherche de vétérinaires est temporairement indisponible. La carte reste accessible.",
+    "Ricerca veterinari in corso…": "Recherche de vétérinaires…",
+    "Ricerca di veterinari e cliniche su OpenStreetMap, con chiamata rapida, navigazione e assegnazione a tutti gli animali.": "Recherche de vétérinaires et de cliniques sur OpenStreetMap, avec appel rapide, itinéraire et attribution à tous les animaux.",
+    "Aggiunto l’indirizzo del veterinario, anche nei backup e nel PDF.": "Ajout de l’adresse du vétérinaire, y compris dans les sauvegardes et le PDF.",
+    "Pulsante di esportazione PDF più visibile nella scheda dell’animale.":
+        "Bouton d’export PDF plus visible sur la fiche de l’animal.",
+    "Cerca Veterinari e Cliniche in zona":
+        "Trouver des vétérinaires et cliniques à proximité",
+    "Indirizzo veterinario": "Adresse du vétérinaire",
+    "Navigazione": "Itinéraire",
+    "Usa la mia posizione": "Utiliser ma position",
+    "Cerca veterinari e cliniche su OpenStreetMap":
+        "Chercher des vétérinaires et cliniques sur OpenStreetMap",
+    "Località o CAP": "Ville ou code postal",
+    "Raggio di ricerca": "Rayon de recherche",
+    "Imposta veterinario per tutti": "Définir le vétérinaire pour tous",
+    "Sostituire i dati veterinari di tutti gli animali?":
+        "Remplacer les coordonnées du vétérinaire pour tous les animaux ?",
+    "Veterinario aggiornato": "Vétérinaire mis à jour",
+    "Indirizzo non disponibile": "Adresse indisponible",
+    "Nessun veterinario trovato.": "Aucun vétérinaire trouvé.",
+    "I risultati dipendono dai dati disponibili su OpenStreetMap.":
+        "Les résultats dépendent des données OpenStreetMap.",
+    "Ricerca non disponibile. Verifica la località e la connessione, poi riprova.": "Recherche indisponible. Vérifiez le lieu et la connexion, puis réessayez.",
+    "Impossibile aprire la navigazione": "Impossible d’ouvrir l’itinéraire",
+    "Impossibile avviare la chiamata": "Impossible de lancer l’appel",
+    "Orari": "Horaires",
+    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.': 'Ajout d’un pack de 30 stickers de Muffin pour WhatsApp, avec aperçu et téléchargement ZIP.',
     "Simulazione WhatsApp": "Simulation WhatsApp",
-    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?": "Ajouter le pack de Muffin à WhatsApp ?",
-    "Simulazione completata. Nessuno sticker è stato installato.": "Simulation terminée. Aucun sticker n’a été installé.",
+    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?":
+        "Ajouter le pack de Muffin à WhatsApp ?",
+    "Simulazione completata. Nessuno sticker è stato installato.":
+        "Simulation terminée. Aucun sticker n’a été installé.",
     "Nel browser puoi simulare l’importazione o scaricare il file ZIP. Per installare gli sticker usa BauBook su Android o iOS.": "Dans le navigateur, vous pouvez simuler l’importation ou télécharger le ZIP. Installez les stickers avec BauBook sur Android ou iOS.",
     "Aggiungi": "Ajouter",
     "Sticker di Muffin": "Stickers de Muffin",
-    "Porta Muffin nelle tue conversazioni!": "Invitez Muffin dans vos conversations !",
+    "Porta Muffin nelle tue conversazioni!":
+        "Invitez Muffin dans vos conversations !",
     "Aggiungi a WhatsApp": "Ajouter à WhatsApp",
     "Scarica gli sticker": "Télécharger les stickers",
-    "WhatsApp non è installato o non supporta gli sticker.": "WhatsApp n’est pas installé ou ne prend pas en charge les stickers.",
-    "Non è stato possibile aggiungere gli sticker.": "Impossible d’ajouter les stickers.",
+    "WhatsApp non è installato o non supporta gli sticker.":
+        "WhatsApp n’est pas installé ou ne prend pas en charge les stickers.",
+    "Non è stato possibile aggiungere gli sticker.":
+        "Impossible d’ajouter les stickers.",
     "Sticker aggiunti a WhatsApp!": "Stickers ajoutés à WhatsApp !",
     "Pacchetto sticker salvato.": "Pack de stickers enregistré.",
-    "Non è stato possibile scaricare gli sticker.": "Impossible de télécharger les stickers.",
-    "Non è stato possibile caricare gli sticker.": "Impossible de charger les stickers.",
-    "Apri WhatsApp e conferma l’aggiunta del pacchetto.": "Ouvrez WhatsApp et confirmez l’ajout du pack.",
-    'Impostazioni e sottopagine adattive su smartphone, tablet e browser.':
-        'Paramètres et sous-pages adaptatifs sur smartphones, tablettes et navigateurs.',
+    "Non è stato possibile scaricare gli sticker.":
+        "Impossible de télécharger les stickers.",
+    "Non è stato possibile caricare gli sticker.":
+        "Impossible de charger les stickers.",
+    "Apri WhatsApp e conferma l’aggiunta del pacchetto.":
+        "Ouvrez WhatsApp et confirmez l’ajout du pack.",
+    'Impostazioni e sottopagine adattive su smartphone, tablet e browser.': 'Paramètres et sous-pages adaptatifs sur smartphones, tablettes et navigateurs.',
     "Riapri BauBook per aggiornare i promemoria: così non ti perdi nessuna scadenza.": "Rouvrez BauBook pour actualiser vos rappels et ne manquer aucune échéance.",
     'Per ricevere le terapie all\'ora esatta consenti "Sveglie e promemoria" a BauBook nelle impostazioni del dispositivo.': "Pour recevoir les rappels de traitement à l’heure exacte, autorisez « Alarmes et rappels » pour BauBook dans les réglages de l’appareil.",
     "L'assistente non ha risposto in tempo. Riprova tra poco.":
@@ -551,26 +1041,353 @@ const extraTranslations = <String, Map<String, String>>{
         'Impossible d’écrire dans le dossier choisi.',
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Les copies du dossier privé ne sont pas visibles dans le gestionnaire de fichiers et sont supprimées à la désinstallation : choisissez un dossier pour les garder hors de l’app.',
     'Nella cartella scelta le copie restano anche se disinstalli l\'app.': 'Dans le dossier choisi, les copies restent même après désinstallation.',
+    "Versione provvisoria di test": "Version provisoire de test",
+    "Codice QR": "Code QR",
+    "anno": "an",
+    "anni": "ans",
+    "mese": "mois",
+    "mesi": "mois",
+    "e": "et",
+    "fino al": "jusqu'au",
+    "Visita veterinaria": "Visite vétérinaire",
+    "Somministrato": "Administré",
+    "Date di vaccinazione e richiami": "Dates de vaccination et rappels",
+    "Ultimo antiparassitario e prossime scadenze":
+        "Dernier antiparasitaire et prochaines échéances",
+    "Tipo, data e prossimo richiamo": "Type, date et prochain rappel",
+    "Terapie con farmaco, periodo e posologia":
+        "Traitements avec médicament, période et posologie",
+    "Visite veterinarie e farmaci": "Visites vétérinaires et médicaments",
+    "Sterilizzazione e interventi chirurgici":
+        "Stérilisation et interventions chirurgicales",
+    "Tocca un giorno per vedere i dettagli":
+        "Touchez un jour pour voir les détails",
+    "Totali per anno e dettaglio.": "Totaux par année et détail.",
+    "QR di emergenza": "QR d'urgence",
+    "Salvataggi più rapidi e affidabili, con protezione dai duplicati.": "Enregistrements plus rapides et fiables, avec protection contre les doublons.",
+    "Migliorata la gestione dei promemoria e delle notifiche.":
+        "Meilleure gestion des rappels et des notifications.",
+    "Backup automatici e ripristino dei dati più sicuri.":
+        "Sauvegardes automatiques et restauration des données plus sûres.",
+    "Migliorate la privacy e la precisione dell'Assistente AI.":
+        "Confidentialité et précision de l'Assistant IA améliorées.",
+    "Corretti il calcolo delle posologie e la gestione delle scadenze.":
+        "Correction du calcul des posologies et de la gestion des échéances.",
+    "Migliorata la gestione di immagini, allegati e PDF.":
+        "Meilleure gestion des images, pièces jointes et PDF.",
+    "Correzioni di errori e ottimizzazioni delle prestazioni.":
+        "Corrections d'erreurs et optimisations des performances.",
+    "Impossibile aprire il contatto": "Impossible d'ouvrir le contact",
+    "Modifica dati": "Modifier les données",
+    "Nessun elemento": "Aucun élément",
+    "Anteprima non disponibile": "Aperçu non disponible",
+    "Esclusa dal PDF": "Exclue du PDF",
+    "Impossibile allegare il file": "Impossible de joindre le fichier",
+    "Promemoria terapia": "Rappel de traitement",
+    "Ripeti ogni quanti giorni": "Répéter tous les combien de jours",
+    "Orario": "Heure",
+    "Escludi questa analisi dal PDF": "Exclure cette analyse du PDF",
+    "Elimina promemoria": "Supprimer le rappel",
+    "Aggiungi promemoria": "Ajouter un rappel",
+    "Rimuovi allegato": "Retirer la pièce jointe",
+    "Aggiungi allegati": "Ajouter des pièces jointes",
+    "Impossibile modificare questa immagine":
+        "Impossible de modifier cette image",
+    "Ripristina backup": "Restaurer la sauvegarde",
+    "Informazioni sul backup": "À propos de la sauvegarde",
+    "Disclaimer — Assistente AI": "Avertissement — Assistant IA",
+    "Ho capito": "Compris",
+    "Guida ai provider AI e alle chiavi API":
+        "Guide des fournisseurs IA et des clés API",
+    "1. Cosa sono i provider AI?": "1. Que sont les fournisseurs IA ?",
+    "2. Cos’è una chiave API?": "2. Qu'est-ce qu'une clé API ?",
+    "3. Come ottenerla e configurarla": "3. Comment l'obtenir et la configurer",
+    "4. Altro provider (compatibile OpenAI)":
+        "4. Autre fournisseur (compatible OpenAI)",
+    "5. Se non funziona": "5. Si cela ne fonctionne pas",
+    "Aiuto provider e chiavi API": "Aide sur les fournisseurs et les clés API",
+    "Disclaimer": "Avertissement",
+    "Cosa vede chi lo inquadra": "Ce que voit la personne qui le scanne",
+    "Dati essenziali, leggibili senza app":
+        "Données essentielles, lisibles sans application",
+    "Aggiungi foto": "Ajouter une photo",
+    "Salva backup": "Enregistrer la sauvegarde",
+    "Salva il file .json sul computer":
+        "Enregistrer le fichier .json sur l'ordinateur",
+    "Nato il": "Né le",
+    "Nata il": "Née le",
+    "Ultimo peso": "Dernier poids",
+    "Ultimo antiparassitario": "Dernier antiparasitaire",
+    "Razza non indicata": "Race non indiquée",
+    "Anagrafica": "Identité",
+    "Contatti": "Contacts",
+    "Tipo di animale, nome, razza, microchip e date ufficiali":
+        "Type d'animal, nom, race, puce et dates officielles",
+    "Proprietario e veterinario di fiducia":
+        "Propriétaire et vétérinaire de confiance",
+    "Data applicazione microchip (opzionale)":
+        "Date de pose de la puce (facultatif)",
+    "Iscrizione anagrafe canina (opzionale)":
+        "Inscription au registre canin (facultatif)",
+    "Peso {w} kg: inserisci mg/kg.": "Poids {w} kg : saisissez mg/kg.",
+    "Dose: {d} · peso {w} kg": "Dose : {d} · poids {w} kg",
+    "Terapia conclusa: i promemoria sono disattivati.":
+        "Traitement terminé : les rappels sont désactivés.",
+    "I promemoria terminano automaticamente alla data di fine terapia.": "Les rappels s'arrêtent automatiquement à la date de fin du traitement.",
+    "I modelli vengono provati in quest'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.": "Les modèles sont essayés dans cet ordre : on s'arrête au premier qui répond. Si l'un a épuisé son quota (ou n'existe plus), on passe au suivant.",
+    "BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.": "BauBook utilise des services d'IA externes, y compris avec des offres gratuites. Les requêtes sont traitées par le fournisseur choisi : le traitement, la conservation des données et les éventuelles modifications des conditions du service échappent au contrôle de BauBook.",
+    "BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.": "BauBook ne transmet pas les données personnelles d'identité, les noms et coordonnées des propriétaires et des vétérinaires, ni les photos ou pièces jointes. Les informations de santé nécessaires sont envoyées avec des identifiants temporaires ; le texte libre est masqué localement. Évitez néanmoins d'écrire des données personnelles, adresses, coordonnées ou informations confidentielles dans vos commandes.",
+    "Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.": "Les réponses de l'IA peuvent contenir des erreurs et ne remplacent pas l'avis du vétérinaire. Vérifiez toujours les modifications proposées avant de les confirmer. Le fournisseur peut imposer des limites, modifier l'offre gratuite ou facturer si vous avez activé des services payants.",
+    "Condividi il file su Drive, OneDrive, iCloud…":
+        "Partagez le fichier vers Drive, OneDrive, iCloud…",
+    "Salva il file in una cartella del dispositivo":
+        "Enregistrez le fichier dans un dossier de l'appareil",
+    "Scegli il file dal cloud o dalla memoria del dispositivo":
+        "Choisissez le fichier depuis le cloud ou la mémoire de l'appareil",
+    "Salva una copia dei tuoi dati e ripristinala quando vuoi.": "Enregistrez une copie de vos données et restaurez-la quand vous voulez.",
+    "Non noto": "Inconnu",
+    "Sesso": "Sexe",
+    "sterilizzato": "stérilisé",
+    "sterilizzata": "stérilisée",
+    "Patologie": "Pathologies",
+    "Microchip applicato il {d}": "Puce posée le {d}",
+    "Iscrizione anagrafe felina": "Inscription au registre félin",
+    "Iscrizione anagrafe": "Inscription au registre",
+    "DEA 1 positivo": "DEA 1 positif",
+    "DEA 1 negativo": "DEA 1 négatif",
+    "Spot-On": "Spot-on",
+    "Collare": "Collier",
+    "Pasticca": "Comprimé",
+    "Spray": "Spray",
+    "Shampoo": "Shampooing",
+    "Iniezione": "Injection",
+    "1 anno": "1 an",
+    "Allegato": "Pièce jointe",
+    "Allergie e malattie croniche": "Allergies et maladies chroniques",
+    "Allergie: alimenti, farmaci, altro":
+        "Allergies : aliments, médicaments, autres",
+    "Animale e proprietario": "Animal et propriétaire",
+    "Data di nascita": "Date de naissance",
+    "Esami e documenti": "Examens et documents",
+    "Farmaci in corso": "Médicaments en cours",
+    "La salute di {name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.": "La santé de {name} : données de base, soins en cours, vaccinations, visites, poids et examens.",
+    "Malattie croniche ed esigenze particolari":
+        "Maladies chroniques et besoins particuliers",
+    "Mantello e segni particolari": "Robe et signes particuliers",
+    "Numero di microchip": "Numéro de puce",
+    "Pagina {n} di {t}": "Page {n} sur {t}",
+    "Sesso, sterilizzato sì/no": "Sexe, stérilisé oui/non",
+    "Telefono del proprietario": "Téléphone du propriétaire",
+    "Terapie concluse": "Traitements terminés",
+    "Vaccinazioni": "Vaccinations",
+    "Variazione": "Variation",
+    "Veterinari e contatti": "Vétérinaires et contacts",
+    "Veterinario di fiducia e clinica": "Vétérinaire de confiance et clinique",
+    "Visite veterinarie": "Visites vétérinaires",
+    "non sterilizzato": "non stérilisé",
+    "tatuaggio": "tatouage",
+    "programmata": "programmée",
+    "Il file è danneggiato o incompleto (JSON non valido). Se l'hai scaricato dal cloud, verifica che il download sia terminato.": "Le fichier est endommagé ou incomplet (JSON non valide). Si vous l'avez téléchargé depuis le cloud, vérifiez que le téléchargement est terminé.",
+    "Le sezioni modificate saranno aggiornate per tutti gli animali.":
+        "Les sections modifiées seront mises à jour pour tous les animaux.",
+    "Non include la voce né i suoi allegati nel libretto PDF.":
+        "N'inclut ni l'élément ni ses pièces jointes dans le carnet PDF.",
+    "Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.": "Ce sont des services externes qui traitent les commandes et renvoient une réponse. BauBook ne gère pas leurs serveurs. Certains proposent des modèles avec une offre gratuite ou des crédits limités : vérifiez disponibilité, limites, confidentialité et conditions dans votre compte. « Gratuit » ne veut pas dire illimité.",
+    "È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.": "C'est un code secret qui identifie votre compte auprès du fournisseur et permet à BauBook d'effectuer les requêtes. Ce n'est pas le mot de passe de votre compte. Ne le partagez pas ; vous pouvez le révoquer et en créer une nouvelle sur le site du fournisseur. Elle est enregistrée sur l'appareil et envoyée au fournisseur pour authentifier les requêtes.",
+    "Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.": "Choisissez un fournisseur ci-dessous, connectez-vous ou inscrivez-vous sur son site, ouvrez la section API Keys et créez une nouvelle clé (Create API Key ou Generate Key). Copiez-la tout de suite : certains services ne l'affichent qu'une fois. Revenez dans BauBook, sélectionnez le même fournisseur, collez la clé et enregistrez. Si demandé, sélectionnez un modèle gratuit compatible avec les appels de fonction.",
+    "Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.": "Si votre service n'est pas dans la liste, choisissez Autre fournisseur OpenAI. Saisissez l'URL HTTPS de l'API, le nom exact du modèle et la clé de votre compte. Vérifiez que le modèle prend en charge les appels de fonction (tool calling). N'utilisez pas d'URL ni de clés de services inconnus.",
+    "Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.": "Vérifiez que la clé est complète et non révoquée, que le modèle existe et que l'offre dispose encore de requêtes. Une erreur 401 indique en général un problème d'authentification ; 429 indique des limites ou crédits épuisés. N'activez pas de paiement si vous ne voulez utiliser que des services gratuits.",
+    "Su iPhone le copie finiscono nella cartella dell'app, che trovi in File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non disinstalli l'app.": "Sur iPhone, les copies vont dans le dossier de l'app, que vous trouvez dans Fichiers > Sur mon iPhone > BauBook > baubook_auto. Elles restent jusqu'à la désinstallation de l'app.",
   },
   'es': {
-    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.':
-        'Añadido un paquete de 30 stickers de Muffin para WhatsApp, con vista previa y descarga ZIP.',
+    'Il QR di emergenza mostra le etichette in italiano e inglese.':
+        'El QR de emergencia muestra las etiquetas en italiano e inglés.',
+    'Troppi dati per creare il QR di emergenza.':
+        'Hay demasiados datos para crear el QR de emergencia.',
+    'Impossibile creare il QR di emergenza.':
+        'No se puede crear el QR de emergencia.',
+    "Motivo / farmaco": "Motivo / medicamento",
+    "Tipologia (es. Sterilizzazione)": "Tipo (ej. esterilización)",
+    "Sterilizzazione": "Esterilización",
+    "Castrazione": "Castración",
+    "Esito (es. Positivo / Negativo)": "Resultado (ej. positivo / negativo)",
+    "Continua": "Continuar",
+    "Chiama cellulare": "Llamar al móvil",
+    "Chiama fisso": "Llamar al fijo",
+    "Visita programmata": "Visita programada",
+    "Eseguito": "Realizado",
+    "Inizio terapia": "Inicio del tratamiento",
+    "Fine terapia": "Fin del tratamiento",
+    "Scadenza": "Vencimiento",
+    "Nessuna spesa registrata": "No hay gastos registrados",
+    "Dati sanitari": "Datos sanitarios",
+    "Sesso, mantello, allergie e patologie":
+        "Sexo, pelaje, alergias y patologías",
+    "Elenco personalizzato": "Lista personalizada",
+    "Elenco predefinito": "Lista predeterminada",
+    "Eliminare questo elemento?": "¿Eliminar este elemento?",
+    "Inserisci l'URL endpoint del provider.":
+        "Introduce la URL del endpoint del proveedor.",
+    "URL non valido: serve http:// o https:// con un host.":
+        "URL no válida: usa http:// o https:// con un host.",
+    "Inserisci la chiave API del provider.":
+        "Introduce la clave API del proveedor.",
+    "Indica almeno un modello da usare (es. gpt-4o-mini).":
+        "Indica al menos un modelo (ej. gpt-4o-mini).",
+    "Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.": "En el navegador, la copia descarga un archivo con mascotas, vacunas, tratamientos, pesos, análisis, claves API cifradas y modelos de IA. Las fotos y los adjuntos permanecen en el dispositivo original.",
+    "Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.": "La copia incluye mascotas, vacunas, tratamientos, pesos, análisis, fotos, adjuntos, claves API cifradas y modelos de IA. Elige Google Drive, OneDrive, iCloud u otro servicio en el menú de compartir.",
+    "Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall'app installata. Il ripristino sostituisce i dati attuali.": "La restauración en el navegador recupera los datos; las fotos y los adjuntos deben restaurarse desde la app instalada. La restauración sustituye los datos actuales.",
+    "Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l'app può decifrarle. Conserva il file in un posto sicuro.": "La restauración sustituye los datos actuales, incluidas las claves API y los modelos de IA. Las claves están cifradas: no se leen al abrir la copia, pero quien tenga la app puede descifrarlas. Guarda el archivo en un lugar seguro.",
+    'Scelta della lingua anche nella prima pagina della configurazione.':
+        'Elige también el idioma en la primera pantalla de configuración.',
+    'Altre azioni': 'Más acciones',
+    'Tocca + per aggiungere la prima voce in {section}.':
+        'Toca + para añadir la primera entrada en {section}.',
+    'Password (opzionale)': 'Contraseña (opcional)',
+    'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.': 'Esta copia está cifrada: introduce la contraseña elegida al guardarla.',
+    'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.': 'Una contraseña cifra el archivo (AES-GCM): sin ella no se puede restaurar. Déjalo vacío para una copia normal.',
+    'Base del servizio o endpoint …/chat/completions':
+        'URL base del servicio o endpoint …/chat/completions',
+    'es. gpt-4o-mini': 'ej. gpt-4o-mini',
+    'Il primo della lista; altri da "Gestisci i modelli"':
+        'El primero de la lista; añade otros en «Gestionar modelos»',
+    "Qualsiasi servizio compatibile con l'API OpenAI: URL e chiave restano solo su questo dispositivo.": 'Cualquier servicio compatible con la API de OpenAI: la URL y la clave permanecen en este dispositivo.',
+    'Crea la chiave gratis, resta salvata solo su questo dispositivo.':
+        'Crea una clave gratuita; solo se guarda en este dispositivo.',
+    'QR di emergenza di {name}': 'QR de emergencia de {name}',
+    'Traduzioni migliorate nei moduli sanitari, nei messaggi e nel PDF.':
+        'Traducciones mejoradas en los formularios de salud, mensajes y PDF.',
+    "Condivisione dell'app: collegamento a Google Play e versione di test per iPhone.": 'Compartir la aplicación: enlace a Google Play y versión de prueba para iPhone.',
+    'Impossibile completare la richiesta. Riprova.':
+        'No se pudo completar la solicitud. Inténtalo de nuevo.',
+    'Sposta e ingrandisci': 'Mover y ampliar',
+    'Modifica immagine': 'Editar imagen',
+    "Impossibile salvare l'immagine": 'No se puede guardar la imagen',
+    'Aggiungi prima almeno un animale.': 'Añade primero al menos una mascota.',
+    '{names} — Elimina {type}{title} del {date}':
+        '{names} — Eliminar {type}{title} del {date}',
+    '{names} — Modifica {type}{title}: {changes}':
+        '{names} — Editar {type}{title}: {changes}',
+    'data {v}': 'fecha {v}',
+    'prossima {v}': 'próxima {v}',
+    'fine {v}': 'fin {v}',
+    'titolo "{v}"': 'título "{v}"',
+    'posologia "{v}"': 'dosis "{v}"',
+    'note aggiornate': 'notas actualizadas',
+    'valore {v}': 'valor {v}',
+    'fino al {v}': 'hasta el {v}',
+    'posologia: {v}': 'dosis: {v}',
+    'prossima: {v}': 'próxima: {v}',
+    'Nessun modello impostato per {provider}: aggiungilo da "Modelli AI" (icona memoria nella home).': 'No hay modelos configurados para {provider}: añade uno en «Modelos IA» (icono de memoria en Inicio).',
+    'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.': 'Se agotaron los tokens gratuitos de {provider} en todos los modelos ({models}). Vuelve a intentarlo cuando se restablezca el límite o cambia de proveedor en Ajustes.',
+    'Errore {provider} — codice HTTP {code}':
+        'Error de {provider} — código HTTP {code}',
+    'Ecco cosa posso fare con il libretto di BauBook:':
+        'Esto es lo que puedo hacer con la cartilla de BauBook:',
+    'Registrare vaccinazioni, richiami e date di scadenza.':
+        'Registrar vacunas, refuerzos y fechas de vencimiento.',
+    'Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.': 'Registrar antiparasitarios (tipo, fecha y vencimiento) y desparasitaciones con recordatorio.',
+    'Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.': 'Registrar pesos, análisis, tratamientos (medicamento, dosis, inicio y fin), visitas, medicamentos, citas, esterilizaciones, operaciones y pruebas FIV/FeLV.',
+    'Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.': 'Consultar el historial de cada categoría: registros, fechas, vencimientos, refuerzos, evolución del peso, tratamientos y periodos, alergias y patologías registradas.',
+    "Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).": 'Proponer la edición o eliminación de una entrada existente (fecha, título, peso, vencimiento, fin, dosis y notas).',
+    'Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.': 'Registrar para una, varias o todas las mascotas, usando también fechas relativas como hoy, ayer y mañana.',
+    "Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».": 'Responder a preguntas como «¿Cuándo vence la última vacuna?» o «Muéstrame los tratamientos en curso».',
+    'Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.': 'Escribe «¿Qué puedo hacer?» en cualquier momento para volver a ver esta lista.',
+    'Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.': 'Los cambios siempre requieren tu confirmación. No puedo editar datos personales, llamar, gestionar archivos adjuntos ni sustituir al veterinario.',
+    "Scheda animale: Chiama e WhatsApp come icone accanto al numero, PDF sotto la foto.": "Ficha de la mascota: Llamar y WhatsApp como iconos junto al número, PDF bajo la foto.",
+    "Pulsante Agent e barra inferiore più compatti, anche nella scheda animale.":
+        "Botón Agent y barra inferior más compactos, también en la ficha.",
+    "Scelta della lingua nelle Impostazioni, con «Sistema» predefinito.":
+        "Selección de idioma en Ajustes, con «Sistema» por defecto.",
+    "veterinario": "veterinario",
+    "Cerca": "Buscar",
+    "Cellulare": "Móvil",
+    "Salvataggio non riuscito": "Error al guardar",
+    "Permesso di posizione negato. Consentilo nelle impostazioni del dispositivo oppure cerca per località o CAP.": "Permiso de ubicación denegado. Permítelo en los ajustes o busca por localidad o código postal.",
+    "La localizzazione del dispositivo è disattivata. Attivala oppure cerca per località o CAP.": "La ubicación del dispositivo está desactivada. Actívala o busca por localidad o código postal.",
+    "Posizione non ottenuta in tempo. Riprova o cerca per località o CAP.": "No se obtuvo la ubicación a tiempo. Inténtalo de nuevo o busca por localidad o código postal.",
+    "Impossibile ottenere la posizione. Riprova o cerca per località o CAP.": "No se pudo obtener la ubicación. Inténtalo de nuevo o busca por localidad o código postal.",
+    "Località non trovata. Controlla il nome o il CAP.":
+        "Localidad no encontrada. Revisa el nombre o el código postal.",
+    "Ricerca non disponibile. Verifica la connessione e riprova.":
+        "Búsqueda no disponible. Comprueba la conexión e inténtalo de nuevo.",
+    "Apri Impostazioni": "Abrir Ajustes",
+    "Ricerca Veterinari": "Buscar veterinarios",
+    "Ricerca Veterinari e Cliniche in zona":
+        "Buscar veterinarios y clínicas cercanas",
+    "Cerca veterinari in Maps": "Buscar veterinarios en Maps",
+    "Apri ricerca in Maps": "Abrir búsqueda en Maps",
+    "Sistema": "Sistema",
+    "Lingua": "Idioma",
+
+    "Codice di emergenza e spese": "Código de emergencia y gastos",
+
+    "Disponibile quando la ricerca individua un'area.":
+        "Disponible cuando la búsqueda encuentre una zona.",
+
+    "Ingrandisci la mappa per cercare le strutture visibili.":
+        "Acerca el mapa para buscar las clínicas visibles.",
+    "Sposta o ingrandisci la mappa: i risultati si aggiornano automaticamente.":
+        "Mueve o amplía el mapa: los resultados se actualizan automáticamente.",
+    "I risultati dipendono dai dati OpenStreetMap; telefono e orari possono mancare o essere non aggiornati.": "Los resultados dependen de los datos de OpenStreetMap; teléfono y horarios pueden faltar o estar desactualizados.",
+    "Veterinari e cliniche veterinarie": "Veterinarios y clínicas veterinarias",
+    "Non trovi il tuo veterinario su OpenStreetMap?":
+        "¿No encuentras a tu veterinario en OpenStreetMap?",
+    "La ricerca supplementare si apre in Google Maps. I risultati non vengono importati automaticamente in BauBook.": "La búsqueda adicional se abre en Google Maps. Los resultados no se importan automáticamente a BauBook.",
+    "Cerca anche su Google Maps": "Buscar también en Google Maps",
+    "Il servizio di ricerca veterinari è temporaneamente indisponibile. La mappa resta consultabile.": "El servicio de búsqueda de veterinarios no está disponible temporalmente. El mapa sigue disponible.",
+    "Ricerca veterinari in corso…": "Buscando veterinarios…",
+    "Ricerca di veterinari e cliniche su OpenStreetMap, con chiamata rapida, navigazione e assegnazione a tutti gli animali.": "Búsqueda de veterinarios y clínicas en OpenStreetMap, con llamada rápida, navegación y asignación a todas las mascotas.",
+    "Aggiunto l’indirizzo del veterinario, anche nei backup e nel PDF.": "Añadida la dirección del veterinario, también en las copias de seguridad y el PDF.",
+    "Pulsante di esportazione PDF più visibile nella scheda dell’animale.":
+        "Botón de exportación PDF más visible en la ficha de cada mascota.",
+    "Cerca Veterinari e Cliniche in zona":
+        "Buscar veterinarios y clínicas cercanas",
+    "Indirizzo veterinario": "Dirección del veterinario",
+    "Navigazione": "Cómo llegar",
+    "Usa la mia posizione": "Usar mi ubicación",
+    "Cerca veterinari e cliniche su OpenStreetMap":
+        "Buscar veterinarios y clínicas en OpenStreetMap",
+    "Località o CAP": "Localidad o código postal",
+    "Raggio di ricerca": "Radio de búsqueda",
+    "Imposta veterinario per tutti": "Asignar veterinario a todos",
+    "Sostituire i dati veterinari di tutti gli animali?":
+        "¿Sustituir los datos veterinarios de todos los animales?",
+    "Veterinario aggiornato": "Veterinario actualizado",
+    "Indirizzo non disponibile": "Dirección no disponible",
+    "Nessun veterinario trovato.": "No se encontraron veterinarios.",
+    "I risultati dipendono dai dati disponibili su OpenStreetMap.":
+        "Los resultados dependen de los datos de OpenStreetMap.",
+    "Ricerca non disponibile. Verifica la località e la connessione, poi riprova.":
+        "Búsqueda no disponible. Comprueba la localidad y la conexión.",
+    "Impossibile aprire la navigazione": "No se pudo abrir la navegación",
+    "Impossibile avviare la chiamata": "No se pudo iniciar la llamada",
+    "Orari": "Horario",
+    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.': 'Añadido un paquete de 30 stickers de Muffin para WhatsApp, con vista previa y descarga ZIP.',
     "Simulazione WhatsApp": "Simulación de WhatsApp",
-    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?": "¿Añadir el paquete de Muffin a WhatsApp?",
-    "Simulazione completata. Nessuno sticker è stato installato.": "Simulación completada. No se ha instalado ningún sticker.",
+    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?":
+        "¿Añadir el paquete de Muffin a WhatsApp?",
+    "Simulazione completata. Nessuno sticker è stato installato.":
+        "Simulación completada. No se ha instalado ningún sticker.",
     "Nel browser puoi simulare l’importazione o scaricare il file ZIP. Per installare gli sticker usa BauBook su Android o iOS.": "En el navegador puedes simular la importación o descargar el ZIP. Instala los stickers con BauBook en Android o iOS.",
     "Aggiungi": "Añadir",
     "Sticker di Muffin": "Stickers de Muffin",
-    "Porta Muffin nelle tue conversazioni!": "¡Lleva a Muffin a tus conversaciones!",
+    "Porta Muffin nelle tue conversazioni!":
+        "¡Lleva a Muffin a tus conversaciones!",
     "Aggiungi a WhatsApp": "Añadir a WhatsApp",
     "Scarica gli sticker": "Descargar stickers",
-    "WhatsApp non è installato o non supporta gli sticker.": "WhatsApp no está instalado o no admite stickers.",
-    "Non è stato possibile aggiungere gli sticker.": "No se pudieron añadir los stickers.",
+    "WhatsApp non è installato o non supporta gli sticker.":
+        "WhatsApp no está instalado o no admite stickers.",
+    "Non è stato possibile aggiungere gli sticker.":
+        "No se pudieron añadir los stickers.",
     "Sticker aggiunti a WhatsApp!": "¡Stickers añadidos a WhatsApp!",
     "Pacchetto sticker salvato.": "Paquete de stickers guardado.",
-    "Non è stato possibile scaricare gli sticker.": "No se pudieron descargar los stickers.",
-    "Non è stato possibile caricare gli sticker.": "No se pudieron cargar los stickers.",
-    "Apri WhatsApp e conferma l’aggiunta del pacchetto.": "Abre WhatsApp y confirma que quieres añadir el paquete.",
+    "Non è stato possibile scaricare gli sticker.":
+        "No se pudieron descargar los stickers.",
+    "Non è stato possibile caricare gli sticker.":
+        "No se pudieron cargar los stickers.",
+    "Apri WhatsApp e conferma l’aggiunta del pacchetto.":
+        "Abre WhatsApp y confirma que quieres añadir el paquete.",
     'Impostazioni e sottopagine adattive su smartphone, tablet e browser.':
         'Ajustes y subpáginas adaptables a móviles, tablets y navegadores.',
     "Riapri BauBook per aggiornare i promemoria: così non ti perdi nessuna scadenza.": "Abre BauBook para actualizar tus recordatorios y no perderte ningún vencimiento.",
@@ -825,28 +1642,351 @@ const extraTranslations = <String, Map<String, String>>{
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Las copias de la carpeta privada no se ven en el gestor de archivos y se borran al desinstalar: elige una carpeta para guardarlas fuera de la app.',
     'Nella cartella scelta le copie restano anche se disinstalli l\'app.':
         'En la carpeta elegida las copias se quedan aunque desinstales la app.',
+    "Versione provvisoria di test": "Versión provisional de prueba",
+    "Codice QR": "Código QR",
+    "anno": "año",
+    "anni": "años",
+    "mese": "mes",
+    "mesi": "meses",
+    "e": "y",
+    "fino al": "hasta el",
+    "Visita veterinaria": "Visita veterinaria",
+    "Somministrato": "Administrado",
+    "Date di vaccinazione e richiami": "Fechas de vacunación y refuerzos",
+    "Ultimo antiparassitario e prossime scadenze":
+        "Último antiparasitario y próximos vencimientos",
+    "Tipo, data e prossimo richiamo": "Tipo, fecha y próximo refuerzo",
+    "Terapie con farmaco, periodo e posologia":
+        "Terapias con fármaco, periodo y posología",
+    "Visite veterinarie e farmaci": "Visitas veterinarias y medicamentos",
+    "Sterilizzazione e interventi chirurgici":
+        "Esterilización e intervenciones quirúrgicas",
+    "Tocca un giorno per vedere i dettagli":
+        "Toca un día para ver los detalles",
+    "Totali per anno e dettaglio.": "Totales por año y detalle.",
+    "QR di emergenza": "QR de emergencia",
+    "Salvataggi più rapidi e affidabili, con protezione dai duplicati.":
+        "Guardado más rápido y fiable, con protección contra duplicados.",
+    "Migliorata la gestione dei promemoria e delle notifiche.":
+        "Mejor gestión de recordatorios y notificaciones.",
+    "Backup automatici e ripristino dei dati più sicuri.":
+        "Copias automáticas y restauración de datos más seguras.",
+    "Migliorate la privacy e la precisione dell'Assistente AI.":
+        "Mejor privacidad y precisión del Asistente de IA.",
+    "Corretti il calcolo delle posologie e la gestione delle scadenze.":
+        "Corregidos el cálculo de posologías y la gestión de vencimientos.",
+    "Migliorata la gestione di immagini, allegati e PDF.":
+        "Mejor gestión de imágenes, adjuntos y PDF.",
+    "Correzioni di errori e ottimizzazioni delle prestazioni.":
+        "Corrección de errores y mejoras de rendimiento.",
+    "Impossibile aprire il contatto": "No se puede abrir el contacto",
+    "Modifica dati": "Editar datos",
+    "Nessun elemento": "Ningún elemento",
+    "Anteprima non disponibile": "Vista previa no disponible",
+    "Esclusa dal PDF": "Excluida del PDF",
+    "Impossibile allegare il file": "No se puede adjuntar el archivo",
+    "Promemoria terapia": "Recordatorio de terapia",
+    "Ripeti ogni quanti giorni": "Repetir cada cuántos días",
+    "Orario": "Hora",
+    "Escludi questa analisi dal PDF": "Excluir este análisis del PDF",
+    "Elimina promemoria": "Eliminar recordatorio",
+    "Aggiungi promemoria": "Añadir recordatorio",
+    "Rimuovi allegato": "Quitar adjunto",
+    "Aggiungi allegati": "Añadir adjuntos",
+    "Impossibile modificare questa immagine": "No se puede editar esta imagen",
+    "Ripristina backup": "Restaurar copia de seguridad",
+    "Informazioni sul backup": "Información sobre la copia",
+    "Disclaimer — Assistente AI": "Aviso legal — Asistente de IA",
+    "Ho capito": "Entendido",
+    "Guida ai provider AI e alle chiavi API":
+        "Guía de proveedores de IA y claves API",
+    "1. Cosa sono i provider AI?": "1. ¿Qué son los proveedores de IA?",
+    "2. Cos’è una chiave API?": "2. ¿Qué es una clave API?",
+    "3. Come ottenerla e configurarla": "3. Cómo obtenerla y configurarla",
+    "4. Altro provider (compatibile OpenAI)":
+        "4. Otro proveedor (compatible con OpenAI)",
+    "5. Se non funziona": "5. Si no funciona",
+    "Aiuto provider e chiavi API": "Ayuda sobre proveedores y claves API",
+    "Disclaimer": "Aviso legal",
+    "Cosa vede chi lo inquadra": "Lo que ve quien lo escanea",
+    "Dati essenziali, leggibili senza app":
+        "Datos esenciales, legibles sin aplicación",
+    "Aggiungi foto": "Añadir foto",
+    "Salva backup": "Guardar copia de seguridad",
+    "Salva il file .json sul computer":
+        "Guardar el archivo .json en el ordenador",
+    "Nato il": "Nacido el",
+    "Nata il": "Nacida el",
+    "Ultimo peso": "Último peso",
+    "Ultimo antiparassitario": "Último antiparasitario",
+    "Razza non indicata": "Raza no indicada",
+    "Anagrafica": "Datos de registro",
+    "Contatti": "Contactos",
+    "Tipo di animale, nome, razza, microchip e date ufficiali":
+        "Tipo de animal, nombre, raza, microchip y fechas oficiales",
+    "Proprietario e veterinario di fiducia":
+        "Titular y veterinario de confianza",
+    "Data applicazione microchip (opzionale)":
+        "Fecha de implantación del microchip (opcional)",
+    "Iscrizione anagrafe canina (opzionale)": "Registro canino (opcional)",
+    "Peso {w} kg: inserisci mg/kg.": "Peso {w} kg: introduce mg/kg.",
+    "Dose: {d} · peso {w} kg": "Dosis: {d} · peso {w} kg",
+    "Terapia conclusa: i promemoria sono disattivati.":
+        "Terapia finalizada: los recordatorios están desactivados.",
+    "I promemoria terminano automaticamente alla data di fine terapia.": "Los recordatorios terminan automáticamente en la fecha de fin de la terapia.",
+    "I modelli vengono provati in quest'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.": "Los modelos se prueban en este orden: se detiene en el primero que responde. Si uno agotó su cuota (o ya no existe), se pasa al siguiente.",
+    "BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.": "BauBook utiliza servicios de IA externos, también con planes gratuitos. Las solicitudes las procesa el proveedor elegido: el tratamiento, la conservación de los datos y los posibles cambios en las condiciones del servicio escapan al control de BauBook.",
+    "BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.": "BauBook no transmite los datos personales de registro, los nombres ni los contactos de titulares y veterinarios, ni fotos o adjuntos. La información sanitaria necesaria se envía con identificadores temporales; el texto libre se enmascara localmente. Aun así, evita escribir datos personales, direcciones, contactos o información reservada en los comandos.",
+    "Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.": "Las respuestas de la IA pueden contener errores y no sustituyen la opinión del veterinario. Revisa siempre los cambios propuestos antes de confirmarlos. El proveedor puede imponer límites, modificar el plan gratuito o aplicar costes si activaste servicios de pago.",
+    "Condividi il file su Drive, OneDrive, iCloud…":
+        "Comparte el archivo en Drive, OneDrive, iCloud…",
+    "Salva il file in una cartella del dispositivo":
+        "Guarda el archivo en una carpeta del dispositivo",
+    "Scegli il file dal cloud o dalla memoria del dispositivo":
+        "Elige el archivo de la nube o de la memoria del dispositivo",
+    "Salva una copia dei tuoi dati e ripristinala quando vuoi.":
+        "Guarda una copia de tus datos y restáurala cuando quieras.",
+    "Non noto": "Desconocido",
+    "Sesso": "Sexo",
+    "sterilizzato": "esterilizado",
+    "sterilizzata": "esterilizada",
+    "Patologie": "Patologías",
+    "Microchip applicato il {d}": "Microchip implantado el {d}",
+    "Iscrizione anagrafe felina": "Registro felino",
+    "Iscrizione anagrafe": "Registro",
+    "DEA 1 positivo": "DEA 1 positivo",
+    "DEA 1 negativo": "DEA 1 negativo",
+    "Spot-On": "Spot-on",
+    "Collare": "Collar",
+    "Pasticca": "Pastilla",
+    "Spray": "Spray",
+    "Shampoo": "Champú",
+    "Iniezione": "Inyección",
+    "1 anno": "1 año",
+    "Allegato": "Adjunto",
+    "Allergie e malattie croniche": "Alergias y enfermedades crónicas",
+    "Allergie: alimenti, farmaci, altro":
+        "Alergias: alimentos, fármacos, otras",
+    "Animale e proprietario": "Animal y titular",
+    "Data di nascita": "Fecha de nacimiento",
+    "Esami e documenti": "Análisis y documentos",
+    "Farmaci in corso": "Medicamentos en curso",
+    "La salute di {name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.": "La salud de {name}: datos básicos, cuidados en curso, vacunas, visitas, peso y análisis.",
+    "Malattie croniche ed esigenze particolari":
+        "Enfermedades crónicas y necesidades especiales",
+    "Mantello e segni particolari": "Pelaje y señas particulares",
+    "Numero di microchip": "Número de microchip",
+    "Pagina {n} di {t}": "Página {n} de {t}",
+    "Sesso, sterilizzato sì/no": "Sexo, esterilizado sí/no",
+    "Telefono del proprietario": "Teléfono del titular",
+    "Terapie concluse": "Terapias finalizadas",
+    "Vaccinazioni": "Vacunas",
+    "Variazione": "Variación",
+    "Veterinari e contatti": "Veterinarios y contactos",
+    "Veterinario di fiducia e clinica": "Veterinario de confianza y clínica",
+    "Visite veterinarie": "Visitas veterinarias",
+    "non sterilizzato": "no esterilizado",
+    "tatuaggio": "tatuaje",
+    "programmata": "programada",
+    "Il file è danneggiato o incompleto (JSON non valido). Se l'hai scaricato dal cloud, verifica che il download sia terminato.": "El archivo está dañado o incompleto (JSON no válido). Si lo descargaste de la nube, comprueba que la descarga haya terminado.",
+    "Le sezioni modificate saranno aggiornate per tutti gli animali.":
+        "Las secciones modificadas se actualizarán para todos los animales.",
+    "Non include la voce né i suoi allegati nel libretto PDF.":
+        "No incluye la entrada ni sus adjuntos en el cuaderno PDF.",
+    "Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.": "Son servicios externos que procesan los comandos y devuelven una respuesta. BauBook no gestiona sus servidores. Algunos ofrecen modelos con plan gratuito o créditos limitados: comprueba disponibilidad, límites, privacidad y condiciones en tu cuenta. «Gratuito» no significa ilimitado.",
+    "È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.": "Es un código secreto que identifica tu cuenta con el proveedor y permite a BauBook hacer las solicitudes. No es la contraseña de tu cuenta. No la compartas; puedes revocarla y crear una nueva en el sitio del proveedor. Se guarda en el dispositivo y se envía al proveedor para autenticar las solicitudes.",
+    "Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.": "Elige un proveedor abajo, inicia sesión o regístrate en su sitio, abre la sección API Keys y crea una clave nueva (Create API Key o Generate Key). Cópiala enseguida: algunos servicios la muestran una sola vez. Vuelve a BauBook, selecciona el mismo proveedor, pega la clave y guarda. Si se solicita, selecciona un modelo gratuito compatible con llamadas a funciones.",
+    "Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.": "Si tu servicio no aparece en la lista, elige Otro proveedor OpenAI. Introduce la URL HTTPS de la API, el nombre exacto del modelo y la clave de tu cuenta. Comprueba que el modelo admita llamadas a funciones (tool calling). No uses URL ni claves de servicios desconocidos.",
+    "Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.": "Comprueba que la clave esté completa y no revocada, que el modelo exista y que el plan tenga solicitudes disponibles. Un error 401 suele indicar un problema de autenticación; 429 indica límites o créditos agotados. No actives pagos si solo quieres usar servicios gratuitos.",
+    "Su iPhone le copie finiscono nella cartella dell'app, che trovi in File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non disinstalli l'app.": "En iPhone las copias van a la carpeta de la app, que encuentras en Archivos > En mi iPhone > BauBook > baubook_auto. Permanecen hasta que desinstales la app.",
   },
   'de': {
-    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.':
-        'Ein Paket mit 30 Muffin-Stickern für WhatsApp mit Vorschau und ZIP-Download hinzugefügt.',
+    'Il QR di emergenza mostra le etichette in italiano e inglese.': 'Der Notfall-QR-Code zeigt Beschriftungen auf Italienisch und Englisch.',
+    'Troppi dati per creare il QR di emergenza.':
+        'Zu viele Daten für den Notfall-QR-Code.',
+    'Impossibile creare il QR di emergenza.':
+        'Der Notfall-QR-Code konnte nicht erstellt werden.',
+    "Motivo / farmaco": "Grund / Medikament",
+    "Tipologia (es. Sterilizzazione)": "Art (z. B. Sterilisation)",
+    "Sterilizzazione": "Sterilisation",
+    "Castrazione": "Kastration",
+    "Esito (es. Positivo / Negativo)": "Ergebnis (z. B. positiv / negativ)",
+    "Continua": "Weiter",
+    "Chiama cellulare": "Mobilnummer anrufen",
+    "Chiama fisso": "Festnetz anrufen",
+    "Visita programmata": "Geplanter Besuch",
+    "Eseguito": "Erledigt",
+    "Inizio terapia": "Behandlungsbeginn",
+    "Fine terapia": "Behandlungsende",
+    "Scadenza": "Fälligkeit",
+    "Nessuna spesa registrata": "Keine Ausgaben erfasst",
+    "Dati sanitari": "Gesundheitsdaten",
+    "Sesso, mantello, allergie e patologie":
+        "Geschlecht, Fell, Allergien und Erkrankungen",
+    "Elenco personalizzato": "Benutzerdefinierte Liste",
+    "Elenco predefinito": "Standardliste",
+    "Eliminare questo elemento?": "Diesen Eintrag löschen?",
+    "Inserisci l'URL endpoint del provider.":
+        "Gib die Endpunkt-URL des Anbieters ein.",
+    "URL non valido: serve http:// o https:// con un host.":
+        "Ungültige URL: http:// oder https:// mit Host verwenden.",
+    "Inserisci la chiave API del provider.":
+        "Gib den API-Schlüssel des Anbieters ein.",
+    "Indica almeno un modello da usare (es. gpt-4o-mini).":
+        "Gib mindestens ein Modell an (z. B. gpt-4o-mini).",
+    "Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.": "Im Browser lädt die Sicherung eine Datei mit Tieren, Impfungen, Behandlungen, Gewicht, Analysen, verschlüsselten API-Schlüsseln und KI-Modellen herunter. Fotos und Anhänge bleiben auf dem ursprünglichen Gerät.",
+    "Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.": "Die Sicherung enthält Tiere, Impfungen, Behandlungen, Gewicht, Analysen, Fotos, Anhänge, verschlüsselte API-Schlüssel und KI-Modelle. Wähle im Teilen-Menü Google Drive, OneDrive, iCloud oder einen anderen installierten Cloud-Dienst.",
+    "Il ripristino nel browser recupera i dati; foto e allegati vanno ripristinati dall'app installata. Il ripristino sostituisce i dati attuali.": "Die Wiederherstellung im Browser stellt Daten wieder her; Fotos und Anhänge müssen in der installierten App wiederhergestellt werden. Vorhandene Daten werden ersetzt.",
+    "Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l'app può decifrarle. Conserva il file in un posto sicuro.": "Die Wiederherstellung ersetzt vorhandene Daten einschließlich API-Schlüsseln und KI-Modellen. Die Schlüssel sind verschlüsselt: Beim Öffnen der Sicherung sind sie nicht lesbar, können aber mit der App entschlüsselt werden. Bewahre die Datei sicher auf.",
+    'Scelta della lingua anche nella prima pagina della configurazione.':
+        'Sprache auch auf der ersten Einrichtungsseite auswählen.',
+    'Altre azioni': 'Weitere Aktionen',
+    'Tocca + per aggiungere la prima voce in {section}.':
+        'Tippe auf +, um den ersten Eintrag in {section} hinzuzufügen.',
+    'Password (opzionale)': 'Passwort (optional)',
+    'Questo backup è cifrato: inserisci la password scelta al momento del salvataggio.': 'Diese Sicherung ist verschlüsselt: Gib das beim Speichern gewählte Passwort ein.',
+    'Con una password il file viene cifrato (AES-GCM): senza di essa non si può ripristinare. Lascia vuoto per un backup normale.': 'Ein Passwort verschlüsselt die Datei (AES-GCM): Ohne Passwort kann sie nicht wiederhergestellt werden. Für eine normale Sicherung leer lassen.',
+    'Base del servizio o endpoint …/chat/completions':
+        'Basis-URL des Dienstes oder Endpunkt …/chat/completions',
+    'es. gpt-4o-mini': 'z. B. gpt-4o-mini',
+    'Il primo della lista; altri da "Gestisci i modelli"':
+        'Erstes Modell der Liste; weitere unter „Modelle verwalten“ hinzufügen',
+    "Qualsiasi servizio compatibile con l'API OpenAI: URL e chiave restano solo su questo dispositivo.": 'Jeder OpenAI-API-kompatible Dienst: URL und Schlüssel bleiben auf diesem Gerät.',
+    'Crea la chiave gratis, resta salvata solo su questo dispositivo.': 'Erstelle einen kostenlosen Schlüssel; er wird nur auf diesem Gerät gespeichert.',
+    'QR di emergenza di {name}': 'Notfall-QR von {name}',
+    'Traduzioni migliorate nei moduli sanitari, nei messaggi e nel PDF.': 'Verbesserte Übersetzungen in Gesundheitsformularen, Meldungen und im PDF.',
+    "Condivisione dell'app: collegamento a Google Play e versione di test per iPhone.":
+        'App teilen: Google-Play-Link und Testversion für das iPhone.',
+    'Impossibile completare la richiesta. Riprova.': 'Die Anfrage konnte nicht abgeschlossen werden. Bitte versuche es erneut.',
+    'Sposta e ingrandisci': 'Verschieben und vergrößern',
+    'Modifica immagine': 'Bild bearbeiten',
+    "Impossibile salvare l'immagine": 'Bild konnte nicht gespeichert werden',
+    'Aggiungi prima almeno un animale.':
+        'Füge zuerst mindestens ein Tier hinzu.',
+    '{names} — Elimina {type}{title} del {date}':
+        '{names} — {type}{title} vom {date} löschen',
+    '{names} — Modifica {type}{title}: {changes}':
+        '{names} — {type}{title} bearbeiten: {changes}',
+    'data {v}': 'Datum {v}',
+    'prossima {v}': 'nächster Termin {v}',
+    'fine {v}': 'Ende {v}',
+    'titolo "{v}"': 'Titel „{v}“',
+    'posologia "{v}"': 'Dosierung „{v}“',
+    'note aggiornate': 'Notizen aktualisiert',
+    'valore {v}': 'Wert {v}',
+    'fino al {v}': 'bis {v}',
+    'posologia: {v}': 'Dosierung: {v}',
+    'prossima: {v}': 'nächster Termin: {v}',
+    'Nessun modello impostato per {provider}: aggiungilo da "Modelli AI" (icona memoria nella home).': 'Für {provider} ist kein Modell eingerichtet: Füge eines unter „KI-Modelle“ hinzu (Speichersymbol auf der Startseite).',
+    'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.': 'Die kostenlosen {provider}-Tokens sind für alle Modelle ({models}) aufgebraucht. Versuche es nach Zurücksetzung des Limits erneut oder wechsle den Anbieter in den Einstellungen.',
+    'Errore {provider} — codice HTTP {code}':
+        '{provider}-Fehler — HTTP-Status {code}',
+    'Ecco cosa posso fare con il libretto di BauBook:':
+        'Das kann ich mit dem BauBook-Gesundheitsheft tun:',
+    'Registrare vaccinazioni, richiami e date di scadenza.':
+        'Impfungen, Auffrischungen und Fälligkeitstermine erfassen.',
+    'Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.': 'Parasitenmittel (Art, Datum und Fälligkeit) und Entwurmungen mit Erinnerung erfassen.',
+    'Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.': 'Gewicht, Untersuchungen, Behandlungen (Medikament, Dosierung, Beginn und Ende), Besuche, Medikamente, Termine, Kastrationen, Operationen und FIV/FeLV-Tests erfassen.',
+    'Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.': 'Den Verlauf jeder Kategorie anzeigen: Einträge, Daten, Fälligkeiten, Auffrischungen, Gewichtsverlauf, Behandlungen und Zeiträume sowie erfasste Allergien und Erkrankungen.',
+    "Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).": 'Das Bearbeiten oder Löschen eines vorhandenen Eintrags vorschlagen (Datum, Titel, Gewicht, Fälligkeit, Ende, Dosierung, Notizen).',
+    'Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.': 'Einträge für ein, mehrere oder alle Tiere mit relativen Angaben wie heute, gestern und morgen erfassen.',
+    "Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».": 'Fragen beantworten wie „Wann ist die letzte Impfung fällig?“ oder „Zeige laufende Behandlungen“.',
+    'Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.': 'Schreibe jederzeit „Was kann ich tun?“, um diese Liste erneut zu sehen.',
+    'Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.': 'Änderungen benötigen immer deine Bestätigung. Ich kann keine persönlichen Daten ändern, telefonieren, Anhänge verwalten oder den Tierarzt ersetzen.',
+    "Scheda animale: Chiama e WhatsApp come icone accanto al numero, PDF sotto la foto.": "Tierkarte: Anrufen und WhatsApp als Symbole neben der Nummer, PDF unter dem Foto.",
+    "Pulsante Agent e barra inferiore più compatti, anche nella scheda animale.":
+        "Kompakterer Agent-Button und untere Leiste, auch in der Tierkarte.",
+    "Scelta della lingua nelle Impostazioni, con «Sistema» predefinito.":
+        "Sprachauswahl in den Einstellungen, standardmäßig „System“.",
+    "veterinario": "Tierarzt",
+    "Cerca": "Suchen",
+    "Cellulare": "Mobil",
+    "Salvataggio non riuscito": "Speichern fehlgeschlagen",
+    "Permesso di posizione negato. Consentilo nelle impostazioni del dispositivo oppure cerca per località o CAP.": "Standortberechtigung verweigert. Erlaube sie in den Geräteeinstellungen oder suche nach Ort oder PLZ.",
+    "La localizzazione del dispositivo è disattivata. Attivala oppure cerca per località o CAP.": "Die Standortbestimmung des Geräts ist ausgeschaltet. Schalte sie ein oder suche nach Ort oder PLZ.",
+    "Posizione non ottenuta in tempo. Riprova o cerca per località o CAP.": "Standort nicht rechtzeitig ermittelt. Versuche es erneut oder suche nach Ort oder PLZ.",
+    "Impossibile ottenere la posizione. Riprova o cerca per località o CAP.": "Standort konnte nicht ermittelt werden. Versuche es erneut oder suche nach Ort oder PLZ.",
+    "Località non trovata. Controlla il nome o il CAP.":
+        "Ort nicht gefunden. Prüfe Name oder PLZ.",
+    "Ricerca non disponibile. Verifica la connessione e riprova.":
+        "Suche nicht verfügbar. Prüfe die Verbindung und versuche es erneut.",
+    "Apri Impostazioni": "Einstellungen öffnen",
+    "Ricerca Veterinari": "Tierarztsuche",
+    "Ricerca Veterinari e Cliniche in zona":
+        "Tierärzte und Kliniken in der Nähe suchen",
+    "Cerca veterinari in Maps": "Tierärzte in Maps suchen",
+    "Apri ricerca in Maps": "Suche in Maps öffnen",
+    "Sistema": "System",
+    "Lingua": "Sprache",
+
+    "Codice di emergenza e spese": "Notfallcode und Ausgaben",
+
+    "Disponibile quando la ricerca individua un'area.":
+        "Verfügbar, sobald die Suche ein Gebiet findet.",
+
+    "Ingrandisci la mappa per cercare le strutture visibili.":
+        "Vergrößere die Karte, um sichtbare Einrichtungen zu suchen.",
+    "Sposta o ingrandisci la mappa: i risultati si aggiornano automaticamente.": "Verschiebe oder vergrößere die Karte: Ergebnisse werden automatisch aktualisiert.",
+    "I risultati dipendono dai dati OpenStreetMap; telefono e orari possono mancare o essere non aggiornati.": "Die Ergebnisse hängen von OpenStreetMap-Daten ab; Telefon und Öffnungszeiten können fehlen oder veraltet sein.",
+    "Veterinari e cliniche veterinarie": "Tierärzte und Tierkliniken",
+    "Non trovi il tuo veterinario su OpenStreetMap?":
+        "Dein Tierarzt fehlt auf OpenStreetMap?",
+    "La ricerca supplementare si apre in Google Maps. I risultati non vengono importati automaticamente in BauBook.": "Die zusätzliche Suche öffnet Google Maps. Ergebnisse werden nicht automatisch in BauBook importiert.",
+    "Cerca anche su Google Maps": "Auch in Google Maps suchen",
+    "Il servizio di ricerca veterinari è temporaneamente indisponibile. La mappa resta consultabile.": "Die Tierarztsuche ist vorübergehend nicht verfügbar. Die Karte bleibt verfügbar.",
+    "Ricerca veterinari in corso…": "Tierarztsuche läuft…",
+    "Ricerca di veterinari e cliniche su OpenStreetMap, con chiamata rapida, navigazione e assegnazione a tutti gli animali.": "Tierärzte und Kliniken auf OpenStreetMap suchen, direkt anrufen, navigieren und allen Tieren zuweisen.",
+    "Aggiunto l’indirizzo del veterinario, anche nei backup e nel PDF.":
+        "Tierarztadresse hinzugefügt, auch in Sicherungen und im PDF.",
+    "Pulsante di esportazione PDF più visibile nella scheda dell’animale.":
+        "Besser sichtbare PDF-Export-Schaltfläche im Tierprofil.",
+    "Cerca Veterinari e Cliniche in zona":
+        "Tierärzte und Kliniken in der Nähe suchen",
+    "Indirizzo veterinario": "Tierarztadresse",
+    "Navigazione": "Navigation",
+    "Usa la mia posizione": "Meinen Standort verwenden",
+    "Cerca veterinari e cliniche su OpenStreetMap":
+        "Tierärzte und Kliniken auf OpenStreetMap suchen",
+    "Località o CAP": "Ort oder Postleitzahl",
+    "Raggio di ricerca": "Suchradius",
+    "Imposta veterinario per tutti": "Tierarzt für alle festlegen",
+    "Sostituire i dati veterinari di tutti gli animali?":
+        "Tierarztdaten aller Tiere ersetzen?",
+    "Veterinario aggiornato": "Tierarzt aktualisiert",
+    "Indirizzo non disponibile": "Adresse nicht verfügbar",
+    "Nessun veterinario trovato.": "Keine Tierärzte gefunden.",
+    "I risultati dipendono dai dati disponibili su OpenStreetMap.":
+        "Die Ergebnisse hängen von den OpenStreetMap-Daten ab.",
+    "Ricerca non disponibile. Verifica la località e la connessione, poi riprova.": "Suche nicht verfügbar. Ort und Verbindung prüfen und erneut versuchen.",
+    "Impossibile aprire la navigazione":
+        "Navigation konnte nicht geöffnet werden",
+    "Impossibile avviare la chiamata": "Anruf konnte nicht gestartet werden",
+    "Orari": "Öffnungszeiten",
+    'Aggiunto il pacchetto di 30 sticker di Muffin per WhatsApp, con anteprima e download ZIP.': 'Ein Paket mit 30 Muffin-Stickern für WhatsApp mit Vorschau und ZIP-Download hinzugefügt.',
     "Simulazione WhatsApp": "WhatsApp-Simulation",
-    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?": "Muffins Stickerpaket zu WhatsApp hinzufügen?",
-    "Simulazione completata. Nessuno sticker è stato installato.": "Simulation abgeschlossen. Es wurden keine Sticker installiert.",
+    "Vuoi aggiungere il pacchetto di Muffin a WhatsApp?":
+        "Muffins Stickerpaket zu WhatsApp hinzufügen?",
+    "Simulazione completata. Nessuno sticker è stato installato.":
+        "Simulation abgeschlossen. Es wurden keine Sticker installiert.",
     "Nel browser puoi simulare l’importazione o scaricare il file ZIP. Per installare gli sticker usa BauBook su Android o iOS.": "Im Browser kannst du den Import simulieren oder die ZIP-Datei herunterladen. Installiere die Sticker mit BauBook auf Android oder iOS.",
     "Aggiungi": "Hinzufügen",
     "Sticker di Muffin": "Muffin-Sticker",
     "Porta Muffin nelle tue conversazioni!": "Bring Muffin in deine Chats!",
     "Aggiungi a WhatsApp": "Zu WhatsApp hinzufügen",
     "Scarica gli sticker": "Sticker herunterladen",
-    "WhatsApp non è installato o non supporta gli sticker.": "WhatsApp ist nicht installiert oder unterstützt keine Sticker.",
-    "Non è stato possibile aggiungere gli sticker.": "Sticker konnten nicht hinzugefügt werden.",
+    "WhatsApp non è installato o non supporta gli sticker.":
+        "WhatsApp ist nicht installiert oder unterstützt keine Sticker.",
+    "Non è stato possibile aggiungere gli sticker.":
+        "Sticker konnten nicht hinzugefügt werden.",
     "Sticker aggiunti a WhatsApp!": "Sticker zu WhatsApp hinzugefügt!",
     "Pacchetto sticker salvato.": "Stickerpaket gespeichert.",
-    "Non è stato possibile scaricare gli sticker.": "Sticker konnten nicht heruntergeladen werden.",
-    "Non è stato possibile caricare gli sticker.": "Sticker konnten nicht geladen werden.",
-    "Apri WhatsApp e conferma l’aggiunta del pacchetto.": "Öffne WhatsApp und bestätige das Hinzufügen des Pakets.",
-    'Impostazioni e sottopagine adattive su smartphone, tablet e browser.':
-        'Responsive Einstellungen und Unterseiten auf Smartphones, Tablets und im Browser.',
+    "Non è stato possibile scaricare gli sticker.":
+        "Sticker konnten nicht heruntergeladen werden.",
+    "Non è stato possibile caricare gli sticker.":
+        "Sticker konnten nicht geladen werden.",
+    "Apri WhatsApp e conferma l’aggiunta del pacchetto.":
+        "Öffne WhatsApp und bestätige das Hinzufügen des Pakets.",
+    'Impostazioni e sottopagine adattive su smartphone, tablet e browser.': 'Responsive Einstellungen und Unterseiten auf Smartphones, Tablets und im Browser.',
     "Riapri BauBook per aggiornare i promemoria: così non ti perdi nessuna scadenza.": "Öffne BauBook, um deine Erinnerungen zu aktualisieren, damit du keinen Termin verpasst.",
     'Per ricevere le terapie all\'ora esatta consenti "Sveglie e promemoria" a BauBook nelle impostazioni del dispositivo.': "Um Therapie-Erinnerungen zur genauen Uhrzeit zu erhalten, erlaube „Wecker & Erinnerungen“ für BauBook in den Geräteeinstellungen.",
     "L'assistente non ha risposto in tempo. Riprova tra poco.": "Der Assistent hat nicht rechtzeitig geantwortet. Versuche es gleich noch einmal.",
@@ -1096,5 +2236,163 @@ const extraTranslations = <String, Map<String, String>>{
     'Le copie nella cartella privata non si vedono dal file manager e si cancellano disinstallando: scegli una cartella per tenerle fuori dall\'app.': 'Kopien im privaten Ordner sind im Dateimanager nicht sichtbar und werden beim Deinstallieren gelöscht: wähle einen Ordner, um sie außerhalb der App zu behalten.',
     'Nella cartella scelta le copie restano anche se disinstalli l\'app.':
         'Im gewählten Ordner bleiben die Kopien auch nach dem Deinstallieren.',
+    "Versione provvisoria di test": "Vorläufige Testversion",
+    "Codice QR": "QR-Code",
+    "anno": "Jahr",
+    "anni": "Jahre",
+    "mese": "Monat",
+    "mesi": "Monate",
+    "e": "und",
+    "fino al": "bis zum",
+    "Visita veterinaria": "Tierarztbesuch",
+    "Somministrato": "Verabreicht",
+    "Date di vaccinazione e richiami": "Impftermine und Auffrischungen",
+    "Ultimo antiparassitario e prossime scadenze":
+        "Letztes Parasitenmittel und nächste Fälligkeiten",
+    "Tipo, data e prossimo richiamo": "Art, Datum und nächste Auffrischung",
+    "Terapie con farmaco, periodo e posologia":
+        "Therapien mit Medikament, Zeitraum und Dosierung",
+    "Visite veterinarie e farmaci": "Tierarztbesuche und Medikamente",
+    "Sterilizzazione e interventi chirurgici": "Kastration und Operationen",
+    "Tocca un giorno per vedere i dettagli":
+        "Tippe auf einen Tag, um Details zu sehen",
+    "Totali per anno e dettaglio.": "Summen pro Jahr und Details.",
+    "QR di emergenza": "Notfall-QR",
+    "Salvataggi più rapidi e affidabili, con protezione dai duplicati.":
+        "Schnelleres, zuverlässigeres Speichern mit Schutz vor Duplikaten.",
+    "Migliorata la gestione dei promemoria e delle notifiche.":
+        "Verbesserte Verwaltung von Erinnerungen und Benachrichtigungen.",
+    "Backup automatici e ripristino dei dati più sicuri.":
+        "Sicherere automatische Backups und Datenwiederherstellung.",
+    "Migliorate la privacy e la precisione dell'Assistente AI.":
+        "Mehr Datenschutz und Genauigkeit beim KI-Assistenten.",
+    "Corretti il calcolo delle posologie e la gestione delle scadenze.":
+        "Dosierungsberechnung und Fälligkeitsverwaltung korrigiert.",
+    "Migliorata la gestione di immagini, allegati e PDF.":
+        "Verbesserter Umgang mit Bildern, Anhängen und PDFs.",
+    "Correzioni di errori e ottimizzazioni delle prestazioni.":
+        "Fehlerbehebungen und Leistungsverbesserungen.",
+    "Impossibile aprire il contatto": "Kontakt kann nicht geöffnet werden",
+    "Modifica dati": "Daten bearbeiten",
+    "Nessun elemento": "Keine Einträge",
+    "Anteprima non disponibile": "Vorschau nicht verfügbar",
+    "Esclusa dal PDF": "Vom PDF ausgeschlossen",
+    "Impossibile allegare il file": "Datei kann nicht angehängt werden",
+    "Promemoria terapia": "Therapie-Erinnerung",
+    "Ripeti ogni quanti giorni": "Alle wie viele Tage wiederholen",
+    "Orario": "Uhrzeit",
+    "Escludi questa analisi dal PDF": "Diese Analyse vom PDF ausschließen",
+    "Elimina promemoria": "Erinnerung löschen",
+    "Aggiungi promemoria": "Erinnerung hinzufügen",
+    "Rimuovi allegato": "Anhang entfernen",
+    "Aggiungi allegati": "Anhänge hinzufügen",
+    "Impossibile modificare questa immagine":
+        "Dieses Bild kann nicht bearbeitet werden",
+    "Ripristina backup": "Backup wiederherstellen",
+    "Informazioni sul backup": "Infos zum Backup",
+    "Disclaimer — Assistente AI": "Haftungsausschluss — KI-Assistent",
+    "Ho capito": "Verstanden",
+    "Guida ai provider AI e alle chiavi API":
+        "Leitfaden zu KI-Anbietern und API-Schlüsseln",
+    "1. Cosa sono i provider AI?": "1. Was sind KI-Anbieter?",
+    "2. Cos’è una chiave API?": "2. Was ist ein API-Schlüssel?",
+    "3. Come ottenerla e configurarla":
+        "3. So erhältst und richtest du ihn ein",
+    "4. Altro provider (compatibile OpenAI)":
+        "4. Anderer Anbieter (OpenAI-kompatibel)",
+    "5. Se non funziona": "5. Wenn es nicht funktioniert",
+    "Aiuto provider e chiavi API": "Hilfe zu Anbietern und API-Schlüsseln",
+    "Disclaimer": "Haftungsausschluss",
+    "Cosa vede chi lo inquadra": "Was beim Scannen angezeigt wird",
+    "Dati essenziali, leggibili senza app":
+        "Wesentliche Daten, ohne App lesbar",
+    "Aggiungi foto": "Foto hinzufügen",
+    "Salva backup": "Backup speichern",
+    "Salva il file .json sul computer":
+        "Die .json-Datei auf dem Computer speichern",
+    "Nato il": "Geboren am",
+    "Nata il": "Geboren am",
+    "Ultimo peso": "Letztes Gewicht",
+    "Ultimo antiparassitario": "Letztes Parasitenmittel",
+    "Razza non indicata": "Rasse nicht angegeben",
+    "Anagrafica": "Stammdaten",
+    "Contatti": "Kontakte",
+    "Tipo di animale, nome, razza, microchip e date ufficiali":
+        "Tierart, Name, Rasse, Mikrochip und amtliche Daten",
+    "Proprietario e veterinario di fiducia":
+        "Besitzer und Tierarzt des Vertrauens",
+    "Data applicazione microchip (opzionale)":
+        "Datum der Mikrochip-Implantation (optional)",
+    "Iscrizione anagrafe canina (opzionale)":
+        "Eintrag im Hunderegister (optional)",
+    "Peso {w} kg: inserisci mg/kg.": "Gewicht {w} kg: mg/kg eingeben.",
+    "Dose: {d} · peso {w} kg": "Dosis: {d} · Gewicht {w} kg",
+    "Terapia conclusa: i promemoria sono disattivati.":
+        "Therapie beendet: Erinnerungen sind deaktiviert.",
+    "I promemoria terminano automaticamente alla data di fine terapia.":
+        "Erinnerungen enden automatisch am Enddatum der Therapie.",
+    "I modelli vengono provati in quest'ordine: al primo che risponde ci si ferma. Se uno ha la quota esaurita (o non esiste più) si passa al successivo.": "Die Modelle werden in dieser Reihenfolge probiert: beim ersten, das antwortet, wird gestoppt. Ist bei einem das Kontingent erschöpft (oder es existiert nicht mehr), kommt das nächste.",
+    "BauBook utilizza servizi AI esterni, anche con piani gratuiti. Le richieste sono elaborate dal provider scelto: il trattamento, la conservazione dei dati e le eventuali modifiche alle condizioni del servizio sono al di fuori del controllo di BauBook.": "BauBook nutzt externe KI-Dienste, auch mit kostenlosen Tarifen. Anfragen werden vom gewählten Anbieter verarbeitet: Verarbeitung, Speicherung der Daten und mögliche Änderungen der Nutzungsbedingungen liegen außerhalb der Kontrolle von BauBook.",
+    "BauBook non trasmette i dati personali anagrafici, i nomi e i recapiti di proprietari e veterinari, né foto o allegati. Le informazioni sanitarie necessarie vengono inviate con identificativi temporanei; il testo libero viene mascherato localmente. Evita comunque di scrivere dati personali, indirizzi, recapiti o informazioni riservate nei comandi.": "BauBook übermittelt keine persönlichen Stammdaten, Namen und Kontaktdaten von Besitzern und Tierärzten, auch keine Fotos oder Anhänge. Die nötigen Gesundheitsdaten werden mit temporären Kennungen gesendet; Freitext wird lokal maskiert. Vermeide dennoch persönliche Daten, Adressen, Kontaktdaten oder vertrauliche Informationen in den Befehlen.",
+    "Le risposte AI possono contenere errori e non sostituiscono il parere del veterinario. Controlla sempre le modifiche proposte prima di confermarle. Il fornitore può imporre limiti, modificare il piano gratuito o applicare costi se hai attivato servizi a pagamento.": "KI-Antworten können Fehler enthalten und ersetzen nicht den Rat des Tierarztes. Prüfe vorgeschlagene Änderungen immer, bevor du sie bestätigst. Der Anbieter kann Grenzen setzen, den kostenlosen Tarif ändern oder Kosten berechnen, wenn du kostenpflichtige Dienste aktiviert hast.",
+    "Condividi il file su Drive, OneDrive, iCloud…":
+        "Datei auf Drive, OneDrive, iCloud teilen…",
+    "Salva il file in una cartella del dispositivo":
+        "Datei in einem Ordner auf dem Gerät speichern",
+    "Scegli il file dal cloud o dalla memoria del dispositivo":
+        "Datei aus der Cloud oder dem Gerätespeicher wählen",
+    "Salva una copia dei tuoi dati e ripristinala quando vuoi.": "Speichere eine Kopie deiner Daten und stelle sie jederzeit wieder her.",
+    "Non noto": "Unbekannt",
+    "Sesso": "Geschlecht",
+    "sterilizzato": "kastriert",
+    "sterilizzata": "kastriert",
+    "Patologie": "Erkrankungen",
+    "Microchip applicato il {d}": "Mikrochip implantiert am {d}",
+    "Iscrizione anagrafe felina": "Eintrag im Katzenregister",
+    "Iscrizione anagrafe": "Registereintrag",
+    "DEA 1 positivo": "DEA 1 positiv",
+    "DEA 1 negativo": "DEA 1 negativ",
+    "Spot-On": "Spot-on",
+    "Collare": "Halsband",
+    "Pasticca": "Tablette",
+    "Spray": "Spray",
+    "Shampoo": "Shampoo",
+    "Iniezione": "Injektion",
+    "1 anno": "1 Jahr",
+    "Allegato": "Anhang",
+    "Allergie e malattie croniche": "Allergien und chronische Erkrankungen",
+    "Allergie: alimenti, farmaci, altro":
+        "Allergien: Futter, Medikamente, sonstige",
+    "Animale e proprietario": "Tier und Besitzer",
+    "Data di nascita": "Geburtsdatum",
+    "Esami e documenti": "Untersuchungen und Dokumente",
+    "Farmaci in corso": "Laufende Medikamente",
+    "La salute di {name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.": "Die Gesundheit von {name}: Basisdaten, laufende Behandlungen, Impfungen, Besuche, Gewicht und Untersuchungen.",
+    "Malattie croniche ed esigenze particolari":
+        "Chronische Erkrankungen und besondere Bedürfnisse",
+    "Mantello e segni particolari": "Fell und besondere Kennzeichen",
+    "Numero di microchip": "Mikrochip-Nummer",
+    "Pagina {n} di {t}": "Seite {n} von {t}",
+    "Sesso, sterilizzato sì/no": "Geschlecht, kastriert ja/nein",
+    "Telefono del proprietario": "Telefon des Besitzers",
+    "Terapie concluse": "Abgeschlossene Therapien",
+    "Vaccinazioni": "Impfungen",
+    "Variazione": "Veränderung",
+    "Veterinari e contatti": "Tierärzte und Kontakte",
+    "Veterinario di fiducia e clinica": "Vertrauter Tierarzt und Klinik",
+    "Visite veterinarie": "Tierarztbesuche",
+    "non sterilizzato": "nicht kastriert",
+    "tatuaggio": "Tätowierung",
+    "programmata": "geplant",
+    "Il file è danneggiato o incompleto (JSON non valido). Se l'hai scaricato dal cloud, verifica che il download sia terminato.": "Die Datei ist beschädigt oder unvollständig (ungültiges JSON). Wenn du sie aus der Cloud geladen hast, prüfe, ob der Download abgeschlossen ist.",
+    "Le sezioni modificate saranno aggiornate per tutti gli animali.":
+        "Die geänderten Abschnitte werden für alle Tiere aktualisiert.",
+    "Non include la voce né i suoi allegati nel libretto PDF.": "Der Eintrag und seine Anhänge werden nicht in das PDF-Heft aufgenommen.",
+    "Sono servizi esterni che elaborano i comandi e restituiscono una risposta. BauBook non gestisce i loro server. Alcuni offrono modelli con un piano gratuito o crediti limitati: controlla disponibilità, limiti, privacy e condizioni nel tuo account. “Gratuito” non significa illimitato.": "Das sind externe Dienste, die Befehle verarbeiten und eine Antwort liefern. BauBook betreibt deren Server nicht. Einige bieten Modelle mit kostenlosem Tarif oder begrenzten Guthaben: Prüfe Verfügbarkeit, Limits, Datenschutz und Bedingungen in deinem Konto. „Kostenlos“ bedeutet nicht unbegrenzt.",
+    "È un codice segreto che identifica il tuo account presso il provider e permette a BauBook di effettuare le richieste. Non è la password del tuo account. Non condividerla; puoi revocarla e crearne una nuova sul sito del provider. Viene salvata sul dispositivo e inviata al provider per autenticare le richieste.": "Es ist ein Geheimcode, der dein Konto beim Anbieter identifiziert und BauBook Anfragen ermöglicht. Er ist nicht dein Konto-Passwort. Gib ihn nicht weiter; du kannst ihn widerrufen und auf der Seite des Anbieters einen neuen erstellen. Er wird auf dem Gerät gespeichert und zur Authentifizierung der Anfragen an den Anbieter gesendet.",
+    "Scegli un provider qui sotto, accedi o registrati sul suo sito, apri la sezione API Keys e crea una nuova chiave (Create API Key o Generate Key). Copiala subito: alcuni servizi la mostrano una sola volta. Torna in BauBook, seleziona lo stesso provider, incolla la chiave e salva. Se richiesto, seleziona un modello gratuito compatibile con le chiamate funzione.": "Wähle unten einen Anbieter, melde dich auf seiner Seite an oder registriere dich, öffne den Bereich API Keys und erstelle einen neuen Schlüssel (Create API Key oder Generate Key). Kopiere ihn sofort: Manche Dienste zeigen ihn nur einmal. Kehre zu BauBook zurück, wähle denselben Anbieter, füge den Schlüssel ein und speichere. Wähle bei Bedarf ein kostenloses Modell, das Funktionsaufrufe unterstützt.",
+    "Se il tuo servizio non è in elenco, scegli Altro provider OpenAI. Inserisci l’URL HTTPS dell’API, il nome esatto del modello e la chiave del tuo account. Verifica che il modello supporti le chiamate funzione (tool calling). Non usare URL o chiavi di servizi sconosciuti.": "Wenn dein Dienst nicht in der Liste steht, wähle Anderer OpenAI-Anbieter. Gib die HTTPS-URL der API, den genauen Modellnamen und den Schlüssel deines Kontos ein. Prüfe, ob das Modell Funktionsaufrufe (Tool Calling) unterstützt. Verwende keine URLs oder Schlüssel unbekannter Dienste.",
+    "Controlla che la chiave sia completa e non revocata, che il modello esista e che il piano abbia richieste disponibili. Un errore 401 indica in genere un problema di autenticazione; 429 indica limiti o crediti esauriti. Non attivare pagamenti se desideri usare solo servizi gratuiti.": "Prüfe, ob der Schlüssel vollständig und nicht widerrufen ist, das Modell existiert und der Tarif noch Anfragen zulässt. Ein 401-Fehler deutet meist auf ein Authentifizierungsproblem hin; 429 auf erschöpfte Limits oder Guthaben. Aktiviere keine Zahlungen, wenn du nur kostenlose Dienste nutzen möchtest.",
+    "Su iPhone le copie finiscono nella cartella dell'app, che trovi in File > Sul mio iPhone > BauBook > baubook_auto. Restano finché non disinstalli l'app.": "Auf dem iPhone landen die Kopien im App-Ordner, den du unter Dateien > Auf meinem iPhone > BauBook > baubook_auto findest. Sie bleiben, bis du die App deinstallierst.",
   },
 };

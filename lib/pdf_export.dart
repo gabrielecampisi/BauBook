@@ -10,7 +10,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import 'models.dart';
-import 'screens/qr_screen.dart' show emergencyText;
+import 'screens/qr_screen.dart' show emergencyText, emergencyQrCode;
 import 'utils.dart';
 import 'l10n.dart';
 
@@ -27,7 +27,7 @@ pw.Widget _h(String t) => pw.Padding(
       pw.Container(width: 3.5, height: 14, color: _accent),
       pw.SizedBox(width: 7),
       pw.Text(
-        t,
+        tr(t),
         style: pw.TextStyle(
           fontSize: 12,
           fontWeight: pw.FontWeight.bold,
@@ -41,7 +41,7 @@ pw.Widget _h(String t) => pw.Padding(
 pw.Widget _field(String label, String value) => pw.Column(
   crossAxisAlignment: pw.CrossAxisAlignment.start,
   children: [
-    pw.Text(label, style: const pw.TextStyle(fontSize: 7.5, color: _gray)),
+    pw.Text(tr(label), style: const pw.TextStyle(fontSize: 7.5, color: _gray)),
     pw.Container(
       width: double.infinity,
       height: 22,
@@ -73,7 +73,7 @@ pw.Widget _box(String label, String value) => pw.Column(
   crossAxisAlignment: pw.CrossAxisAlignment.start,
   children: [
     pw.Text(
-      label,
+      tr(label),
       style: pw.TextStyle(
         fontSize: 8,
         fontWeight: pw.FontWeight.bold,
@@ -109,13 +109,13 @@ pw.Widget _table(
         border: pw.Border.all(color: _line, width: .5),
       ),
       child: pw.Text(
-        tr(tr('Nessun dato registrato')),
+        tr('Nessun dato registrato'),
         style: pw.TextStyle(fontSize: 9, color: _gray),
       ),
     );
   }
   return pw.TableHelper.fromTextArray(
-    headers: headers,
+    headers: [for (final h in headers) tr(h)],
     data: rows,
     columnWidths: widths,
     border: pw.TableBorder.all(color: _line, width: .5),
@@ -206,6 +206,10 @@ pw.Widget _weightChart(List<Entry> items) {
 
 /// Genera il libretto sanitario in PDF, senza aprire o condividere il file.
 Future<Uint8List> buildDogPdf(Dog dog) async {
+  final qrText = emergencyText(dog);
+  final qrCode = emergencyQrCode(qrText);
+  const qrSize = 112.0;
+  final qrQuietZone = qrSize * 4 / (qrCode.moduleCount + 8);
   // Mantieni Helvetica per i caratteri già supportati; usa un font incluso
   // nell'app esclusivamente per i glifi mancanti, senza cambiare il layout.
   pw.ThemeData? theme;
@@ -221,31 +225,41 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
   final photo = _image(dog.photoPath);
 
   final sex = [
-    if (dog.sex.isNotEmpty) dog.sex,
+    if (dog.sex.isNotEmpty)
+      displayKnownValue(dog.sex, const ['Maschio', 'Femmina']),
     if (dog.sex.isNotEmpty || dog.neutered)
-      dog.neutered
-          ? (dog.sex == 'Femmina' ? 'sterilizzata' : 'sterilizzato')
-          : 'non sterilizzato',
+      tr(
+        dog.neutered
+            ? (dog.sex == 'Femmina' ? 'sterilizzata' : 'sterilizzato')
+            : 'non sterilizzato',
+      ),
   ].join(', ');
   final coat = [
     dog.coat,
-    if (dog.tattoo.isNotEmpty) 'tatuaggio ${dog.tattoo}',
+    if (dog.tattoo.isNotEmpty) '${tr('tatuaggio')} ${dog.tattoo}',
   ].where((s) => s.isNotEmpty).join(', ');
   final conditions = [
     if (dog.conditions.isNotEmpty) dog.conditions,
-    if (dog.bloodType.isNotEmpty) 'Gruppo sanguigno: ${dog.bloodType}',
+    if (dog.bloodType.isNotEmpty)
+      '${tr('Gruppo sanguigno')}: ${displayKnownValue(dog.bloodType, bloodTypesFor(dog.type))}',
   ].join('\n');
 
   final therapies = dog.of(EntryType.therapy);
   bool ongoing(Entry t) => t.endDate == null || !t.endDate!.isBefore(today);
   List<String> therapyRow(Entry t) => [
-    t.title,
+    t.displayTitle,
     t.dosage,
     fmtDate(t.date),
     t.endDate == null ? '' : fmtDate(t.endDate!),
     t.notes,
   ];
-  final therapyHeaders = [tr('Farmaco'), tr('Posologia'), 'Dal', 'Al', 'Note'];
+  final therapyHeaders = [
+    tr('Farmaco'),
+    tr('Posologia'),
+    tr('Dal'),
+    tr('Al'),
+    tr('Note'),
+  ];
   const therapyWidths = <int, pw.TableColumnWidth>{
     0: pw.FlexColumnWidth(2.2),
     1: pw.FlexColumnWidth(2.2),
@@ -266,7 +280,10 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
       margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
       header: (ctx) {
         final page = pw.Text(
-          'Pagina ${ctx.pageNumber} di ${ctx.pagesCount}',
+          trp('Pagina {n} di {t}', {
+            'n': '${ctx.pageNumber}',
+            't': '${ctx.pagesCount}',
+          }),
           style: const pw.TextStyle(fontSize: 8, color: _gray),
         );
         if (ctx.pageNumber == 1) {
@@ -278,7 +295,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    tr(tr('Libretto sanitario personale')),
+                    tr('Libretto sanitario personale'),
                     style: pw.TextStyle(
                       fontSize: 24,
                       fontWeight: pw.FontWeight.bold,
@@ -290,7 +307,10 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
               ),
               pw.SizedBox(height: 4),
               pw.Text(
-                'La salute di ${dog.name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.',
+                trp(
+                  'La salute di {name}: dati di base, cure in corso, vaccinazioni, visite, peso ed esami.',
+                  {'name': dog.name},
+                ),
                 style: const pw.TextStyle(fontSize: 10, color: _gray),
               ),
               pw.SizedBox(height: 6),
@@ -307,7 +327,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
                   pw.Text(
-                    tr(tr('Libretto sanitario personale')),
+                    tr('Libretto sanitario personale'),
                     style: pw.TextStyle(
                       fontSize: 14,
                       fontWeight: pw.FontWeight.bold,
@@ -319,7 +339,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
               ),
               pw.SizedBox(height: 5),
               pw.Text(
-                'Nome dell\'animale: ${dog.name}',
+                '${tr('Nome dell\'animale')}: ${dog.name}',
                 style: const pw.TextStyle(fontSize: 9, color: _gray),
               ),
             ],
@@ -378,10 +398,13 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                   pw.SizedBox(height: 8),
                 ],
                 pw.BarcodeWidget(
-                  barcode: pw.Barcode.qrCode(),
-                  data: emergencyText(dog),
-                  width: 84,
-                  height: 84,
+                  barcode: pw.Barcode.qrCode(
+                    errorCorrectLevel: pw.BarcodeQRCorrectionLevel.medium,
+                  ),
+                  data: qrText,
+                  width: qrSize,
+                  height: qrSize,
+                  padding: pw.EdgeInsets.all(qrQuietZone),
                 ),
                 pw.SizedBox(height: 3),
                 pw.Text(
@@ -437,6 +460,8 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             ),
           ],
         ),
+        if (dog.vetAddress.trim().isNotEmpty)
+          _field(tr('Indirizzo veterinario'), dog.vetAddress),
         _h('Vaccinazioni'),
         _table(
           [tr('Data'), 'Vaccino', tr('Prossimo richiamo'), 'Note'],
@@ -444,7 +469,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             for (final e in dog.of(EntryType.vaccine))
               [
                 fmtDate(e.date),
-                e.title,
+                e.displayTitle,
                 e.nextDate == null ? '' : fmtDate(e.nextDate!),
                 e.notes,
               ],
@@ -469,8 +494,8 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             for (final e in dog.of(EntryType.parasite))
               [
                 fmtDate(e.date),
-                e.title,
-                e.kind,
+                e.displayTitle,
+                displayKnownValue(e.kind, parasiteKinds),
                 e.nextDate == null ? '' : fmtDate(e.nextDate!),
                 e.notes,
               ],
@@ -490,7 +515,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             for (final e in dog.of(EntryType.deworming))
               [
                 fmtDate(e.date),
-                e.title,
+                e.displayTitle,
                 e.nextDate == null ? '' : fmtDate(e.nextDate!),
                 e.notes,
               ],
@@ -507,7 +532,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
           [tr('Data'), tr('Tipologia'), 'Note'],
           [
             for (final e in dog.of(EntryType.surgery))
-              [fmtDate(e.date), e.title, e.notes],
+              [fmtDate(e.date), e.displayTitle, e.notes],
           ],
           widths: const {
             0: pw.FlexColumnWidth(1.2),
@@ -525,11 +550,11 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
           [
             for (final e in dog.of(EntryType.visit))
               [
-                '${fmtDate(e.date)}${e.isAppointment && !e.date.isBefore(today) ? '\n(programmata)' : ''}',
-                e.title,
+                '${fmtDate(e.date)}${e.isAppointment && !e.date.isBefore(today) ? '\n(${tr('programmata')})' : ''}',
+                e.displayTitle,
                 [
                   if (e.nextDate != null && !e.isAppointment)
-                    'Prossima: ${fmtDate(e.nextDate!)}',
+                    trp('Prossima: {d}', {'d': fmtDate(e.nextDate!)}),
                   e.notes,
                 ].where((s) => s.isNotEmpty).join('\n'),
               ],
@@ -546,7 +571,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             [tr('Data'), 'Esito', 'Note'],
             [
               for (final e in dog.of(EntryType.fivfelv))
-                [fmtDate(e.date), e.title, e.notes],
+                [fmtDate(e.date), e.displayTitle, e.notes],
             ],
             widths: const {
               0: pw.FlexColumnWidth(1.4),
@@ -587,7 +612,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             for (final e in analyses)
               [
                 fmtDate(e.date),
-                e.title.isEmpty ? 'Analisi' : e.title,
+                e.title.isEmpty ? tr('Analisi') : e.displayTitle,
                 e.attachments.isEmpty ? '' : tr('Allegato, pagina dedicata'),
               ],
           ],
@@ -618,7 +643,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               pw.Text(
-                tr(tr('Libretto sanitario personale')),
+                tr('Libretto sanitario personale'),
                 style: pw.TextStyle(
                   fontSize: 14,
                   fontWeight: pw.FontWeight.bold,
@@ -627,14 +652,14 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
               ),
               pw.SizedBox(height: 5),
               pw.Text(
-                'Nome dell\'animale: ${dog.name}',
+                '${tr('Nome dell\'animale')}: ${dog.name}',
                 style: const pw.TextStyle(fontSize: 9, color: _gray),
               ),
               _h(tr('Esame o documento')),
               pw.Text(
                 [
                   fmtDate(e.date),
-                  if (e.title.isEmpty) 'Analisi' else e.title,
+                  if (e.title.isEmpty) tr('Analisi') else e.displayTitle,
                 ].join('  -  '),
                 style: pw.TextStyle(
                   fontSize: 12,
@@ -656,7 +681,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                 )
               else if (pdfPages.isEmpty && path != null)
                 pw.Text(
-                  'Allegato: ${path.split(RegExp(r'[\\/]')).last}',
+                  '${tr('Allegato')}: ${path.split(RegExp(r'[\\/]')).last}',
                   style: const pw.TextStyle(fontSize: 10),
                 ),
             ],
@@ -676,7 +701,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
                     pw.Text(
-                      tr(tr('Libretto sanitario personale')),
+                      tr('Libretto sanitario personale'),
                       style: pw.TextStyle(
                         fontSize: 14,
                         fontWeight: pw.FontWeight.bold,
@@ -694,7 +719,7 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                 ),
                 pw.SizedBox(height: 5),
                 pw.Text(
-                  'Nome dell\'animale: ${dog.name}  ·  ${[fmtDate(e.date), if (e.title.isEmpty) 'Analisi' else e.title].join('  -  ')}',
+                  '${tr('Nome dell\'animale')}: ${dog.name}  ·  ${[fmtDate(e.date), if (e.title.isEmpty) tr('Analisi') else e.displayTitle].join('  -  ')}',
                   style: const pw.TextStyle(fontSize: 9, color: _gray),
                 ),
                 pw.SizedBox(height: 8),

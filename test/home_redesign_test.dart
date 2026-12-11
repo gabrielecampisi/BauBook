@@ -149,6 +149,10 @@ void main() {
               ),
             );
             await t.pumpAndSettle();
+            expect(
+              find.text(tr('Benvenuto in BauBook')),
+              count == 0 ? findsOneWidget : findsNothing,
+            );
             expect(find.byType(DogListScreen), findsOneWidget);
             if (count > 0) {
               expect(
@@ -189,7 +193,7 @@ void main() {
                 await t.pumpAndSettle();
                 expect(find.text('Dati veterinario'), findsOneWidget);
                 expect(find.text('Dati proprietario'), findsOneWidget);
-                expect(find.byType(TextField), findsNWidgets(5));
+                expect(find.byType(TextField), findsNWidgets(6));
                 await t.tap(find.byTooltip('Indietro'));
                 await t.pumpAndSettle();
                 await t.ensureVisible(find.text('Spese'));
@@ -248,6 +252,56 @@ void main() {
       } else {
         expect(second, greaterThan(first));
       }
+      expect(t.takeException(), isNull);
+    }
+  });
+
+  testWidgets('Pulsante Agent compatto e contenuto non coperto', (t) async {
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final now = DateTime.now();
+    for (final scale in [1.0, 1.8]) {
+      final store = AppStore()
+        ..wizardCompleted = true
+        ..lastBackup = now
+        ..dogs = [
+          for (var i = 0; i < 6; i++)
+            Dog(
+              id: '$i',
+              name: 'Cane$i',
+              sex: 'Maschio',
+              breed: 'Labrador',
+              ownerName: 'Anna',
+              microchip: '',
+              birthDate: DateTime(now.year - 3, now.month, now.day),
+            ),
+        ];
+      await t.binding.setSurfaceSize(const Size(320, 700));
+      await t.pumpWidget(const SizedBox());
+      await t.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: store,
+          child: MaterialApp(
+            builder: (c, child) => MediaQuery(
+              data: MediaQuery.of(c)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: child!,
+            ),
+            home: const DogListScreen(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      final fab = t.getRect(
+        find.byWidgetPredicate((w) => '${w.runtimeType}' == '_AgentButton'),
+      );
+      expect(fab.width, lessThanOrEqualTo(80));
+      expect(fab.width, greaterThanOrEqualTo(48));
+      await t.drag(find.byType(ListView).first, const Offset(0, -5000));
+      await t.pumpAndSettle();
+      final listBottom = t.getRect(find.byType(ListView).first).bottom;
+      final lastCard = t.getRect(find.textContaining('Cane5').last);
+      expect(lastCard.bottom, lessThanOrEqualTo(fab.top));
+      expect(listBottom, greaterThan(lastCard.bottom));
       expect(t.takeException(), isNull);
     }
   });

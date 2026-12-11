@@ -294,7 +294,8 @@ void main() {
     expect(find.text('Dati proprietario'), findsOneWidget);
     expect(find.text('Dati veterinario'), findsOneWidget);
     expect(find.text('Telefono (mobile)'), findsOneWidget);
-    expect(find.byType(TextField), findsNWidgets(5));
+    expect(find.byType(TextField), findsNWidgets(6));
+    expect(find.text('Indirizzo veterinario'), findsOneWidget);
     expect(
       find.text('Il numero mobile è quello usato per WhatsApp.'),
       findsNothing,

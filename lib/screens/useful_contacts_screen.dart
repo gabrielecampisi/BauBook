@@ -1,3 +1,5 @@
+import 'nearby_vets_screen.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -272,6 +274,17 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+        BauPanel(
+          child: Material(
+            color: Colors.transparent,
+            child: ListTile(
+              leading: const Icon(Icons.location_on),
+              title: Text(tr('Cerca Veterinari e Cliniche in zona')),
+              trailing: const BauChevron(),
+              onTap: () => openNearbyVets(context),
             ),
           ),
         ),

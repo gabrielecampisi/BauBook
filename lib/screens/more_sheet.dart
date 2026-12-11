@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -6,15 +9,34 @@ import 'package:url_launcher/url_launcher.dart';
 import '../bau_design.dart';
 import '../changelog.dart';
 import '../l10n.dart';
+import '../store.dart';
 import '../theme.dart';
 import 'backup_screen.dart';
 import 'settings_layout.dart';
 import 'stickers_screen.dart';
 import 'useful_contacts_screen.dart';
+import 'nearby_vets_screen.dart';
+import 'language_selector.dart';
 
-/// Pagina di download: la Release lascia scegliere la variante adatta al telefono.
+/// Pagina dell'app su Google Play: destinazione di QR, link e condivisione.
 const appDownloadUrl =
-    'https://github.com/gabrielecampisi/BauBook/releases/latest';
+    'https://play.google.com/store/apps/details?id=it.baubook.app';
+
+/// Pagina della versione provvisoria di test per iOS.
+const iosTestUrl = 'https://gabrielecampisi.github.io/BauBook/ios/';
+
+const _deviceChannel = MethodChannel('it.baubook.app/device');
+
+/// Vero solo su iPhone (idioma `.phone` letto dal canale nativo iOS); su
+/// iPad, altre piattaforme o in caso di errore resta falso.
+Future<bool> isIPhone() async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return false;
+  try {
+    return await _deviceChannel.invokeMethod<bool>('isPhone') ?? false;
+  } catch (_) {
+    return false;
+  }
+}
 
 /// Impostazioni a pagina intera, aperte dal menu della Home.
 Future<void> showMoreSheet(BuildContext context) => Navigator.push<void>(
@@ -386,97 +408,9 @@ Future<void> showChangelogDialog(BuildContext context) => showDialog(
 class _MoreSheet extends StatelessWidget {
   const _MoreSheet();
 
-  Future<void> _shareLink(BuildContext context) async {
-    await SharePlus.instance.share(
-      ShareParams(
-        text:
-            '${tr('BauBook, il libretto sanitario per i tuoi animali')}: $appDownloadUrl',
-        subject: 'BauBook',
-      ),
-    );
-  }
-
-  Future<void> _openPage(BuildContext context) async {
-    final ok = await launchUrl(
-      Uri.parse(appDownloadUrl),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!ok && context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(tr('Impossibile aprire il link'))));
-    }
-  }
-
   Future<void> _showShare(BuildContext context) => showDialog<void>(
     context: context,
-    builder: (context) => AlertDialog(
-      backgroundColor: BauDesign.cream,
-      title: Text(tr('Condividi app'), style: BauDesign.title),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              tr(
-                'Inquadra il codice con un altro telefono per scaricare BauBook.',
-              ),
-              textAlign: TextAlign.center,
-              style: BauDesign.body,
-            ),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Pal.line),
-              ),
-              child: SizedBox(
-                width: (MediaQuery.sizeOf(context).width - 164).clamp(
-                  72.0,
-                  176.0,
-                ),
-                height: (MediaQuery.sizeOf(context).width - 164).clamp(
-                  72.0,
-                  176.0,
-                ),
-                child: QrImageView(
-                  data: appDownloadUrl,
-                  backgroundColor: Colors.white,
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () => _shareLink(context),
-                    icon: const Icon(Icons.ios_share, size: 19),
-                    label: Text(tr('Condividi link')),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () => _openPage(context),
-                    icon: const Icon(Icons.open_in_new, size: 18),
-                    label: Text(tr('Apri pagina')),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(tr('Chiudi')),
-        ),
-      ],
-    ),
+    builder: (context) => const ShareAppDialog(),
   );
 
   // Come nel precedente pannello Altro, la destinazione torna alla Home.
@@ -528,6 +462,16 @@ class _MoreSheet extends StatelessWidget {
           ),
           _SettingsTile(
             scale: scale,
+            icon: Icons.language,
+            colors: const [Color(0xff7cc4ff), Color(0xff2a6fd6)],
+            title: tr('Lingua'),
+            subtitle: languageLabel(
+              context.watch<AppStore>().languagePreference,
+            ),
+            onTap: () => chooseLanguage(context),
+          ),
+          _SettingsTile(
+            scale: scale,
             icon: Icons.cloud_sync,
             colors: const [Color(0xff75e58a), Color(0xff009b70)],
             title: tr('Backup e ripristino'),
@@ -553,6 +497,14 @@ class _MoreSheet extends StatelessWidget {
               'Veterinari, toelettatori, pensioni e numeri di emergenza.',
             ),
             onTap: () => _openScreen(context, const UsefulContactsScreen()),
+          ),
+          _SettingsTile(
+            scale: scale,
+            icon: Icons.location_on_rounded,
+            colors: const [Color(0xff32c8f5), Color(0xff006cbf)],
+            title: tr('Ricerca Veterinari'),
+            subtitle: tr('Ricerca Veterinari e Cliniche in zona'),
+            onTap: () => _openScreen(context, const NearbyVetsScreen()),
           ),
           _SettingsTile(
             scale: scale,
@@ -731,4 +683,130 @@ class _SettingsTile extends StatelessWidget {
       ),
     ),
   );
+}
+
+Future<void> _shareUrl(String url) => SharePlus.instance.share(
+  ShareParams(
+    text: '${tr('BauBook, il libretto sanitario per i tuoi animali')}: $url',
+    subject: 'BauBook',
+  ),
+);
+
+Future<void> _openUrl(BuildContext context, String url) async {
+  final ok = await launchUrl(
+    Uri.parse(url),
+    mode: LaunchMode.externalApplication,
+  );
+  if (!ok && context.mounted) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(tr('Impossibile aprire il link'))));
+  }
+}
+
+/// Dialog «Condividi app»: QR e link Play Store; su iOS anche la versione di test.
+class ShareAppDialog extends StatefulWidget {
+  const ShareAppDialog({super.key});
+
+  @override
+  State<ShareAppDialog> createState() => _ShareAppDialogState();
+}
+
+class _ShareAppDialogState extends State<ShareAppDialog> {
+  late final Future<bool> _iphone = isIPhone();
+
+  Widget _qr(BuildContext context, String url, String label) {
+    final side = (MediaQuery.sizeOf(context).width - 164).clamp(72.0, 176.0);
+    return Semantics(
+      label: '${tr('Codice QR')}: $label',
+      image: true,
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Pal.line),
+        ),
+        child: SizedBox(
+          width: side,
+          height: side,
+          child: QrImageView(
+            key: ValueKey('qr-$url'),
+            data: url,
+            backgroundColor: Colors.white,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buttons(BuildContext context, String url) => Row(
+    children: [
+      Expanded(
+        child: FilledButton.icon(
+          onPressed: () => _shareUrl(url),
+          icon: const Icon(Icons.ios_share, size: 19),
+          label: Text(tr('Condividi link')),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: FilledButton.icon(
+          onPressed: () => _openUrl(context, url),
+          icon: const Icon(Icons.open_in_new, size: 18),
+          label: Text(tr('Apri pagina')),
+        ),
+      ),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+    future: _iphone,
+    initialData: false,
+    builder: (context, snap) => _dialog(context, snap.data ?? false),
+  );
+
+  Widget _dialog(BuildContext context, bool ios) {
+    return AlertDialog(
+      backgroundColor: BauDesign.cream,
+      title: Text(tr('Condividi app'), style: BauDesign.title),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              tr(
+                'Inquadra il codice con un altro telefono per scaricare BauBook.',
+              ),
+              textAlign: TextAlign.center,
+              style: BauDesign.body,
+            ),
+            const SizedBox(height: 14),
+            _qr(context, appDownloadUrl, 'Google Play'),
+            const SizedBox(height: 12),
+            _buttons(context, appDownloadUrl),
+            if (ios) ...[
+              const SizedBox(height: 18),
+              Text(
+                tr('Versione provvisoria di test'),
+                textAlign: TextAlign.center,
+                style: BauDesign.body.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 10),
+              _qr(context, iosTestUrl, tr('Versione provvisoria di test')),
+              const SizedBox(height: 12),
+              _buttons(context, iosTestUrl),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(tr('Chiudi')),
+        ),
+      ],
+    );
+  }
 }

@@ -252,7 +252,7 @@ class Notifications {
             title: trp('{n}: terapia', {'n': item.dog.name}),
             body: trp('{t} — da somministrare oggi', {
               't':
-                  '${item.e.title}${item.e.dosage.isEmpty ? '' : ' · ${item.e.dosage}'}',
+                  '${item.e.displayTitle}${item.e.dosage.isEmpty ? '' : ' · ${item.e.dosage}'}',
             }),
             at: item.at,
           );

@@ -137,13 +137,13 @@ class DateField extends StatelessWidget {
       },
       child: InputDecorator(
         decoration: InputDecoration(
-          labelText: label,
+          labelText: tr(label),
           prefixIcon: const Icon(Icons.calendar_today_outlined),
           suffixIcon: onClear != null && value != null
               ? IconButton(icon: const Icon(Icons.clear), onPressed: onClear)
               : null,
         ),
-        child: Text(value == null ? 'Seleziona' : fmtDate(value!)),
+        child: Text(value == null ? tr('Seleziona') : fmtDate(value!)),
       ),
     );
   }

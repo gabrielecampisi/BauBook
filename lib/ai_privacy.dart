@@ -20,6 +20,7 @@ class AiPrivacy {
         d.vetName,
         d.vetPhone,
         d.vetMobile,
+        d.vetAddress,
         d.microchip,
         d.tattoo,
         d.photoPath ?? '',

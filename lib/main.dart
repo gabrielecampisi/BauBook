@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'l10n.dart';
 import 'bau_design.dart';
@@ -16,6 +17,8 @@ Future<void> main() async {
   final store = AppStore();
   await store.load();
   runApp(ChangeNotifierProvider.value(value: store, child: const DogApp()));
+  // Rimuove la vecchia cache FNOVI non più usata.
+  SharedPreferences.getInstance().then((p) => p.remove('fnovi_directory_v1'));
   // Permessi e plugin notifiche fuori dal percorso critico di avvio.
   Notifications.init().then((_) => store.refreshNotifications());
 }
@@ -72,6 +75,13 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
   }
 
   @override
+  void didChangeLocales(List<Locale>? locales) {
+    if (L10n.preference != L10n.system) return;
+    context.read<AppStore>().updateSystemLanguage();
+    if (mounted) setState(() {});
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && mounted) {
       final store = context.read<AppStore>();
@@ -82,6 +92,7 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<AppStore>().languagePreference;
     return MaterialApp(
       title: 'BauBook',
       scaffoldMessengerKey: _messenger,

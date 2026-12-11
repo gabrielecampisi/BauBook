@@ -10,6 +10,13 @@ import 'utils.dart';
 
 enum ActionKind { add, update, delete }
 
+class AssistantException implements Exception {
+  final String message;
+  const AssistantException(this.message);
+  @override
+  String toString() => message;
+}
+
 class ProposedAction {
   final ActionKind kind;
   final List<Dog> dogs;
@@ -31,24 +38,36 @@ class ProposedAction {
     final names = dogs.map((d) => d.name).join(', ');
     if (kind == ActionKind.delete) {
       final t = target!;
-      return '$names — Elimina ${t.type.singular}'
-          '${t.title.isEmpty ? '' : ' ${t.title}'} del ${fmtDate(t.date)}';
+      return trp('{names} — Elimina {type}{title} del {date}', {
+        'names': names,
+        'type': t.type.singular,
+        'title': t.title.isEmpty ? '' : ' ${t.displayTitle}',
+        'date': fmtDate(t.date),
+      });
     }
     if (kind == ActionKind.update) {
       final t = target!;
       final changes = <String>[
-        if (patch['date'] != null) 'data ${fmtDate(patch['date'] as DateTime)}',
+        if (patch['date'] != null)
+          trp('data {v}', {'v': fmtDate(patch['date'] as DateTime)}),
         if (patch['nextDate'] != null)
-          'prossima ${fmtDate(patch['nextDate'] as DateTime)}',
+          trp('prossima {v}', {'v': fmtDate(patch['nextDate'] as DateTime)}),
         if (patch['endDate'] != null)
-          'fine ${fmtDate(patch['endDate'] as DateTime)}',
-        if (patch['title'] != null) 'titolo "${patch['title']}"',
-        if (patch['dosage'] != null) 'posologia "${patch['dosage']}"',
-        if (patch['notes'] != null) 'note aggiornate',
-        if (patch['value'] != null) 'valore ${patch['value']}',
+          trp('fine {v}', {'v': fmtDate(patch['endDate'] as DateTime)}),
+        if (patch['title'] != null)
+          trp('titolo "{v}"', {'v': '${patch['title']}'}),
+        if (patch['dosage'] != null)
+          trp('posologia "{v}"', {'v': '${patch['dosage']}'}),
+        if (patch['notes'] != null) tr('note aggiornate'),
+        if (patch['value'] != null)
+          trp('valore {v}', {'v': '${patch['value']}'}),
       ];
-      return '$names — Modifica ${t.type.singular}'
-          '${t.title.isEmpty ? '' : ' ${t.title}'}: ${changes.join(', ')}';
+      return trp('{names} — Modifica {type}{title}: {changes}', {
+        'names': names,
+        'type': t.type.singular,
+        'title': t.title.isEmpty ? '' : ' ${t.displayTitle}',
+        'changes': changes.join(', '),
+      });
     }
     final t = template;
     final parts = <String>[
@@ -56,12 +75,15 @@ class ProposedAction {
       if (t.type == EntryType.weight)
         '${t.value} kg'
       else if (t.title.isNotEmpty)
-        t.title,
+        t.displayTitle,
       fmtDate(t.date),
-      if (t.endDate != null) 'fino al ${fmtDate(t.endDate!)}',
-      if (t.kind.isNotEmpty) t.kind,
-      if (t.dosage.isNotEmpty) 'posologia: ${t.dosage}',
-      if (t.nextDate != null) 'prossima: ${fmtDate(t.nextDate!)}',
+      if (t.endDate != null) trp('fino al {v}', {'v': fmtDate(t.endDate!)}),
+      if (t.kind.isNotEmpty)
+        t.type == EntryType.parasite
+            ? displayKnownValue(t.kind, parasiteKinds)
+            : t.kind,
+      if (t.dosage.isNotEmpty) trp('posologia: {v}', {'v': t.dosage}),
+      if (t.nextDate != null) trp('prossima: {v}', {'v': fmtDate(t.nextDate!)}),
     ];
     return '$names — ${parts.join(' · ')}';
   }
@@ -333,30 +355,36 @@ class GeminiService {
     return '$u/chat/completions';
   }
 
-  static String _errorDetail(http.Response res) {
-    try {
-      final e = jsonDecode(utf8.decode(res.bodyBytes))['error'];
-      final msg = e is Map ? e['message'] : e;
-      return '${res.statusCode} ${msg ?? ''}'.trim();
-    } catch (_) {
-      return '${res.statusCode}';
-    }
-  }
-
-  static const supportedCapabilities =
-      """Ecco cosa posso fare con il libretto di BauBook:
-
-• Registrare vaccinazioni, richiami e date di scadenza.
-• Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.
-• Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.
-• Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.
-• Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).
-• Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.
-• Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».
-
-Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.
-
-Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.""";
+  static String get supportedCapabilities => [
+    tr('Ecco cosa posso fare con il libretto di BauBook:'),
+    [
+      tr('Registrare vaccinazioni, richiami e date di scadenza.'),
+      tr(
+        'Registrare antiparassitari (tipo, data e scadenza) e sverminazioni con richiamo.',
+      ),
+      tr(
+        'Registrare pesi, analisi, terapie (farmaco, posologia, inizio e fine), visite, farmaci, appuntamenti, sterilizzazioni, interventi chirurgici e test FIV/FeLV.',
+      ),
+      tr(
+        'Consultare lo storico di ogni categoria: ultime registrazioni, date, scadenze, richiami, andamento dei pesi, terapie e relativi periodi, allergie e patologie registrate.',
+      ),
+      tr(
+        "Proporre la modifica o l'eliminazione di una voce esistente (data, titolo, peso, scadenza, fine, posologia, note).",
+      ),
+      tr(
+        'Registrare per un solo animale, per più animali o per tutti, usando anche date relative come oggi, ieri e domani.',
+      ),
+      tr(
+        "Rispondere a domande come «Quando scade l'ultima vaccinazione?» o «Mostrami le terapie in corso».",
+      ),
+    ].map((line) => '• $line').join('\n'),
+    tr(
+      'Puoi scrivere «Cosa posso fare?» in qualsiasi momento per rivedere questo elenco.',
+    ),
+    tr(
+      'Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anagrafici, telefonare, gestire allegati o sostituire il veterinario.',
+    ),
+  ].join('\n\n');
 
   /// Riconosce la richiesta esplicita dell'elenco delle capacità.
   static bool asksCapabilities(String message) {
@@ -415,7 +443,7 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
         privateValues: privateValues,
       ).timeout(const Duration(seconds: 60));
     } on TimeoutException {
-      throw Exception(
+      throw AssistantException(
         tr("L'assistente non ha risposto in tempo. Riprova tra poco."),
       );
     }
@@ -492,17 +520,21 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
           ? customModels
           : freeModels[provider] ?? const <String>[];
       if (models.isEmpty) {
-        throw Exception(
-          'Nessun modello impostato per ${provider.label}: '
-          'aggiungilo da "Modelli AI" (icona memoria nella home).',
+        throw AssistantException(
+          trp(
+            'Nessun modello impostato per {provider}: aggiungilo da "Modelli AI" (icona memoria nella home).',
+            {'provider': provider.label},
+          ),
         );
       }
       final rawBase = provider == AiProvider.custom
           ? customBaseUrl
           : (baseUrls[provider] ?? '');
       if (rawBase.trim().isEmpty) {
-        throw Exception(
-          'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.',
+        throw AssistantException(
+          tr(
+            'Imposta l\'URL del provider OpenAI compatibile nel dialog del provider AI.',
+          ),
         );
       }
       final uri = Uri.parse(_endpoint(rawBase));
@@ -540,17 +572,22 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
           ok = res;
           break;
         }
-        lastError = '$model: ${_errorDetail(res)}';
+        lastError = '${res.statusCode}';
         if (res.statusCode != 429) quotaExhausted = false;
         // Chiave non valida o permessi: inutile provare gli altri modelli.
         if (res.statusCode == 401 || res.statusCode == 403) break;
       }
       if (ok == null) {
-        throw Exception(
+        throw AssistantException(
           quotaExhausted
-              ? 'Token gratuiti ${provider.label} terminati su tutti i modelli '
-                    '(${models.join(', ')}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.'
-              : 'Errore ${provider.label} — $lastError',
+              ? trp(
+                  'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.',
+                  {'provider': provider.label, 'models': models.join(', ')},
+                )
+              : trp('Errore {provider} — codice HTTP {code}', {
+                  'provider': provider.label,
+                  'code': lastError,
+                }),
         );
       }
       final res = ok;
@@ -604,16 +641,21 @@ Le modifiche richiedono sempre la tua conferma. Non posso modificare i dati anag
           ok = res;
           break;
         }
-        lastError = '$m: ${_errorDetail(res)}';
+        lastError = '${res.statusCode}';
         if (res.statusCode != 429) quotaExhausted = false;
         if (res.statusCode == 401 || res.statusCode == 403) break;
       }
       if (ok == null) {
-        throw Exception(
+        throw AssistantException(
           quotaExhausted
-              ? 'Quota gratuita Gemini terminata su tutti i modelli (${models.join(', ')}). '
-                    'Riprova quando si azzera o cambia provider nelle impostazioni.'
-              : 'Errore Gemini — $lastError',
+              ? trp(
+                  'Token gratuiti {provider} terminati su tutti i modelli ({models}). Riprova quando il limite si azzera o cambia provider nelle impostazioni.',
+                  {'provider': 'Gemini', 'models': models.join(', ')},
+                )
+              : trp('Errore {provider} — codice HTTP {code}', {
+                  'provider': 'Gemini',
+                  'code': lastError,
+                }),
         );
       }
       final parts =

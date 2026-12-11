@@ -1,10 +1,18 @@
 package it.dogapp.dog_app
 
 import android.app.Activity
+import android.Manifest
+import android.content.pm.PackageManager
+import android.location.LocationManager
+import android.location.LocationListener
+import android.location.Location
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
@@ -12,7 +20,41 @@ import io.flutter.plugin.common.MethodChannel
 /// automatiche in una cartella scelta dall'utente con lo Storage Access
 /// Framework (content://). Il permesso viene chiesto in scrittura e reso
 /// persistente dal picker, così il salvataggio funziona anche dopo il riavvio.
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
+    private var locationResult: MethodChannel.Result? = null
+    private val locationRequest = 9622
+    private fun finishLocation(location: Location?, error: String = "location_unavailable") {
+        val result = locationResult ?: return
+        locationResult = null
+        if (location != null) result.success(listOf(location.latitude, location.longitude))
+        else result.error(error, null, null)
+    }
+    @Suppress("MissingPermission", "DEPRECATION")
+    private fun locate() {
+        val manager = getSystemService(LOCATION_SERVICE) as LocationManager
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && !manager.isLocationEnabled) {
+                finishLocation(null, "location_disabled"); return
+            }
+            // Con il solo permesso approssimativo sono usabili rete e passivo.
+            val known = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER)
+                .mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
+                .maxByOrNull { it.time }
+            if (known != null && System.currentTimeMillis() - known.time < 120000) { finishLocation(known); return }
+            val provider = LocationManager.NETWORK_PROVIDER
+            if (!manager.isProviderEnabled(provider)) { finishLocation(known); return }
+            val pending = locationResult
+            val listener = LocationListener { location -> if (locationResult === pending) finishLocation(location) }
+            manager.requestSingleUpdate(provider, listener, Looper.getMainLooper())
+            Handler(Looper.getMainLooper()).postDelayed({ manager.removeUpdates(listener); if (locationResult === pending) finishLocation(known) }, 20000)
+        } catch (_: Exception) { finishLocation(null) }
+    }
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == locationRequest) {
+            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) locate() else finishLocation(null, "permission_denied")
+        }
+    }
     private var stickerResult: MethodChannel.Result? = null
     private val stickerRequest = 9621
     private val channelName = "it.baubook.app/saf"
@@ -20,6 +62,15 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "it.baubook.app/location").setMethodCallHandler { call, result ->
+            if (call.method != "current") result.notImplemented()
+            else if (locationResult != null) result.error("location_busy", null, null)
+            else {
+                locationResult = result
+                if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) locate()
+                else requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), locationRequest)
+            }
+        }
         MethodChannel(messenger, "it.baubook.app/stickers").setMethodCallHandler { call, result ->
             if (call.method != "addPack") {
                 result.notImplemented()

@@ -1,6 +1,22 @@
-import 'dart:ui' show PlatformDispatcher;
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 
 import 'l10n_extra.dart';
+
+@visibleForTesting
+String lookupTranslation(
+  String key,
+  String language,
+  Map<String, Map<String, String>> primary,
+  Map<String, Map<String, String>> extra,
+) {
+  if (language == 'it') return key;
+  return primary[language]?[key] ??
+      extra[language]?[key] ??
+      primary['en']?[key] ??
+      extra['en']?[key] ??
+      key;
+}
 
 /// Traduzioni leggere senza file ARB: la chiave è il testo italiano scritto
 /// nel codice, così si traduce solo ciò che si vuole tradurre e il resto
@@ -13,21 +29,37 @@ class L10n {
 
   static String code = 'it';
 
-  static void init() {
-    final locales = PlatformDispatcher.instance.locales;
+  /// Scelta dell'utente: 'system' (predefinita) oppure un codice di [supported].
+  static const system = 'system';
+  static String preference = system;
+
+  static String systemCode() {
+    final locales = WidgetsBinding.instance.platformDispatcher.locales;
     final lang = locales.isEmpty
         ? 'en'
         : locales.first.languageCode.toLowerCase();
-    code = supported.contains(lang) ? lang : 'en';
+    return supported.contains(lang) ? lang : 'en';
   }
 
+  static void init() => code = systemCode();
+
+  /// Applica la preferenza; valori sconosciuti equivalgono a 'system'.
+  static void apply(String? pref) {
+    preference = supported.contains(pref) ? pref! : system;
+    code = preference == system ? systemCode() : preference;
+  }
+
+  /// Nomi nella rispettiva lingua, così restano riconoscibili.
+  static const nativeNames = {
+    'it': 'Italiano',
+    'en': 'English',
+    'fr': 'Français',
+    'es': 'Español',
+    'de': 'Deutsch',
+  };
+
   static String t(String it) {
-    if (code == 'it') return it;
-    return _byLang[code]?[it] ??
-        _byLang['en']?[it] ??
-        extraTranslations[code]?[it] ??
-        extraTranslations['en']?[it] ??
-        it;
+    return lookupTranslation(it, code, _byLang, extraTranslations);
   }
 }
 

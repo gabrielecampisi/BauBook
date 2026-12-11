@@ -31,9 +31,9 @@ void main() {
     final text = emergencyText(
       dogWith(vetPhone: '06 5554433', vetMobile: '347 0001122'),
     );
-    expect(text, contains('Nome: Fuffi'));
-    expect(text, contains('Proprietario: Luigi Esempio'));
-    expect(text, contains('Tel: 06 12345678'));
+    expect(text, contains('Nome / Name: Fuffi'));
+    expect(text, contains('Proprietario / Owner: Luigi Esempio'));
+    expect(text, contains('Telefono / Phone: 06 12345678'));
     expect(text, isNot(contains('Veterinario')));
     expect(text, isNot(contains('5554433')));
     expect(text, isNot(contains('0001122')));
@@ -76,6 +76,36 @@ void main() {
       expect(find.byTooltip('WhatsApp'), findsOneWidget);
     },
   );
+
+  testWidgets('PDF riconoscibile e accessibile a diverse larghezze', (t) async {
+    final dog = dogWith();
+    final store = AppStore()..dogs = [dog];
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    for (final width in [320.0, 390.0, 800.0, 1400.0]) {
+      await t.pumpWidget(const SizedBox());
+      await t.binding.setSurfaceSize(Size(width, 844));
+      await t.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: store,
+          child: MaterialApp(
+            theme: buildTheme(false),
+            home: DogDetailScreen(dogId: dog.id),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byTooltip('Esporta libretto PDF'), findsOneWidget);
+      expect(find.text('PDF'), findsNWidgets(2));
+      final export = find.widgetWithText(TextButton, 'PDF');
+      expect(export, findsOneWidget);
+      expect(t.widget<TextButton>(export).onPressed, isNotNull);
+      expect(t.getSize(export).width, lessThan(120));
+      final header = t.getRect(find.byTooltip('Esporta libretto PDF'));
+      expect(header.right, lessThanOrEqualTo(width));
+      expect(header.top, greaterThanOrEqualTo(0));
+      expect(t.takeException(), isNull);
+    }
+  });
 
   testWidgets('spese totali raggruppate per tipologia e sommate', (t) async {
     SharedPreferences.setMockInitialValues({});

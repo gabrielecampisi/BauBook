@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
@@ -12,18 +13,48 @@ import '../theme.dart';
 import '../l10n.dart';
 
 String emergencyText(Dog d) {
+  final species = switch (d.type) {
+    AnimalType.dog => 'Cane / Dog',
+    AnimalType.cat => 'Gatto / Cat',
+  };
+  final bloodType = switch (d.bloodType) {
+    'DEA 1 positivo' => 'DEA 1 positivo / DEA 1 positive',
+    'DEA 1 negativo' => 'DEA 1 negativo / DEA 1 negative',
+    'Non noto' => 'Non noto / Unknown',
+    _ => d.bloodType,
+  };
   final lines = <String>[
-    'Specie: ${d.type.label}',
-    'Nome: ${d.name}',
-    if (d.breed.isNotEmpty) 'Razza: ${d.breed}',
+    'Specie / Species: $species',
+    'Nome / Name: ${d.name}',
+    if (d.breed.isNotEmpty) 'Razza / Breed: ${d.breed}',
     if (d.microchip.isNotEmpty) 'Microchip: ${d.microchip}',
-    if (d.bloodType.isNotEmpty) 'Gruppo sanguigno: ${d.bloodType}',
-    if (d.allergies.isNotEmpty) 'Allergie: ${d.allergies}',
-    if (d.conditions.isNotEmpty) 'Patologie: ${d.conditions}',
-    if (d.ownerName.isNotEmpty) 'Proprietario: ${d.ownerName}',
-    if (d.ownerPhone.isNotEmpty) 'Tel: ${d.ownerPhone}',
+    if (d.bloodType.isNotEmpty) 'Gruppo sanguigno / Blood type: $bloodType',
+    if (d.allergies.isNotEmpty) 'Allergie / Allergies: ${d.allergies}',
+    if (d.conditions.isNotEmpty) 'Patologie / Conditions: ${d.conditions}',
+    if (d.ownerName.isNotEmpty) 'Proprietario / Owner: ${d.ownerName}',
+    if (d.ownerPhone.isNotEmpty) 'Telefono / Phone: ${d.ownerPhone}',
   ];
   return lines.join('\n');
+}
+
+QrCode emergencyQrCode(String data) {
+  final result = QrValidator.validate(
+    data: data,
+    errorCorrectionLevel: QrErrorCorrectLevel.M,
+  );
+  if (!result.isValid) {
+    if (result.status == QrValidationStatus.contentTooLong) {
+      throw FormatException(tr('Troppi dati per creare il QR di emergenza.'));
+    }
+    throw StateError(tr('Impossibile creare il QR di emergenza.'));
+  }
+  final qr = result.qrCode!;
+  try {
+    QrImage(qr);
+  } on InputTooLongException {
+    throw FormatException(tr('Troppi dati per creare il QR di emergenza.'));
+  }
+  return qr;
 }
 
 /// Disegna il QR in un PNG quadrato con margine bianco, pronto da stampare.
@@ -33,10 +64,9 @@ Future<Uint8List> qrPngBytes(
   double quietZone = 56,
 }) async {
   const ink = Color(0xFF12203A);
-  final painter = QrPainter(
-    data: data,
-    version: QrVersions.auto,
-    errorCorrectionLevel: QrErrorCorrectLevel.M,
+  final qr = emergencyQrCode(data);
+  final painter = QrPainter.withQr(
+    qr: qr,
     gapless: true,
     eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: ink),
     dataModuleStyle: const QrDataModuleStyle(
@@ -44,7 +74,8 @@ Future<Uint8List> qrPngBytes(
       color: ink,
     ),
   );
-  final side = size + quietZone * 2;
+  final margin = math.max(quietZone, size * 4 / qr.moduleCount).ceilToDouble();
+  final side = size + margin * 2;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   canvas.drawRect(
@@ -52,7 +83,7 @@ Future<Uint8List> qrPngBytes(
     Paint()..color = Colors.white,
   );
   canvas.save();
-  canvas.translate(quietZone, quietZone);
+  canvas.translate(margin, margin);
   painter.paint(canvas, Size(size, size));
   canvas.restore();
   final image = await recorder.endRecording().toImage(
@@ -96,7 +127,7 @@ class _QrScreenState extends State<QrScreen> {
         ShareParams(
           files: [XFile.fromData(bytes, mimeType: 'image/png', name: name)],
           fileNameOverrides: [name],
-          text: 'QR di emergenza di ${dog.name}',
+          text: trp('QR di emergenza di {name}', {'name': dog.name}),
         ),
       );
       if (!mounted) return;
@@ -201,11 +232,28 @@ class _QrScreenState extends State<QrScreen> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: LayoutBuilder(
-                            builder: (context, box) => QrImageView(
-                              data: text,
-                              size: box.maxWidth.clamp(120.0, 220.0),
-                              backgroundColor: Colors.white,
-                            ),
+                            builder: (context, box) {
+                              final side = box.maxWidth.clamp(120.0, 220.0);
+                              QrCode qr;
+                              try {
+                                qr = emergencyQrCode(text);
+                              } on FormatException catch (error) {
+                                return Text(error.message);
+                              } on StateError catch (error) {
+                                return Text(error.message);
+                              }
+                              return RepaintBoundary(
+                                key: const ValueKey('emergency-qr'),
+                                child: QrImageView.withQr(
+                                  qr: qr,
+                                  size: side,
+                                  padding: EdgeInsets.all(
+                                    side * 4 / (qr.moduleCount + 8),
+                                  ),
+                                  backgroundColor: Colors.white,
+                                ),
+                              );
+                            },
                           ),
                         ),
                         const SizedBox(height: 10),

@@ -1,3 +1,5 @@
+import '../vet_maps.dart';
+
 import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
@@ -61,7 +63,7 @@ class DogListScreen extends StatelessWidget {
                 builder: (context, page) {
                   final pad = page.maxWidth >= 700 ? 24.0 : 10.0;
                   return ListView(
-                    padding: EdgeInsets.fromLTRB(pad, 0, pad, 124),
+                    padding: EdgeInsets.fromLTRB(pad, 0, pad, 96),
                     children: [
                       BauHeaderBlock(
                         panel: _StatsStrip(
@@ -633,10 +635,26 @@ class _StatsStrip extends StatelessWidget {
         color: const Color(0xfff7ead4),
         radius: 26,
         padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
-        // Senza tessere il pannello resta una fascia slim su cui
-        // appoggiano le zampe di Muffin.
         child: chips.isEmpty
-            ? const SizedBox(height: 14)
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    tr('Benvenuto in BauBook'),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.title.copyWith(
+                      fontFamily: 'Baloo2',
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    tr('Aggiungi il tuo primo animale per iniziare.'),
+                    textAlign: TextAlign.center,
+                    style: BauDesign.body.copyWith(fontSize: 14),
+                  ),
+                ],
+              )
             : LayoutBuilder(
                 builder: (context, c) {
                   const gap = 8.0;
@@ -945,7 +963,7 @@ class _FriendCard extends StatelessWidget {
         .where((e) => !e.nextDate!.isAfter(limit))
         .firstOrNull;
     final expired = dog.overdue.firstOrNull;
-    String label(Entry e) => e.title.isEmpty ? e.type.singular : e.title;
+    String label(Entry e) => e.displayTitle;
     final age = dog.age.split(' ').map(tr).join(' ');
     // Regola colori della banda: rossa per le scadute, celeste per i maschi,
     // rosa per le femmine; neutra quando il sesso non è indicato.
@@ -1532,8 +1550,8 @@ class _AgentButton extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: const SizedBox(
-            width: 76,
-            height: 76,
+            width: 60,
+            height: 60,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -1543,27 +1561,27 @@ class _AgentButton extends StatelessWidget {
                     Icon(
                       Icons.chat_bubble_outline,
                       color: Colors.white,
-                      size: 31,
+                      size: 24,
                     ),
                     Positioned(
-                      right: -6,
-                      top: -4,
+                      right: -5,
+                      top: -3,
                       child: Icon(
                         Icons.auto_awesome,
                         color: Color(0xffffd447),
-                        size: 12,
+                        size: 10,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 2),
+                SizedBox(height: 1),
                 Text(
                   'Agent',
                   textScaler: TextScaler.noScaling,
                   style: TextStyle(
                     fontFamily: 'Baloo2',
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                     height: 1.05,
                   ),
@@ -1610,6 +1628,7 @@ class _ContactsScreenState extends State<_ContactsScreen> {
       last?.vetName ?? widget.store.defaultVetName,
       last?.vetPhone ?? widget.store.defaultVetPhone,
       last?.vetMobile ?? widget.store.defaultVetMobile,
+      last?.vetAddress ?? widget.store.defaultVetAddress,
     ];
     fields = initial.map((v) => TextEditingController(text: v)).toList();
   }
@@ -1627,7 +1646,11 @@ class _ContactsScreenState extends State<_ContactsScreen> {
     padding: const EdgeInsets.only(top: 12),
     child: TextField(
       controller: fields[i],
-      keyboardType: i == 0 || i == 2 ? TextInputType.name : TextInputType.phone,
+      keyboardType: i == 5
+          ? TextInputType.streetAddress
+          : i == 0 || i == 2
+          ? TextInputType.name
+          : TextInputType.phone,
       textCapitalization: TextCapitalization.words,
       decoration: InputDecoration(labelText: tr(label)),
     ),
@@ -1642,10 +1665,12 @@ class _ContactsScreenState extends State<_ContactsScreen> {
       final vetChanged =
           values[2] != initial[2] ||
           values[3] != initial[3] ||
-          values[4] != initial[4];
+          values[4] != initial[4] ||
+          values[5] != initial[5];
       await widget.store.setContactsForAll(
         owner: ownerChanged ? (values[0], values[1]) : null,
         vet: vetChanged ? (values[2], values[3], values[4]) : null,
+        vetAddress: vetChanged ? values[5] : null,
       );
       if (!mounted) return;
       Navigator.pop(context);
@@ -1684,6 +1709,13 @@ class _ContactsScreenState extends State<_ContactsScreen> {
                         field(2, 'Veterinario'),
                         field(3, 'Telefono (fisso)'),
                         field(4, 'Telefono (mobile)'),
+                        field(5, 'Indirizzo veterinario'),
+                        OutlinedButton.icon(
+                          onPressed: () =>
+                              openVetNavigation(context, fields[5].text),
+                          icon: const Icon(Icons.directions),
+                          label: Text(tr('Navigazione')),
+                        ),
                         const SizedBox(height: 16),
                         Text(
                           tr(
