@@ -2,7 +2,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show Uint8List, kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../utils.dart';
 import '../bau_design.dart';
@@ -86,38 +85,9 @@ class _BackupScreenState extends State<BackupScreen> {
     return res.isEmpty ? null : res;
   }
 
-  Future<void> _backup() async {
-    if (_busy || _dialogOpen) return;
-    // Nel browser non c'è un foglio di condivisione affidabile per i file:
-    // il backup diventa un download.
-    if (kIsWeb) return _backupLocal();
-    _dialogOpen = true;
-    try {
-      final pw = await _askPassword();
-      if (pw == null || !mounted) return;
-      setState(() => _busy = true);
-      final store = context.read<AppStore>();
-      final name = store.backupFileName;
-      final bytes = await store.createBackupBytes(password: pw);
-      final r = await SharePlus.instance.share(
-        ShareParams(
-          files: [
-            XFile.fromData(bytes, mimeType: 'application/json', name: name),
-          ],
-          fileNameOverrides: [name],
-          subject: 'Backup BauBook',
-        ),
-      );
-      if (r.status == ShareResultStatus.success) await store.markBackup();
-    } catch (e) {
-      if (mounted) {
-        _msg(l10n.msgBackupNonRiuscitoE(_clean(e)), BauToastKind.error);
-      }
-    } finally {
-      _dialogOpen = false;
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+  // Il selettore di sistema può salvare direttamente in un provider cloud
+  // installato, senza autenticazioni o API esterne.
+  Future<void> _backup() => _backupLocal();
 
   Future<void> _backupLocal() async {
     if (_busy || _dialogOpen) return;
@@ -139,9 +109,7 @@ class _BackupScreenState extends State<BackupScreen> {
         await store.markBackup();
         if (mounted) {
           _msg(
-            (kIsWeb
-                ? l10n.msgBackupScaricato
-                : l10n.msgBackupSalvatoSulDispositivo),
+            (kIsWeb ? l10n.msgBackupScaricato : l10n.backupSavedDestination),
             BauToastKind.success,
           );
         }
@@ -300,7 +268,7 @@ class _BackupScreenState extends State<BackupScreen> {
               title: l10n.msgBackupSulCloud,
               subtitle: (kIsWeb
                   ? l10n.msgScaricaIlFileECaricaloSuDrive
-                  : l10n.msgCondividiIlFileSuDriveOneDriveICloud),
+                  : l10n.cloudSaveHint),
               onTap: _busy ? null : _backup,
             ),
             _BackupTile(
@@ -308,7 +276,7 @@ class _BackupScreenState extends State<BackupScreen> {
               icon: Icons.storage_rounded,
               color: const Color(0xff0789df),
               tint: const Color(0xffd0f4ff),
-              title: (kIsWeb ? l10n.msgScaricaIlBackup : l10n.msgBackupLocale),
+              title: l10n.msgBackupLocale,
               subtitle: (kIsWeb
                   ? l10n.msgSalvaIlFileJsonSulComputer
                   : l10n.msgSalvaIlFileInUnaCartellaDel),
@@ -321,6 +289,17 @@ class _BackupScreenState extends State<BackupScreen> {
               tint: const Color(0xffffeabe),
               title: l10n.msgRipristinaBackup,
               subtitle: l10n.msgScegliIlFileDalCloudODalla,
+              onTap: _busy ? null : _restore,
+            ),
+            _BackupTile(
+              scale: scale,
+              icon: Icons.cloud_download_rounded,
+              color: const Color(0xff0789df),
+              tint: const Color(0xffd0f4ff),
+              title: l10n.cloudRestore,
+              subtitle: kIsWeb
+                  ? l10n.cloudRestoreWebHint
+                  : l10n.cloudRestoreHint,
               onTap: _busy ? null : _restore,
             ),
             _BackupTile(
@@ -361,14 +340,12 @@ class _BackupScreenState extends State<BackupScreen> {
                   ),
                 ),
               ),
-              trailing: kIsWeb
-                  ? null
-                  : Switch(
-                      value: store.autoBackupEnabled,
-                      activeThumbColor: Colors.white,
-                      activeTrackColor: const Color(0xff0089ec),
-                      onChanged: _busy ? null : _toggleAutomatic,
-                    ),
+              trailing: Switch(
+                value: store.autoBackupEnabled,
+                activeThumbColor: Colors.white,
+                activeTrackColor: const Color(0xff0089ec),
+                onChanged: _busy ? null : _toggleAutomatic,
+              ),
             ),
           ],
         ),

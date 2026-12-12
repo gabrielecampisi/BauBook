@@ -136,6 +136,11 @@ class Entry {
   DateTime? nextDate;
   bool nextDateExplicit;
   int? repeatMonths;
+
+  /// Identificativo della successiva somministrazione: il record resta storico.
+  String? renewedById;
+  DateTime? previousNextDate;
+  bool get renewed => renewedById != null;
   DateTime? endDate;
   String dosage;
   String kind;
@@ -192,6 +197,8 @@ class Entry {
     this.nextDate,
     this.nextDateExplicit = false,
     this.repeatMonths,
+    this.renewedById,
+    this.previousNextDate,
     this.endDate,
     this.dosage = '',
     this.kind = '',
@@ -218,6 +225,8 @@ class Entry {
     nextDate = saved.nextDate;
     nextDateExplicit = saved.nextDateExplicit;
     repeatMonths = saved.repeatMonths;
+    renewedById = saved.renewedById;
+    previousNextDate = saved.previousNextDate;
     endDate = saved.endDate;
     dosage = saved.dosage;
     kind = saved.kind;
@@ -256,6 +265,9 @@ class Entry {
     'nextDate': nextDate?.toIso8601String(),
     if (nextDateExplicit) 'nextDateExplicit': true,
     if (repeatMonths != null) 'repeatMonths': repeatMonths,
+    if (renewedById != null) 'renewedById': renewedById,
+    if (previousNextDate != null)
+      'previousNextDate': previousNextDate!.toIso8601String(),
     'endDate': endDate?.toIso8601String(),
     'dosage': dosage,
     'kind': kind,
@@ -292,6 +304,10 @@ class Entry {
       nextDate: d(j['nextDate']),
       nextDateExplicit: j['nextDateExplicit'] == true,
       repeatMonths: int.tryParse('${j['repeatMonths']}'),
+      renewedById: j['renewedById'] is String
+          ? j['renewedById'] as String
+          : null,
+      previousNextDate: d(j['previousNextDate']),
       endDate: d(j['endDate']),
       dosage: (j['dosage'] ?? '').toString(),
       kind: (j['kind'] ?? '').toString(),

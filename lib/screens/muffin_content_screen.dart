@@ -154,10 +154,7 @@ class _HomeMuffinContentState extends State<HomeMuffinContent>
                       ],
                       const SizedBox(height: 6),
                       Text(item.text('fact'), style: BauDesign.body),
-                      if (!item.verified)
-                        const _UnverifiedNotice()
-                      else if (item.vetReview)
-                        const _VetNotice(),
+                      if (item.vetReview) const _VetNotice(),
                       _SourceLink(item: item),
                       BauSecondaryButton(
                         label: l10n.muffinNext,
@@ -287,36 +284,6 @@ class _VetNotice extends StatelessWidget {
         Expanded(
           child: Text(
             l10n.muffinVetNotice,
-            style: BauDesign.body.copyWith(
-              fontSize: 11,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-/// Notice for archive content that no editor has checked yet.
-class _UnverifiedNotice extends StatelessWidget {
-  const _UnverifiedNotice();
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 8),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(
-          Icons.info_outline_rounded,
-          size: 14,
-          color: BauDesign.brown,
-        ),
-        const SizedBox(width: 4),
-        Expanded(
-          child: Text(
-            l10n.muffinUnverifiedNotice,
             style: BauDesign.body.copyWith(
               fontSize: 11,
               fontStyle: FontStyle.italic,

@@ -2738,7 +2738,7 @@ abstract class AppLocalizations {
   /// No description provided for @msgProssimaDoseD.
   ///
   /// In it, this message translates to:
-  /// **'Prossima dose: {d}'**
+  /// **'Prossima Somministrazione: {d}'**
   String msgProssimaDoseD(String d);
 
   /// No description provided for @msgProssimaScadenza.
@@ -5130,11 +5130,143 @@ abstract class AppLocalizations {
   /// **'Informazione da verificare con il veterinario.'**
   String get muffinVetNotice;
 
-  /// No description provided for @muffinUnverifiedNotice.
+  /// No description provided for @healthRenewed.
   ///
   /// In it, this message translates to:
-  /// **'Contenuto non verificato: controllalo con una fonte attendibile o con il veterinario.'**
-  String get muffinUnverifiedNotice;
+  /// **'Somministrazione successiva registrata'**
+  String get healthRenewed;
+
+  /// No description provided for @healthRenewConfirm.
+  ///
+  /// In it, this message translates to:
+  /// **'Confermi di aver somministrato {product} il {date}? Verrà creato un nuovo record, conservando quello precedente nello storico. Prossimo richiamo: {nextDate}.'**
+  String healthRenewConfirm(String product, String date, String nextDate);
+
+  /// No description provided for @pdfOptionsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Personalizza il PDF'**
+  String get pdfOptionsTitle;
+
+  /// No description provided for @pdfOptionsHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli cosa includere nel libretto. L’anagrafica è sempre presente e la scelta viene ricordata.'**
+  String get pdfOptionsHint;
+
+  /// No description provided for @pdfSelectAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona tutto'**
+  String get pdfSelectAll;
+
+  /// No description provided for @pdfSelectNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Deseleziona tutto'**
+  String get pdfSelectNone;
+
+  /// No description provided for @pdfGenerate.
+  ///
+  /// In it, this message translates to:
+  /// **'Genera PDF'**
+  String get pdfGenerate;
+
+  /// No description provided for @cloudRestore.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina da cloud'**
+  String get cloudRestore;
+
+  /// No description provided for @cloudRestoreHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli un file da Google Drive, iCloud Drive o un altro servizio disponibile in File.'**
+  String get cloudRestoreHint;
+
+  /// No description provided for @cloudFolder.
+  ///
+  /// In it, this message translates to:
+  /// **'Cartella locale o cloud'**
+  String get cloudFolder;
+
+  /// No description provided for @cloudFolderHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona una cartella nel sistema File. La copia automatica riesce solo se il servizio consente l’accesso persistente; viene eseguita quando BauBook è aperta o riprende l’attività.'**
+  String get cloudFolderHint;
+
+  /// No description provided for @cloudSaveHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli la destinazione in File (Google Drive, iCloud Drive o un altro servizio disponibile).'**
+  String get cloudSaveHint;
+
+  /// No description provided for @backupSavedDestination.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup salvato nella destinazione scelta'**
+  String get backupSavedDestination;
+
+  /// No description provided for @cloudRestoreWebHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica il backup dal cloud, oppure selezionalo da una cartella sincronizzata sul computer.'**
+  String get cloudRestoreWebHint;
+
+  /// No description provided for @assistantDeleteClarify.
+  ///
+  /// In it, this message translates to:
+  /// **'Quale voce vuoi eliminare? Indicami l’animale, il tipo di voce e la data.'**
+  String get assistantDeleteClarify;
+
+  /// No description provided for @assistantPendingCancel.
+  ///
+  /// In it, this message translates to:
+  /// **'Quella proposta non è ancora salvata. Premi Annulla sulla proposta per scartarla.'**
+  String get assistantPendingCancel;
+
+  /// No description provided for @assistantAlreadyDeleted.
+  ///
+  /// In it, this message translates to:
+  /// **'Quella voce è già stata eliminata.'**
+  String get assistantAlreadyDeleted;
+
+  /// No description provided for @assistantRepeatClarify.
+  ///
+  /// In it, this message translates to:
+  /// **'Quale registrazione vuoi ripetere? Indicami la voce e l’animale.'**
+  String get assistantRepeatClarify;
+
+  /// No description provided for @assistantAlreadyRecorded.
+  ///
+  /// In it, this message translates to:
+  /// **'Questa registrazione è già presente o già proposta per questo animale. Non ne creo un duplicato.'**
+  String get assistantAlreadyRecorded;
+
+  /// No description provided for @assistantNoChange.
+  ///
+  /// In it, this message translates to:
+  /// **'Va bene, non ho modificato il libretto.'**
+  String get assistantNoChange;
+
+  /// No description provided for @assistantEntryGone.
+  ///
+  /// In it, this message translates to:
+  /// **'La voce non è più disponibile. Non ho eseguito questa modifica.'**
+  String get assistantEntryGone;
+
+  /// No description provided for @assistantProposalCancelled.
+  ///
+  /// In it, this message translates to:
+  /// **'Ho annullato la proposta. Nessuna voce è stata salvata o eliminata.'**
+  String get assistantProposalCancelled;
+
+  /// No description provided for @assistantUpdateClarify.
+  ///
+  /// In it, this message translates to:
+  /// **'Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto.'**
+  String get assistantUpdateClarify;
 }
 
 class _AppLocalizationsDelegate

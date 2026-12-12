@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_backup.dart';
+import 'pdf_sections.dart';
 import 'gemini_service.dart' show AiProvider, GeminiService;
 import 'l10n.dart';
 import 'models.dart';
@@ -73,6 +74,7 @@ class BackupPasswordRequired extends BackupException {
 
 class AppStore extends ChangeNotifier {
   static const _key = 'dogs_v1';
+  static const _pdfSectionsKey = 'pdf_sections_v1';
   static const _providerKey = 'ai_provider';
   static const _aiModelsKey = 'ai_models';
   static const _aiBaseUrlKey = 'ai_custom_base_url';
@@ -97,6 +99,9 @@ class AppStore extends ChangeNotifier {
   static const _defaultVetAddressKey = 'default_vet_address';
 
   /// Canale nativo (Android) che scrive in una cartella scelta dall'utente.
+  static const _iosBackupChannel = MethodChannel(
+    'it.baubook.app/backup_folder',
+  );
   static const _safChannel = MethodChannel('it.baubook.app/saf');
   List<Dog> dogs = [];
   List<UsefulContact> usefulContacts = [];
@@ -114,6 +119,7 @@ class AppStore extends ChangeNotifier {
   /// Chiavi API per provider (salvate nello storage cifrato).
   final Map<AiProvider, String> apiKeys = {};
   AiProvider provider = AiProvider.gemini;
+  Set<PdfSection> pdfSections = PdfSection.all;
   DateTime? lastBackup;
   DateTime? lastAutoBackup;
 
@@ -317,6 +323,15 @@ class AppStore extends ChangeNotifier {
             .where((p) => p.name == _prefs.getString(_providerKey))
             .firstOrNull ??
         AiProvider.gemini;
+    try {
+      pdfSections =
+          PdfSection.fromNames(
+            jsonDecode(_prefs.getString(_pdfSectionsKey) ?? 'null'),
+          ) ??
+          PdfSection.all;
+    } catch (_) {
+      pdfSections = PdfSection.all;
+    }
     final raw = _prefs.getString(_key);
     final bak = _prefs.getString('${_key}_bak');
     List<Dog>? partial;
@@ -399,6 +414,10 @@ class AppStore extends ChangeNotifier {
 
   /// Cartella in cui finiscono le copie automatiche, in forma leggibile.
   String get autoBackupDirLabel {
+    if (_isIOS && autoBackupDir.startsWith('ios-bookmark:')) {
+      final split = autoBackupDir.indexOf('|');
+      return split < 0 ? l10n.cloudFolder : autoBackupDir.substring(split + 1);
+    }
     if (_isIOS) return l10n.msgFileSulMioIPhoneBauBookBaubookAuto;
     final dir = autoBackupDir;
     if (dir.isEmpty) return l10n.msgCartellaPrivataDellApp;
@@ -480,6 +499,15 @@ class AppStore extends ChangeNotifier {
     unawaited(refreshNotifications());
   }
 
+  Future<void> setPdfSections(Set<PdfSection> sections) async {
+    final selection = Set<PdfSection>.unmodifiable(sections);
+    await _persistSettings({
+      _pdfSectionsKey: jsonEncode(selection.map((s) => s.name).toList()),
+    });
+    pdfSections = selection;
+    notifyListeners();
+  }
+
   /// Salva le preferenze della copia automatica.
   Future<void> setAutoBackup({
     bool? enabled,
@@ -506,9 +534,7 @@ class AppStore extends ChangeNotifier {
   Future<bool> autoBackupIfDue({bool force = false}) {
     final active = _autoBackupWork;
     if (active != null) {
-      return force
-          ? active.then((ok) => ok ? true : autoBackupIfDue(force: true))
-          : active;
+      return force ? active.then((_) => autoBackupIfDue(force: true)) : active;
     }
     final work = _autoBackupIfDue(force: force);
     _autoBackupWork = work;
@@ -534,7 +560,17 @@ class AppStore extends ChangeNotifier {
       String two(int v) => v.toString().padLeft(2, '0');
       final name =
           'baubook_auto_${n.year}${two(n.month)}${two(n.day)}_${two(n.hour)}${two(n.minute)}${two(n.second)}_${n.microsecondsSinceEpoch}.json';
-      if (!_isIOS && autoBackupDir.startsWith('content://')) {
+      if (_isIOS && autoBackupDir.startsWith('ios-bookmark:')) {
+        await _iosBackupChannel.invokeMethod<void>('write', {
+          'bookmark': autoBackupDir
+              .substring('ios-bookmark:'.length)
+              .split('|')
+              .first,
+          'name': name,
+          'bytes': bytes,
+          'keep': autoBackupKeep,
+        });
+      } else if (!_isIOS && autoBackupDir.startsWith('content://')) {
         // Canale nativo Android (Storage Access Framework).
         await _safChannel.invokeMethod<void>('write', {
           'treeUri': autoBackupDir,
@@ -787,6 +823,7 @@ class AppStore extends ChangeNotifier {
       'contacts': contacts,
       'preferences': {
         'provider': provider.name,
+        'pdfSections': pdfSections.map((s) => s.name).toList(),
         'autoBackupEnabled': autoBackupEnabled,
         'autoBackupDays': autoBackupDays,
         'autoBackupKeep': autoBackupKeep,
@@ -1070,6 +1107,10 @@ class AppStore extends ChangeNotifier {
       preservedCustomProvider = result.$2;
       final preferences = data['preferences'];
       if (preferences is Map) {
+        final selectedSections = PdfSection.fromNames(
+          preferences['pdfSections'],
+        );
+        if (selectedSections != null) await setPdfSections(selectedSections);
         final restoredProvider = AiProvider.values
             .where((p) => p.name == preferences['provider'])
             .firstOrNull;
@@ -1258,7 +1299,12 @@ class AppStore extends ChangeNotifier {
       existing.restoreFrom(entry);
     }
     final saved = existing ?? entry;
-    if (!saved.nextDateExplicit) _fillNextDate(saved);
+    if (saved.renewed) {
+      saved.nextDate = null;
+      saved.nextDateExplicit = true;
+    } else if (!saved.nextDateExplicit) {
+      _fillNextDate(saved);
+    }
     await _save();
     unawaited(_queueNotification(() => _schedule(target, saved)));
   }
@@ -1271,17 +1317,68 @@ class AppStore extends ChangeNotifier {
     if (months != null) e.nextDate = addMonths(e.date, months);
   }
 
-  /// Dopo aver somministrato la dose: il richiamo si sposta avanti di un ciclo
-  /// e il promemoria viene riprogrammato.
-  Future<DateTime?> advanceEntry(Dog dog, Entry e) async {
-    final months = entryRepeatMonths(e);
+  /// Registra un nuovo evento ricorrente e chiude il richiamo precedente.
+  /// Un unico salvataggio rende atomica la modifica; nessun costo, allegato
+  /// o nota della singola somministrazione viene copiato nel nuovo record.
+  Future<DateTime?> advanceEntry(
+    Dog dog,
+    Entry e, {
+    DateTime? administeredOn,
+  }) async {
+    final owner = dogs.where((d) => d.id == dog.id).firstOrNull;
+    final old = owner?.entries.where((x) => x.id == e.id).firstOrNull;
+    if (owner == null || old == null || old.renewed) return null;
+    if (!const [
+      EntryType.vaccine,
+      EntryType.parasite,
+      EntryType.deworming,
+    ].contains(old.type)) {
+      return null;
+    }
+    final months = entryRepeatMonths(old);
     if (months == null) return null;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    e.nextDate = addMonths(today, months);
-    await _save();
-    unawaited(_queueNotification(() => _schedule(dog, e)));
-    return e.nextDate;
+    final now = administeredOn ?? DateTime.now();
+    final date = DateTime(now.year, now.month, now.day);
+    if (calendarDaysBetween(old.date, date) < 0) return null;
+    final next = addMonths(date, months);
+    final fresh = Entry(
+      id: newId(),
+      type: old.type,
+      date: date,
+      title: old.title,
+      titleIsPreset: old.titleIsPreset,
+      kind: old.kind,
+      dosage: old.dosage,
+      repeatMonths: old.repeatMonths,
+      nextDate: next,
+      nextDateExplicit: true,
+      costCurrency: old.costCurrency,
+    );
+    final snapshot = Entry.fromJson(old.toJson());
+    old.previousNextDate = old.nextDate;
+    old.nextDate = null;
+    old.nextDateExplicit = true;
+    old.renewedById = fresh.id;
+    owner.entries.add(fresh);
+    try {
+      await _save();
+    } catch (_) {
+      // _save ripristina l'archivio persistito; proteggi anche il caso in cui
+      // la voce non sia più la stessa istanza in memoria.
+      if (old.renewedById == fresh.id) {
+        old.restoreFrom(snapshot);
+        owner.entries.removeWhere((x) => x.id == fresh.id);
+        notifyListeners();
+      }
+      rethrow;
+    }
+    unawaited(
+      _queueNotification(() async {
+        await Notifications.cancel(old.id);
+        await _schedule(owner, fresh);
+      }),
+    );
+    return next;
   }
 
   /// Applica modifiche proposte dall'assistente a una voce esistente.
@@ -1289,7 +1386,7 @@ class AppStore extends ChangeNotifier {
     final date = patch['date'];
     if (date is DateTime) e.date = date;
     final next = patch['nextDate'];
-    if (next is DateTime) e.nextDate = next;
+    if (next is DateTime && !e.renewed) e.nextDate = next;
     if (patch.containsKey('nextDate') && next == null) e.nextDate = null;
     final end = patch['endDate'];
     if (end is DateTime) e.endDate = end;

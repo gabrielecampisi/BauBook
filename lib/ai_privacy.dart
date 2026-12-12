@@ -77,7 +77,7 @@ sverminare sverminazione vermifugo sterilizzazione storico storia subito sul
 sulla terapia terapie termine test tra tutti tutte ultima ultimo ultime ultimi un
 una uno vaccina vaccino vaccini vaccinazione vaccinazioni valore valori venerdì
 visita visite voglio vorrei puoi posso puoi avuto rispetto dopo prima senza
-rispondi sposta cambia sostituisci risultato positivo negativo esito data date
+rispondi sposta cambia sostituisci cancella cancellare cancellalo cancellala annulla annullare annullalo annullala elimina eliminalo eliminala rimuovi rimuovere togli toglilo togliere disfa appena inserito inserita registrata quello quella risultato positivo negativo esito data date
 inizio iniziata finita terminata manca mancano quale quali quanti quante conoscere
 informazioni salute controllo controlli elenco ricordami ricorda promemoria riepilogo riassunto età razza sesso nato nata nascita
 quello quella questo questa mio mia miei tuo tua suoi suo sua
@@ -89,6 +89,21 @@ and for of to in on is was has have with from until please
 zero uno due tre quattro cinque sei sette otto nove dieci undici dodici
 tredici quattordici quindici sedici diciassette diciotto diciannove venti
 domenica mattina sera mezzogiorno notte minuti
+ed invece anzi volevo dire intendevo stessa stesso stessi stesse relativo relativa appena anche
+lui lei loro entrambi entrambe esatto confermato annullato proposta salvato
+same instead actually correct change also that about yes no which which one it remove undo cancel deleted added entry entries just
+how much many again previous both other others earlier later done saved
+und auch stattdessen gleich vorher letzte letzten letztes nächste nächsten
+wie viel wann welche welcher welches heute gestern morgen ja nein
+eintrag gewicht impfung impfungen entwurmung behandlung besuch untersuchung
+hinzufügen ändern löschen lösche entferne entfernen rückgängig stornieren datum dosierung medikament tage tag woche wochen
+et aussi plutôt même pareil avant après autre autres quand combien quelle quel
+oui non aujourd’hui aujourd hui hier demain vaccin vaccination poids vermifuge
+traitement médicament dose visite rappel ajouter modifier supprimer supprime efface effacer annule annuler celui celle dernier dernière jour jours
+y también tambien mismo misma antes después despues otro otra cuánto cuanto
+cuándo cuando cuál cual hoy ayer mañana sí si no vacuna vacunación peso
+tratamiento desparasitación medicamento dosis visita cita añadir agregar
+modificar borrar borra elimina eliminar quita quitar cancela cancelar deshaz último última ese esa eso fecha día dias días semana semanas
 '''
           .toLowerCase()
           .split(RegExp(r'\s+'))

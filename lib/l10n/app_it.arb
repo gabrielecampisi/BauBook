@@ -679,7 +679,7 @@
   "msgProprietarioOpzionale": "Proprietario (opzionale)",
   "msgProprietarioEVeterinario": "Proprietario e veterinario",
   "msgProprietarioEVeterinarioDiFiducia": "Proprietario e veterinario di fiducia",
-  "msgProssimaDoseD": "Prossima dose: {d}",
+  "msgProssimaDoseD": "Prossima Somministrazione: {d}",
   "@msgProssimaDoseD": {
     "placeholders": {
       "d": {
@@ -1694,5 +1694,40 @@
   "muffinRetry": "Riprova",
   "muffinEducational": "Per imparare giocando, non per sostituire il veterinario.",
   "muffinVetNotice": "Informazione da verificare con il veterinario.",
-  "muffinUnverifiedNotice": "Contenuto non verificato: controllalo con una fonte attendibile o con il veterinario."
+  "healthRenewed": "Somministrazione successiva registrata",
+  "healthRenewConfirm": "Confermi di aver somministrato {product} il {date}? Verrà creato un nuovo record, conservando quello precedente nello storico. Prossimo richiamo: {nextDate}.",
+  "@healthRenewConfirm": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "nextDate": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfOptionsTitle": "Personalizza il PDF",
+  "pdfOptionsHint": "Scegli cosa includere nel libretto. L’anagrafica è sempre presente e la scelta viene ricordata.",
+  "pdfSelectAll": "Seleziona tutto",
+  "pdfSelectNone": "Deseleziona tutto",
+  "pdfGenerate": "Genera PDF",
+  "cloudRestore": "Ripristina da cloud",
+  "cloudRestoreHint": "Scegli un file da Google Drive, iCloud Drive o un altro servizio disponibile in File.",
+  "cloudFolder": "Cartella locale o cloud",
+  "cloudFolderHint": "Seleziona una cartella nel sistema File. La copia automatica riesce solo se il servizio consente l’accesso persistente; viene eseguita quando BauBook è aperta o riprende l’attività.",
+  "cloudSaveHint": "Scegli la destinazione in File (Google Drive, iCloud Drive o un altro servizio disponibile).",
+  "backupSavedDestination": "Backup salvato nella destinazione scelta",
+  "cloudRestoreWebHint": "Scarica il backup dal cloud, oppure selezionalo da una cartella sincronizzata sul computer.",
+  "assistantDeleteClarify": "Quale voce vuoi eliminare? Indicami l’animale, il tipo di voce e la data.",
+  "assistantPendingCancel": "Quella proposta non è ancora salvata. Premi Annulla sulla proposta per scartarla.",
+  "assistantAlreadyDeleted": "Quella voce è già stata eliminata.",
+  "assistantRepeatClarify": "Quale registrazione vuoi ripetere? Indicami la voce e l’animale.",
+  "assistantAlreadyRecorded": "Questa registrazione è già presente o già proposta per questo animale. Non ne creo un duplicato.",
+  "assistantNoChange": "Va bene, non ho modificato il libretto.",
+  "assistantEntryGone": "La voce non è più disponibile. Non ho eseguito questa modifica.",
+  "assistantProposalCancelled": "Ho annullato la proposta. Nessuna voce è stata salvata o eliminata.",
+  "assistantUpdateClarify": "Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto."
 }

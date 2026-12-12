@@ -65,9 +65,11 @@ inglese, tedesco, spagnolo, francese e ogni altra lingua → `_en`.
 redazionali. Contiene 752 curiosità (39 verificate e 713 non verificate) e tutti
 i 100 falsi miti con una fonte tracciabile, per 852 schede in IT, EN, DE, ES e
 FR. Il quiz usa i 139 concetti verificati (39 curiosità e 100 miti), con 278
-varianti vero/falso. Le 713 curiosità non verificate compaiono solo nella Home,
-con l'avviso «Contenuto non verificato», e non entrano nel quiz perché non hanno
-una variante falsa controllata.
+varianti vero/falso. Le 713 curiosità non verificate compaiono solo nella Home e
+non entrano nel quiz perché non hanno una variante falsa controllata: la fonte
+nella scheda è sufficiente, senza un avviso aggiuntivo sul contenuto.
+Le traduzioni IT, DE, ES e FR di queste 713 schede sono redazionali, ricavate
+dall'originale inglese (non dalla traduzione automatica Argos).
 I 67 miti e le 9 curiosità che toccano salute, alimentazione, prevenzione,
 sicurezza o benessere restano visibili con il campo
 `veterinary_review_required: true` e con l'avviso «Informazione da verificare
@@ -88,8 +90,35 @@ La revisione dei TSV manuali può essere applicata anche agli archivi di lavoro
 
 Le 100 schede dei miti hanno una revisione redazionale nelle cinque lingue e
 sono tutte incluse nell'app, perché hanno una fonte. Le 713 curiosità non ancora
-revisionate entrano nella Home con lo stato `unverified_source_draft` e
-l'avviso «Contenuto non verificato»; restano fuori dal quiz.
+revisionate entrano nella Home con lo stato `unverified_source_draft` e restano
+fuori dal quiz.
+Per riapplicare le traduzioni redazionali dai lotti TSV di
+`traduzioni_revisione/` (colonne `id`, `it`, `de`, `es`, `fr`) e rigenerare il
+catalogo:
+
+    python3 resources/baubook_contenuti/applica_traduzioni.py
+    python3 resources/baubook_contenuti/prepara_contenuti_app.py
+
+## Verifica dei fatti
+
+La cartella `verifica_fatti/` raccoglie la verifica delle curiosità non
+revisionate, in nove lotti: due da 50 schede, sei da 100 e l'ultimo da 13, per
+713 schede in tutto. Ogni lotto ha un file `verifica_lottoNN.tsv`
+con le colonne `id`, `esito` (`corretto`, `impreciso`, `falso`,
+`non_verificabile`), `nota` e `fonte`; i testi risultati falsi hanno una
+versione corretta in `correzioni_lottoNN.tsv` (colonne `id`, `en`, `it`, `de`,
+`es`, `fr`). Per applicare le correzioni all'archivio e rigenerare il catalogo:
+
+    python3 resources/baubook_contenuti/applica_correzioni_verifica.py
+    python3 resources/baubook_contenuti/prepara_contenuti_app.py
+
+Esito della verifica completa delle 713 schede: 351 `corretto`, 264
+`impreciso`, 54 `falso` (54 testi corretti nelle cinque lingue, con l'inglese
+originale conservato in `original_fact`) e 44 `non_verificabile`, cioè senza
+fonte attendibile trovata.
+
+Le schede corrette restano non verificate: per passarle a `verified` serve anche
+una variante falsa per il quiz in tutte e cinque le lingue.
 I campi `verified`, `review_status`, `veterinary_review_required` e `reviewed_on`
 rendono esplicito lo stato di ogni scheda. Gli avvisi non sostituiscono la
 revisione specialistica: segnalano all'utente che l'informazione va confermata

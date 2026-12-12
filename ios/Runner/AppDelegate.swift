@@ -2,10 +2,12 @@ import Flutter
 import CoreLocation
 import UIKit
 import UserNotifications
+import UniformTypeIdentifiers
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let locator = VetLocator()
+  private let backupFolder = BackupFolderPicker()
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -31,6 +33,17 @@ import UserNotifications
         return
       }
       result(UIDevice.current.userInterfaceIdiom == .phone)
+    }
+    let backup = FlutterMethodChannel(
+      name: "it.baubook.app/backup_folder",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    backup.setMethodCallHandler { [weak self] call, result in
+      switch call.method {
+      case "choose": self?.backupFolder.choose(result)
+      case "write": BackupFolderPicker.write(call.arguments, result: result)
+      default: result(FlutterMethodNotImplemented)
+      }
     }
     let stickers = FlutterMethodChannel(
       name: "it.baubook.app/stickers",
@@ -92,5 +105,100 @@ private final class VetLocator: NSObject, CLLocationManagerDelegate {
     result = nil
     if let location { callback([location.coordinate.latitude, location.coordinate.longitude]) }
     else { callback(FlutterError(code: code, message: nil, details: nil)) }
+  }
+}
+
+
+// The system file provider grants access to the folder selected by the user.
+// A bookmark stays on this device only; it is never exported in the backup.
+private final class BackupFolderPicker: NSObject, UIDocumentPickerDelegate {
+  private var pending: FlutterResult?
+
+  func choose(_ result: @escaping FlutterResult) {
+    guard pending == nil,
+          let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive }),
+          var presenter = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+      result(FlutterError(code: "folder_unavailable", message: nil, details: nil))
+      return
+    }
+    while let next = presenter.presentedViewController { presenter = next }
+    pending = result
+    let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false)
+    picker.delegate = self
+    picker.allowsMultipleSelection = false
+    presenter.present(picker, animated: true)
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    let callback = pending
+    pending = nil
+    callback?(nil)
+  }
+
+  func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    let callback = pending
+    pending = nil
+    guard let url = urls.first else { callback?(nil); return }
+    let access = url.startAccessingSecurityScopedResource()
+    defer { if access { url.stopAccessingSecurityScopedResource() } }
+    do {
+      let bookmark = try url.bookmarkData(options: .minimalBookmark,
+        includingResourceValuesForKeys: nil, relativeTo: nil)
+      callback?("ios-bookmark:" + bookmark.base64EncodedString() + "|" + url.lastPathComponent)
+    } catch {
+      callback?(FlutterError(code: "folder_access", message: nil, details: nil))
+    }
+  }
+
+  static func write(_ arguments: Any?, result: @escaping FlutterResult) {
+    guard let args = arguments as? [String: Any],
+          let encoded = args["bookmark"] as? String,
+          let data = Data(base64Encoded: encoded),
+          let name = args["name"] as? String,
+          name.range(of: #"^baubook_auto_[0-9_]+\.json$"#, options: .regularExpression) != nil,
+          let bytes = args["bytes"] as? FlutterStandardTypedData,
+          let keep = args["keep"] as? Int else {
+      result(FlutterError(code: "folder_arguments", message: nil, details: nil))
+      return
+    }
+    DispatchQueue.global(qos: .utility).async {
+      do {
+        var stale = false
+        let folder = try URL(resolvingBookmarkData: data, options: [],
+          relativeTo: nil, bookmarkDataIsStale: &stale)
+        guard !stale, folder.startAccessingSecurityScopedResource() else {
+          throw CocoaError(.fileWriteNoPermission)
+        }
+        defer { folder.stopAccessingSecurityScopedResource() }
+        let coordinator = NSFileCoordinator(filePresenter: nil)
+        var coordinationError: NSError?
+        var operationError: Error?
+        coordinator.coordinate(writingItemAt: folder, options: [], error: &coordinationError) { directory in
+          do {
+            let target = directory.appendingPathComponent(name)
+            try bytes.data.write(to: target, options: .atomic)
+            let files = try FileManager.default.contentsOfDirectory(at: directory,
+                includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles])
+              .filter {
+                $0.lastPathComponent.range(of: #"^baubook_auto_[0-9_]+\.json$"#, options: .regularExpression) != nil &&
+                (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true
+              }
+              .sorted { $0.lastPathComponent > $1.lastPathComponent }
+            for old in files.dropFirst(max(1, keep)) {
+              try? FileManager.default.removeItem(at: old)
+            }
+          } catch { operationError = error }
+        }
+        if let error = coordinationError { throw error }
+        if let error = operationError { throw error }
+        DispatchQueue.main.async { result(true) }
+      } catch {
+        DispatchQueue.main.async {
+          result(FlutterError(code: "folder_write", message: nil, details: nil))
+        }
+      }
+    }
   }
 }

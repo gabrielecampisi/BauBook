@@ -1,0 +1,101 @@
+id	esito	nota	fonte
+cani-921b9ab1af4ecd47d6b72fc1	impreciso	Il bloodhound eccelle nel seguire una traccia e isolarla da altri odori, non nell'identificare più odori insieme.	https://www.britannica.com/animal/bloodhound
+cani-dd5b1352f8ea93fbb38c20cc	corretto	I cuccioli nascono bianchi e le macchie compaiono dopo una o due settimane; a volte ci sono già delle chiazze colorate.	https://www.akc.org/expert-advice/dog-breeding/what-makes-dalmatian-spots/
+cani-3e7acb43e81ed51afebff337	corretto	I Pekingese più piccoli, detti "sleeve", erano portati nelle maniche delle vesti di corte.	https://www.akc.org/expert-advice/dog-breeds/pekingese-history
+cani-001dfe6bcae10e58ac57d70e	impreciso	Il gioco con le zampe anteriori è la spiegazione più diffusa, ma restano aperte anche ipotesi sul nome tedesco Boxl.	https://www.britannica.com/animal/Boxer-dog
+cani-fa999c2776ff5785f2a24f91	corretto	Uno studio australiano su circa 1.400 cani mostra che gli attacchi al bestiame non dipendono dalla razza né dall'età.	https://researchportal.murdoch.edu.au/esploro/outputs/doctoral/Domestic-dog-attacks-on-sheep-in/991005543560307891
+cani-0f9d8698a5248984a77f0c8e	impreciso	La frequenza a riposo è 70-120 battiti nei cani medi e grandi, fino a 140 nei piccoli e 160 nei cuccioli.	https://www.merckvetmanual.com/reference-values-and-conversion-tables/reference-guides/resting-heart-rates
+cani-32571414f7f29a60550a8874	corretto	Bluey, Australian Cattle Dog, visse 29 anni e 5 mesi (1910-1939) ed è il record verificato.	https://www.guinnessworldrecords.com/news/2021/10/worlds-oldest-animals-cats-dogs-deep-sea-creatures-and-more-678003
+cani-c0f7b5418a9ef53ca43696b9	non_verificabile	Nella autobiografia di Crockett non compare un cane di nome Sport: la notizia è un'invenzione divulgativa.	https://www.themeateater.com/conservation/anthropology/all-the-presidents-hounds-and-other-d-c-hunting-dogs
+cani-e531212718dab422c3571f64	impreciso	L'addomesticamento avvenne presso cacciatori-raccoglitori del Paleolitico oltre 15.000 anni fa, non con gli "uomini delle caverne".	https://www.annualreviews.org/content/journals/10.1146/annurev-animal-022114-110937
+cani-41ae8c42e057945182a699c1	falso	La vita media è di circa 11-12 anni, non 15: 15 è un valore da cani longevi.	https://www.nature.com/articles/s41598-022-10341-6
+cani-6cb05956bb2a94862025c58b	falso	Le unghie lunghe sono una causa frequente, ma i problemi alle zampe derivano anche da allergie, infezioni, traumi e corpi estranei.	https://www.whole-dog-journal.com/health/dog-paw-and-claw-problems
+cani-03796df797d821f7aec34dbf	non_verificabile	Nessuna fonte primaria sul numero di cuccioli nati ogni anno negli USA.	https://americanpetproducts.org/industry-trends-and-stats
+cani-d6a1f9637b4ea4422dfe4da0	corretto	Circa la metà delle famiglie USA ha un cane: la soglia di una su tre è superata.	https://americanpetproducts.org/industry-trends-and-stats
+cani-f44e409a3ba853be87625883	corretto	L'intervallo normale è 100-102,5 °F, quindi 101,2 °F è un buon valore medio.	https://www.redcross.org/take-a-class/resources/learn-pet-first-aid/dog/normal-temperature-heart-breathing-rate
+cani-c1f7e036d5e5ce5c6ef5347d	impreciso	I Boy Scouts hanno un badge "Dog Care"; le Girl Scouts hanno badge su animali e animali da compagnia, non uno dedicato al cane.	https://www.scouting.org/merit-badges/dog-care
+cani-c6a881beea16b023bb91c9e4	impreciso	I cani sono animali sociali, ma i cani liberi vivono in gruppi familiari sciolti, non in branchi di caccia come i lupi.	https://www.sciencedirect.com/science/article/pii/S1558787815001987
+cani-ca1e655afe7fd084bc2bf3d9	impreciso	La dominanza è una proprietà della relazione, non un dovere naturale; applicare la gerarchia di branco al rapporto con l'uomo è superato.	https://news.asu.edu/20210805-discoveries-myth-alpha-dog
+cani-0e616f72a6b7eacf6fdfef3b	corretto	Gli occhi si aprono tra 10 e 14 giorni, in modo graduale.	https://vcahospitals.com/know-your-pet/puppy-raising
+cani-768ff15682bc5a91a7216de9	corretto	I primi tre mesi sono la finestra di socializzazione: chi non la vive rischia paure e aggressività.	https://avsab.org/wp-content/uploads/2024/12/Puppy-Socialization-Position-Statement-FINAL.pdf
+cani-0b06a8de0aac79dcfc57365c	corretto	Il nome viene dallo stato messicano di Chihuahua, dove la razza fu notata a metà Ottocento.	https://www.britannica.com/animal/Chihuahua-dog
+cani-f58d87efd857bb1616d89e0d	impreciso	Guinness dà 7,11 cm al garrese e 9,5 cm di lunghezza, non 2,5 pollici; il peso di 4 once è riportato ma non nella scheda ufficiale.	https://www.guinnessworldrecords.com/world-records/70527-smallest-dog-ever
+cani-76b8deeaa131fad7486188b4	corretto	Zorba, Old English Mastiff, pesava 155,5 kg (343 libbre) nel 1989.	https://www.guinnessworldrecords.com/world-records/72865-longest-ever-dog
+cani-921febdeb0ef31763156078e	impreciso	La stima di 400 milioni è superata: oggi si parla di circa un miliardo di cani nel mondo.	https://wellbeingintl.org/global-dog-populations-2
+cani-62a6ad16491c330f7c850066	corretto	In inglese antico "hund" indicava ogni cane; "dog" indicava un tipo di mastino e lo sostituì nel Cinquecento.	https://www.etymonline.com/word/hound
+cani-ab83cb0ca6c5001ce3488306	corretto	"Whelp" è il cucciolo di cane e "whelping" è il parto.	https://www.merriam-webster.com/dictionary/whelp
+cani-73f21844a3e3994645c375ff	non_verificabile	Nessuna fonte che documenti la diffusione della frase "miglior amico dell'uomo" nelle varie lingue.	https://www.etymonline.com/word/dog
+cani-7892d18ad300956e471ec5be	corretto	Visione dicromatica: due tipi di coni, blu e giallo; rosso e verde vengono confusi.	https://www.acvo.org/tips-treatments-tricks/vision-in-pets
+cani-4d02b3d0c0248e958c3da166	impreciso	La superiorità nel percepire il movimento è solo parziale e contestata dagli studi recenti: non è 10-20 volte.	https://pmc.ncbi.nlm.nih.gov/articles/PMC7769578
+cani-ad5bd9f8f717f0b21a7acc72	corretto	Tapetum lucidum, più bastoncelli e pupilla grande migliorano la vista con poca luce.	https://www.petmd.com/dog/general-health/how-do-dogs-see-world
+cani-84e7377532e6e12d1dcf3b52	corretto	Circa 18 muscoli per orecchio, contro 6 nell'uomo.	https://scienceline.ucsb.edu/getkey.php?key=6260
+cani-4b8ab1e80d3f86b19b7cd110	impreciso	I cani sentono alcuni suoni più deboli, ma non a "quattro volte la distanza" per tutte le frequenze.	https://www.npsa.gov.uk/resources/introduction-how-dogs-hear
+cani-2adae5707ee2e640d363f821	non_verificabile	Nessuna fonte quantifica lo sviluppo delle vocalizzazioni a 4 settimane.	https://www.merckvetmanual.com/behavior/behavior-of-dogs/social-behavior-of-dogs
+cani-ace90fd8cfd087a80c41412f	impreciso	La stima di Coren dà circa 165 parole al cane medio e fino a 250 ai più dotati, non a quasi tutti.	https://www.apa.org/news/press/releases/2009/08/dogs-think
+cani-75dbe4f999b0de4bddc0e430	corretto	Chaser, border collie, imparò i nomi di 1.022 oggetti e li recuperava su richiesta (Pilley & Reid, 2011).	https://pubmed.ncbi.nlm.nih.gov/21145379
+cani-9601f21d7eb7d3bcf7144739	impreciso	La ricerca mostra una numerosità rudimentale, non un vero conteggio fino a cinque.	https://pubmed.ncbi.nlm.nih.gov/12357291
+cani-020a9cd972b9af190cc7aa7b	impreciso	Il paragone con un bambino di due anni è una metafora divulgativa, non una misura.	https://www.apa.org/news/press/releases/2009/08/dogs-think
+cani-2d52aacf5cd244e849c6cbcf	impreciso	Alcuni studi mostrano riduzione dell'ansia, ma la letteratura è eterogenea: si può dire che le prove sono promettenti.	https://pmc.ncbi.nlm.nih.gov/articles/PMC11909607
+cani-b236a9eaa4a905d8a8a73086	corretto	Il primo uso documentato di animali in terapia è il Quaker York Retreat, intorno al 1792.	https://pmc.ncbi.nlm.nih.gov/articles/PMC6843928
+cani-37c0d4c25cd369c559b917d8	corretto	"Dudley nose" è il naso senza pigmento, rosa o color carne, stabile nel tempo.	https://www.thekennelclub.org.uk/breed-standards/the-kennel-club-glossary-of-canine-terms
+cani-bf84237855ad44890435527c	corretto	Brachicefalico significa cranio corto e largo, come nel carlino e nel bulldog.	https://pmc.ncbi.nlm.nih.gov/articles/PMC12291656
+cani-9ed273efe995ef63bd3d6e5b	corretto	Dolicocefalico significa cranio allungato, come nei levrieri e in molti segugi.	https://dogsvictoria.org.au/media/5521/103052glossary_of_canine_terms-25.pdf
+cani-a641c1660dc909cf4f998e53	impreciso	Le fonti veterinarie indicano 12-14 ore per un cane adulto, non 10.	https://www.akc.org/canine-partners/not-just-for-cats-dogs-nap-too
+cani-f62650c5e03a3a59784e6a59	corretto	I cani alternano sonno profondo e sonno REM, con attività cerebrale simile a quella umana.	https://vcahospitals.com/know-your-pet/do-dogs-dream
+cani-16a2cf1d5b4d03ea22070f4c	impreciso	La FCI dichiara oggi 364 razze riconosciute: 339 è un conteggio superato.	https://www.fci.be/en/Presentation-of-our-organisation-4.html
+cani-aedd96c1316ca0fc55ff9240	impreciso	Lo studio del 2004 su 85 razze trovò quattro gruppi, ma è superato da analisi più ampie.	https://www.science.org/doi/10.1126/science.1097406
+cani-864a96d3f741286b71d8f850	corretto	Il cane è onnivoro e digerisce gli amidi; il gatto resta carnivoro obbligato.	https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/overview-of-nutrition-small-animals
+cani-53daea44b8ebb00bd2bcaaec	impreciso	L'accoppiamento naturale è molto difficile e si ricorre spesso all'inseminazione e al cesareo, ma "incapace" in assoluto è troppo forte.	https://www.petmd.com/dog/breeds/french-bulldog
+cani-68d1449958b1b42f44c6f2e0	corretto	Il cane impara osservando: i cuccioli di 8 settimane imparano un compito guardando altri cani e persone.	https://pmc.ncbi.nlm.nih.gov/articles/PMC6033932
+cani-5d69fd8f18d73c42f788c2ca	corretto	L'ospizio del Gran San Bernardo ospita cani da metà Seicento, usati per il soccorso; Barry è il più famoso.	https://www.fci.be/Nomenclature/Standards/061g02-en.pdf
+cani-272fcfef7e66cf523b2a268a	corretto	Just Nuisance, alano, fu arruolato nella Royal Navy nel 1939 e sepolto con onori militari nel 1944.	https://www.rmg.co.uk/stories/maritime-history/library-archive/dog-sailor-heart
+cani-b24912c5270ea6b384a47151	corretto	Bobbie, collie, tornò a casa nel 1924 dopo 2.551 miglia e sei mesi.	https://www.oregonencyclopedia.org/articles/bobbie_the_wonder_dog
+cani-42be032e9d39f78e078b1970	falso	Le costellazioni intitolate a cani sono tre: Canis Major, Canis Minor e Canes Venatici.	https://starwalk.space/en/news/cosmic-dogs
+cani-55f307c020038e2db435754b	corretto	Il Golden Retriever fu creato da Lord Tweedmouth a Guisachan, in Scozia, intorno al 1868.	https://www.akc.org/expert-advice/dog-breeds/behind-the-breed-golden-retriever-history
+cani-bbcc1ee4aa6292eedcc89651	corretto	Liberty, golden retriever di Gerald Ford (1974), e Victory, di Ronald Reagan (1980).	https://www.fordlibrarymuseum.gov/the-fords/pets
+cani-12a0bce7ef2d44b10971dad2	corretto	Il flyball nacque in California tra fine anni Sessanta e inizio Settanta; il primo torneo fu nel 1983.	https://www.flyball.org/aboutflyball.shtml
+cani-62cea7bde488050304cd7b6e	impreciso	Il tempo di 14,413 s è attribuito a un altro team; i record ufficiali sono 14,182 s (U-FLI) e 14,433 s (NAFA).	https://u-fli.com/statistics/top-20s
+cani-6d7014b6acf73494cbbd004b	impreciso	Il Labrador è stato primo negli USA dal 1991 al 2021, ma dal 2022 è secondo dopo il bouledogue francese.	https://www.akc.org/most-popular-breeds
+cani-82883e1363a1d32e9379211b	corretto	Nel 2006 c'erano circa 3-5 volte più Labrador che pastori tedeschi o golden retriever.	https://www.akc.org/press-releases/labrador-retriever-leads-the-pack-according-to-akcs-2005-registration
+cani-3805c9a6e94ea9419122b349	corretto	Endal è descritto come il cane più decorato del mondo (PDSA Gold Medal).	https://en.wikipedia.org/wiki/Endal
+cani-a80b9c4f597f6876983f4a35	corretto	Endal fu il primo cane sul London Eye e il primo cane noto a usare un bancomat.	https://en.wikipedia.org/wiki/Endal
+cani-6f037f282ea6cb8cd236a0d8	corretto	Lucky e Flo, due Labrador, furono i primi cani addestrati a fiutare i DVD pirata.	https://www.wipo.int/en/web/wipo-magazine/articles/hounding-out-piracy-operation-double-trouble-35754
+cani-3d96d700016da31cdc8cf458	corretto	L'addestramento dei cani da ricerca inizia come gioco da cuccioli, con rinforzo positivo.	https://vcahospitals.com/know-your-pet/search-and-rescue-dogs
+cani-9197391c503acb690dc69e71	corretto	I cani da aria individuano la fonte di odore umano a circa un quarto di miglio o più.	https://www.akc.org/expert-advice/training/how-search-and-rescue-dogs-find-missing
+cani-2d41beec93854df6e60fd9d7	corretto	Studi mostrano che cani addestrati distinguono campioni di pazienti con tumori da quelli sani.	https://journals.sagepub.com/doi/10.1177/1534735405285096
+cani-e00c07b634b8d1ddaba74c14	corretto	L'olfatto canino è usato per mine ed esplosivi, e in studi controllati per termiti e cimici dei letti.	https://academic.oup.com/jee/article-abstract/101/4/1389/2199009
+cani-6e78433af2a99ed9ef53d85b	corretto	I cani da conservazione trovano nidi di bombi, anche di specie a rischio.	https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0249248
+cani-3d35d10de4405847c1f2c3de	corretto	Nascondino è un gioco consigliato per la stimolazione mentale dei cuccioli.	https://www.akc.org/expert-advice/training/puppy-active-stimulation-and-exercise/
+cani-143255ca4f59093dd19b3262	corretto	Il record documentato è Chaser con 1.022 nomi; il cane medio risponde a circa 89 parole.	https://www.newscientist.com/article/2301575-pet-dogs-respond-to-an-average-of-89-distinct-words-or-phrases
+cani-f93d27e7de67c4a5b5fbed1c	corretto	La coda che gira in cerchio è associata a gioia e socievolezza, tipica dei saluti.	https://www.akc.org/expert-advice/lifestyle/how-to-read-dog-body-language
+cani-ab841ad4f1955646c60e2cc8	corretto	La coda rigida, alta e mossa a scatti indica eccitazione e tensione, non un saluto.	https://www.bluecross.org.uk/advice/dog/why-do-dogs-wag-their-tails
+cani-0c187353ee3aa9bd5fb5c2e0	impreciso	Vale per le taglie medie e grandi; le razze toy raggiungono metà del peso già a 11-14 settimane.	https://www.akc.org/expert-advice/health/when-does-my-puppy-finish-growing
+cani-5615b3b741b8c2625e05cbc2	impreciso	I tempi dipendono dalla taglia: piccoli adulti a 8-12 mesi, grandi a 12-18, giganti a 18-24.	https://comparepetcoverage.com/puppy-growth-chart/
+cani-a59a422d04c2ae2d1c920e80	corretto	L'AKC indica 18-20 ore di sonno al giorno per i cuccioli nelle prime fasi.	https://www.akc.org/expert-advice/dog-care/articles/how-much-do-puppies-sleep
+cani-f3d058aa93f90baabeef31ca	corretto	La bocca aperta e rilassata indica un cane tranquillo; il "submissive grin" è un segnale di pacificazione.	https://www.akc.org/expert-advice/training/dog-facial-expressions
+cani-84fb7ec075970404c8593b86	corretto	I cuccioli stanchi diventano irritabili: il riposino è la soluzione consigliata.	https://vcahospitals.com/know-your-pet/dog-behavior-and-training---play-and-exercise
+cani-40bf1cd2e6423fd177a7a054	corretto	Il levriero è la razza più veloce, con punte di circa 44-45 miglia orarie.	https://towcester-racecourse.co.uk/how-fast-can-a-greyhound-run
+cani-3d3044428569dc5dfddbc224	impreciso	La forma del padiglione conta per localizzare i suoni, ma non è dimostrato che i cani a orecchie pendenti sentano peggio.	https://www.npsa.gov.uk/resources/introduction-how-dogs-hear
+cani-a6e9ca8bd33fc049e8d5a9f6	impreciso	La stima è superata: oggi si parla di oltre 700 milioni, fino a circa un miliardo di cani.	https://www.woah.org/en/article/stepping-up-dog-population-management-to-achieve-rabies-elimination
+cani-a97d626391523aeb6400a06b	falso	Dal 2022 l'AKC mette al primo posto il bouledogue francese; il Labrador è secondo dopo 31 anni di primato.	https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-2025
+cani-0923462551d40cd243a8086e	corretto	L'AKC riconosce circa 200 razze e la FCI circa 360: "centinaia" è corretto.	https://www.fci.be/en/nomenclature/
+cani-4b9bf318c9cbd4da60da5e6e	corretto	La vita media è 10-13 anni, con mediane reali di 11,5-12,5.	https://www.dogstrust.org.uk/about-us/research-expertise/longevity-dog-breeds
+cani-737c59114baa214c5bae0d99	corretto	Le razze piccole vivono più a lungo: mediana di circa 16 anni contro 13 dei giganti.	https://cgejournal.biomedcentral.com/articles/10.1186/s40575-020-00086-8
+cani-08e85f5937df4b5c7b997363	impreciso	Il Saluki è antichissimo, ma il 329 a.C. è una data convenzionale e l'origine è in Mesopotamia, non in Egitto.	https://www.britannica.com/animal/saluki
+cani-d0473134d8adfddb95674103	corretto	Studio Cornell (2014): domesticazione tra 9.000 e 34.000 anni fa, prima dell'agricoltura.	https://news.cornell.edu/stories/2014/01/study-narrows-origin-dogs
+cani-645d9c442502c550db3294e7	impreciso	Jefferson sostenne la tassa sui cani, approvata dalla Virginia nel 1814 per proteggere le pecore; la sua contea fu esentata.	https://founders.archives.gov/documents/Jefferson/03-04-02-0151
+cani-72f370b24741ce0d64873305	corretto	Lo sguardo reciproco e le carezze alzano l'ossitocina in cani e persone (Nagasawa et al., 2015).	https://www.science.org/doi/full/10.1126/science.1261022
+cani-15611e2fdb8ab29ced54034a	corretto	Il cane è onnivoro e digerisce gli amidi; il gatto è carnivoro obbligato.	https://vcacanada.com/know-your-pet/feeding-guidelines-for-dogs
+cani-0b8eba7d7fcb0e1b8a0988e2	corretto	Il Mastiff maschio pesa in genere 77-91 kg, con punte di 100-110.	https://www.akc.org/expert-advice/dog-breeds/how-to-tell-the-difference-mastiff-vs-bullmastiff
+cani-44c7674a9cca000eb17b2fb2	corretto	Circa 33 presidenti su 45 hanno avuto cani, oltre il 70%.	https://www.whitehousehistory.org/presidential-pooches
+cani-26e14e561b79f5bd854af52a	corretto	Coolidge ebbe 12 cani, oltre a un piccolo zoo domestico.	https://www.cnn.com/interactive/2021/02/politics/white-house-pets
+cani-f6f1213539a824af259ea57c	corretto	Il disegno del naso è unico per cane e stabile nel tempo (Choi et al., 2021).	https://pmc.ncbi.nlm.nih.gov/articles/PMC8697952
+cani-2948c8ba10a6b1dd78efbec6	corretto	Il Chihuahua è la razza più piccola, con altezza tipica di 5-9 pollici.	https://www.britannica.com/animal/Chihuahua-dog
+cani-f9e10d8f07484cf1e775ce43	corretto	L'Irish Wolfhound è la razza più alta: almeno 30-32 pollici secondo lo standard.	https://www.akc.org/dog-breeds/irish-wolfhound
+cani-3fbfa2c2e2b0f00463474b76	impreciso	Laika fu il primo animale in orbita nel 1957, ma non il primo essere vivente nello spazio.	https://www.nasa.gov/history/60-years-ago-the-first-animal-in-orbit
+cani-62a0327af866cf2aae40ae94	non_verificabile	Nessuna fonte scientifica o cinofila per questa classifica delle razze che abbaiano di più.	https://www.akc.org/expert-advice/training/excessive-dog-barking/
+cani-631dc9ddef7145bb2c6099c0	corretto	La finestra consigliata è 8-12 settimane, secondo Cornell, AKC e RSPCA.	https://www.akc.org/expert-advice/puppy-information/best-age-bring-puppy-home
+cani-3f34968bc9739090676be0cc	impreciso	I cani vedono meglio dell'uomo con poca luce, ma non esiste un picco "all'alba e al tramonto".	https://www.akc.org/expert-advice/health/what-do-dogs-see
+cani-f2344d4899ae0f5bccd73d53	impreciso	I cani sono dicromatici e mancano del cono del rosso, ma non vedono "bianco e nero più colori": vedono blu e giallo.	https://royalsocietypublishing.org/rsos/article/4/11/170869/93169/Are-dogs-red-green-colour-blind-Colour-vision-in
+cani-9851ea66c38c7f64680471eb	impreciso	I cani adulti sentono il calore con il naso (2020), ma non è dimostrato l'uso da parte dei neonati con occhi chiusi.	https://www.science.org/content/article/new-sense-discovered-dog-noses-ability-detect-heat
+cani-811d8642a9deca25b7decc7f	non_verificabile	Nessuna fonte quantifica la perdita di olfatto al 40% durante l'ansimazione.	https://vcahospitals.com/know-your-pet/how-dogs-use-smell-to-perceive-the-world

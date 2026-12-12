@@ -70,7 +70,6 @@ void main() {
     for (final language in L10n.supported) {
       L10n.code = language;
       expect(l10n.muffinVetNotice, isNotEmpty);
-      expect(l10n.muffinUnverifiedNotice, isNotEmpty);
     }
   });
 

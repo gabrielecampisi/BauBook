@@ -1555,7 +1555,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String msgProssimaDoseD(String d) {
-    return 'Nächste Dosis: $d';
+    return 'Nächste Verabreichung: $d';
   }
 
   @override
@@ -3156,6 +3156,87 @@ class AppLocalizationsDe extends AppLocalizations {
       'Information, die mit einer Tierärztin oder einem Tierarzt geprüft werden sollte.';
 
   @override
-  String get muffinUnverifiedNotice =>
-      'Ungeprüfter Inhalt: bitte mit einer verlässlichen Quelle oder einer Tierärztin oder einem Tierarzt prüfen.';
+  String get healthRenewed => 'Folgedosis erfasst';
+
+  @override
+  String healthRenewConfirm(String product, String date, String nextDate) {
+    return 'Bestätigst du die Verabreichung von $product am $date? Ein neuer Eintrag wird erstellt, der bisherige bleibt im Verlauf erhalten. Nächster Termin: $nextDate.';
+  }
+
+  @override
+  String get pdfOptionsTitle => 'PDF anpassen';
+
+  @override
+  String get pdfOptionsHint =>
+      'Wähle die Inhalte aus. Die Tierstammdaten sind immer enthalten; deine Auswahl wird gespeichert.';
+
+  @override
+  String get pdfSelectAll => 'Alles auswählen';
+
+  @override
+  String get pdfSelectNone => 'Alles abwählen';
+
+  @override
+  String get pdfGenerate => 'PDF erstellen';
+
+  @override
+  String get cloudRestore => 'Aus der Cloud wiederherstellen';
+
+  @override
+  String get cloudRestoreHint =>
+      'Wähle eine Datei aus Google Drive, iCloud Drive oder einem anderen verfügbaren Dateidienst.';
+
+  @override
+  String get cloudFolder => 'Lokaler Ordner oder Cloud-Ordner';
+
+  @override
+  String get cloudFolderHint =>
+      'Wähle einen Ordner im Dateisystem. Automatische Backups benötigen dauerhaften Zugriff und laufen beim Öffnen oder Fortsetzen von BauBook.';
+
+  @override
+  String get cloudSaveHint =>
+      'Wähle das Ziel in der Dateiauswahl (Google Drive, iCloud Drive oder ein anderer verfügbarer Dienst).';
+
+  @override
+  String get backupSavedDestination => 'Backup am gewählten Ziel gespeichert';
+
+  @override
+  String get cloudRestoreWebHint =>
+      'Lade das Backup aus der Cloud herunter oder wähle es aus einem synchronisierten Ordner auf deinem Computer.';
+
+  @override
+  String get assistantDeleteClarify =>
+      'Welchen Eintrag soll ich löschen? Nenne mir Tier, Eintragsart und Datum.';
+
+  @override
+  String get assistantPendingCancel =>
+      'Dieser Vorschlag wurde noch nicht gespeichert. Tippe auf Abbrechen, um ihn zu verwerfen.';
+
+  @override
+  String get assistantAlreadyDeleted =>
+      'Dieser Eintrag wurde bereits gelöscht.';
+
+  @override
+  String get assistantRepeatClarify =>
+      'Welchen Eintrag soll ich wiederholen? Nenne mir Eintrag und Tier.';
+
+  @override
+  String get assistantAlreadyRecorded =>
+      'Dieser Eintrag existiert bereits oder wurde für dieses Tier vorgeschlagen. Ich erstelle kein Duplikat.';
+
+  @override
+  String get assistantNoChange =>
+      'In Ordnung, ich habe das Gesundheitsheft nicht geändert.';
+
+  @override
+  String get assistantEntryGone =>
+      'Dieser Eintrag ist nicht mehr verfügbar. Ich habe diese Änderung nicht vorgenommen.';
+
+  @override
+  String get assistantProposalCancelled =>
+      'Ich habe den Vorschlag verworfen. Es wurde kein Eintrag gespeichert oder gelöscht.';
+
+  @override
+  String get assistantUpdateClarify =>
+      'Welchen Eintrag soll ich ändern und was soll ich ändern? Nenne mir Tier, Eintragsart und den richtigen Wert.';
 }

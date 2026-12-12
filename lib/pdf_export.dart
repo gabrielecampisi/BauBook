@@ -1,3 +1,5 @@
+import 'pdf_sections.dart';
+
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -208,11 +210,22 @@ pw.Widget _weightChart(List<Entry> items) {
 }
 
 /// Genera il libretto sanitario in PDF, senza aprire o condividere il file.
-Future<Uint8List> buildDogPdf(Dog dog) async {
-  final qrText = emergencyText(dog);
-  final qrCode = emergencyQrCode(qrText);
+Future<Uint8List> buildDogPdf(
+  Dog dog, {
+  Set<PdfSection> sections = PdfSection.all,
+}) async {
+  final qrText = emergencyText(
+    dog,
+    includeHealth: sections.contains(PdfSection.allergies),
+    includeOwner: sections.contains(PdfSection.owner),
+  );
+  final qrCode = sections.contains(PdfSection.emergencyQr)
+      ? emergencyQrCode(qrText)
+      : null;
   const qrSize = 112.0;
-  final qrQuietZone = qrSize * 4 / (qrCode.moduleCount + 8);
+  final qrQuietZone = qrCode == null
+      ? 0.0
+      : qrSize * 4 / (qrCode.moduleCount + 8);
   // Mantieni Helvetica per i caratteri già supportati; usa un font incluso
   // nell'app esclusivamente per i glifi mancanti, senza cambiare il layout.
   pw.ThemeData? theme;
@@ -230,7 +243,8 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
   final sex = [
     if (dog.sex.isNotEmpty)
       displayKnownValue(dog.sex, const ['Maschio', 'Femmina']),
-    if (dog.sex.isNotEmpty || dog.neutered)
+    if (sections.contains(PdfSection.surgery) &&
+        (dog.sex.isNotEmpty || dog.neutered))
       tr(
         dog.neutered
             ? (dog.sex == 'Femmina' ? 'sterilizzata' : 'sterilizzato')
@@ -272,10 +286,9 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
   };
 
   final weights = dog.of(EntryType.weight);
-  final analyses = dog
-      .of(EntryType.analysis)
-      .where((e) => !e.excludeFromPdf)
-      .toList();
+  final analyses = !sections.contains(PdfSection.analysis)
+      ? <Entry>[]
+      : dog.of(EntryType.analysis).where((e) => !e.excludeFromPdf).toList();
 
   doc.addPage(
     pw.MultiPage(
@@ -344,7 +357,11 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
         );
       },
       build: (_) => [
-        _h('Animale e proprietario'),
+        _h(
+          sections.contains(PdfSection.owner)
+              ? 'Animale e proprietario'
+              : l10n.msgAnagrafica,
+        ),
         pw.Row(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
@@ -358,7 +375,9 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                     '${dog.type.label}${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}',
                   ),
                   _pair(
-                    'Sesso, sterilizzato sì/no',
+                    sections.contains(PdfSection.surgery)
+                        ? 'Sesso, sterilizzato sì/no'
+                        : l10n.msgSesso,
                     sex,
                     'Data di nascita',
                     '${fmtDate(dog.birthDate)} (${dog.age})',
@@ -369,12 +388,13 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                     'Numero di microchip',
                     dog.microchip,
                   ),
-                  _pair(
-                    l10n.msgProprietario,
-                    dog.ownerName,
-                    'Telefono del proprietario',
-                    dog.ownerPhone,
-                  ),
+                  if (sections.contains(PdfSection.owner))
+                    _pair(
+                      l10n.msgProprietario,
+                      dog.ownerName,
+                      'Telefono del proprietario',
+                      dog.ownerPhone,
+                    ),
                 ],
               ),
             ),
@@ -394,243 +414,271 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
                   ),
                   pw.SizedBox(height: 8),
                 ],
-                pw.BarcodeWidget(
-                  barcode: pw.Barcode.qrCode(
-                    errorCorrectLevel: pw.BarcodeQRCorrectionLevel.medium,
+                if (qrCode != null) ...[
+                  pw.BarcodeWidget(
+                    barcode: pw.Barcode.qrCode(
+                      errorCorrectLevel: pw.BarcodeQRCorrectionLevel.medium,
+                    ),
+                    data: qrText,
+                    width: qrSize,
+                    height: qrSize,
+                    padding: pw.EdgeInsets.all(qrQuietZone),
                   ),
-                  data: qrText,
-                  width: qrSize,
-                  height: qrSize,
-                  padding: pw.EdgeInsets.all(qrQuietZone),
-                ),
-                pw.SizedBox(height: 3),
-                pw.Text(
-                  l10n.msgQRDiRiconoscimento,
-                  style: pw.TextStyle(fontSize: 6.5, color: _gray),
-                ),
+                  pw.SizedBox(height: 3),
+                  pw.Text(
+                    l10n.msgQRDiRiconoscimento,
+                    style: pw.TextStyle(fontSize: 6.5, color: _gray),
+                  ),
+                ],
               ],
             ),
           ],
         ),
-        _h('Allergie e malattie croniche'),
-        pw.Row(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Expanded(
-              child: _box('Allergie: alimenti, farmaci, altro', dog.allergies),
-            ),
-            pw.SizedBox(width: 22),
-            pw.Expanded(
-              child: _box(
-                'Malattie croniche ed esigenze particolari',
-                conditions,
+        if (sections.contains(PdfSection.allergies)) ...[
+          _h('Allergie e malattie croniche'),
+          pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.Expanded(
+                child: _box(
+                  'Allergie: alimenti, farmaci, altro',
+                  dog.allergies,
+                ),
               ),
-            ),
-          ],
-        ),
-        _h('Farmaci in corso'),
-        _table(therapyHeaders, [
-          for (final t in therapies.where(ongoing)) therapyRow(t),
-        ], widths: therapyWidths),
-        if (therapies.any((t) => !ongoing(t))) ...[
-          _h('Terapie concluse'),
-          _table(therapyHeaders, [
-            for (final t in therapies.where((t) => !ongoing(t))) therapyRow(t),
-          ], widths: therapyWidths),
+              pw.SizedBox(width: 22),
+              pw.Expanded(
+                child: _box(
+                  'Malattie croniche ed esigenze particolari',
+                  conditions,
+                ),
+              ),
+            ],
+          ),
         ],
-        _h('Veterinari e contatti'),
-        pw.Row(
-          children: [
-            pw.Expanded(
-              flex: 3,
-              child: _field('Veterinario di fiducia e clinica', dog.vetName),
-            ),
-            pw.SizedBox(width: 22),
-            pw.Expanded(
-              flex: 2,
-              child: _field(l10n.msgTelefonoFisso, dog.vetPhone),
-            ),
-            pw.SizedBox(width: 22),
-            pw.Expanded(
-              flex: 2,
-              child: _field(l10n.msgTelefonoMobile, dog.vetMobile),
-            ),
+        if (sections.contains(PdfSection.therapy)) ...[
+          _h('Farmaci in corso'),
+          _table(therapyHeaders, [
+            for (final t in therapies.where(ongoing)) therapyRow(t),
+          ], widths: therapyWidths),
+          if (therapies.any((t) => !ongoing(t))) ...[
+            _h('Terapie concluse'),
+            _table(therapyHeaders, [
+              for (final t in therapies.where((t) => !ongoing(t)))
+                therapyRow(t),
+            ], widths: therapyWidths),
           ],
-        ),
-        if (dog.vetAddress.trim().isNotEmpty)
-          _field(l10n.msgIndirizzoVeterinario, dog.vetAddress),
-        _h('Vaccinazioni'),
-        _table(
-          [l10n.msgData, 'Vaccino', l10n.msgProssimoRichiamo, 'Note'],
-          [
-            for (final e in dog.of(EntryType.vaccine))
-              [
-                fmtDate(e.date),
-                e.displayTitle,
-                e.nextDate == null ? '' : fmtDate(e.nextDate!),
-                e.notes,
-              ],
-          ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.2),
-            1: pw.FlexColumnWidth(2.4),
-            2: pw.FlexColumnWidth(1.5),
-            3: pw.FlexColumnWidth(3),
-          },
-        ),
-        _h('Antiparassitari'),
-        _table(
-          [
-            l10n.msgData,
-            l10n.msgProdotto,
-            l10n.msgTipo,
-            l10n.msgProssimaScadenza,
-            'Note',
-          ],
-          [
-            for (final e in dog.of(EntryType.parasite))
-              [
-                fmtDate(e.date),
-                e.displayTitle,
-                displayKnownValue(e.kind, parasiteKinds),
-                e.nextDate == null ? '' : fmtDate(e.nextDate!),
-                e.notes,
-              ],
-          ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.2),
-            1: pw.FlexColumnWidth(2.2),
-            2: pw.FlexColumnWidth(1.3),
-            3: pw.FlexColumnWidth(1.5),
-            4: pw.FlexColumnWidth(2.6),
-          },
-        ),
-        _h('Sverminazione'),
-        _table(
-          [l10n.msgData, l10n.msgTipo, l10n.msgProssimoRichiamo, 'Note'],
-          [
-            for (final e in dog.of(EntryType.deworming))
-              [
-                fmtDate(e.date),
-                e.displayTitle,
-                e.nextDate == null ? '' : fmtDate(e.nextDate!),
-                e.notes,
-              ],
-          ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.2),
-            1: pw.FlexColumnWidth(2.4),
-            2: pw.FlexColumnWidth(1.5),
-            3: pw.FlexColumnWidth(3),
-          },
-        ),
-        _h('Sterilizzazione e interventi'),
-        _table(
-          [l10n.msgData, l10n.msgTipologia, 'Note'],
-          [
-            for (final e in dog.of(EntryType.surgery))
-              [fmtDate(e.date), e.displayTitle, e.notes],
-          ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.2),
-            1: pw.FlexColumnWidth(2.4),
-            2: pw.FlexColumnWidth(4),
-          },
-        ),
-        _h('Visite veterinarie'),
-        _table(
-          [
-            l10n.msgData,
-            l10n.msgMotivoDellaVisita,
-            l10n.msgCosaEStatoPrescrittoOConsigliato,
-          ],
-          [
-            for (final e in dog.of(EntryType.visit))
-              [
-                '${fmtDate(e.date)}${e.isAppointment && !e.date.isBefore(today) ? '\n(${l10n.msgProgrammata})' : ''}',
-                e.displayTitle,
-                [
-                  if (e.nextDate != null && !e.isAppointment)
-                    l10n.msgProssimaD(fmtDate(e.nextDate!)),
-                  e.notes,
-                ].where((s) => s.isNotEmpty).join('\n'),
-              ],
-          ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.4),
-            1: pw.FlexColumnWidth(2.6),
-            2: pw.FlexColumnWidth(4),
-          },
-        ),
-        if (dog.of(EntryType.fivfelv).isNotEmpty) ...[
-          _h('Test FIV/FeLV'),
+        ],
+        if (sections.contains(PdfSection.vet)) ...[
+          _h('Veterinari e contatti'),
+          pw.Row(
+            children: [
+              pw.Expanded(
+                flex: 3,
+                child: _field('Veterinario di fiducia e clinica', dog.vetName),
+              ),
+              pw.SizedBox(width: 22),
+              pw.Expanded(
+                flex: 2,
+                child: _field(l10n.msgTelefonoFisso, dog.vetPhone),
+              ),
+              pw.SizedBox(width: 22),
+              pw.Expanded(
+                flex: 2,
+                child: _field(l10n.msgTelefonoMobile, dog.vetMobile),
+              ),
+            ],
+          ),
+          if (dog.vetAddress.trim().isNotEmpty)
+            _field(l10n.msgIndirizzoVeterinario, dog.vetAddress),
+        ],
+        if (sections.contains(PdfSection.vaccine)) ...[
+          _h('Vaccinazioni'),
           _table(
-            [l10n.msgData, 'Esito', 'Note'],
+            [l10n.msgData, 'Vaccino', l10n.msgProssimoRichiamo, 'Note'],
             [
-              for (final e in dog.of(EntryType.fivfelv))
-                [fmtDate(e.date), e.displayTitle, e.notes],
+              for (final e in dog.of(EntryType.vaccine))
+                [
+                  fmtDate(e.date),
+                  e.displayTitle,
+                  e.nextDate == null ? '' : fmtDate(e.nextDate!),
+                  e.notes,
+                ],
             ],
             widths: const {
-              0: pw.FlexColumnWidth(1.4),
-              1: pw.FlexColumnWidth(2),
-              2: pw.FlexColumnWidth(3.6),
+              0: pw.FlexColumnWidth(1.2),
+              1: pw.FlexColumnWidth(2.4),
+              2: pw.FlexColumnWidth(1.5),
+              3: pw.FlexColumnWidth(3),
             },
           ),
         ],
-        _h(l10n.msgPeso),
-        if (weights.length >= 2) ...[
-          _weightChart(weights),
-          pw.SizedBox(height: 8),
+        if (sections.contains(PdfSection.parasite)) ...[
+          _h('Antiparassitari'),
+          _table(
+            [
+              l10n.msgData,
+              l10n.msgProdotto,
+              l10n.msgTipo,
+              l10n.msgProssimaScadenza,
+              'Note',
+            ],
+            [
+              for (final e in dog.of(EntryType.parasite))
+                [
+                  fmtDate(e.date),
+                  e.displayTitle,
+                  displayKnownValue(e.kind, parasiteKinds),
+                  e.nextDate == null ? '' : fmtDate(e.nextDate!),
+                  e.notes,
+                ],
+            ],
+            widths: const {
+              0: pw.FlexColumnWidth(1.2),
+              1: pw.FlexColumnWidth(2.2),
+              2: pw.FlexColumnWidth(1.3),
+              3: pw.FlexColumnWidth(1.5),
+              4: pw.FlexColumnWidth(2.6),
+            },
+          ),
         ],
-        _table(
-          [
-            l10n.msgData,
-            RegionalFormats.current.weightLabel,
-            'Variazione',
-            'Note',
-          ],
-          [
-            for (var i = 0; i < weights.length; i++)
+        if (sections.contains(PdfSection.deworming)) ...[
+          _h('Sverminazione'),
+          _table(
+            [l10n.msgData, l10n.msgTipo, l10n.msgProssimoRichiamo, 'Note'],
+            [
+              for (final e in dog.of(EntryType.deworming))
+                [
+                  fmtDate(e.date),
+                  e.displayTitle,
+                  e.nextDate == null ? '' : fmtDate(e.nextDate!),
+                  e.notes,
+                ],
+            ],
+            widths: const {
+              0: pw.FlexColumnWidth(1.2),
+              1: pw.FlexColumnWidth(2.4),
+              2: pw.FlexColumnWidth(1.5),
+              3: pw.FlexColumnWidth(3),
+            },
+          ),
+        ],
+        if (sections.contains(PdfSection.surgery)) ...[
+          _h('Sterilizzazione e interventi'),
+          _table(
+            [l10n.msgData, l10n.msgTipologia, 'Note'],
+            [
+              for (final e in dog.of(EntryType.surgery))
+                [fmtDate(e.date), e.displayTitle, e.notes],
+            ],
+            widths: const {
+              0: pw.FlexColumnWidth(1.2),
+              1: pw.FlexColumnWidth(2.4),
+              2: pw.FlexColumnWidth(4),
+            },
+          ),
+        ],
+        if (sections.contains(PdfSection.visit)) ...[
+          _h('Visite veterinarie'),
+          _table(
+            [
+              l10n.msgData,
+              l10n.msgMotivoDellaVisita,
+              l10n.msgCosaEStatoPrescrittoOConsigliato,
+            ],
+            [
+              for (final e in dog.of(EntryType.visit))
+                [
+                  '${fmtDate(e.date)}${e.isAppointment && !e.date.isBefore(today) ? '\n(${l10n.msgProgrammata})' : ''}',
+                  e.displayTitle,
+                  [
+                    if (e.nextDate != null && !e.isAppointment)
+                      l10n.msgProssimaD(fmtDate(e.nextDate!)),
+                    e.notes,
+                  ].where((s) => s.isNotEmpty).join('\n'),
+                ],
+            ],
+            widths: const {
+              0: pw.FlexColumnWidth(1.4),
+              1: pw.FlexColumnWidth(2.6),
+              2: pw.FlexColumnWidth(4),
+            },
+          ),
+        ],
+        if (sections.contains(PdfSection.fivfelv)) ...[
+          if (dog.of(EntryType.fivfelv).isNotEmpty) ...[
+            _h('Test FIV/FeLV'),
+            _table(
+              [l10n.msgData, 'Esito', 'Note'],
               [
-                fmtDate(weights[i].date),
-                weights[i].value == null
-                    ? '-'
-                    : RegionalFormats.current.number(weights[i].value!),
-                i + 1 < weights.length &&
-                        weights[i].value != null &&
-                        weights[i + 1].value != null
-                    ? RegionalFormats.current.weightText(
-                        (weights[i].value ?? 0) - (weights[i + 1].value ?? 0),
-                        decimals: 1,
-                      )
-                    : '',
-                weights[i].notes,
+                for (final e in dog.of(EntryType.fivfelv))
+                  [fmtDate(e.date), e.displayTitle, e.notes],
               ],
+              widths: const {
+                0: pw.FlexColumnWidth(1.4),
+                1: pw.FlexColumnWidth(2),
+                2: pw.FlexColumnWidth(3.6),
+              },
+            ),
           ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.4),
-            1: pw.FlexColumnWidth(1.2),
-            2: pw.FlexColumnWidth(1.2),
-            3: pw.FlexColumnWidth(3.5),
-          },
-        ),
-        _h('Esami e documenti'),
-        _table(
-          [l10n.msgData, l10n.msgEsameODocumento, l10n.msgDoveSiTrova],
-          [
-            for (final e in analyses)
-              [
-                fmtDate(e.date),
-                e.title.isEmpty ? l10n.msgAnalisi : e.displayTitle,
-                e.attachments.isEmpty ? '' : l10n.msgAllegatoPaginaDedicata,
-              ],
+        ],
+        if (sections.contains(PdfSection.weight)) ...[
+          _h(l10n.msgPeso),
+          if (weights.length >= 2) ...[
+            _weightChart(weights),
+            pw.SizedBox(height: 8),
           ],
-          widths: const {
-            0: pw.FlexColumnWidth(1.4),
-            1: pw.FlexColumnWidth(3.4),
-            2: pw.FlexColumnWidth(2.4),
-          },
-        ),
+          _table(
+            [
+              l10n.msgData,
+              RegionalFormats.current.weightLabel,
+              'Variazione',
+              'Note',
+            ],
+            [
+              for (var i = 0; i < weights.length; i++)
+                [
+                  fmtDate(weights[i].date),
+                  weights[i].value == null
+                      ? '-'
+                      : RegionalFormats.current.number(weights[i].value!),
+                  i + 1 < weights.length &&
+                          weights[i].value != null &&
+                          weights[i + 1].value != null
+                      ? RegionalFormats.current.weightText(
+                          (weights[i].value ?? 0) - (weights[i + 1].value ?? 0),
+                          decimals: 1,
+                        )
+                      : '',
+                  weights[i].notes,
+                ],
+            ],
+            widths: const {
+              0: pw.FlexColumnWidth(1.4),
+              1: pw.FlexColumnWidth(1.2),
+              2: pw.FlexColumnWidth(1.2),
+              3: pw.FlexColumnWidth(3.5),
+            },
+          ),
+        ],
+        if (sections.contains(PdfSection.analysis)) ...[
+          _h('Esami e documenti'),
+          _table(
+            [l10n.msgData, l10n.msgEsameODocumento, l10n.msgDoveSiTrova],
+            [
+              for (final e in analyses)
+                [
+                  fmtDate(e.date),
+                  e.title.isEmpty ? l10n.msgAnalisi : e.displayTitle,
+                  e.attachments.isEmpty ? '' : l10n.msgAllegatoPaginaDedicata,
+                ],
+            ],
+            widths: const {
+              0: pw.FlexColumnWidth(1.4),
+              1: pw.FlexColumnWidth(3.4),
+              2: pw.FlexColumnWidth(2.4),
+            },
+          ),
+        ],
       ],
     ),
   );
@@ -745,8 +793,11 @@ Future<Uint8List> buildDogPdf(Dog dog) async {
   return doc.save();
 }
 
-Future<void> exportDogPdf(Dog dog) async {
-  final bytes = await buildDogPdf(dog);
+Future<void> exportDogPdf(
+  Dog dog, {
+  Set<PdfSection> sections = PdfSection.all,
+}) async {
+  final bytes = await buildDogPdf(dog, sections: sections);
   final safeName = dog.name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_');
   final name = 'baubook_$safeName.pdf';
   if (kIsWeb) {

@@ -12,7 +12,11 @@ import '../models.dart';
 import '../theme.dart';
 import '../l10n.dart';
 
-String emergencyText(Dog d) {
+String emergencyText(
+  Dog d, {
+  bool includeHealth = true,
+  bool includeOwner = true,
+}) {
   final species = switch (d.type) {
     AnimalType.dog => 'Cane / Dog',
     AnimalType.cat => 'Gatto / Cat',
@@ -28,11 +32,16 @@ String emergencyText(Dog d) {
     'Nome / Name: ${d.name}',
     if (d.breed.isNotEmpty) 'Razza / Breed: ${d.breed}',
     if (d.microchip.isNotEmpty) 'Microchip: ${d.microchip}',
-    if (d.bloodType.isNotEmpty) 'Gruppo sanguigno / Blood type: $bloodType',
-    if (d.allergies.isNotEmpty) 'Allergie / Allergies: ${d.allergies}',
-    if (d.conditions.isNotEmpty) 'Patologie / Conditions: ${d.conditions}',
-    if (d.ownerName.isNotEmpty) 'Proprietario / Owner: ${d.ownerName}',
-    if (d.ownerPhone.isNotEmpty) 'Telefono / Phone: ${d.ownerPhone}',
+    if (includeHealth && d.bloodType.isNotEmpty)
+      'Gruppo sanguigno / Blood type: $bloodType',
+    if (includeHealth && d.allergies.isNotEmpty)
+      'Allergie / Allergies: ${d.allergies}',
+    if (includeHealth && d.conditions.isNotEmpty)
+      'Patologie / Conditions: ${d.conditions}',
+    if (includeOwner && d.ownerName.isNotEmpty)
+      'Proprietario / Owner: ${d.ownerName}',
+    if (includeOwner && d.ownerPhone.isNotEmpty)
+      'Telefono / Phone: ${d.ownerPhone}',
   ];
   return lines.join('\n');
 }
@@ -305,20 +314,18 @@ class _QrScreenState extends State<QrScreen> {
           ),
           const SizedBox(height: 16),
           BauPrimaryButton(
-            label: kIsWeb ? l10n.msgScaricaPNG : l10n.msgSalvaPNG,
+            label: l10n.msgSalvaPNG,
             leading: Icons.download_rounded,
             onTap: _busy ? null : _save,
           ),
-          if (!kIsWeb) ...[
-            const SizedBox(height: 10),
-            Align(
-              child: BauSecondaryButton(
-                label: l10n.msgCondividi,
-                icon: Icons.ios_share,
-                onTap: _busy ? null : _share,
-              ),
+          const SizedBox(height: 10),
+          Align(
+            child: BauSecondaryButton(
+              label: l10n.msgCondividi,
+              icon: Icons.ios_share,
+              onTap: _busy ? null : _share,
             ),
-          ],
+          ),
           if (_busy)
             const Padding(
               padding: EdgeInsets.only(top: 12),

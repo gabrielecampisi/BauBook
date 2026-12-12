@@ -1543,7 +1543,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String msgProssimaDoseD(String d) {
-    return 'Next dose: $d';
+    return 'Next administration: $d';
   }
 
   @override
@@ -3135,6 +3135,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String get muffinVetNotice => 'Information to check with a veterinarian.';
 
   @override
-  String get muffinUnverifiedNotice =>
-      'Unverified content: check it with a reliable source or a veterinarian.';
+  String get healthRenewed => 'Next dose recorded';
+
+  @override
+  String healthRenewConfirm(String product, String date, String nextDate) {
+    return 'Confirm that $product was administered on $date? A new record will be created and the previous one kept in the history. Next administration: $nextDate.';
+  }
+
+  @override
+  String get pdfOptionsTitle => 'Customize PDF';
+
+  @override
+  String get pdfOptionsHint =>
+      'Choose what to include. The animal profile is always included and your choices are remembered.';
+
+  @override
+  String get pdfSelectAll => 'Select all';
+
+  @override
+  String get pdfSelectNone => 'Deselect all';
+
+  @override
+  String get pdfGenerate => 'Generate PDF';
+
+  @override
+  String get cloudRestore => 'Restore from cloud';
+
+  @override
+  String get cloudRestoreHint =>
+      'Choose a file from Google Drive, iCloud Drive or another available file provider.';
+
+  @override
+  String get cloudFolder => 'Local or cloud folder';
+
+  @override
+  String get cloudFolderHint =>
+      'Choose a folder in the system Files picker. Automatic backups require persistent access and run when BauBook opens or resumes.';
+
+  @override
+  String get cloudSaveHint =>
+      'Choose the destination in Files (Google Drive, iCloud Drive or another available provider).';
+
+  @override
+  String get backupSavedDestination =>
+      'Backup saved to the selected destination';
+
+  @override
+  String get cloudRestoreWebHint =>
+      'Download the backup from the cloud or select it from a synced folder on your computer.';
+
+  @override
+  String get assistantDeleteClarify =>
+      'Which entry should I delete? Tell me the animal, entry type and date.';
+
+  @override
+  String get assistantPendingCancel =>
+      'That proposal has not been saved yet. Tap Cancel on the proposal to discard it.';
+
+  @override
+  String get assistantAlreadyDeleted => 'That entry has already been deleted.';
+
+  @override
+  String get assistantRepeatClarify =>
+      'Which entry should I repeat? Tell me the entry and animal.';
+
+  @override
+  String get assistantAlreadyRecorded =>
+      'This entry already exists or has been proposed for this animal. I will not create a duplicate.';
+
+  @override
+  String get assistantNoChange => 'Okay, I have not changed your record.';
+
+  @override
+  String get assistantEntryGone =>
+      'This entry is no longer available. I have not applied this change.';
+
+  @override
+  String get assistantProposalCancelled =>
+      'I cancelled the proposal. No entry was saved or deleted.';
+
+  @override
+  String get assistantUpdateClarify =>
+      'Which entry should I update and what should I change? Tell me the animal, entry type and correct detail.';
 }

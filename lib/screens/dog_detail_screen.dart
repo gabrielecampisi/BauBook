@@ -26,7 +26,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../bau_design.dart';
 import '../models.dart';
 import '../screenshot_mode.dart';
-import '../pdf_export.dart';
+import 'pdf_options_screen.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../utils.dart';
@@ -165,7 +165,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
                 color: Colors.transparent,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(22),
-                  onTap: () => exportDogPdf(dog),
+                  onTap: () => openDogPdfOptions(context, dog),
                   child: Ink(
                     width: 44,
                     height: 44,
@@ -760,7 +760,7 @@ class _SummaryState extends State<_Summary> {
                       ),
                       icon: const Icon(Icons.picture_as_pdf_rounded, size: 19),
                       label: const Text('PDF'),
-                      onPressed: () => exportDogPdf(dog),
+                      onPressed: () => openDogPdfOptions(context, dog),
                     ),
                   ),
                 ],
@@ -1680,7 +1680,9 @@ class _EntryListState extends State<EntryList> {
                   }
                 }),
                 child: Text(
-                  _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
+                  _sel.length == _withFile.length
+                      ? l10n.pdfSelectNone
+                      : l10n.pdfSelectAll,
                 ),
               ),
               TextButton(onPressed: _exit, child: Text(l10n.msgFine)),
@@ -1764,7 +1766,9 @@ class _EntryListState extends State<EntryList> {
                           }
                         }),
                         child: Text(
-                          _sel.length == _withFile.length ? 'Nessuno' : 'Tutti',
+                          _sel.length == _withFile.length
+                              ? l10n.pdfSelectNone
+                              : l10n.pdfSelectAll,
                         ),
                       ),
                       TextButton(onPressed: _exit, child: Text(l10n.msgFine)),
@@ -1933,6 +1937,86 @@ class _TherapyTracker extends StatelessWidget {
       ),
     );
   }
+}
+
+class _RenewEntryButton extends StatefulWidget {
+  const _RenewEntryButton({super.key, required this.dog, required this.entry});
+  final Dog dog;
+  final Entry entry;
+
+  @override
+  State<_RenewEntryButton> createState() => _RenewEntryButtonState();
+}
+
+class _RenewEntryButtonState extends State<_RenewEntryButton> {
+  bool _busy = false;
+
+  Future<void> _renew() async {
+    if (_busy || widget.entry.renewed) return;
+    final store = context.read<AppStore>();
+    final dog = widget.dog;
+    final entry = widget.entry;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final months = entryRepeatMonths(entry);
+    if (months == null) return;
+    setState(() => _busy = true);
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.msgSomministrato),
+          content: Text(
+            l10n.healthRenewConfirm(
+              entry.displayTitle,
+              fmtDate(today),
+              fmtDate(addMonths(today, months)),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.msgAnnulla),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.msgConferma),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      final next = await store.advanceEntry(dog, entry, administeredOn: today);
+      if (!mounted || next == null) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        muffinToast(
+          kind: BauToastKind.success,
+          content: Text(l10n.msgProssimaDoseD(fmtDate(next))),
+        ),
+      );
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: TextButton.icon(
+      style: _entryActionStyle(Pal.green),
+      icon: _busy
+          ? const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.check_circle_outline, size: 18),
+      label: Text(l10n.msgSomministrato),
+      onPressed: _busy ? null : _renew,
+    ),
+  );
 }
 
 class _EntryCard extends StatelessWidget {
@@ -2150,32 +2234,31 @@ class _EntryCard extends StatelessWidget {
               l10n.msgEsclusaDalPDF,
               style: const TextStyle(fontSize: 12, color: Pal.blue),
             ),
+          if (e.renewed)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                l10n.healthRenewed,
+                style: const TextStyle(fontSize: 12, color: Pal.green),
+              ),
+            ),
           if (e.type == EntryType.therapy) _TherapyTracker(dog: dog, entry: e),
           // Wrap: se lo spazio non basta i pulsanti vanno a capo invece di uscire dal bordo.
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              if (entryRepeatMonths(e) != null)
+              if (!e.renewed &&
+                  const [
+                    EntryType.vaccine,
+                    EntryType.parasite,
+                    EntryType.deworming,
+                  ].contains(e.type) &&
+                  entryRepeatMonths(e) != null)
                 Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: TextButton.icon(
-                      style: _entryActionStyle(Pal.green),
-                      icon: const Icon(Icons.check_circle_outline, size: 18),
-                      label: Text(l10n.msgSomministrato),
-                      onPressed: () async {
-                        final next = await context
-                            .read<AppStore>()
-                            .advanceEntry(dog, e);
-                        if (!context.mounted || next == null) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          muffinToast(
-                            kind: BauToastKind.success,
-                            content: Text(l10n.msgProssimaDoseD(fmtDate(next))),
-                          ),
-                        );
-                      },
-                    ),
+                  child: _RenewEntryButton(
+                    key: ValueKey('renew-${e.id}'),
+                    dog: dog,
+                    entry: e,
                   ),
                 ),
               if (e.nextDate != null)
@@ -2691,10 +2774,11 @@ class _EntrySheetState extends State<EntrySheet> {
   bool get _appointment => widget.type == EntryType.visit && _future;
 
   bool get _hasNext =>
-      widget.type == EntryType.vaccine ||
-      widget.type == EntryType.parasite ||
-      widget.type == EntryType.deworming ||
-      widget.type == EntryType.visit;
+      widget.entry?.renewed != true &&
+      (widget.type == EntryType.vaccine ||
+          widget.type == EntryType.parasite ||
+          widget.type == EntryType.deworming ||
+          widget.type == EntryType.visit);
 
   /// Peso più recente del cane, base per il calcolo della dose.
   double? get _dogWeight {

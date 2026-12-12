@@ -1553,7 +1553,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String msgProssimaDoseD(String d) {
-    return 'Prossima dose: $d';
+    return 'Prossima Somministrazione: $d';
   }
 
   @override
@@ -3149,6 +3149,86 @@ class AppLocalizationsIt extends AppLocalizations {
       'Informazione da verificare con il veterinario.';
 
   @override
-  String get muffinUnverifiedNotice =>
-      'Contenuto non verificato: controllalo con una fonte attendibile o con il veterinario.';
+  String get healthRenewed => 'Somministrazione successiva registrata';
+
+  @override
+  String healthRenewConfirm(String product, String date, String nextDate) {
+    return 'Confermi di aver somministrato $product il $date? Verrà creato un nuovo record, conservando quello precedente nello storico. Prossimo richiamo: $nextDate.';
+  }
+
+  @override
+  String get pdfOptionsTitle => 'Personalizza il PDF';
+
+  @override
+  String get pdfOptionsHint =>
+      'Scegli cosa includere nel libretto. L’anagrafica è sempre presente e la scelta viene ricordata.';
+
+  @override
+  String get pdfSelectAll => 'Seleziona tutto';
+
+  @override
+  String get pdfSelectNone => 'Deseleziona tutto';
+
+  @override
+  String get pdfGenerate => 'Genera PDF';
+
+  @override
+  String get cloudRestore => 'Ripristina da cloud';
+
+  @override
+  String get cloudRestoreHint =>
+      'Scegli un file da Google Drive, iCloud Drive o un altro servizio disponibile in File.';
+
+  @override
+  String get cloudFolder => 'Cartella locale o cloud';
+
+  @override
+  String get cloudFolderHint =>
+      'Seleziona una cartella nel sistema File. La copia automatica riesce solo se il servizio consente l’accesso persistente; viene eseguita quando BauBook è aperta o riprende l’attività.';
+
+  @override
+  String get cloudSaveHint =>
+      'Scegli la destinazione in File (Google Drive, iCloud Drive o un altro servizio disponibile).';
+
+  @override
+  String get backupSavedDestination =>
+      'Backup salvato nella destinazione scelta';
+
+  @override
+  String get cloudRestoreWebHint =>
+      'Scarica il backup dal cloud, oppure selezionalo da una cartella sincronizzata sul computer.';
+
+  @override
+  String get assistantDeleteClarify =>
+      'Quale voce vuoi eliminare? Indicami l’animale, il tipo di voce e la data.';
+
+  @override
+  String get assistantPendingCancel =>
+      'Quella proposta non è ancora salvata. Premi Annulla sulla proposta per scartarla.';
+
+  @override
+  String get assistantAlreadyDeleted => 'Quella voce è già stata eliminata.';
+
+  @override
+  String get assistantRepeatClarify =>
+      'Quale registrazione vuoi ripetere? Indicami la voce e l’animale.';
+
+  @override
+  String get assistantAlreadyRecorded =>
+      'Questa registrazione è già presente o già proposta per questo animale. Non ne creo un duplicato.';
+
+  @override
+  String get assistantNoChange => 'Va bene, non ho modificato il libretto.';
+
+  @override
+  String get assistantEntryGone =>
+      'La voce non è più disponibile. Non ho eseguito questa modifica.';
+
+  @override
+  String get assistantProposalCancelled =>
+      'Ho annullato la proposta. Nessuna voce è stata salvata o eliminata.';
+
+  @override
+  String get assistantUpdateClarify =>
+      'Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto.';
 }

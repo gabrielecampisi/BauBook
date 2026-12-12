@@ -71,7 +71,12 @@ class _Msg {
   bool resolved = false;
   bool saving = false;
   int applied = 0;
+  AssistantExchange? exchange;
   _Msg(this.user, this.text, [this.actions = const []]);
+  void syncExchange() {
+    exchange?.applied = applied;
+    exchange?.resolved = resolved;
+  }
 }
 
 class AssistantScreen extends StatefulWidget {
@@ -87,7 +92,22 @@ class _AssistantScreenState extends State<AssistantScreen> {
   final _scroll = ScrollController();
   final _msgs = <_Msg>[];
   bool _busy = false;
-  String _pendingClarification = '';
+  final _conversation = <AssistantExchange>[];
+  AiProvider? _conversationProvider;
+  String? _conversationEndpoint;
+
+  void _syncProvider(AppStore store) {
+    final endpoint = store.provider == AiProvider.custom
+        ? store.customBaseUrl
+        : '';
+    if (_conversationProvider != store.provider ||
+        _conversationEndpoint != endpoint) {
+      _conversation.clear();
+      _conversationProvider = store.provider;
+      _conversationEndpoint = endpoint;
+    }
+  }
+
   final _speech = stt.SpeechToText();
   bool _listening = false;
 
@@ -258,15 +278,14 @@ class _AssistantScreenState extends State<AssistantScreen> {
 
   Future<void> _send() async {
     final text = _ctrl.text.trim();
-    if (text.isEmpty || _busy) return;
+    if (text.isEmpty || _busy || _msgs.any((m) => m.saving)) return;
     final store = context.read<AppStore>();
-    final clarification = GeminiService.canClarify(text, store.dogs)
-        ? _pendingClarification
-        : '';
-    if (GeminiService.asksCapabilities(text) ||
-        (!GeminiService.recognisesPrompt(text, store.dogs) &&
-            clarification.isEmpty)) {
-      _pendingClarification = '';
+    _syncProvider(store);
+    if (!GeminiService.acceptsMessage(
+      text,
+      store.dogs,
+      conversation: _conversation,
+    )) {
       _showCapabilities(text);
       return;
     }
@@ -279,6 +298,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
       }
       if (store.activeKey.isEmpty || !mounted) return;
     }
+    _syncProvider(store);
     if (store.dogs.isEmpty) {
       setState(
         () => _msgs.add(_Msg(false, l10n.msgAggiungiPrimaAlmenoUnAnimale)),
@@ -299,7 +319,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         store.newId,
         customModels: store.modelsFor(store.provider),
         customBaseUrl: store.customBaseUrl,
-        previousRequest: clarification,
+        conversation: List.of(_conversation),
         privateValues: [
           store.defaultOwnerName,
           store.defaultOwnerPhone,
@@ -315,13 +335,59 @@ class _AssistantScreenState extends State<AssistantScreen> {
           ],
         ],
       );
-      _pendingClarification =
-          r.actions.isEmpty &&
-              r.text.trim().endsWith('?') &&
-              r.text != GeminiService.supportedCapabilities
-          ? (clarification.isEmpty ? text : '$clarification $text')
-          : '';
-      _msgs.add(_Msg(false, r.text, r.actions));
+      if (!mounted) return;
+      if (r.text != GeminiService.supportedCapabilities) {
+        final cancelled = r.cancelledProposal;
+        if (cancelled != null) {
+          final pending = _msgs
+              .where((m) => identical(m.exchange, cancelled))
+              .firstOrNull;
+          if (pending != null && !pending.resolved && pending.applied == 0) {
+            pending.resolved = true;
+            pending.syncExchange();
+          }
+        }
+        if (r.actions.isNotEmpty && GeminiService.revisesProposal(text)) {
+          // Un'eventuale proposta sostitutiva rende quella precedente
+          // non confermabile. Non tocchiamo operazioni già salvate.
+          final previous = _msgs.reversed
+              .where(
+                (m) =>
+                    m.exchange == _conversation.lastOrNull &&
+                    m.actions.isNotEmpty &&
+                    !m.resolved &&
+                    !m.saving &&
+                    m.applied == 0,
+              )
+              .firstOrNull;
+          if (previous != null &&
+              previous.actions.length == r.actions.length &&
+              previous.actions.every(
+                (old) => r.actions.any(
+                  (next) =>
+                      old.kind == next.kind &&
+                      old.template.type == next.template.type &&
+                      (old.kind == ActionKind.add
+                          ? (previous.actions.length == 1 ||
+                                old.dogs.any(
+                                  (d) => next.dogs.any((n) => n.id == d.id),
+                                ))
+                          : old.target?.id == next.target?.id),
+                ),
+              )) {
+            previous.resolved = true;
+            previous.syncExchange();
+          }
+        }
+        final exchange = AssistantExchange(text, r);
+        _conversation.add(exchange);
+        if (_conversation.length > GeminiService.maxLocalConversationTurns) {
+          _conversation.removeAt(0);
+        }
+        _msgs.add(_Msg(false, r.text, r.actions)..exchange = exchange);
+      } else {
+        _msgs.add(_Msg(false, r.text));
+      }
     } on AssistantException catch (error) {
       _msgs.add(_Msg(false, error.message));
     } catch (error) {
@@ -501,19 +567,20 @@ class _AssistantScreenState extends State<AssistantScreen> {
                           if (url.isEmpty || !validUrl) {
                             return setD(
                               () => err = url.isEmpty
-                                  ? 'Inserisci l\'URL endpoint del provider.'
-                                  : 'URL non valido: serve http:// o https:// con un host.',
+                                  ? l10n.msgInserisciLURLEndpointDelProvider
+                                  : l10n.msgURLNonValidoServeHttpOHttps,
                             );
                           }
                           if (key.isEmpty) {
                             return setD(
                               () =>
-                                  err = 'Inserisci la chiave API del provider.',
+                                  err = l10n.msgInserisciLaChiaveAPIDelProvider,
                             );
                           }
                           if (model.isEmpty) {
                             return setD(
-                              () => err = 'Indica almeno un modello da usare (es. gpt-4o-mini).',
+                              () =>
+                                  err = l10n.msgIndicaAlmenoUnModelloDaUsareEs,
                             );
                           }
                         }
@@ -554,7 +621,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
   }
 
   Future<void> _confirm(_Msg m) async {
-    if (m.saving || m.resolved) return;
+    if (_busy || m.saving || m.resolved) return;
     setState(() => m.saving = true);
     try {
       final store = context.read<AppStore>();
@@ -568,18 +635,38 @@ class _AssistantScreenState extends State<AssistantScreen> {
               await store.saveEntryForAll(a.template, dogsList: dogs);
             }
           case ActionKind.update:
-            await store.updateEntry(a.dogs.first, a.target!, a.patch);
           case ActionKind.delete:
-            await store.deleteEntry(a.dogs.first, a.target!);
+            final dog = store.dogs
+                .where((d) => d.id == a.dogs.first.id)
+                .firstOrNull;
+            final live = dog?.entries
+                .where((e) => e.id == a.target?.id)
+                .firstOrNull;
+            if (dog == null || live == null) {
+              throw AssistantException(l10n.assistantEntryGone);
+            }
+            if (a.kind == ActionKind.update) {
+              await store.updateEntry(dog, live, a.patch);
+            } else {
+              await store.deleteEntry(dog, live);
+            }
         }
         m.applied++;
+        m.syncExchange();
       }
       if (!mounted) return;
       setState(() {
         m.resolved = true;
+        m.syncExchange();
         final n = m.actions.length;
         _msgs.add(_Msg(false, l10n.assistantUpdated(n)));
       });
+    } on AssistantException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          muffinToast(content: Text(error.message), kind: BauToastKind.warning),
+        );
+      }
     } catch (error) {
       if (mounted) showSaveError(context, error);
     } finally {
@@ -794,16 +881,19 @@ class _AssistantScreenState extends State<AssistantScreen> {
                       child: BauPrimaryButton(
                         label: l10n.msgConferma,
                         busy: m.saving,
-                        onTap: () => _confirm(m),
+                        onTap: _busy ? null : () => _confirm(m),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: BauSecondaryButton(
                         label: l10n.msgAnnulla,
-                        onTap: m.saving
+                        onTap: m.saving || _busy
                             ? null
-                            : () => setState(() => m.resolved = true),
+                            : () => setState(() {
+                                m.resolved = true;
+                                m.syncExchange();
+                              }),
                       ),
                     ),
                   ],
