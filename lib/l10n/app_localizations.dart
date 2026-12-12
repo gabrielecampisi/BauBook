@@ -5142,6 +5142,12 @@ abstract class AppLocalizations {
   /// **'Confermi di aver somministrato {product} il {date}? Verrà creato un nuovo record, conservando quello precedente nello storico. Prossimo richiamo: {nextDate}.'**
   String healthRenewConfirm(String product, String date, String nextDate);
 
+  /// No description provided for @pdfHealthRecordTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Libretto Sanitario di {name}'**
+  String pdfHealthRecordTitle(String name);
+
   /// No description provided for @pdfOptionsTitle.
   ///
   /// In it, this message translates to:

@@ -1290,7 +1290,7 @@ class GeminiService {
           names.contains('*') ||
           names.contains('tutti') ||
           (names.isEmpty && dogs.length == 1);
-      final selected = all
+      final targets = all
           ? List<Dog>.from(dogs)
           : privacy.animals.entries
                 .where((a) => names.contains(a.key.toLowerCase()))
@@ -1304,7 +1304,7 @@ class GeminiService {
       }
       final type = _parseType(a['type']);
       final date = _d(a['date']);
-      if (selected.isEmpty || type == null || date == null) continue;
+      if (targets.isEmpty || type == null || date == null) continue;
       final weight = finiteNumber(a['weight'] ?? a['weight_kg']);
       final title = privacy.decode((a['title'] ?? '').toString());
       final end = _d(a['end_date']);
@@ -1323,7 +1323,7 @@ class GeminiService {
       }
       actions.add(
         ProposedAction(
-          selected,
+          targets,
           Entry(
             id: newId(),
             type: type,

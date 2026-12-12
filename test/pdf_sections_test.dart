@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:baubook/gemini_service.dart';
+import 'package:baubook/l10n.dart';
 import 'package:baubook/models.dart';
 import 'package:baubook/pdf_export.dart';
 import 'package:baubook/pdf_sections.dart';
@@ -136,5 +137,64 @@ void main() {
     );
     expect(profile.value, isTrue);
     expect(profile.onChanged, isNull);
+  });
+
+  test('PDF title includes the unmodified name in all five languages', () {
+    final original = L10n.code;
+    addTearDown(() => L10n.code = original);
+    for (final (code, expected) in [
+      ('it', 'Libretto Sanitario di Harry'),
+      ('en', 'Health Record for Harry'),
+      ('de', 'Gesundheitspass für Harry'),
+      ('es', 'Cartilla sanitaria de Harry'),
+      ('fr', 'Carnet de santé de Harry'),
+    ]) {
+      L10n.code = code;
+      expect(l10n.pdfHealthRecordTitle('Harry'), expected);
+      expect(l10n.pdfHealthRecordTitle('Éloïse'), contains('Éloïse'));
+    }
+  });
+
+  testWidgets('PDF selection retains all options and supports bulk selection', (
+    tester,
+  ) async {
+    final store = AppStore()..pdfSections = {PdfSection.vaccine};
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: store,
+        child: MaterialApp(home: PdfOptionsScreen(dog: sample())),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byType(CheckboxListTile),
+      findsNWidgets(PdfSection.values.length + 1),
+    );
+    await tester.tap(find.text(l10n.pdfSelectAll));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
+          .every((tile) => tile.value == true),
+      isTrue,
+    );
+    await tester.tap(find.text(l10n.pdfSelectNone));
+    await tester.pumpAndSettle();
+    final tiles = tester
+        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
+        .toList();
+    expect(tiles.first.value, isTrue);
+    expect(tiles.first.onChanged, isNull);
+    expect(tiles.skip(1).every((tile) => tile.value == false), isTrue);
+    final vaccine = find.byKey(const ValueKey('pdf-vaccine'));
+    await tester.ensureVisible(vaccine);
+    await tester.pumpAndSettle();
+    await tester.tap(vaccine);
+    await tester.pumpAndSettle();
+    expect(tester.widget<CheckboxListTile>(vaccine).value, isTrue);
+    expect(store.pdfSections, {PdfSection.vaccine});
+    expect(tester.takeException(), isNull);
   });
 }

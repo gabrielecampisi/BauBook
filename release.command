@@ -252,6 +252,10 @@ else
     || fail "creazione della release GitHub non riuscita"
 fi
 echo "Release: $(gh release view "$TAG" --json url -q .url)"
+# Link diretto all'IPA, da dare a chi deve installare l'app su iPhone.
+IOS_URL=$(gh release view "$TAG" --json assets \
+  -q ".assets[] | select(.name == \"BauBook-$NEW_NAME-ios.ipa\") | .url")
+echo "iOS (IPA): ${IOS_URL:-link non disponibile}"
 
 # --- 9. Play Store ---------------------------------------------------------
 if [ "$DO_PLAY" = "1" ]; then
@@ -269,6 +273,7 @@ fi
 say "Pubblicazione finita"
 echo "Versione $NEW_NAME (build $NEW_CODE) pronta."
 echo "File in $DIST"
+echo "Installazione iOS (IPA): ${IOS_URL:-link non disponibile}"
 echo "Log: $LOG"
 
 if [ "$DO_SHUTDOWN" = "1" ]; then

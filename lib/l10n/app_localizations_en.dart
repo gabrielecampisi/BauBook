@@ -3143,6 +3143,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pdfHealthRecordTitle(String name) {
+    return 'Health Record for $name';
+  }
+
+  @override
   String get pdfOptionsTitle => 'Customize PDF';
 
   @override

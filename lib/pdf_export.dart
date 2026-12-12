@@ -235,7 +235,8 @@ Future<Uint8List> buildDogPdf(
     );
     theme = pw.ThemeData.withFont(fontFallback: [fallback]);
   } catch (_) {}
-  final doc = pw.Document(theme: theme);
+  final title = l10n.pdfHealthRecordTitle(dog.name);
+  final doc = pw.Document(theme: theme, title: title);
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final photo = _image(dog.photoPath);
@@ -307,21 +308,19 @@ Future<Uint8List> buildDogPdf(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  pw.Text(
-                    l10n.msgLibrettoSanitarioPersonale,
-                    style: pw.TextStyle(
-                      fontSize: 24,
-                      fontWeight: pw.FontWeight.bold,
-                      color: _ink,
+                  pw.Expanded(
+                    child: pw.Text(
+                      title,
+                      style: pw.TextStyle(
+                        fontSize: 24,
+                        fontWeight: pw.FontWeight.bold,
+                        color: _ink,
+                      ),
                     ),
                   ),
+                  pw.SizedBox(width: 12),
                   page,
                 ],
-              ),
-              pw.SizedBox(height: 4),
-              pw.Text(
-                l10n.msgLaSaluteDiNameDatiDiBase(dog.name),
-                style: const pw.TextStyle(fontSize: 10, color: _gray),
               ),
               pw.SizedBox(height: 6),
               pw.Container(width: 34, height: 3, color: _accent),
@@ -336,21 +335,19 @@ Future<Uint8List> buildDogPdf(
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
-                  pw.Text(
-                    l10n.msgLibrettoSanitarioPersonale,
-                    style: pw.TextStyle(
-                      fontSize: 14,
-                      fontWeight: pw.FontWeight.bold,
-                      color: _ink,
+                  pw.Expanded(
+                    child: pw.Text(
+                      title,
+                      style: pw.TextStyle(
+                        fontSize: 14,
+                        fontWeight: pw.FontWeight.bold,
+                        color: _ink,
+                      ),
                     ),
                   ),
+                  pw.SizedBox(width: 12),
                   page,
                 ],
-              ),
-              pw.SizedBox(height: 5),
-              pw.Text(
-                '${l10n.msgNomeDellAnimale}: ${dog.name}',
-                style: const pw.TextStyle(fontSize: 9, color: _gray),
               ),
             ],
           ),
@@ -700,17 +697,12 @@ Future<Uint8List> buildDogPdf(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               pw.Text(
-                l10n.msgLibrettoSanitarioPersonale,
+                title,
                 style: pw.TextStyle(
                   fontSize: 14,
                   fontWeight: pw.FontWeight.bold,
                   color: _ink,
                 ),
-              ),
-              pw.SizedBox(height: 5),
-              pw.Text(
-                '${l10n.msgNomeDellAnimale}: ${dog.name}',
-                style: const pw.TextStyle(fontSize: 9, color: _gray),
               ),
               _h(l10n.msgEsameODocumento),
               pw.Text(
@@ -757,14 +749,17 @@ Future<Uint8List> buildDogPdf(
                 pw.Row(
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
-                    pw.Text(
-                      l10n.msgLibrettoSanitarioPersonale,
-                      style: pw.TextStyle(
-                        fontSize: 14,
-                        fontWeight: pw.FontWeight.bold,
-                        color: _ink,
+                    pw.Expanded(
+                      child: pw.Text(
+                        title,
+                        style: pw.TextStyle(
+                          fontSize: 14,
+                          fontWeight: pw.FontWeight.bold,
+                          color: _ink,
+                        ),
                       ),
                     ),
+                    pw.SizedBox(width: 12),
                     pw.Text(
                       l10n.msgAllegatoNDiT('${i + 1}', '${pdfPages.length}'),
                       style: const pw.TextStyle(fontSize: 8, color: _gray),
@@ -773,7 +768,10 @@ Future<Uint8List> buildDogPdf(
                 ),
                 pw.SizedBox(height: 5),
                 pw.Text(
-                  '${l10n.msgNomeDellAnimale}: ${dog.name}  ·  ${[fmtDate(e.date), if (e.title.isEmpty) l10n.msgAnalisi else e.displayTitle].join('  -  ')}',
+                  [
+                    fmtDate(e.date),
+                    if (e.title.isEmpty) l10n.msgAnalisi else e.displayTitle,
+                  ].join('  -  '),
                   style: const pw.TextStyle(fontSize: 9, color: _gray),
                 ),
                 pw.SizedBox(height: 8),

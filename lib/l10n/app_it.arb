@@ -1709,6 +1709,14 @@
       }
     }
   },
+  "pdfHealthRecordTitle": "Libretto Sanitario di {name}",
+  "@pdfHealthRecordTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "pdfOptionsTitle": "Personalizza il PDF",
   "pdfOptionsHint": "Scegli cosa includere nel libretto. L’anagrafica è sempre presente e la scelta viene ricordata.",
   "pdfSelectAll": "Seleziona tutto",

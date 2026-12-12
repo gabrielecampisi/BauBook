@@ -837,6 +837,7 @@
   "muffinVetNotice": "Información que debes consultar con un veterinario.",
   "healthRenewed": "Siguiente dosis registrada",
   "healthRenewConfirm": "¿Confirmas que administraste {product} el {date}? Se creará un nuevo registro y el anterior se conservará en el historial. Próxima administración: {nextDate}.",
+  "pdfHealthRecordTitle": "Cartilla sanitaria de {name}",
   "pdfOptionsTitle": "Personalizar PDF",
   "pdfOptionsHint": "Elige qué incluir. La ficha del animal siempre se incluye y se recuerda tu selección.",
   "pdfSelectAll": "Seleccionar todo",

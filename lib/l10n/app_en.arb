@@ -837,6 +837,7 @@
   "muffinVetNotice": "Information to check with a veterinarian.",
   "healthRenewed": "Next dose recorded",
   "healthRenewConfirm": "Confirm that {product} was administered on {date}? A new record will be created and the previous one kept in the history. Next administration: {nextDate}.",
+  "pdfHealthRecordTitle": "Health Record for {name}",
   "pdfOptionsTitle": "Customize PDF",
   "pdfOptionsHint": "Choose what to include. The animal profile is always included and your choices are remembered.",
   "pdfSelectAll": "Select all",

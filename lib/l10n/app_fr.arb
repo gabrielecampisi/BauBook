@@ -837,6 +837,7 @@
   "muffinVetNotice": "Information à vérifier avec un vétérinaire.",
   "healthRenewed": "Dose suivante enregistrée",
   "healthRenewConfirm": "Confirmes-tu avoir administré {product} le {date} ? Une nouvelle fiche sera créée et la précédente conservée dans l’historique. Prochain rappel : {nextDate}.",
+  "pdfHealthRecordTitle": "Carnet de santé de {name}",
   "pdfOptionsTitle": "Personnaliser le PDF",
   "pdfOptionsHint": "Choisis les informations à inclure. La fiche de l’animal est toujours incluse et tes choix sont mémorisés.",
   "pdfSelectAll": "Tout sélectionner",

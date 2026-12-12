@@ -837,6 +837,7 @@
   "muffinVetNotice": "Information, die mit einer Tierärztin oder einem Tierarzt geprüft werden sollte.",
   "healthRenewed": "Folgedosis erfasst",
   "healthRenewConfirm": "Bestätigst du die Verabreichung von {product} am {date}? Ein neuer Eintrag wird erstellt, der bisherige bleibt im Verlauf erhalten. Nächster Termin: {nextDate}.",
+  "pdfHealthRecordTitle": "Gesundheitspass für {name}",
   "pdfOptionsTitle": "PDF anpassen",
   "pdfOptionsHint": "Wähle die Inhalte aus. Die Tierstammdaten sind immer enthalten; deine Auswahl wird gespeichert.",
   "pdfSelectAll": "Alles auswählen",

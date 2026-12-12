@@ -3164,6 +3164,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String pdfHealthRecordTitle(String name) {
+    return 'Gesundheitspass für $name';
+  }
+
+  @override
   String get pdfOptionsTitle => 'PDF anpassen';
 
   @override
