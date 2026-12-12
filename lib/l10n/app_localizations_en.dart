@@ -2924,7 +2924,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteAnimalConfirmation(String name) {
-    return 'Delete $name and all their data?';
+    return 'Would you like to remove $name’s record from BauBook? All associated data will also be deleted.';
   }
 
   @override
@@ -3209,6 +3209,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cloudRestoreWebHint =>
       'Download the backup from the cloud or select it from a synced folder on your computer.';
+
+  @override
+  String get assistantTherapyUnmark => 'Remove administration checkmark';
+
+  @override
+  String get assistantTherapyCapability =>
+      'Mark an ongoing treatment as administered today without creating a new one.';
+
+  @override
+  String get assistantTherapyTodayOnly =>
+      'I can mark today’s administration. Please specify if you mean today.';
+
+  @override
+  String get assistantTherapyWhichAnimal =>
+      'Which animal received the treatment?';
+
+  @override
+  String get assistantTherapyNoActive =>
+      'I cannot find an ongoing treatment for this animal.';
+
+  @override
+  String get assistantTherapyWhichTreatment =>
+      'Which treatment did you administer?';
+
+  @override
+  String get editAnimalRecord => 'Edit record';
+
+  @override
+  String get deleteAnimalRecord => 'Delete record';
+
+  @override
+  String get switchAnimal => 'Switch pet';
 
   @override
   String get assistantDeleteClarify =>

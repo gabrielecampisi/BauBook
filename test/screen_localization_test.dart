@@ -80,9 +80,13 @@ void main() {
         );
         await t.pumpAndSettle();
         if (name == 'summary') {
-          await t.tap(find.byTooltip(l10n.msgAltreAzioni));
-          await t.pumpAndSettle();
-          await t.tap(find.text(l10n.msgEliminaA(dog.type.one)));
+          final delete = find.text(l10n.deleteAnimalRecord);
+          await t.scrollUntilVisible(
+            delete,
+            360,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await t.tap(delete);
           await t.pumpAndSettle();
           expect(
             find.text(l10n.deleteAnimalConfirmation(dog.name)),

@@ -9,7 +9,7 @@ import 'ai_privacy.dart';
 import 'utils.dart';
 import 'regional_formats.dart';
 
-enum ActionKind { add, update, delete }
+enum ActionKind { add, update, delete, therapyAdministration }
 
 class AssistantException implements Exception {
   final String message;
@@ -37,6 +37,13 @@ class ProposedAction {
 
   String get summary {
     final names = dogs.map((d) => d.name).join(', ');
+    if (kind == ActionKind.therapyAdministration) {
+      final day = patch['day'] as DateTime;
+      final label = patch['done'] == false
+          ? l10n.assistantTherapyUnmark
+          : l10n.msgSomministrataOggi;
+      return '$names — ${target!.displayTitle} · $label · ${fmtDate(day)}';
+    }
     if (kind == ActionKind.delete) {
       final t = target!;
       return l10n.msgNamesEliminaTypeTitleDelDate(
@@ -244,6 +251,17 @@ class GeminiService {
         },
       },
       {
+        'name': 'mark_therapy_today',
+        'description': 'Segna come somministrata oggi una terapia già esistente e in corso. Non creare una nuova terapia quando si comunica una somministrazione. Usa entry_id dallo storico; se non è univoco chiedi quale terapia.',
+        'parameters': {
+          'type': 'OBJECT',
+          'properties': {
+            'entry_id': {'type': 'STRING'},
+          },
+          'required': ['entry_id'],
+        },
+      },
+      {
         'name': 'update_entry',
         'description':
             'Modifica una voce già registrata (cambia data, richiamo, posologia, note). '
@@ -400,6 +418,7 @@ class GeminiService {
       l10n.msgRegistrareVaccinazioniRichiamiEDateDiScadenza,
       l10n.msgRegistrareAntiparassitariTipoDataEScadenzaE,
       l10n.msgRegistrarePesiAnalisiTerapieFarmacoPosologiaInizio,
+      l10n.assistantTherapyCapability,
       l10n.msgConsultareLoStoricoDiOgniCategoriaUltime,
       l10n.msgProporreLaModificaOLEliminazioneDi,
       l10n.msgRegistrarePerUnSoloAnimalePerPiu,
@@ -421,7 +440,7 @@ class GeminiService {
   static bool recognisesPrompt(String message, List<Dog> dogs) {
     final m = message.toLowerCase();
     return RegExp(
-          r'impf|entwurm|gewicht|therapie|besuch|untersuch|operation|kastr|verlauf|eintrag|löschen|ändern|hinzufüg|vacun|desparasit|tratamiento|consulta|cirug|historial|añad|agreg|borr|modific|rappel|vermifug|poids|traitement|chirurgie|historique|ajout|supprim|vaccin|antiparass|svermin|vermifug|pes[oaie]|terap|farmac|medic|visita|appuntament|analisi|esam|intervent|steril|castr|fiv|felv|scadenz|scadut|richiam|storico|riepilog|riassunt|allerg|patolog|promemori|somministr|libretto|registr|aggiung|inserisc|elimin|modific|corregg|cancell|sposta|aggiorn|vaccine|weight|therapy|visit|deworm|parasite|surgery|analysis|record|delete|update',
+          r'impf|entwurm|gewicht|therapie|besuch|untersuch|operation|kastr|verlauf|eintrag|löschen|ändern|hinzufüg|vacun|desparasit|tratamiento|consulta|cirug|historial|añad|agreg|borr|modific|rappel|vermifug|poids|traitement|chirurgie|historique|ajout|supprim|vaccin|antiparass|svermin|vermifug|pes[oaie]|terap|\bfarmac(?:o|i|ia|ie|olog\w*)\b|medic|visita|appuntament|analisi|esam|intervent|steril|castr|fiv|felv|scadenz|scadut|richiam|storico|riepilog|riassunt|allerg|patolog|promemori|somministr|libretto|registr|aggiung|inserisc|elimin|modific|corregg|cancell|sposta|aggiorn|vaccine|weight|therapy|visit|deworm|parasite|surgery|analysis|record|delete|update',
           caseSensitive: false,
         ).hasMatch(m) ||
         dogs.any(
@@ -595,6 +614,165 @@ class GeminiService {
     return dog.entries.where((e) => e.id == id).firstOrNull;
   }
 
+  static final _administered = RegExp(
+    r"\b(?:ho\s+(?:già\s+)?(?:dato|somministrato|fatto)|(?:dato|somministrat[oa]|fatto)\s+(?:oggi\s+)?(?:la|il|le|lo|un[oa])|segna\s+(?:come\s+)?somministrat[oa]|segna\s+.*?\bcome\s+somministrat[oa]|i\s+(?:have\s+)?(?:given|administered|gave)|(?:gave|administered)\b|mark\s+(?:as\s+)?(?:given|administered)|j['’]ai\s+(?:donné|administré|fait)|he\s+(?:dado|administrado)|(?:le\s+)?di\s+(?:el|la)|(?:ich\s+)?habe\s+.*?\b(?:gegeben|verabreicht)|als\s+verabreicht\s+markieren)\b",
+    caseSensitive: false,
+    unicode: true,
+  );
+  static final _therapyWords = RegExp(
+    r'\b(?:terapi[ae]|farmac[oi]|medicin[ae]|trattament[oi]|therapy|treatment|medication|medicine|traitement|médicament|tratamiento|medicamento|therapie|behandlung|medikament)\b',
+    caseSensitive: false,
+    unicode: true,
+  );
+
+  static bool _mentions(String text, String value) =>
+      value.trim().isNotEmpty &&
+      RegExp(
+        '(?<![\\p{L}\\d])${RegExp.escape(value.trim())}(?![\\p{L}\\d])',
+        caseSensitive: false,
+        unicode: true,
+      ).hasMatch(text);
+
+  static bool therapyActiveOn(Entry entry, DateTime day) =>
+      entry.type == EntryType.therapy &&
+      calendarDaysBetween(entry.date, day) >= 0 &&
+      (entry.endDate == null || calendarDaysBetween(day, entry.endDate!) >= 0);
+
+  static ProposedAction _therapyAction(
+    Dog dog,
+    Entry entry,
+    DateTime day, {
+    bool done = true,
+  }) => ProposedAction(
+    [dog],
+    entry,
+    kind: ActionKind.therapyAdministration,
+    target: entry,
+    patch: {'day': day, 'done': done},
+  );
+
+  static AssistantReply _therapyClarification(String text) => AssistantReply(
+    text,
+    [],
+    clarificationKind: ActionKind.therapyAdministration,
+  );
+
+  /// Explicit administration requests are resolved locally. They never pass
+  /// through add_entry, even if the drug or animal is ambiguous.
+  static AssistantReply? resolveTherapyAdministration(
+    String message,
+    List<Dog> dogs,
+    List<AssistantExchange> conversation,
+  ) {
+    final text = message.trim();
+    final last = conversation.lastOrNull;
+    final followUp =
+        last?.reply.clarificationKind == ActionKind.therapyAdministration &&
+        !_newCommand.hasMatch(text) &&
+        !_deleteCommand.hasMatch(text) &&
+        !_isReadOnlyRequest(text) &&
+        !_administered.hasMatch(text);
+    final mentionedDrug = dogs.any(
+      (d) => d.entries.any(
+        (e) => e.type == EntryType.therapy && _mentions(text, e.title),
+      ),
+    );
+    if (!followUp &&
+        !(_administered.hasMatch(text) &&
+            (_therapyWords.hasMatch(text) || mentionedDrug))) {
+      return null;
+    }
+    if (text.endsWith('?') ||
+        _isReadOnlyRequest(text) ||
+        RegExp(
+          r"\b(?:non\s+ho|not\s+(?:given|administered)|didn't|haven't|no\s+he|n['’]ai\s+pas|nicht\s+verabreicht)\b",
+          caseSensitive: false,
+        ).hasMatch(text) ||
+        RegExp(r'^(?:no|nein|non)$', caseSensitive: false).hasMatch(text)) {
+      return AssistantReply(l10n.assistantNoChange, []);
+    }
+    final prior = <String>[];
+    if (followUp) {
+      for (final turn in conversation.reversed) {
+        if (turn.reply.clarificationKind != ActionKind.therapyAdministration) {
+          break;
+        }
+        prior.add(turn.request);
+      }
+    }
+    final combined = [...prior.reversed, text].join(' ');
+    // Do not mark today when a different day was explicitly requested.
+    if (RegExp(
+      r'\b(?:ieri|domani|yesterday|tomorrow|hier|demain|ayer|mañana|gestern|morgen)\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{1,2}\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|january|february|march|april|may|june|july|august|september|october|november|december)\b',
+      caseSensitive: false,
+    ).hasMatch(combined)) {
+      return AssistantReply(l10n.assistantTherapyTodayOnly, []);
+    }
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    var named = dogs.where((d) => _mentions(text, d.name)).toList();
+    if (named.isEmpty && followUp) {
+      named = dogs.where((d) => _mentions(combined, d.name)).toList();
+    }
+    if (named.length != 1) {
+      return _therapyClarification(
+        '${l10n.assistantTherapyWhichAnimal} ${dogs.map((d) => d.name).join(', ')}',
+      );
+    }
+    final dog = named.single;
+    final active = dog.entries.where((e) => therapyActiveOn(e, today)).toList();
+    if (active.isEmpty) {
+      return AssistantReply(l10n.assistantTherapyNoActive, []);
+    }
+    var matches = active.where((e) => _mentions(text, e.title)).toList();
+    if (matches.isEmpty && followUp) {
+      matches = active.where((e) => _mentions(combined, e.title)).toList();
+    }
+    // Infer the single treatment only for a generic reference, not when the
+    // user entered an unknown drug name after "therapy".
+    final generic = RegExp(
+      r'\b(?:terapia|therapy|treatment|traitement|tratamiento|therapie|behandlung)\s*(?:$|[.!?,]|(?:a|ad|per|di|to|for|à|pour|para|für|bei|oggi|today|aujourd’hui|hoy|heute|given|administered|gegeben|verabreicht)\b)',
+      caseSensitive: false,
+    ).hasMatch(followUp && prior.isNotEmpty ? prior.last : text);
+    final anyKnownDrug = dogs.any(
+      (d) => d.entries.any(
+        (e) => e.type == EntryType.therapy && _mentions(combined, e.title),
+      ),
+    );
+    if (matches.isEmpty &&
+        active.length == 1 &&
+        generic &&
+        !anyKnownDrug &&
+        (!followUp || named.any((d) => _mentions(text, d.name)))) {
+      matches = active;
+    }
+    if (matches.length != 1) {
+      return _therapyClarification(
+        '${l10n.assistantTherapyWhichTreatment} ${active.map((e) => e.displayTitle).join(', ')}',
+      );
+    }
+    final entry = matches.single;
+    if (entry.doneOn(today) ||
+        conversation.any(
+          (t) =>
+              !t.resolved &&
+              t.reply.actions
+                  .skip(t.applied)
+                  .any(
+                    (a) =>
+                        a.kind == ActionKind.therapyAdministration &&
+                        a.target?.id == entry.id &&
+                        a.dogs.any((d) => d.id == dog.id) &&
+                        a.patch['done'] == true &&
+                        Entry.dayKey(a.patch['day'] as DateTime) ==
+                            Entry.dayKey(today),
+                  ),
+        )) {
+      return AssistantReply(l10n.assistantAlreadyRecorded, []);
+    }
+    return AssistantReply('', [_therapyAction(dog, entry, today)]);
+  }
+
   /// Resolve unambiguous chat references against local persisted IDs, before
   /// sending anything to a provider. Never guesses from the animal's history.
   /// Returns a proposal only; the existing Confirm button is still required.
@@ -624,6 +802,13 @@ class GeminiService {
                 caseSensitive: false,
               ).hasMatch(tail));
       if (ref == null && !implicit) {
+        if (RegExp(
+          r'\b(?:somministrazione|administration|administración|verabreichung|spunta)\b',
+          caseSensitive: false,
+        ).hasMatch(tail)) {
+          // Never treat removing an administration flag as deleting its entry.
+          return AssistantReply(l10n.assistantTherapyTodayOnly, []);
+        }
         return null; // Fully specified deletion: provider.
       }
       final name =
@@ -689,6 +874,19 @@ class GeminiService {
         if (action.kind == ActionKind.delete) {
           return AssistantReply(l10n.assistantAlreadyDeleted, []);
         }
+        if (action.kind == ActionKind.therapyAdministration) {
+          final entry = _liveEntry(action, dog);
+          final day = action.patch['day'] as DateTime;
+          if (entry == null || !therapyActiveOn(entry, day)) {
+            return AssistantReply(l10n.assistantEntryGone, []);
+          }
+          if (!entry.doneOn(day)) {
+            return AssistantReply(l10n.assistantNoChange, []);
+          }
+          return AssistantReply('', [
+            _therapyAction(dog, entry, day, done: false),
+          ]);
+        }
         if (action.kind == ActionKind.update &&
             RegExp(
               r'annulla|undo|annule|deshaz|storniere',
@@ -719,6 +917,13 @@ class GeminiService {
       );
     }
 
+    final administration = resolveTherapyAdministration(
+      message,
+      dogs,
+      conversation,
+    );
+    if (administration != null) return administration;
+
     final also = _also.firstMatch(text);
     if (also == null ||
         conversation.isEmpty ||
@@ -736,6 +941,43 @@ class GeminiService {
         return AssistantReply(l10n.assistantRepeatClarify, []);
       }
       final action = turn.reply.actions.single;
+      if (action.kind == ActionKind.therapyAdministration &&
+          action.patch['done'] == true &&
+          !(turn.resolved && turn.applied == 0)) {
+        final day = action.patch['day'] as DateTime;
+        final candidates = dog.entries
+            .where(
+              (e) =>
+                  therapyActiveOn(e, day) &&
+                  e.title.trim().toLowerCase() ==
+                      action.template.title.trim().toLowerCase(),
+            )
+            .toList();
+        if (candidates.length != 1) {
+          return AssistantReply(l10n.assistantRepeatClarify, []);
+        }
+        if (candidates.single.doneOn(day) ||
+            conversation.any(
+              (t) =>
+                  !t.resolved &&
+                  t.reply.actions
+                      .skip(t.applied)
+                      .any(
+                        (a) =>
+                            a.kind == ActionKind.therapyAdministration &&
+                            a.dogs.any((d) => d.id == dog.id) &&
+                            a.target?.id == candidates.single.id &&
+                            a.patch['done'] == true &&
+                            Entry.dayKey(a.patch['day'] as DateTime) ==
+                                Entry.dayKey(day),
+                      ),
+            )) {
+          return AssistantReply(l10n.assistantAlreadyRecorded, []);
+        }
+        return AssistantReply('', [
+          _therapyAction(dog, candidates.single, day),
+        ]);
+      }
       if (action.kind != ActionKind.add ||
           (turn.resolved && turn.applied == 0)) {
         return AssistantReply(l10n.assistantRepeatClarify, []);
@@ -840,6 +1082,10 @@ class GeminiService {
           ],
         'type': a.template.type.name,
         'date': Entry.dayKey(a.template.date),
+        if (a.kind == ActionKind.therapyAdministration) ...{
+          'administration_day': Entry.dayKey(a.patch['day'] as DateTime),
+          'administered': a.patch['done'] == true,
+        },
         if (a.template.title.isNotEmpty)
           'title': _bounded(privacy.encode(a.template.title)),
         if (a.template.dosage.isNotEmpty)
@@ -988,6 +1234,7 @@ class GeminiService {
         'Unità di peso preferita: ${RegionalFormats.current.weight.symbol}. Conserva il numero del peso esattamente come indicato in weight, senza conversioni; l’unità selezionata è solo una label. '
         'Animali disponibili: ${privacy.animals.keys.join(', ')}. '
         'Quando l\'utente chiede di registrare qualcosa, chiama add_entry. '
+        'ECCEZIONE: se comunica che ha dato/somministrato una terapia già in corso, usa mark_therapy_today con l’alias VOCE_n della terapia esistente. Non creare un nuovo record né cambiare data di inizio, fine o posologia. Se ci sono più terapie compatibili, chiedi quale; se nessuna, non aggiungere terapie. '
         'Sverminazione (sverminare, vermifugo, sverminazione) va registrata con type="deworming": '
         'NON usare type="parasite", che è riservato ad antiparassitari esterni (spot-on, collari, spray). '
         'Considera i turni precedenti della chat per riferimenti impliciti, correzioni, date, animali e chiarimenti. '
@@ -1192,7 +1439,9 @@ class GeminiService {
     final misses = <String>[];
 
     final notFound = <String>[];
+    final marksTherapy = calls.any((c) => c.name == 'mark_therapy_today');
     for (final call in calls) {
+      if (marksTherapy && call.name != 'mark_therapy_today') continue;
       // A deletion request must not generate any other mutation, even when
       // a free provider returns the wrong tool call.
       if (deleting && call.name != 'delete_entry') continue;
@@ -1200,6 +1449,36 @@ class GeminiService {
       if (pendingRevision && call.name != 'add_entry') continue;
       if (readOnly) continue;
       final a = call.args;
+
+      if (call.name == 'mark_therapy_today') {
+        final entry =
+            privacy.entries[(a['entry_id'] ?? '').toString().toUpperCase()];
+        if (entry == null) continue;
+        final dog = dogs
+            .where((d) => d.entries.any((e) => identical(e, entry)))
+            .firstOrNull;
+        final current = DateTime.now();
+        final day = DateTime(current.year, current.month, current.day);
+        if (dog == null || !therapyActiveOn(entry, day) || entry.doneOn(day)) {
+          continue;
+        }
+        if (requestedAnimals.isNotEmpty &&
+            !privacy.animals.entries.any(
+              (a) => requestedAnimals.contains(a.key) && a.value.id == dog.id,
+            )) {
+          continue;
+        }
+        if (actions.any(
+          (a) =>
+              a.kind == ActionKind.therapyAdministration &&
+              a.target?.id == entry.id &&
+              a.dogs.first.id == dog.id,
+        )) {
+          continue;
+        }
+        actions.add(_therapyAction(dog, entry, day));
+        continue;
+      }
 
       // Modifica / eliminazione di una voce esistente, indicata per id.
       if (call.name == 'update_entry' || call.name == 'delete_entry') {
@@ -1345,6 +1624,14 @@ class GeminiService {
       );
     }
 
+    if (marksTherapy &&
+        actions.isEmpty &&
+        !readOnly &&
+        !deleting &&
+        !updating &&
+        !pendingRevision) {
+      return _therapyClarification(l10n.assistantTherapyWhichTreatment);
+    }
     if (readOnly && calls.isNotEmpty) {
       return AssistantReply(l10n.assistantNoChange, []);
     }

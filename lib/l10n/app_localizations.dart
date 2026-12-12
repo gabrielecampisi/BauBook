@@ -4776,10 +4776,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{{count} chiavi API ripristinate} =1{{count} chiave API ripristinata} other{{count} chiavi API ripristinate}}'**
   String restoredKeyCount(int count);
 
-  /// Conferma prima di eliminare un animale e i suoi dati. Il nome è un valore personale.
+  /// Conferma prima di rimuovere la scheda di un animale e i dati associati. Il nome è un valore personale.
   ///
   /// In it, this message translates to:
-  /// **'Eliminare {name} e tutti i suoi dati?'**
+  /// **'Vuoi rimuovere la scheda di {name} da BauBook? Verranno cancellati anche tutti i dati associati.'**
   String deleteAnimalConfirmation(String name);
 
   /// Nome del provider AI compatibile OpenAI configurato manualmente.
@@ -5255,6 +5255,60 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Scarica il backup dal cloud, oppure selezionalo da una cartella sincronizzata sul computer.'**
   String get cloudRestoreWebHint;
+
+  /// No description provided for @assistantTherapyUnmark.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimuovi la spunta di somministrazione'**
+  String get assistantTherapyUnmark;
+
+  /// No description provided for @assistantTherapyCapability.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnare come somministrata oggi una terapia in corso, senza crearne una nuova.'**
+  String get assistantTherapyCapability;
+
+  /// No description provided for @assistantTherapyTodayOnly.
+  ///
+  /// In it, this message translates to:
+  /// **'Posso segnare la somministrazione di oggi. Specifica se intendi oggi.'**
+  String get assistantTherapyTodayOnly;
+
+  /// No description provided for @assistantTherapyWhichAnimal.
+  ///
+  /// In it, this message translates to:
+  /// **'Per quale animale hai somministrato la terapia?'**
+  String get assistantTherapyWhichAnimal;
+
+  /// No description provided for @assistantTherapyNoActive.
+  ///
+  /// In it, this message translates to:
+  /// **'Non trovo una terapia in corso per questo animale.'**
+  String get assistantTherapyNoActive;
+
+  /// No description provided for @assistantTherapyWhichTreatment.
+  ///
+  /// In it, this message translates to:
+  /// **'Quale terapia hai somministrato?'**
+  String get assistantTherapyWhichTreatment;
+
+  /// No description provided for @editAnimalRecord.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica Scheda'**
+  String get editAnimalRecord;
+
+  /// No description provided for @deleteAnimalRecord.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina Scheda'**
+  String get deleteAnimalRecord;
+
+  /// No description provided for @switchAnimal.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambia animale'**
+  String get switchAnimal;
 
   /// No description provided for @assistantDeleteClarify.
   ///

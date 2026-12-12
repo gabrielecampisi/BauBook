@@ -1542,10 +1542,10 @@
       }
     }
   },
-  "deleteAnimalConfirmation": "Eliminare {name} e tutti i suoi dati?",
+  "deleteAnimalConfirmation": "Vuoi rimuovere la scheda di {name} da BauBook? Verranno cancellati anche tutti i dati associati.",
   "customAiProvider": "Altro provider OpenAI",
   "@deleteAnimalConfirmation": {
-    "description": "Conferma prima di eliminare un animale e i suoi dati. Il nome è un valore personale.",
+    "description": "Conferma prima di rimuovere la scheda di un animale e i dati associati. Il nome è un valore personale.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -1735,6 +1735,15 @@
   "cloudSaveHint": "Scegli la destinazione in File (Google Drive, iCloud Drive o un altro servizio disponibile).",
   "backupSavedDestination": "Backup salvato nella destinazione scelta",
   "cloudRestoreWebHint": "Scarica il backup dal cloud, oppure selezionalo da una cartella sincronizzata sul computer.",
+  "assistantTherapyUnmark": "Rimuovi la spunta di somministrazione",
+  "assistantTherapyCapability": "Segnare come somministrata oggi una terapia in corso, senza crearne una nuova.",
+  "assistantTherapyTodayOnly": "Posso segnare la somministrazione di oggi. Specifica se intendi oggi.",
+  "assistantTherapyWhichAnimal": "Per quale animale hai somministrato la terapia?",
+  "assistantTherapyNoActive": "Non trovo una terapia in corso per questo animale.",
+  "assistantTherapyWhichTreatment": "Quale terapia hai somministrato?",
+  "editAnimalRecord": "Modifica Scheda",
+  "deleteAnimalRecord": "Elimina Scheda",
+  "switchAnimal": "Cambia animale",
   "assistantDeleteClarify": "Quale voce vuoi eliminare? Indicami l’animale, il tipo di voce e la data.",
   "assistantPendingCancel": "Quella proposta non è ancora salvata. Premi Annulla sulla proposta per scartarla.",
   "assistantAlreadyDeleted": "Quella voce è già stata eliminata.",

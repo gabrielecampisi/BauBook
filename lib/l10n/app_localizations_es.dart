@@ -2941,7 +2941,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String deleteAnimalConfirmation(String name) {
-    return '¿Eliminar a $name y todos sus datos?';
+    return '¿Quieres quitar la ficha de $name de BauBook? También se eliminarán todos los datos asociados.';
   }
 
   @override
@@ -3227,6 +3227,38 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cloudRestoreWebHint =>
       'Descarga la copia de la nube o selecciónala desde una carpeta sincronizada en tu ordenador.';
+
+  @override
+  String get assistantTherapyUnmark => 'Desmarcar la administración';
+
+  @override
+  String get assistantTherapyCapability =>
+      'Marcar un tratamiento en curso como administrado hoy sin crear uno nuevo.';
+
+  @override
+  String get assistantTherapyTodayOnly =>
+      'Puedo marcar la administración de hoy. Indica si te refieres a hoy.';
+
+  @override
+  String get assistantTherapyWhichAnimal =>
+      '¿A qué animal le administraste el tratamiento?';
+
+  @override
+  String get assistantTherapyNoActive =>
+      'No encuentro ningún tratamiento en curso para este animal.';
+
+  @override
+  String get assistantTherapyWhichTreatment =>
+      '¿Qué tratamiento administraste?';
+
+  @override
+  String get editAnimalRecord => 'Editar ficha';
+
+  @override
+  String get deleteAnimalRecord => 'Eliminar ficha';
+
+  @override
+  String get switchAnimal => 'Cambiar animal';
 
   @override
   String get assistantDeleteClarify =>

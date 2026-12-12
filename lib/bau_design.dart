@@ -409,19 +409,28 @@ class _Bubble extends CustomPainter {
 
 /// Titolo "a pillola" con zampe, identico in tutte le AppBar dell'app.
 class BauTitle extends StatelessWidget {
-  const BauTitle(this.text, {super.key, this.paws = true});
+  const BauTitle(
+    this.text, {
+    super.key,
+    this.paws = true,
+    this.dropdown = false,
+  });
   final String text;
   final bool paws;
+  final bool dropdown;
   @override
   Widget build(BuildContext context) => Center(
     child: MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.2,
       child: LayoutBuilder(
         builder: (context, box) {
-          final showPaws = paws && box.maxWidth >= 150;
+          final showPaws = paws && box.maxWidth >= (dropdown ? 220 : 150);
           const paw = Icon(Icons.pets, color: BauDesign.brown, size: 16);
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: EdgeInsets.symmetric(
+              horizontal: dropdown && box.maxWidth < 185 ? 8 : 12,
+              vertical: 6,
+            ),
             decoration: BoxDecoration(
               color: BauDesign.cream,
               borderRadius: BorderRadius.circular(999),
@@ -433,20 +442,41 @@ class BauTitle extends StatelessWidget {
               children: [
                 if (showPaws) ...[paw, const SizedBox(width: 6)],
                 Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      text,
-                      maxLines: 1,
-                      style: BauDesign.title.copyWith(
-                        fontFamily: 'Baloo2',
-                        fontSize: 22,
-                        height: 1.15,
-                      ),
-                    ),
-                  ),
+                  child: dropdown
+                      ? Text(
+                          text,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: BauDesign.title.copyWith(
+                            fontFamily: 'Baloo2',
+                            fontSize: 22,
+                            height: 1.15,
+                          ),
+                        )
+                      : FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            text,
+                            maxLines: 1,
+                            style: BauDesign.title.copyWith(
+                              fontFamily: 'Baloo2',
+                              fontSize: 22,
+                              height: 1.15,
+                            ),
+                          ),
+                        ),
                 ),
-                if (showPaws) ...[const SizedBox(width: 6), paw],
+                if (dropdown) ...[
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.expand_more,
+                    color: BauDesign.brown,
+                    size: 18,
+                  ),
+                ] else if (showPaws) ...[
+                  const SizedBox(width: 6),
+                  paw,
+                ],
               ],
             ),
           );

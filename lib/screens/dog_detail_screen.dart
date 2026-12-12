@@ -107,6 +107,60 @@ IconData typeIcon(EntryType t) => switch (t) {
 String _mask(String v) =>
     maskSensitive ? '•' * v.length.clamp(4, 20).toInt() : v;
 
+/// Select an animal without pushing another detail route or changing tabs.
+class _AnimalTitle extends StatelessWidget {
+  final Dog dog;
+  final ValueChanged<String> onChanged;
+  final bool catsOnly;
+  const _AnimalTitle({
+    required this.dog,
+    required this.onChanged,
+    this.catsOnly = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dogs = context.watch<AppStore>().dogs;
+    if (dogs.length < 2) return BauTitle(dog.name);
+    return Tooltip(
+      message: l10n.switchAnimal,
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(999),
+          onTap: () async {
+            final selected = await showDialog<String>(
+              context: context,
+              builder: (dialogContext) => SimpleDialog(
+                title: Text(l10n.switchAnimal),
+                children: [
+                  for (final d in dogs)
+                    ListTile(
+                      enabled: !catsOnly || d.type == AnimalType.cat,
+                      leading: Icon(Icons.pets, color: BauDesign.brown),
+                      title: Text(d.name),
+                      trailing: d.id == dog.id
+                          ? const Icon(Icons.check, color: BauDesign.action)
+                          : null,
+                      selected: d.id == dog.id,
+                      onTap: catsOnly && d.type != AnimalType.cat
+                          ? null
+                          : () => Navigator.pop(dialogContext, d.id),
+                    ),
+                ],
+              ),
+            );
+            if (context.mounted && selected != null && selected != dog.id) {
+              onChanged(selected);
+            }
+          },
+          child: BauTitle(dog.name, dropdown: true),
+        ),
+      ),
+    );
+  }
+}
+
 class DogDetailScreen extends StatefulWidget {
   final String dogId;
   const DogDetailScreen({super.key, required this.dogId});
@@ -116,6 +170,16 @@ class DogDetailScreen extends StatefulWidget {
 
 class _DogDetailScreenState extends State<DogDetailScreen> {
   int _tab = 0;
+  late String _dogId = widget.dogId;
+
+  void _switchDog(String id) {
+    if (!mounted || _dogId == id) return;
+    for (final controller in _scrolls) {
+      if (controller.hasClients) controller.jumpTo(0);
+    }
+    setState(() => _dogId = id);
+  }
+
   final _scrolls = List.generate(4, (_) => ScrollController());
 
   @override
@@ -129,13 +193,23 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    final dog = store.dogs.where((d) => d.id == widget.dogId).firstOrNull;
+    final dog = store.dogs.where((d) => d.id == _dogId).firstOrNull;
     if (dog == null) return const Scaffold();
     final inset = MediaQuery.paddingOf(context).top + kToolbarHeight;
     void edit() => Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => DogFormScreen(dog: dog)),
     );
+    Future<void> delete() async {
+      final ok = await confirmDelete(
+        context,
+        l10n.deleteAnimalConfirmation(dog.name),
+      );
+      if (!ok || !context.mounted) return;
+      await store.deleteDog(dog);
+      if (context.mounted) Navigator.pop(context);
+    }
+
     final scaffold = Scaffold(
       backgroundColor: Colors.transparent,
       extendBodyBehindAppBar: true,
@@ -144,6 +218,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: const Center(child: BauBackButton()),
+        titleSpacing: 0,
         title: Padding(
           padding: EdgeInsets.only(
             left:
@@ -153,7 +228,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
           ),
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.0,
-            child: BauTitle(dog.name),
+            child: _AnimalTitle(dog: dog, onChanged: _switchDog),
           ),
         ),
         actions: [
@@ -204,52 +279,34 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
               ),
             ),
           ),
-          const SizedBox(width: 12),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: PopupMenuButton<String>(
-              tooltip: l10n.msgAltreAzioni,
-              onSelected: (v) async {
-                if (v == 'edit') {
-                  edit();
-                } else if (v == 'delete') {
-                  final ok = await confirmDelete(
-                    context,
-                    l10n.deleteAnimalConfirmation(dog.name),
-                  );
-                  if (ok && context.mounted) {
-                    await store.deleteDog(dog);
-                    if (context.mounted) Navigator.pop(context);
-                  }
-                }
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: 'edit',
-                  child: Text(l10n.msgModificaA(dog.type.one)),
-                ),
-                PopupMenuItem(
-                  value: 'delete',
-                  child: Text(l10n.msgEliminaA(dog.type.one)),
-                ),
-              ],
-              child: BauRoundButton(icon: Icons.more_horiz),
-            ),
-          ),
+          const SizedBox(width: 8),
         ],
       ),
       body: IndexedStack(
         index: _tab,
         children: [
-          _Summary(dog: dog, onEdit: edit, scroll: _scrolls[0]),
-          _HealthPage(dog: dog, scroll: _scrolls[1], inset: inset),
+          _Summary(
+            key: ValueKey(dog.id),
+            dog: dog,
+            onEdit: edit,
+            onDelete: delete,
+            scroll: _scrolls[0],
+          ),
+          _HealthPage(
+            dog: dog,
+            scroll: _scrolls[1],
+            inset: inset,
+            onDogChanged: _switchDog,
+          ),
           EntryList(
+            key: ValueKey(dog.id),
             dog: dog,
             type: EntryType.weight,
             scroll: _scrolls[2],
             inset: inset,
           ),
           EntryList(
+            key: ValueKey(dog.id),
             dog: dog,
             type: EntryType.analysis,
             scroll: _scrolls[3],
@@ -471,6 +528,12 @@ Widget _healthEntryTop(EntryType type, String subtitle, double inset) =>
     LayoutBuilder(
       builder: (context, box) {
         final g = _muffinGeometry(box.maxWidth, inset);
+        // Compensa il margine trasparente inferiore delle immagini (640 px).
+        final pawOffset = switch (type) {
+          EntryType.parasite => 42,
+          EntryType.deworming => 24,
+          _ => 0,
+        };
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -484,7 +547,7 @@ Widget _healthEntryTop(EntryType type, String subtitle, double inset) =>
             ),
             Positioned(
               left: 38,
-              top: g.gap,
+              top: g.gap + g.m * pawOffset / 640,
               width: g.m,
               height: g.m,
               child: IgnorePointer(
@@ -511,10 +574,13 @@ Widget _healthEntryTop(EntryType type, String subtitle, double inset) =>
 class _Summary extends StatefulWidget {
   final Dog dog;
   final VoidCallback onEdit;
+  final Future<void> Function() onDelete;
   final ScrollController scroll;
   const _Summary({
+    super.key,
     required this.dog,
     required this.onEdit,
+    required this.onDelete,
     required this.scroll,
   });
   @override
@@ -524,6 +590,30 @@ class _Summary extends StatefulWidget {
 class _SummaryState extends State<_Summary> {
   DateTime _focused = DateTime.now();
   DateTime? _selected;
+
+  Widget _recordAction({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onPressed,
+  }) => OutlinedButton(
+    style: OutlinedButton.styleFrom(
+      foregroundColor: color,
+      backgroundColor: BauDesign.cream,
+      side: BorderSide(color: color),
+      minimumSize: const Size(0, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+    ),
+    onPressed: onPressed,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, size: 18),
+        const SizedBox(width: 6),
+        Flexible(child: Text(label, textAlign: TextAlign.center)),
+      ],
+    ),
+  );
 
   /// Muffin (wizard_2) con le zampe appoggiate sul bordo del primo box; la testa
   /// sale dietro la barra superiore, come nel riferimento.
@@ -1169,6 +1259,33 @@ class _SummaryState extends State<_Summary> {
             ),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _recordAction(
+                    icon: Icons.edit_outlined,
+                    label: l10n.editAnimalRecord,
+                    color: Pal.action,
+                    onPressed: widget.onEdit,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _recordAction(
+                    icon: Icons.delete_outline,
+                    label: l10n.deleteAnimalRecord,
+                    color: Pal.red,
+                    onPressed: widget.onDelete,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -1515,7 +1632,9 @@ class _HealthPage extends StatelessWidget {
   final Dog dog;
   final ScrollController scroll;
   final double inset;
+  final ValueChanged<String> onDogChanged;
   const _HealthPage({
+    required this.onDogChanged,
     required this.dog,
     required this.scroll,
     required this.inset,
@@ -1565,41 +1684,11 @@ class _HealthPage extends StatelessWidget {
                 MaterialPageRoute(
                   builder: (_) => ChangeNotifierProvider.value(
                     value: context.read<AppStore>(),
-                    child: Scaffold(
-                      extendBodyBehindAppBar: true,
-                      appBar: AppBar(
-                        backgroundColor: Colors.transparent,
-                        elevation: 0,
-                        scrolledUnderElevation: 0,
-                        leading: const Center(child: BauBackButton()),
-                        title: Padding(
-                          padding: EdgeInsets.only(
-                            left:
-                                (_muffinGeometry(
-                                          MediaQuery.sizeOf(context).width - 32,
-                                          0,
-                                        ).m -
-                                        2)
-                                    .clamp(0.0, 104.0),
-                          ),
-                          child: MediaQuery.withClampedTextScaling(
-                            maxScaleFactor: 1.0,
-                            child: BauTitle(dog.name),
-                          ),
-                        ),
-                        centerTitle: true,
-                      ),
-                      body: Consumer<AppStore>(
-                        builder: (_, s, _) {
-                          final d = s.dogs.firstWhere((x) => x.id == dog.id);
-                          return EntryList(
-                            dog: d,
-                            type: t,
-                            inset: inset,
-                            healthSubtitle: desc[t],
-                          );
-                        },
-                      ),
+                    child: _HealthEntryScreen(
+                      dogId: dog.id,
+                      type: t,
+                      subtitle: desc[t]!,
+                      onDogChanged: onDogChanged,
                     ),
                   ),
                 ),
@@ -1607,6 +1696,78 @@ class _HealthPage extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _HealthEntryScreen extends StatefulWidget {
+  final String dogId;
+  final EntryType type;
+  final String subtitle;
+  final ValueChanged<String> onDogChanged;
+  const _HealthEntryScreen({
+    required this.dogId,
+    required this.type,
+    required this.subtitle,
+    required this.onDogChanged,
+  });
+
+  @override
+  State<_HealthEntryScreen> createState() => _HealthEntryScreenState();
+}
+
+class _HealthEntryScreenState extends State<_HealthEntryScreen> {
+  late String _dogId = widget.dogId;
+
+  @override
+  Widget build(BuildContext context) {
+    final dog = context
+        .watch<AppStore>()
+        .dogs
+        .where((d) => d.id == _dogId)
+        .firstOrNull;
+    if (dog == null) {
+      return Scaffold(
+        appBar: AppBar(leading: const Center(child: BauBackButton())),
+      );
+    }
+    final inset = MediaQuery.paddingOf(context).top + kToolbarHeight;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: const Center(child: BauBackButton()),
+        titleSpacing: 0,
+        title: Padding(
+          padding: EdgeInsets.only(
+            left:
+                (_muffinGeometry(MediaQuery.sizeOf(context).width - 32, 0).m -
+                        2)
+                    .clamp(0.0, 104.0),
+          ),
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.0,
+            child: _AnimalTitle(
+              dog: dog,
+              catsOnly: widget.type == EntryType.fivfelv,
+              onChanged: (id) {
+                setState(() => _dogId = id);
+                widget.onDogChanged(id);
+              },
+            ),
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: EntryList(
+        key: ValueKey(dog.id),
+        dog: dog,
+        type: widget.type,
+        inset: inset,
+        healthSubtitle: widget.subtitle,
+      ),
     );
   }
 }

@@ -236,11 +236,11 @@ void main() {
     'il testo estratto dal PDF segue la lingua e conserva i dati liberi',
     () async {
       const titles = {
-        'it': 'Libretto sanitario personale',
-        'en': 'Personal health record',
-        'fr': 'Carnet de santé personnel',
-        'es': 'Cartilla sanitaria personal',
-        'de': 'Persönlicher Gesundheitspass',
+        'it': 'Libretto Sanitario di Zorbo',
+        'en': 'Health Record for Zorbo',
+        'fr': 'Carnet de santé de Zorbo',
+        'es': 'Cartilla sanitaria de Zorbo',
+        'de': 'Gesundheitspass für Zorbo',
       };
       final dir = await Directory.systemTemp.createTemp('baubook_pdf_test_');
       try {

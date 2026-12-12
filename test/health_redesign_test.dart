@@ -165,7 +165,17 @@ void main() {
           final entryMuffin = _muffin(_muffinAssets[i]);
           expect(entryMuffin, findsOneWidget);
           expect(muffin, findsNothing);
-          expect(t.getTopLeft(entryMuffin), healthMuffinTop);
+          final pawOffset = switch (type) {
+            EntryType.parasite => 29,
+            EntryType.therapy => 24,
+            _ => 0,
+          };
+          final offset = t.getSize(entryMuffin).height * pawOffset / 640;
+          expect(t.getTopLeft(entryMuffin).dx, healthMuffinTop.dx);
+          expect(
+            t.getTopLeft(entryMuffin).dy,
+            closeTo(healthMuffinTop.dy + offset, 0.01),
+          );
           expect(t.getTopLeft(find.byType(BauPanel).first), healthPanelTop);
           expect(find.byType(BauPanel), findsWidgets);
           final firstCard = populated

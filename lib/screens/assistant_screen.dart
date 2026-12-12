@@ -1,7 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../utils.dart';
@@ -11,7 +12,7 @@ import '../store.dart';
 import '../theme.dart';
 import 'ai_models_screen.dart';
 import '../l10n.dart';
-import '../dictation.dart' show speechLocale;
+import '../dictation.dart';
 
 /// Pulsante tondo dell'assistente, come il chatbot di TernaPlace.
 class AssistantButton extends StatelessWidget {
@@ -107,9 +108,6 @@ class _AssistantScreenState extends State<AssistantScreen> {
       _conversationEndpoint = endpoint;
     }
   }
-
-  final _speech = stt.SpeechToText();
-  bool _listening = false;
 
   @override
   void initState() {
@@ -212,54 +210,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
     ),
   );
 
-  Future<void> _toggleMic() async {
-    if (_listening) {
-      await _speech.stop();
-      if (mounted) setState(() => _listening = false);
-      return;
-    }
-    final msg = ScaffoldMessenger.of(context);
-    final ok = await _speech.initialize(
-      onStatus: (s) {
-        if ((s == 'done' || s == 'notListening') && mounted) {
-          setState(() => _listening = false);
-        }
-      },
-      onError: (_) {
-        if (mounted) setState(() => _listening = false);
-      },
-    );
-    if (!mounted) return;
-    if (!ok) {
-      msg.showSnackBar(
-        muffinToast(
-          kind: BauToastKind.warning,
-          content: Text(
-            l10n.msgRiconoscimentoVocaleNonDisponibileOPermessoNegato,
-          ),
-        ),
-      );
-      return;
-    }
-    final locale = await speechLocale(_speech);
-    if (!mounted) return;
-    setState(() => _listening = true);
-    await _speech.listen(
-      listenOptions: stt.SpeechListenOptions(
-        localeId: locale,
-        partialResults: true,
-      ),
-      onResult: (r) {
-        if (!mounted) return;
-        _ctrl.text = r.recognizedWords;
-        _ctrl.selection = TextSelection.collapsed(offset: _ctrl.text.length);
-      },
-    );
-  }
-
   @override
   void dispose() {
-    _speech.cancel();
     _ctrl.dispose();
     _scroll.dispose();
     super.dispose();
@@ -279,17 +231,26 @@ class _AssistantScreenState extends State<AssistantScreen> {
   Future<void> _send() async {
     final text = _ctrl.text.trim();
     if (text.isEmpty || _busy || _msgs.any((m) => m.saving)) return;
+    // Invalidate the active voice session before clearing/sending the text.
+    unawaited(MicButton.cancelFor(_ctrl));
     final store = context.read<AppStore>();
     _syncProvider(store);
-    if (!GeminiService.acceptsMessage(
+    final localReply = GeminiService.resolveContextualAction(
       text,
       store.dogs,
-      conversation: _conversation,
-    )) {
+      _conversation,
+      store.newId,
+    );
+    if (localReply == null &&
+        !GeminiService.acceptsMessage(
+          text,
+          store.dogs,
+          conversation: _conversation,
+        )) {
       _showCapabilities(text);
       return;
     }
-    if (store.activeKey.isEmpty) {
+    if (localReply == null && store.activeKey.isEmpty) {
       setState(() => _busy = true);
       try {
         await _askKey();
@@ -311,30 +272,32 @@ class _AssistantScreenState extends State<AssistantScreen> {
       _ctrl.clear();
     });
     try {
-      final r = await GeminiService.ask(
-        store.provider,
-        store.activeKey,
-        text,
-        store.dogs,
-        store.newId,
-        customModels: store.modelsFor(store.provider),
-        customBaseUrl: store.customBaseUrl,
-        conversation: List.of(_conversation),
-        privateValues: [
-          store.defaultOwnerName,
-          store.defaultOwnerPhone,
-          store.defaultVetName,
-          store.defaultVetPhone,
-          store.defaultVetMobile,
-          store.defaultVetAddress,
-          for (final c in store.usefulContacts) ...[
-            c.name,
-            c.phone,
-            c.email,
-            c.notes,
-          ],
-        ],
-      );
+      final r =
+          localReply ??
+          await GeminiService.ask(
+            store.provider,
+            store.activeKey,
+            text,
+            store.dogs,
+            store.newId,
+            customModels: store.modelsFor(store.provider),
+            customBaseUrl: store.customBaseUrl,
+            conversation: List.of(_conversation),
+            privateValues: [
+              store.defaultOwnerName,
+              store.defaultOwnerPhone,
+              store.defaultVetName,
+              store.defaultVetPhone,
+              store.defaultVetMobile,
+              store.defaultVetAddress,
+              for (final c in store.usefulContacts) ...[
+                c.name,
+                c.phone,
+                c.email,
+                c.notes,
+              ],
+            ],
+          );
       if (!mounted) return;
       if (r.text != GeminiService.supportedCapabilities) {
         final cancelled = r.cancelledProposal;
@@ -636,6 +599,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
             }
           case ActionKind.update:
           case ActionKind.delete:
+          case ActionKind.therapyAdministration:
             final dog = store.dogs
                 .where((d) => d.id == a.dogs.first.id)
                 .firstOrNull;
@@ -645,7 +609,16 @@ class _AssistantScreenState extends State<AssistantScreen> {
             if (dog == null || live == null) {
               throw AssistantException(l10n.assistantEntryGone);
             }
-            if (a.kind == ActionKind.update) {
+            if (a.kind == ActionKind.therapyAdministration) {
+              final day = a.patch['day'] as DateTime;
+              if (!GeminiService.therapyActiveOn(live, day)) {
+                throw AssistantException(l10n.assistantTherapyNoActive);
+              }
+              final done = a.patch['done'] == true;
+              if (live.doneOn(day) != done) {
+                await store.setDone(dog, live, day, done);
+              }
+            } else if (a.kind == ActionKind.update) {
               await store.updateEntry(dog, live, a.patch);
             } else {
               await store.deleteEntry(dog, live);
@@ -775,14 +748,13 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     ),
                   ),
                 ),
-                IconButton(
-                  icon: Icon(
-                    _listening ? Icons.stop_circle : Icons.mic_none,
-                    size: 22,
-                    color: _listening ? Pal.red : BauDesign.action,
-                  ),
-                  tooltip: l10n.msgInputVocale,
-                  onPressed: _busy ? null : _toggleMic,
+                MicButton(
+                  controller: _ctrl,
+                  append: false,
+                  enabled: !_busy,
+                  iconColor: BauDesign.action,
+                  iconSize: 22,
+                  idleTooltip: l10n.msgInputVocale,
                 ),
                 const SizedBox(width: 2),
                 IconButton.filled(
@@ -854,6 +826,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
                           ? Icons.playlist_add_check
                           : a.kind == ActionKind.delete
                           ? Icons.delete_outline
+                          : a.kind == ActionKind.therapyAdministration
+                          ? Icons.check_circle_outline
                           : Icons.edit_outlined,
                       size: 18,
                       color: Pal.green,
