@@ -873,5 +873,14 @@
   "assistantNoChange": "D’accord, je n’ai pas modifié le carnet.",
   "assistantEntryGone": "Cette entrée n’est plus disponible. Je n’ai pas appliqué cette modification.",
   "assistantProposalCancelled": "J’ai annulé la proposition. Aucune entrée n’a été enregistrée ni supprimée.",
-  "assistantUpdateClarify": "Quelle entrée veux-tu modifier et que dois-je changer ? Indique-moi l’animal, le type d’entrée et la donnée correcte."
+  "assistantUpdateClarify": "Quelle entrée veux-tu modifier et que dois-je changer ? Indique-moi l’animal, le type d’entrée et la donnée correcte.",
+  "premiumTestNotice": "Test interne : les services Premium ne sont pas encore disponibles.",
+  "premiumOwned": "Achat reconnu.",
+  "premiumPending": "Paiement en attente de confirmation.",
+  "premiumCancelled": "Achat annulé.",
+  "premiumError": "Échec du paiement ou de la restauration.",
+  "premiumUnavailable": "Produit indisponible dans la boutique.",
+  "premiumBuy": "Acheter",
+  "premiumRestore": "Restaurer les achats",
+  "premiumRetry": "Réessayer"
 }

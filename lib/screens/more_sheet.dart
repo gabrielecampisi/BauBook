@@ -9,9 +9,11 @@ import 'package:url_launcher/url_launcher.dart';
 import '../bau_design.dart';
 import '../changelog.dart';
 import '../l10n.dart';
+import '../premium_purchases.dart';
 import '../store.dart';
 import '../theme.dart';
 import 'backup_screen.dart';
+import 'premium_screen.dart';
 import 'settings_layout.dart';
 import 'stickers_screen.dart';
 import 'useful_contacts_screen.dart';
@@ -479,6 +481,15 @@ class _MoreSheet extends StatelessWidget {
             subtitle: l10n.msgSalvaORipristinaDatiEFoto,
             onTap: () => _openScreen(context, const BackupScreen()),
           ),
+          if (premiumTestVisible)
+            _SettingsTile(
+              scale: scale,
+              icon: Icons.star_outline,
+              colors: const [Color(0xffffdf54), Color(0xffefa307)],
+              title: 'BauBook Premium',
+              subtitle: l10n.premiumTestNotice,
+              onTap: () => _openScreen(context, const PremiumScreen()),
+            ),
           _SettingsTile(
             scale: scale,
             icon: Icons.cookie,

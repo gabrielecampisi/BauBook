@@ -1752,5 +1752,14 @@
   "assistantNoChange": "Va bene, non ho modificato il libretto.",
   "assistantEntryGone": "La voce non è più disponibile. Non ho eseguito questa modifica.",
   "assistantProposalCancelled": "Ho annullato la proposta. Nessuna voce è stata salvata o eliminata.",
-  "assistantUpdateClarify": "Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto."
+  "assistantUpdateClarify": "Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto.",
+  "premiumTestNotice": "Collaudo interno: i servizi Premium non sono ancora disponibili.",
+  "premiumOwned": "Acquisto riconosciuto.",
+  "premiumPending": "Pagamento in attesa di conferma.",
+  "premiumCancelled": "Acquisto annullato.",
+  "premiumError": "Errore durante il pagamento o il ripristino.",
+  "premiumUnavailable": "Prodotto non disponibile nello store.",
+  "premiumBuy": "Acquista",
+  "premiumRestore": "Ripristina acquisti",
+  "premiumRetry": "Riprova"
 }

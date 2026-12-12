@@ -873,5 +873,14 @@
   "assistantNoChange": "Okay, I have not changed your record.",
   "assistantEntryGone": "This entry is no longer available. I have not applied this change.",
   "assistantProposalCancelled": "I cancelled the proposal. No entry was saved or deleted.",
-  "assistantUpdateClarify": "Which entry should I update and what should I change? Tell me the animal, entry type and correct detail."
+  "assistantUpdateClarify": "Which entry should I update and what should I change? Tell me the animal, entry type and correct detail.",
+  "premiumTestNotice": "Internal testing: Premium services are not available yet.",
+  "premiumOwned": "Purchase recognized.",
+  "premiumPending": "Payment awaiting confirmation.",
+  "premiumCancelled": "Purchase canceled.",
+  "premiumError": "Payment or restore failed.",
+  "premiumUnavailable": "Product unavailable in the store.",
+  "premiumBuy": "Buy",
+  "premiumRestore": "Restore purchases",
+  "premiumRetry": "Retry"
 }

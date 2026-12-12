@@ -5363,6 +5363,60 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto.'**
   String get assistantUpdateClarify;
+
+  /// No description provided for @premiumTestNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Collaudo interno: i servizi Premium non sono ancora disponibili.'**
+  String get premiumTestNotice;
+
+  /// No description provided for @premiumOwned.
+  ///
+  /// In it, this message translates to:
+  /// **'Acquisto riconosciuto.'**
+  String get premiumOwned;
+
+  /// No description provided for @premiumPending.
+  ///
+  /// In it, this message translates to:
+  /// **'Pagamento in attesa di conferma.'**
+  String get premiumPending;
+
+  /// No description provided for @premiumCancelled.
+  ///
+  /// In it, this message translates to:
+  /// **'Acquisto annullato.'**
+  String get premiumCancelled;
+
+  /// No description provided for @premiumError.
+  ///
+  /// In it, this message translates to:
+  /// **'Errore durante il pagamento o il ripristino.'**
+  String get premiumError;
+
+  /// No description provided for @premiumUnavailable.
+  ///
+  /// In it, this message translates to:
+  /// **'Prodotto non disponibile nello store.'**
+  String get premiumUnavailable;
+
+  /// No description provided for @premiumBuy.
+  ///
+  /// In it, this message translates to:
+  /// **'Acquista'**
+  String get premiumBuy;
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina acquisti'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumRetry.
+  ///
+  /// In it, this message translates to:
+  /// **'Riprova'**
+  String get premiumRetry;
 }
 
 class _AppLocalizationsDelegate

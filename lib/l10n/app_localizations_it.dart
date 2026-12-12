@@ -3289,4 +3289,32 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get assistantUpdateClarify =>
       'Quale voce vuoi modificare e cosa devo cambiare? Indicami l’animale, il tipo di voce e il dato corretto.';
+
+  @override
+  String get premiumTestNotice =>
+      'Collaudo interno: i servizi Premium non sono ancora disponibili.';
+
+  @override
+  String get premiumOwned => 'Acquisto riconosciuto.';
+
+  @override
+  String get premiumPending => 'Pagamento in attesa di conferma.';
+
+  @override
+  String get premiumCancelled => 'Acquisto annullato.';
+
+  @override
+  String get premiumError => 'Errore durante il pagamento o il ripristino.';
+
+  @override
+  String get premiumUnavailable => 'Prodotto non disponibile nello store.';
+
+  @override
+  String get premiumBuy => 'Acquista';
+
+  @override
+  String get premiumRestore => 'Ripristina acquisti';
+
+  @override
+  String get premiumRetry => 'Riprova';
 }

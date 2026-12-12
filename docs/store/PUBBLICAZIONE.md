@@ -226,8 +226,14 @@ minuti, lo spegne.
 
 Prima di lanciarlo servono le note in `changelog.md` con l'intestazione
 `## Versione x.y.z`: se mancano, lo script si ferma subito senza toccare nulla.
-Opzioni: `--yes` (nessuna domanda sul commit), `--no-play`, `--track beta`,
-`--status draft`, `--no-shutdown`, `--dry-run` (mostra solo la versione scelta).
+Opzioni: `--yes` (nessuna domanda sul commit), `--all` (nessuna domanda sugli step),
+`--no-play`, `--track beta`, `--status draft`, `--no-shutdown`, `--dry-run` (mostra solo
+la versione scelta).
+
+All'avvio lo script mostra un menù con 7 step: versione, APK, App Bundle, iOS, commit e
+push, release GitHub, Play Store. Si sceglie un numero e lo script fa **solo quello step**,
+poi torna al menù: `f` per finire, `t` per fare tutti quelli che restano. Con `--all` fa
+tutti gli step di seguito, senza menù.
 
 ## 8. Comandi utili
 

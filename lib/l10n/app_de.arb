@@ -873,5 +873,14 @@
   "assistantNoChange": "In Ordnung, ich habe das Gesundheitsheft nicht geändert.",
   "assistantEntryGone": "Dieser Eintrag ist nicht mehr verfügbar. Ich habe diese Änderung nicht vorgenommen.",
   "assistantProposalCancelled": "Ich habe den Vorschlag verworfen. Es wurde kein Eintrag gespeichert oder gelöscht.",
-  "assistantUpdateClarify": "Welchen Eintrag soll ich ändern und was soll ich ändern? Nenne mir Tier, Eintragsart und den richtigen Wert."
+  "assistantUpdateClarify": "Welchen Eintrag soll ich ändern und was soll ich ändern? Nenne mir Tier, Eintragsart und den richtigen Wert.",
+  "premiumTestNotice": "Interner Test: Premium-Dienste sind noch nicht verfügbar.",
+  "premiumOwned": "Kauf erkannt.",
+  "premiumPending": "Zahlung wartet auf Bestätigung.",
+  "premiumCancelled": "Kauf abgebrochen.",
+  "premiumError": "Fehler bei Zahlung oder Wiederherstellung.",
+  "premiumUnavailable": "Produkt im Store nicht verfügbar.",
+  "premiumBuy": "Kaufen",
+  "premiumRestore": "Käufe wiederherstellen",
+  "premiumRetry": "Erneut versuchen"
 }

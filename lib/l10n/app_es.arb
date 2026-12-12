@@ -873,5 +873,14 @@
   "assistantNoChange": "De acuerdo, no he modificado la ficha.",
   "assistantEntryGone": "El registro ya no está disponible. No he aplicado este cambio.",
   "assistantProposalCancelled": "He cancelado la propuesta. No se ha guardado ni eliminado ningún registro.",
-  "assistantUpdateClarify": "¿Qué registro quieres modificar y qué debo cambiar? Indícame el animal, el tipo de registro y el dato correcto."
+  "assistantUpdateClarify": "¿Qué registro quieres modificar y qué debo cambiar? Indícame el animal, el tipo de registro y el dato correcto.",
+  "premiumTestNotice": "Prueba interna: los servicios Premium aún no están disponibles.",
+  "premiumOwned": "Compra reconocida.",
+  "premiumPending": "Pago pendiente de confirmación.",
+  "premiumCancelled": "Compra cancelada.",
+  "premiumError": "Error en el pago o la restauración.",
+  "premiumUnavailable": "Producto no disponible en la tienda.",
+  "premiumBuy": "Comprar",
+  "premiumRestore": "Restaurar compras",
+  "premiumRetry": "Reintentar"
 }

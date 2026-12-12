@@ -3298,4 +3298,32 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get assistantUpdateClarify =>
       'Welchen Eintrag soll ich ändern und was soll ich ändern? Nenne mir Tier, Eintragsart und den richtigen Wert.';
+
+  @override
+  String get premiumTestNotice =>
+      'Interner Test: Premium-Dienste sind noch nicht verfügbar.';
+
+  @override
+  String get premiumOwned => 'Kauf erkannt.';
+
+  @override
+  String get premiumPending => 'Zahlung wartet auf Bestätigung.';
+
+  @override
+  String get premiumCancelled => 'Kauf abgebrochen.';
+
+  @override
+  String get premiumError => 'Fehler bei Zahlung oder Wiederherstellung.';
+
+  @override
+  String get premiumUnavailable => 'Produkt im Store nicht verfügbar.';
+
+  @override
+  String get premiumBuy => 'Kaufen';
+
+  @override
+  String get premiumRestore => 'Käufe wiederherstellen';
+
+  @override
+  String get premiumRetry => 'Erneut versuchen';
 }

@@ -3293,4 +3293,32 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get assistantUpdateClarify =>
       '¿Qué registro quieres modificar y qué debo cambiar? Indícame el animal, el tipo de registro y el dato correcto.';
+
+  @override
+  String get premiumTestNotice =>
+      'Prueba interna: los servicios Premium aún no están disponibles.';
+
+  @override
+  String get premiumOwned => 'Compra reconocida.';
+
+  @override
+  String get premiumPending => 'Pago pendiente de confirmación.';
+
+  @override
+  String get premiumCancelled => 'Compra cancelada.';
+
+  @override
+  String get premiumError => 'Error en el pago o la restauración.';
+
+  @override
+  String get premiumUnavailable => 'Producto no disponible en la tienda.';
+
+  @override
+  String get premiumBuy => 'Comprar';
+
+  @override
+  String get premiumRestore => 'Restaurar compras';
+
+  @override
+  String get premiumRetry => 'Reintentar';
 }

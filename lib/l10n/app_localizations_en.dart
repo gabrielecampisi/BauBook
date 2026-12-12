@@ -3275,4 +3275,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantUpdateClarify =>
       'Which entry should I update and what should I change? Tell me the animal, entry type and correct detail.';
+
+  @override
+  String get premiumTestNotice =>
+      'Internal testing: Premium services are not available yet.';
+
+  @override
+  String get premiumOwned => 'Purchase recognized.';
+
+  @override
+  String get premiumPending => 'Payment awaiting confirmation.';
+
+  @override
+  String get premiumCancelled => 'Purchase canceled.';
+
+  @override
+  String get premiumError => 'Payment or restore failed.';
+
+  @override
+  String get premiumUnavailable => 'Product unavailable in the store.';
+
+  @override
+  String get premiumBuy => 'Buy';
+
+  @override
+  String get premiumRestore => 'Restore purchases';
+
+  @override
+  String get premiumRetry => 'Retry';
 }

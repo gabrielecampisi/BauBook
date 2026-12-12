@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n.dart';
 import 'bau_design.dart';
 import 'notifications.dart';
+import 'premium_purchases.dart';
 import 'screens/dog_list_screen.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -16,6 +17,7 @@ Future<void> main() async {
   await initializeDateFormatting();
   final store = AppStore();
   await store.load();
+  if (premiumTestVisible) PremiumPurchases.instance.start();
   runApp(ChangeNotifierProvider.value(value: store, child: const DogApp()));
   // Rimuove la vecchia cache FNOVI non più usata.
   SharedPreferences.getInstance().then((p) => p.remove('fnovi_directory_v1'));

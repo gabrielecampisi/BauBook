@@ -3295,4 +3295,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get assistantUpdateClarify =>
       'Quelle entrée veux-tu modifier et que dois-je changer ? Indique-moi l’animal, le type d’entrée et la donnée correcte.';
+
+  @override
+  String get premiumTestNotice =>
+      'Test interne : les services Premium ne sont pas encore disponibles.';
+
+  @override
+  String get premiumOwned => 'Achat reconnu.';
+
+  @override
+  String get premiumPending => 'Paiement en attente de confirmation.';
+
+  @override
+  String get premiumCancelled => 'Achat annulé.';
+
+  @override
+  String get premiumError => 'Échec du paiement ou de la restauration.';
+
+  @override
+  String get premiumUnavailable => 'Produit indisponible dans la boutique.';
+
+  @override
+  String get premiumBuy => 'Acheter';
+
+  @override
+  String get premiumRestore => 'Restaurer les achats';
+
+  @override
+  String get premiumRetry => 'Réessayer';
 }
