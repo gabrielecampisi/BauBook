@@ -12,6 +12,7 @@ import android.os.Looper
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
+import java.io.File
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -58,10 +59,82 @@ class MainActivity : FlutterFragmentActivity() {
     private var stickerResult: MethodChannel.Result? = null
     private val stickerRequest = 9621
     private val channelName = "it.baubook.app/saf"
+    private val localBackupRequest = 9623
+    private data class LocalBackupRequest(val result: MethodChannel.Result, val source: File?)
+    private var localBackupResult: LocalBackupRequest? = null
+
+    private fun pickLocalBackup(result: MethodChannel.Result, source: File?, name: String?) {
+        if (localBackupResult != null) {
+            result.error("backup_busy", null, null)
+            return
+        }
+        val intent = Intent(if (source == null) Intent.ACTION_OPEN_DOCUMENT else Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+            type = if (source == null) "*/*" else "application/json"
+            if (source != null) putExtra(Intent.EXTRA_TITLE, name)
+        }
+        try {
+            localBackupResult = LocalBackupRequest(result, source)
+            startActivityForResult(intent, localBackupRequest)
+        } catch (_: Exception) {
+            localBackupResult = null
+            result.error("backup_picker_unavailable", null, null)
+        }
+    }
+
+    private fun completeLocalBackup(resultCode: Int, data: Intent?) {
+        val pending = localBackupResult ?: return
+        localBackupResult = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            pending.result.success(null)
+            return
+        }
+        // Stream through a private temporary file, never through a huge channel message.
+        Thread {
+            var temporary: File? = null
+            try {
+                val source = pending.source
+                if (source != null) {
+                    val output = contentResolver.openOutputStream(uri, "wt")
+                        ?: error("Cannot open destination")
+                    output.use { out -> source.inputStream().use { it.copyTo(out) } }
+                    pending.result.success(true)
+                } else {
+                    val file = File.createTempFile("baubook_import_", ".json", cacheDir)
+                    temporary = file
+                    val input = contentResolver.openInputStream(uri) ?: error("Cannot open source")
+                    input.use { src -> file.outputStream().use { src.copyTo(it) } }
+                    pending.result.success(file.path)
+                    temporary = null // Dart removes it after reading.
+                }
+            } catch (_: Exception) {
+                temporary?.delete()
+                // ACTION_CREATE_DOCUMENT only creates a new file, never overwrites an existing one.
+                if (pending.source != null) runCatching { DocumentsContract.deleteDocument(contentResolver, uri) }
+                pending.result.error("backup_io_error", null, null)
+            }
+        }.start()
+    }
+
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "it.baubook.app/local_backup").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "save" -> {
+                    val path = call.argument<String>("path")
+                    val name = call.argument<String>("name")
+                    if (path == null || name.isNullOrBlank()) result.error("backup_invalid", null, null)
+                    else pickLocalBackup(result, File(path), name)
+                }
+                "restore" -> pickLocalBackup(result, null, null)
+                else -> result.notImplemented()
+            }
+        }
+
         MethodChannel(messenger, "it.baubook.app/location").setMethodCallHandler { call, result ->
             if (call.method != "current") result.notImplemented()
             else if (locationResult != null) result.error("location_busy", null, null)
@@ -127,6 +200,10 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == localBackupRequest) {
+            completeLocalBackup(resultCode, data)
+            return
+        }
         if (requestCode == stickerRequest) {
             val status = when {
                 resultCode == Activity.RESULT_OK -> "added"

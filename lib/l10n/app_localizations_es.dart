@@ -3185,6 +3185,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cloudRestore => 'Restaurar desde la nube';
 
   @override
+  String get localRestoreTitle => 'Restauración local';
+
+  @override
+  String get iosLocalBackupHint =>
+      'Guarda una copia en el dispositivo que puedas transferir a un PC o Mac.';
+
+  @override
+  String get iosLocalBackupSaved =>
+      'Copia guardada en Archivos › En mi iPhone/iPad › BauBook › baubook_backups.';
+
+  @override
+  String get localRestoreHint =>
+      'Restaura una copia guardada en este dispositivo.';
+
+  @override
+  String get iosLocalRestoreInstructions =>
+      'Elige una copia local. Para importar desde el ordenador, copia el archivo JSON en BauBook › baubook_backups en Archivos, o en la carpeta BauBook mediante Finder o Dispositivos Apple.';
+
+  @override
+  String get iosLocalRestoreEmpty => 'No hay copias locales disponibles.';
+
+  @override
   String get cloudRestoreHint =>
       'Elige un archivo de Google Drive, iCloud Drive u otro proveedor de archivos disponible.';
 

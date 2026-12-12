@@ -120,7 +120,7 @@ void main() {
       );
       expect(find.text('Backup sul cloud'), findsOneWidget);
       expect(find.text('Backup locale'), findsOneWidget);
-      expect(find.text('Ripristina backup'), findsOneWidget);
+      expect(find.text('Ripristino locale'), findsOneWidget);
       expect(find.text(store.autoBackupSummary), findsOneWidget);
       expect(find.byType(BottomNavigationBar), findsNothing);
       expect(find.byType(NavigationBar), findsNothing);

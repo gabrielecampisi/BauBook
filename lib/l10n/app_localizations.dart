@@ -5184,6 +5184,42 @@ abstract class AppLocalizations {
   /// **'Ripristina da cloud'**
   String get cloudRestore;
 
+  /// No description provided for @localRestoreTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristino locale'**
+  String get localRestoreTitle;
+
+  /// No description provided for @iosLocalBackupHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva una copia sul dispositivo, trasferibile su PC o Mac.'**
+  String get iosLocalBackupHint;
+
+  /// No description provided for @iosLocalBackupSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup salvato in File › Sul mio iPhone/iPad › BauBook › baubook_backups.'**
+  String get iosLocalBackupSaved;
+
+  /// No description provided for @localRestoreHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Recupera una copia salvata sul dispositivo.'**
+  String get localRestoreHint;
+
+  /// No description provided for @iosLocalRestoreInstructions.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli una copia locale. Per importare dal computer, copia il file JSON nella cartella BauBook › baubook_backups in File, oppure nella cartella BauBook tramite Finder o Apple Devices.'**
+  String get iosLocalRestoreInstructions;
+
+  /// No description provided for @iosLocalRestoreEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ci sono backup locali disponibili.'**
+  String get iosLocalRestoreEmpty;
+
   /// No description provided for @cloudRestoreHint.
   ///
   /// In it, this message translates to:

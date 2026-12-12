@@ -1,7 +1,15 @@
+import 'dart:io' show File;
+
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show Uint8List, kIsWeb;
+import 'package:flutter/foundation.dart'
+    show Uint8List, kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
+import '../ios_local_backups.dart';
+import '../android_local_backups.dart';
 
 import '../utils.dart';
 import '../bau_design.dart';
@@ -85,11 +93,16 @@ class _BackupScreenState extends State<BackupScreen> {
     return res.isEmpty ? null : res;
   }
 
-  // Il selettore di sistema può salvare direttamente in un provider cloud
-  // installato, senza autenticazioni o API esterne.
-  Future<void> _backup() => _backupLocal();
+  bool get _isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-  Future<void> _backupLocal() async {
+  // Senza API cloud: File apre il provider installato scelto dall'utente.
+  Future<void> _backup() => _backupTo(cloud: true);
+
+  Future<void> _backupLocal() => _backupTo(cloud: false);
+
+  Future<void> _backupTo({required bool cloud}) async {
     if (_busy || _dialogOpen) return;
     _dialogOpen = true;
     try {
@@ -99,20 +112,35 @@ class _BackupScreenState extends State<BackupScreen> {
       final store = context.read<AppStore>();
       final name = store.backupFileName;
       final bytes = await store.createBackupBytes(password: pw);
-      final uri = await FilePicker.saveFile(
-        fileName: name,
-        bytes: bytes,
-        mimeType: 'application/json',
-        dialogTitle: l10n.msgSalvaBackup,
-      );
-      if (uri != null) {
-        await store.markBackup();
-        if (mounted) {
-          _msg(
-            (kIsWeb ? l10n.msgBackupScaricato : l10n.backupSavedDestination),
-            BauToastKind.success,
-          );
-        }
+      final local = _isIOS && !cloud;
+      if (local) {
+        final backups = IosLocalBackups(
+          await getApplicationDocumentsDirectory(),
+        );
+        await backups.save(bytes, name);
+      } else if (_isAndroid && !cloud) {
+        if (!await AndroidLocalBackups.save(bytes, name)) return;
+      } else {
+        final uri = await FilePicker.saveFile(
+          fileName: name,
+          bytes: bytes,
+          mimeType: 'application/json',
+          dialogTitle: l10n.msgSalvaBackup,
+        );
+        if (uri == null) return;
+      }
+      await store.markBackup();
+      if (mounted) {
+        _msg(
+          local
+              ? l10n.iosLocalBackupSaved
+              : _isAndroid && !cloud
+              ? l10n.msgBackupSalvatoSulDispositivo
+              : kIsWeb
+              ? l10n.msgBackupScaricato
+              : l10n.backupSavedDestination,
+          BauToastKind.success,
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -124,11 +152,15 @@ class _BackupScreenState extends State<BackupScreen> {
     }
   }
 
-  Future<void> _restore() async {
+  Future<void> _restore() => _restoreFrom(cloud: false);
+
+  Future<void> _restoreCloud() => _restoreFrom(cloud: true);
+
+  Future<void> _restoreFrom({required bool cloud}) async {
     if (_busy || _dialogOpen) return;
     _dialogOpen = true;
     try {
-      await _restoreInternal();
+      await _restoreInternal(cloud: cloud);
     } catch (error) {
       if (mounted) {
         _msg(l10n.msgRipristinoNonRiuscitoE(_clean(error)), BauToastKind.error);
@@ -139,17 +171,59 @@ class _BackupScreenState extends State<BackupScreen> {
     }
   }
 
-  Future<void> _restoreInternal() async {
-    final store = context.read<AppStore>();
-    final picked = await FilePicker.pickFiles();
-    if (picked.isEmpty || !mounted) return;
-    final file = picked.first;
+  Future<File?> _chooseLocalBackup() async {
+    final backups = IosLocalBackups(await getApplicationDocumentsDirectory());
+    // Create the import folder even if there are no previous manual backups.
+    final copies = await backups.list();
+    if (!mounted) return null;
+    return showDialog<File>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.msgRipristinaBackup),
+        scrollable: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.iosLocalRestoreInstructions),
+            const SizedBox(height: 12),
+            if (copies.isEmpty) Text(l10n.iosLocalRestoreEmpty),
+            for (final file in copies)
+              ListTile(
+                leading: const Icon(Icons.description_outlined),
+                title: Text(p.basename(file.path)),
+                onTap: () => Navigator.pop(ctx, file),
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.msgAnnulla),
+          ),
+        ],
+      ),
+    );
+  }
 
-    // I byte si leggono allo stesso modo su mobile (dal percorso) e sul web
-    // (dal blob), così il ripristino non dipende dal file system.
+  Future<void> _restoreInternal({required bool cloud}) async {
+    final store = context.read<AppStore>();
+    // Both routes feed exactly the same validation/decryption/restore pipeline.
     Uint8List bytes;
     try {
-      bytes = await file.readAsBytes();
+      if (_isIOS && !cloud) {
+        final file = await _chooseLocalBackup();
+        if (file == null || !mounted) return;
+        bytes = await file.readAsBytes();
+      } else if (_isAndroid && !cloud) {
+        final restored = await AndroidLocalBackups.restore();
+        if (restored == null || !mounted) return;
+        bytes = restored;
+      } else {
+        final picked = await FilePicker.pickFiles();
+        if (picked.isEmpty || !mounted) return;
+        bytes = await picked.first.readAsBytes();
+      }
     } catch (e) {
       if (mounted) {
         _msg(
@@ -262,6 +336,28 @@ class _BackupScreenState extends State<BackupScreen> {
           children: [
             _BackupTile(
               scale: scale,
+              icon: Icons.storage_rounded,
+              color: const Color(0xff0789df),
+              tint: const Color(0xffd0f4ff),
+              title: l10n.msgBackupLocale,
+              subtitle: (kIsWeb
+                  ? l10n.msgSalvaIlFileJsonSulComputer
+                  : _isIOS
+                  ? l10n.iosLocalBackupHint
+                  : l10n.msgSalvaIlFileInUnaCartellaDel),
+              onTap: _busy ? null : _backupLocal,
+            ),
+            _BackupTile(
+              scale: scale,
+              icon: Icons.folder_open_outlined,
+              color: const Color(0xffe77b00),
+              tint: const Color(0xffffeabe),
+              title: l10n.localRestoreTitle,
+              subtitle: l10n.localRestoreHint,
+              onTap: _busy ? null : _restore,
+            ),
+            _BackupTile(
+              scale: scale,
               icon: Icons.cloud_upload_outlined,
               color: const Color(0xff169b40),
               tint: const Color(0xffd5f3d4),
@@ -273,26 +369,6 @@ class _BackupScreenState extends State<BackupScreen> {
             ),
             _BackupTile(
               scale: scale,
-              icon: Icons.storage_rounded,
-              color: const Color(0xff0789df),
-              tint: const Color(0xffd0f4ff),
-              title: l10n.msgBackupLocale,
-              subtitle: (kIsWeb
-                  ? l10n.msgSalvaIlFileJsonSulComputer
-                  : l10n.msgSalvaIlFileInUnaCartellaDel),
-              onTap: _busy ? null : _backupLocal,
-            ),
-            _BackupTile(
-              scale: scale,
-              icon: Icons.cloud_download_outlined,
-              color: const Color(0xffe77b00),
-              tint: const Color(0xffffeabe),
-              title: l10n.msgRipristinaBackup,
-              subtitle: l10n.msgScegliIlFileDalCloudODalla,
-              onTap: _busy ? null : _restore,
-            ),
-            _BackupTile(
-              scale: scale,
               icon: Icons.cloud_download_rounded,
               color: const Color(0xff0789df),
               tint: const Color(0xffd0f4ff),
@@ -300,7 +376,7 @@ class _BackupScreenState extends State<BackupScreen> {
               subtitle: kIsWeb
                   ? l10n.cloudRestoreWebHint
                   : l10n.cloudRestoreHint,
-              onTap: _busy ? null : _restore,
+              onTap: _busy ? null : _restoreCloud,
             ),
             _BackupTile(
               scale: scale,

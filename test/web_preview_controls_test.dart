@@ -42,14 +42,20 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    for (final label in [
-      l10n.msgBackupSulCloud,
+    final labels = [
       l10n.msgBackupLocale,
-      l10n.msgRipristinaBackup,
+      l10n.localRestoreTitle,
+      l10n.msgBackupSulCloud,
       l10n.cloudRestore,
       l10n.msgCopiaAutomatica,
-    ]) {
-      expect(find.text(label), findsOneWidget);
+    ];
+    var previous = -1.0;
+    for (final label in labels) {
+      final tile = find.text(label);
+      expect(tile, findsOneWidget);
+      final top = t.getTopLeft(tile).dy;
+      expect(top, greaterThan(previous));
+      previous = top;
     }
     expect(find.byType(Switch), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('automatic-backup-settings')));
