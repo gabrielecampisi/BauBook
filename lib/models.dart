@@ -1,5 +1,8 @@
 import 'l10n.dart';
 import 'regional_formats.dart';
+import 'record_id.dart';
+import 'pet_journal.dart';
+import 'pet_sitter_plan.dart';
 
 String displayKnownValue(String value, Iterable<String> knownValues) =>
     knownValues.contains(value) ? tr(value) : value;
@@ -289,9 +292,7 @@ class Entry {
     final id = j['id'];
     final path = j['path'];
     return Entry(
-      id: id is String && id.isNotEmpty
-          ? id
-          : '${DateTime.now().microsecondsSinceEpoch}',
+      id: id is String && id.isNotEmpty ? id : newRecordId(),
       type:
           EntryType.values.where((t) => t.name == j['type']).firstOrNull ??
           EntryType.visit,
@@ -360,9 +361,7 @@ class UsefulContact {
   factory UsefulContact.fromJson(Map<String, dynamic> j) {
     final id = j['id'];
     return UsefulContact(
-      id: id is String && id.isNotEmpty
-          ? id
-          : '${DateTime.now().microsecondsSinceEpoch}',
+      id: id is String && id.isNotEmpty ? id : newRecordId(),
       name: (j['name'] ?? '').toString(),
       role: (j['role'] ?? '').toString(),
       phone: (j['phone'] ?? '').toString(),
@@ -375,6 +374,7 @@ class UsefulContact {
 class Dog {
   final String id;
   String name;
+  String get displayName => name.trim().isEmpty ? l10n.msgSenzaNome : name;
   String breed;
 
   /// Specie: cane (predefinito anche per i backup vecchi) o gatto.
@@ -398,6 +398,8 @@ class Dog {
   String ownerName;
   String ownerPhone;
   List<Entry> entries;
+  List<JournalRecord> journal;
+  PetSitterPlan petSitter;
 
   Dog({
     required this.id,
@@ -423,7 +425,10 @@ class Dog {
     this.ownerName = '',
     this.ownerPhone = '',
     List<Entry>? entries,
-  }) : entries = entries ?? [];
+    List<JournalRecord>? journal,
+    this.petSitter = const PetSitterPlan(),
+  }) : entries = entries ?? [],
+       journal = List.of(journal ?? []);
 
   void restoreFrom(Dog saved) {
     name = saved.name;
@@ -447,6 +452,8 @@ class Dog {
     registryDate = saved.registryDate;
     ownerName = saved.ownerName;
     ownerPhone = saved.ownerPhone;
+    journal = List.of(saved.journal);
+    petSitter = saved.petSitter;
     final existing = {for (final e in entries) e.id: e};
     entries = [
       for (final e in saved.entries)
@@ -534,6 +541,8 @@ class Dog {
     'ownerName': ownerName,
     'ownerPhone': ownerPhone,
     'entries': entries.map((e) => e.toJson()).toList(),
+    if (journal.isNotEmpty) 'journal': journal.map((e) => e.toJson()).toList(),
+    if (!petSitter.isEmpty) 'petSitter': petSitter.toJson(),
   };
 
   /// Lettura tollerante: le voci illeggibili vengono saltate invece di far
@@ -553,10 +562,8 @@ class Dog {
     final name = j['name'];
     final microchip = j['microchip'];
     return Dog(
-      id: id is String && id.isNotEmpty
-          ? id
-          : '${DateTime.now().microsecondsSinceEpoch}',
-      name: name is String && name.isNotEmpty ? name : 'Senza nome',
+      id: id is String && id.isNotEmpty ? id : newRecordId(),
+      name: name is String ? name : '',
       breed: (j['breed'] ?? '').toString(),
       type:
           AnimalType.values.where((t) => t.name == j['type']).firstOrNull ??
@@ -583,6 +590,9 @@ class Dog {
       ownerName: (j['ownerName'] ?? '').toString(),
       ownerPhone: (j['ownerPhone'] ?? '').toString(),
       entries: entries,
+      journal: JournalRecord.readList(j['journal']),
+      petSitter:
+          PetSitterPlan.fromJson(j['petSitter']) ?? const PetSitterPlan(),
     );
   }
 }

@@ -1519,7 +1519,7 @@ abstract class AppLocalizations {
   /// No description provided for @msgIlBackupIncludeAnimaliVacciniTerapiePesi.
   ///
   /// In it, this message translates to:
-  /// **'Il backup include animali, vaccini, terapie, pesi, analisi, foto e allegati, più chiavi API (cifrate) e modelli AI. Dal foglio di condivisione scegli Google Drive, OneDrive, iCloud o un altro servizio cloud installato.'**
+  /// **'Il backup include animali, vaccinazioni, terapie, pesi, analisi, foto, allegati e modelli AI. Le chiavi API sono facoltative e richiedono una password. Puoi scegliere un servizio cloud installato.'**
   String get msgIlBackupIncludeAnimaliVacciniTerapiePesi;
 
   /// No description provided for @msgIlBackupNonContieneAnimaliLeggibiliFile.
@@ -1597,7 +1597,7 @@ abstract class AppLocalizations {
   /// No description provided for @msgIlRipristinoSostituisceIDatiAttualiIncluse.
   ///
   /// In it, this message translates to:
-  /// **'Il ripristino sostituisce i dati attuali, incluse le chiavi API e i modelli AI. Le chiavi nel file sono cifrate: non si leggono aprendo il backup, ma chi ha l\'\'app può decifrarle. Conserva il file in un posto sicuro.'**
+  /// **'Il ripristino sostituisce i dati attuali e recupera le chiavi API e i modelli AI presenti nel file. Conserva i backup in un luogo sicuro, soprattutto quelli precedenti non protetti da password.'**
   String get msgIlRipristinoSostituisceIDatiAttualiIncluse;
 
   /// No description provided for @msgIlServizioDiRicercaVeterinariETemporaneamente.
@@ -2209,7 +2209,7 @@ abstract class AppLocalizations {
   /// No description provided for @msgNelBrowserIlBackupScaricaUnFile.
   ///
   /// In it, this message translates to:
-  /// **'Nel browser il backup scarica un file con animali, vaccini, terapie, pesi, analisi, chiavi API cifrate e modelli AI. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'**
+  /// **'Nel browser il backup scarica un file con animali, vaccinazioni, terapie, pesi, analisi e modelli AI. Le chiavi API sono facoltative e richiedono una password. Foto e allegati restano sul dispositivo dove sono stati aggiunti.'**
   String get msgNelBrowserIlBackupScaricaUnFile;
 
   /// No description provided for @msgNelBrowserLaCopiaAutomaticaNonE.
@@ -5367,7 +5367,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumTestNotice.
   ///
   /// In it, this message translates to:
-  /// **'Collaudo interno: i servizi Premium non sono ancora disponibili.'**
+  /// **'Collaudo interno di BauBook Plus. Le funzioni in sviluppo non sono ancora in vendita.'**
   String get premiumTestNotice;
 
   /// No description provided for @premiumOwned.
@@ -5417,6 +5417,1224 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Riprova'**
   String get premiumRetry;
+
+  /// No description provided for @backupIncludeApiKeys.
+  ///
+  /// In it, this message translates to:
+  /// **'Includi le chiavi API'**
+  String get backupIncludeApiKeys;
+
+  /// No description provided for @backupKeysRequirePassword.
+  ///
+  /// In it, this message translates to:
+  /// **'Le chiavi API possono essere incluse solo in un backup protetto da password. Senza password dovrai configurarle nuovamente su un altro dispositivo.'**
+  String get backupKeysRequirePassword;
+
+  /// No description provided for @autoBackupKeysExcluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Le copie automatiche non includono le chiavi API. Per salvarle, crea un backup manuale protetto da password.'**
+  String get autoBackupKeysExcluded;
+
+  /// No description provided for @healthTools.
+  ///
+  /// In it, this message translates to:
+  /// **'Strumenti'**
+  String get healthTools;
+
+  /// No description provided for @analysisShareSubject.
+  ///
+  /// In it, this message translates to:
+  /// **'Analisi di {name}'**
+  String analysisShareSubject(String name);
+
+  /// No description provided for @petSpayed.
+  ///
+  /// In it, this message translates to:
+  /// **'Sterilizzata'**
+  String get petSpayed;
+
+  /// No description provided for @petNeutered.
+  ///
+  /// In it, this message translates to:
+  /// **'Sterilizzato / castrato'**
+  String get petNeutered;
+
+  /// No description provided for @plusExpenseTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche spese'**
+  String get plusExpenseTitle;
+
+  /// No description provided for @plusExpenseDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Analizza le spese mese per mese, filtra per animale, anno e valuta e confronta il totale con l’anno precedente.'**
+  String get plusExpenseDescription;
+
+  /// No description provided for @plusAccessRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Disponibile con BauBook Plus.'**
+  String get plusAccessRequired;
+
+  /// No description provided for @plusOpenExpenses.
+  ///
+  /// In it, this message translates to:
+  /// **'Apri statistiche'**
+  String get plusOpenExpenses;
+
+  /// No description provided for @plusExpenseFilter.
+  ///
+  /// In it, this message translates to:
+  /// **'Filtri'**
+  String get plusExpenseFilter;
+
+  /// No description provided for @plusExpenseAnimal.
+  ///
+  /// In it, this message translates to:
+  /// **'Animale'**
+  String get plusExpenseAnimal;
+
+  /// No description provided for @plusAllAnimals.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti gli animali'**
+  String get plusAllAnimals;
+
+  /// No description provided for @plusExpenseYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Anno'**
+  String get plusExpenseYear;
+
+  /// No description provided for @plusExpenseCurrency.
+  ///
+  /// In it, this message translates to:
+  /// **'Valuta'**
+  String get plusExpenseCurrency;
+
+  /// No description provided for @plusPreviousYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Totale {year}'**
+  String plusPreviousYear(String year);
+
+  /// No description provided for @plusActiveMonthAverage.
+  ///
+  /// In it, this message translates to:
+  /// **'Media per mese con spese'**
+  String get plusActiveMonthAverage;
+
+  /// No description provided for @plusMonthlyExpenses.
+  ///
+  /// In it, this message translates to:
+  /// **'Andamento mensile'**
+  String get plusMonthlyExpenses;
+
+  /// No description provided for @plusNoExpenses.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna spesa nei filtri selezionati.'**
+  String get plusNoExpenses;
+
+  /// No description provided for @plusAppearanceTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Personalizzazione'**
+  String get plusAppearanceTitle;
+
+  /// No description provided for @plusAppearanceDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli un tema o crea la tua palette, con anteprima in tempo reale. Muffin resta sempre con te.'**
+  String get plusAppearanceDescription;
+
+  /// No description provided for @plusWebPreview.
+  ///
+  /// In it, this message translates to:
+  /// **'Anteprima di collaudo: tutte le funzioni Plus sono sbloccate per il test. Nessun pagamento.'**
+  String get plusWebPreview;
+
+  /// No description provided for @appearanceOriginal.
+  ///
+  /// In it, this message translates to:
+  /// **'BauBook Originale'**
+  String get appearanceOriginal;
+
+  /// No description provided for @appearanceForest.
+  ///
+  /// In it, this message translates to:
+  /// **'Bosco'**
+  String get appearanceForest;
+
+  /// No description provided for @appearanceOcean.
+  ///
+  /// In it, this message translates to:
+  /// **'Oceano'**
+  String get appearanceOcean;
+
+  /// No description provided for @appearanceSunset.
+  ///
+  /// In it, this message translates to:
+  /// **'Tramonto'**
+  String get appearanceSunset;
+
+  /// No description provided for @appearanceLavender.
+  ///
+  /// In it, this message translates to:
+  /// **'Lavanda'**
+  String get appearanceLavender;
+
+  /// No description provided for @appearanceSand.
+  ///
+  /// In it, this message translates to:
+  /// **'Sabbia'**
+  String get appearanceSand;
+
+  /// No description provided for @appearanceMidnight.
+  ///
+  /// In it, this message translates to:
+  /// **'Mezzanotte'**
+  String get appearanceMidnight;
+
+  /// No description provided for @healthReportTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Report sanitari'**
+  String get healthReportTitle;
+
+  /// No description provided for @healthReportDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche delle schede sanitarie, scadenze ed esportazione CSV per Excel.'**
+  String get healthReportDescription;
+
+  /// No description provided for @healthReportAllCategories.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutte le categorie'**
+  String get healthReportAllCategories;
+
+  /// No description provided for @healthReportRecords.
+  ///
+  /// In it, this message translates to:
+  /// **'Registrazioni nel periodo'**
+  String get healthReportRecords;
+
+  /// No description provided for @healthReportEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna registrazione per i filtri scelti.'**
+  String get healthReportEmpty;
+
+  /// No description provided for @healthReportMonthly.
+  ///
+  /// In it, this message translates to:
+  /// **'Registrazioni per mese'**
+  String get healthReportMonthly;
+
+  /// No description provided for @healthReportDeadlines.
+  ///
+  /// In it, this message translates to:
+  /// **'Scadenze attuali'**
+  String get healthReportDeadlines;
+
+  /// No description provided for @healthReportDeadlineScope.
+  ///
+  /// In it, this message translates to:
+  /// **'Le scadenze riguardano tutti gli anni e rispettano i filtri animale e categoria.'**
+  String get healthReportDeadlineScope;
+
+  /// No description provided for @healthReportOverdue.
+  ///
+  /// In it, this message translates to:
+  /// **'Scadute'**
+  String get healthReportOverdue;
+
+  /// No description provided for @healthReportToday.
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi'**
+  String get healthReportToday;
+
+  /// No description provided for @healthReportUpcoming.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossimi 30 giorni'**
+  String get healthReportUpcoming;
+
+  /// No description provided for @healthReportNoDeadlines.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna scadenza registrata in questo intervallo.'**
+  String get healthReportNoDeadlines;
+
+  /// No description provided for @healthReportMore.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra tutte'**
+  String get healthReportMore;
+
+  /// No description provided for @healthReportLess.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra meno'**
+  String get healthReportLess;
+
+  /// No description provided for @healthReportExport.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta CSV (Excel)'**
+  String get healthReportExport;
+
+  /// No description provided for @healthReportExportHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta solo le registrazioni filtrate. Nessun dato del proprietario, recapito o allegato.'**
+  String get healthReportExportHint;
+
+  /// No description provided for @healthReportIncludeNotes.
+  ///
+  /// In it, this message translates to:
+  /// **'Includi le note'**
+  String get healthReportIncludeNotes;
+
+  /// No description provided for @healthReportExportError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile esportare il report.'**
+  String get healthReportExportError;
+
+  /// No description provided for @healthReportDose.
+  ///
+  /// In it, this message translates to:
+  /// **'Dosaggio'**
+  String get healthReportDose;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Diario e alimentazione'**
+  String get journalTitle;
+
+  /// No description provided for @journalDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Annotazioni quotidiane e storico dei pasti del tuo animale.'**
+  String get journalDescription;
+
+  /// No description provided for @journalAddNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi nota'**
+  String get journalAddNote;
+
+  /// No description provided for @journalAddMeal.
+  ///
+  /// In it, this message translates to:
+  /// **'Registra pasto'**
+  String get journalAddMeal;
+
+  /// No description provided for @journalNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Nota'**
+  String get journalNote;
+
+  /// No description provided for @journalMeal.
+  ///
+  /// In it, this message translates to:
+  /// **'Pasto'**
+  String get journalMeal;
+
+  /// No description provided for @journalMealSummary.
+  ///
+  /// In it, this message translates to:
+  /// **'Riepilogo pasti'**
+  String get journalMealSummary;
+
+  /// No description provided for @journalMealCount.
+  ///
+  /// In it, this message translates to:
+  /// **'Pasti registrati'**
+  String get journalMealCount;
+
+  /// No description provided for @journalRecordedQuantity.
+  ///
+  /// In it, this message translates to:
+  /// **'Quantità registrata'**
+  String get journalRecordedQuantity;
+
+  /// No description provided for @journalMissingQuantity.
+  ///
+  /// In it, this message translates to:
+  /// **'Alcuni pasti non hanno una quantità indicata.'**
+  String get journalMissingQuantity;
+
+  /// No description provided for @journalAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti'**
+  String get journalAll;
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna annotazione o pasto per i filtri scelti.'**
+  String get journalEmpty;
+
+  /// No description provided for @journalFood.
+  ///
+  /// In it, this message translates to:
+  /// **'Alimento'**
+  String get journalFood;
+
+  /// No description provided for @journalObservation.
+  ///
+  /// In it, this message translates to:
+  /// **'Osservazioni'**
+  String get journalObservation;
+
+  /// No description provided for @journalQuantity.
+  ///
+  /// In it, this message translates to:
+  /// **'Quantità (g, facoltativa)'**
+  String get journalQuantity;
+
+  /// No description provided for @journalRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci un testo.'**
+  String get journalRequired;
+
+  /// No description provided for @journalInvalidQuantity.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci una quantità positiva valida.'**
+  String get journalInvalidQuantity;
+
+  /// No description provided for @sitterTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda Pet Sitter'**
+  String get sitterTitle;
+
+  /// No description provided for @sitterDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Prepara una scheda con le istruzioni per chi si prende cura del tuo animale.'**
+  String get sitterDescription;
+
+  /// No description provided for @sitterInstructions.
+  ///
+  /// In it, this message translates to:
+  /// **'Istruzioni personalizzate'**
+  String get sitterInstructions;
+
+  /// No description provided for @sitterFeeding.
+  ///
+  /// In it, this message translates to:
+  /// **'Alimentazione e orari dei pasti'**
+  String get sitterFeeding;
+
+  /// No description provided for @sitterRoutine.
+  ///
+  /// In it, this message translates to:
+  /// **'Routine, passeggiate e abitudini'**
+  String get sitterRoutine;
+
+  /// No description provided for @sitterCare.
+  ///
+  /// In it, this message translates to:
+  /// **'Cura quotidiana e indicazioni'**
+  String get sitterCare;
+
+  /// No description provided for @sitterEmergency.
+  ///
+  /// In it, this message translates to:
+  /// **'Contatti e istruzioni di emergenza'**
+  String get sitterEmergency;
+
+  /// No description provided for @sitterInclude.
+  ///
+  /// In it, this message translates to:
+  /// **'Informazioni da includere'**
+  String get sitterInclude;
+
+  /// No description provided for @sitterPrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona solo i dati necessari. Controlla l’anteprima prima di condividere.'**
+  String get sitterPrivacy;
+
+  /// No description provided for @sitterTherapies.
+  ///
+  /// In it, this message translates to:
+  /// **'Terapie registrate in corso'**
+  String get sitterTherapies;
+
+  /// No description provided for @sitterTherapyNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Verifica le istruzioni con il proprietario e il veterinario prima di somministrare farmaci.'**
+  String get sitterTherapyNotice;
+
+  /// No description provided for @sitterNoTherapies.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna terapia in corso risulta registrata.'**
+  String get sitterNoTherapies;
+
+  /// No description provided for @sitterUnsaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifiche non salvate. Cambiare animale?'**
+  String get sitterUnsaved;
+
+  /// No description provided for @sitterDiscard.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarta modifiche'**
+  String get sitterDiscard;
+
+  /// No description provided for @sitterSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda salvata'**
+  String get sitterSaved;
+
+  /// No description provided for @sitterPreview.
+  ///
+  /// In it, this message translates to:
+  /// **'Anteprima scheda'**
+  String get sitterPreview;
+
+  /// No description provided for @sitterSavePdf.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva PDF'**
+  String get sitterSavePdf;
+
+  /// No description provided for @sitterCopy.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia testo'**
+  String get sitterCopy;
+
+  /// No description provided for @sitterCopied.
+  ///
+  /// In it, this message translates to:
+  /// **'Testo copiato'**
+  String get sitterCopied;
+
+  /// No description provided for @sitterUseCopy.
+  ///
+  /// In it, this message translates to:
+  /// **'Condivisione non disponibile. Usa Copia testo o Salva PDF.'**
+  String get sitterUseCopy;
+
+  /// No description provided for @appearanceThemes.
+  ///
+  /// In it, this message translates to:
+  /// **'Temi'**
+  String get appearanceThemes;
+
+  /// No description provided for @appearanceActive.
+  ///
+  /// In it, this message translates to:
+  /// **'Tema attivo: {name}'**
+  String appearanceActive(String name);
+
+  /// No description provided for @appearanceApply.
+  ///
+  /// In it, this message translates to:
+  /// **'Applica il tema selezionato'**
+  String get appearanceApply;
+
+  /// No description provided for @appearanceDelete.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina tema personalizzato'**
+  String get appearanceDelete;
+
+  /// No description provided for @appearancePreview.
+  ///
+  /// In it, this message translates to:
+  /// **'Anteprima'**
+  String get appearancePreview;
+
+  /// No description provided for @appearanceEdit.
+  ///
+  /// In it, this message translates to:
+  /// **'Personalizza il tema'**
+  String get appearanceEdit;
+
+  /// No description provided for @appearanceBackground.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore dello sfondo'**
+  String get appearanceBackground;
+
+  /// No description provided for @appearancePanel.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore box principali (beige)'**
+  String get appearancePanel;
+
+  /// No description provided for @appearanceSecondaryPanel.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore box secondari (celesti)'**
+  String get appearanceSecondaryPanel;
+
+  /// No description provided for @appearanceAccent.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore dei pulsanti'**
+  String get appearanceAccent;
+
+  /// No description provided for @appearanceChooseColor.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli colore'**
+  String get appearanceChooseColor;
+
+  /// No description provided for @appearanceColorHue.
+  ///
+  /// In it, this message translates to:
+  /// **'Tonalità'**
+  String get appearanceColorHue;
+
+  /// No description provided for @appearanceColorSaturation.
+  ///
+  /// In it, this message translates to:
+  /// **'Saturazione'**
+  String get appearanceColorSaturation;
+
+  /// No description provided for @appearanceColorBrightness.
+  ///
+  /// In it, this message translates to:
+  /// **'Luminosità'**
+  String get appearanceColorBrightness;
+
+  /// No description provided for @appearanceBackgroundStyle.
+  ///
+  /// In it, this message translates to:
+  /// **'Stile dello sfondo'**
+  String get appearanceBackgroundStyle;
+
+  /// No description provided for @appearanceWatercolor.
+  ///
+  /// In it, this message translates to:
+  /// **'Acquerello'**
+  String get appearanceWatercolor;
+
+  /// No description provided for @appearanceGradient.
+  ///
+  /// In it, this message translates to:
+  /// **'Sfumato'**
+  String get appearanceGradient;
+
+  /// No description provided for @appearanceSolid.
+  ///
+  /// In it, this message translates to:
+  /// **'Uniforme'**
+  String get appearanceSolid;
+
+  /// No description provided for @appearanceCorners.
+  ///
+  /// In it, this message translates to:
+  /// **'Arrotondamento'**
+  String get appearanceCorners;
+
+  /// No description provided for @appearanceShadow.
+  ///
+  /// In it, this message translates to:
+  /// **'Ombreggiatura'**
+  String get appearanceShadow;
+
+  /// No description provided for @appearanceInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore o impostazioni non validi. Usa un codice esadecimale a sei cifre (#RRGGBB).'**
+  String get appearanceInvalid;
+
+  /// No description provided for @appearanceName.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome del tema'**
+  String get appearanceName;
+
+  /// No description provided for @appearanceNameInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome non disponibile o limite di 30 temi raggiunto.'**
+  String get appearanceNameInvalid;
+
+  /// No description provided for @appearanceSave.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva e applica tema personalizzato'**
+  String get appearanceSave;
+
+  /// No description provided for @appearanceExport.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia tema'**
+  String get appearanceExport;
+
+  /// No description provided for @appearanceImport.
+  ///
+  /// In it, this message translates to:
+  /// **'Importa tema'**
+  String get appearanceImport;
+
+  /// No description provided for @appearancePaste.
+  ///
+  /// In it, this message translates to:
+  /// **'Incolla il codice del tema'**
+  String get appearancePaste;
+
+  /// No description provided for @appearanceCopied.
+  ///
+  /// In it, this message translates to:
+  /// **'Codice del tema copiato'**
+  String get appearanceCopied;
+
+  /// No description provided for @appearanceReset.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina anteprima originale'**
+  String get appearanceReset;
+
+  /// No description provided for @appearanceWallpaper.
+  ///
+  /// In it, this message translates to:
+  /// **'Immagine personale'**
+  String get appearanceWallpaper;
+
+  /// No description provided for @appearanceChooseWallpaper.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli immagine di sfondo'**
+  String get appearanceChooseWallpaper;
+
+  /// No description provided for @appearanceWallpaperNote.
+  ///
+  /// In it, this message translates to:
+  /// **'L’immagine viene salvata nei temi e nei backup. Se copi il tema, il codice include anche l’immagine. La visibilità è limitata per mantenere leggibili i testi.'**
+  String get appearanceWallpaperNote;
+
+  /// No description provided for @appearanceWallpaperIntensity.
+  ///
+  /// In it, this message translates to:
+  /// **'Visibilità dello sfondo'**
+  String get appearanceWallpaperIntensity;
+
+  /// No description provided for @appearanceRemoveWallpaper.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimuovi immagine'**
+  String get appearanceRemoveWallpaper;
+
+  /// No description provided for @appearanceWallpaperError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare l’immagine. Scegli un file JPG, PNG o WebP di dimensioni contenute.'**
+  String get appearanceWallpaperError;
+
+  /// No description provided for @appearanceWallpaperLimit.
+  ///
+  /// In it, this message translates to:
+  /// **'Memoria immagini dei temi esaurita. Rimuovi uno sfondo da un tema salvato prima di aggiungerne un altro.'**
+  String get appearanceWallpaperLimit;
+
+  /// No description provided for @appearanceExportWallpaper.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia tema con immagine'**
+  String get appearanceExportWallpaper;
+
+  /// No description provided for @appearancePattern.
+  ///
+  /// In it, this message translates to:
+  /// **'Motivo dello sfondo'**
+  String get appearancePattern;
+
+  /// No description provided for @appearancePatternNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun motivo'**
+  String get appearancePatternNone;
+
+  /// No description provided for @appearancePatternOriginal.
+  ///
+  /// In it, this message translates to:
+  /// **'Originale BauBook (Free)'**
+  String get appearancePatternOriginal;
+
+  /// No description provided for @appearancePatternPuppies.
+  ///
+  /// In it, this message translates to:
+  /// **'Cagnolini'**
+  String get appearancePatternPuppies;
+
+  /// No description provided for @appearancePatternKittens.
+  ///
+  /// In it, this message translates to:
+  /// **'Gattini'**
+  String get appearancePatternKittens;
+
+  /// No description provided for @appearancePatternPaws.
+  ///
+  /// In it, this message translates to:
+  /// **'Impronte'**
+  String get appearancePatternPaws;
+
+  /// No description provided for @appearancePatternHearts.
+  ///
+  /// In it, this message translates to:
+  /// **'Cuoricini'**
+  String get appearancePatternHearts;
+
+  /// No description provided for @appearancePatternBones.
+  ///
+  /// In it, this message translates to:
+  /// **'Ossicini'**
+  String get appearancePatternBones;
+
+  /// No description provided for @appearancePatternStars.
+  ///
+  /// In it, this message translates to:
+  /// **'Stelline'**
+  String get appearancePatternStars;
+
+  /// No description provided for @appearancePatternDots.
+  ///
+  /// In it, this message translates to:
+  /// **'Pois'**
+  String get appearancePatternDots;
+
+  /// No description provided for @appearancePatternStripes.
+  ///
+  /// In it, this message translates to:
+  /// **'Righe diagonali'**
+  String get appearancePatternStripes;
+
+  /// No description provided for @appearancePatternDiamonds.
+  ///
+  /// In it, this message translates to:
+  /// **'Rombi'**
+  String get appearancePatternDiamonds;
+
+  /// No description provided for @appearancePatternBubbles.
+  ///
+  /// In it, this message translates to:
+  /// **'Bolle'**
+  String get appearancePatternBubbles;
+
+  /// No description provided for @appearancePatternLeaves.
+  ///
+  /// In it, this message translates to:
+  /// **'Foglie'**
+  String get appearancePatternLeaves;
+
+  /// No description provided for @appearancePatternWaves.
+  ///
+  /// In it, this message translates to:
+  /// **'Ondine'**
+  String get appearancePatternWaves;
+
+  /// No description provided for @widgetDeadlines.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossime scadenze'**
+  String get widgetDeadlines;
+
+  /// No description provided for @widgetTherapy.
+  ///
+  /// In it, this message translates to:
+  /// **'Terapie di oggi'**
+  String get widgetTherapy;
+
+  /// No description provided for @widgetAnimals.
+  ///
+  /// In it, this message translates to:
+  /// **'I miei animali'**
+  String get widgetAnimals;
+
+  /// No description provided for @widgetQuick.
+  ///
+  /// In it, this message translates to:
+  /// **'Azioni rapide'**
+  String get widgetQuick;
+
+  /// No description provided for @widgetRefresh.
+  ///
+  /// In it, this message translates to:
+  /// **'Apri BauBook per aggiornare'**
+  String get widgetRefresh;
+
+  /// No description provided for @widgetPrivacyHidden.
+  ///
+  /// In it, this message translates to:
+  /// **'Dettagli nascosti'**
+  String get widgetPrivacyHidden;
+
+  /// No description provided for @widgetScheduled.
+  ///
+  /// In it, this message translates to:
+  /// **'Da somministrare'**
+  String get widgetScheduled;
+
+  /// No description provided for @widgetSettingsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Widget BauBook'**
+  String get widgetSettingsTitle;
+
+  /// No description provided for @widgetSettingsDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Personalizza i widget della schermata Home.'**
+  String get widgetSettingsDescription;
+
+  /// No description provided for @widgetDetails.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra dettagli e foto'**
+  String get widgetDetails;
+
+  /// No description provided for @widgetDetailsNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Nomi, foto e informazioni sanitarie saranno visibili anche senza aprire BauBook.'**
+  String get widgetDetailsNote;
+
+  /// No description provided for @widgetAddHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi i widget dalla schermata Home del dispositivo.'**
+  String get widgetAddHint;
+
+  /// No description provided for @widgetWebHint.
+  ///
+  /// In it, this message translates to:
+  /// **'I widget di sistema sono disponibili su Android.'**
+  String get widgetWebHint;
+
+  /// No description provided for @homePlusTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'BauBook Plus'**
+  String get homePlusTitle;
+
+  /// No description provided for @widgetSelectAnimal.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona animale'**
+  String get widgetSelectAnimal;
+
+  /// No description provided for @widgetNoPets.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun animale'**
+  String get widgetNoPets;
+
+  /// No description provided for @widgetEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna registrazione'**
+  String get widgetEmpty;
+
+  /// No description provided for @homeLayoutTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Personalizza Home'**
+  String get homeLayoutTitle;
+
+  /// No description provided for @homeLayoutHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina le sezioni per cambiarne l’ordine e usa gli interruttori per scegliere cosa mostrare. Le sezioni senza dati compaiono quando disponibili.'**
+  String get homeLayoutHint;
+
+  /// No description provided for @homeLayoutRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Sempre visibile · spostabile'**
+  String get homeLayoutRequired;
+
+  /// No description provided for @pdfGeneratedWithBauBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Generato con BauBook'**
+  String get pdfGeneratedWithBauBook;
+
+  /// No description provided for @plusInfoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scopri BauBook Plus'**
+  String get plusInfoTitle;
+
+  /// No description provided for @plusInfoSettingsSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Le funzioni extra, con un pagamento unico'**
+  String get plusInfoSettingsSubtitle;
+
+  /// No description provided for @plusInfoIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'BauBook è un progetto gratuito nato dall’amore per gli animali, ma lo sviluppo ha un costo sia in termini di tempo che di risorse. Puoi sostenerci e aggiungere altre utilissime funzionalità con l’acquisto del pacchetto Plus.'**
+  String get plusInfoIntro;
+
+  /// No description provided for @plusInfoOneTime.
+  ///
+  /// In it, this message translates to:
+  /// **'Pagamento unico'**
+  String get plusInfoOneTime;
+
+  /// No description provided for @plusInfoIncluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa include'**
+  String get plusInfoIncluded;
+
+  /// No description provided for @plusInfoPreview.
+  ///
+  /// In it, this message translates to:
+  /// **'Anteprime'**
+  String get plusInfoPreview;
+
+  /// No description provided for @plusInfoBuy.
+  ///
+  /// In it, this message translates to:
+  /// **'Acquista BauBook Plus'**
+  String get plusInfoBuy;
+
+  /// No description provided for @plusInfoRestore.
+  ///
+  /// In it, this message translates to:
+  /// **'Hai già acquistato? Ripristina l’acquisto'**
+  String get plusInfoRestore;
+
+  /// No description provided for @plusInfoFreeNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutto ciò che usi oggi in BauBook resta gratuito.'**
+  String get plusInfoFreeNote;
+
+  /// No description provided for @plusAvailableAndroidOnly.
+  ///
+  /// In it, this message translates to:
+  /// **'Le funzioni Plus sono al momento disponibili solo su Android.'**
+  String get plusAvailableAndroidOnly;
+
+  /// No description provided for @premiumOnlyMobile.
+  ///
+  /// In it, this message translates to:
+  /// **'Gli acquisti in-app sono disponibili solo nell’app per Android e iOS.'**
+  String get premiumOnlyMobile;
+
+  /// No description provided for @msgPlusUnSoloAcquistoNessunAbbonamento.
+  ///
+  /// In it, this message translates to:
+  /// **'BauBook Plus: un solo acquisto, senza abbonamento.'**
+  String get msgPlusUnSoloAcquistoNessunAbbonamento;
+
+  /// No description provided for @msgStatisticheSpeseConFiltriAndamentoMensile.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche spese con filtri, andamento mensile e confronto tra anni.'**
+  String get msgStatisticheSpeseConFiltriAndamentoMensile;
+
+  /// No description provided for @msgReportSanitariAvanzatiConScadenzeEdEsportazione.
+  ///
+  /// In it, this message translates to:
+  /// **'Report sanitari avanzati con scadenze ed esportazione CSV.'**
+  String get msgReportSanitariAvanzatiConScadenzeEdEsportazione;
+
+  /// No description provided for @msgDiarioEAlimentazionePerOgniAnimale.
+  ///
+  /// In it, this message translates to:
+  /// **'Diario e alimentazione per ogni animale.'**
+  String get msgDiarioEAlimentazionePerOgniAnimale;
+
+  /// No description provided for @msgSchedaPetSitterCondivisibileInTestoOPdf.
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda pet sitter condivisibile in testo o PDF.'**
+  String get msgSchedaPetSitterCondivisibileInTestoOPdf;
+
+  /// No description provided for @msgTemiSfondoColoriEHomePersonalizzabili.
+  ///
+  /// In it, this message translates to:
+  /// **'Temi, sfondo, colori e Home personalizzabili.'**
+  String get msgTemiSfondoColoriEHomePersonalizzabili;
+
+  /// No description provided for @msgWidgetConScadenzeTerapieEAzioniRapide.
+  ///
+  /// In it, this message translates to:
+  /// **'Widget con scadenze, terapie e azioni rapide.'**
+  String get msgWidgetConScadenzeTerapieEAzioniRapide;
+
+  /// No description provided for @msgFunzioniGratuiteRestanoGratuitePlusSuAndroid.
+  ///
+  /// In it, this message translates to:
+  /// **'Le funzioni gratuite restano gratuite. Plus è disponibile solo su Android.'**
+  String get msgFunzioniGratuiteRestanoGratuitePlusSuAndroid;
+
+  /// No description provided for @widgetStats.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche'**
+  String get widgetStats;
+
+  /// No description provided for @widgetMuffin.
+  ///
+  /// In it, this message translates to:
+  /// **'Muffin'**
+  String get widgetMuffin;
+
+  /// No description provided for @widgetEvent.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi evento'**
+  String get widgetEvent;
+
+  /// No description provided for @widgetNewTherapy.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova terapia'**
+  String get widgetNewTherapy;
+
+  /// No description provided for @widgetLogWeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Registra peso'**
+  String get widgetLogWeight;
+
+  /// No description provided for @widgetAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Vedi tutte'**
+  String get widgetAll;
+
+  /// No description provided for @widgetPetsCount.
+  ///
+  /// In it, this message translates to:
+  /// **'Animali registrati'**
+  String get widgetPetsCount;
+
+  /// No description provided for @widgetActiveCount.
+  ///
+  /// In it, this message translates to:
+  /// **'Terapie attive'**
+  String get widgetActiveCount;
+
+  /// No description provided for @widgetDueCount.
+  ///
+  /// In it, this message translates to:
+  /// **'Scadenze imminenti'**
+  String get widgetDueCount;
+
+  /// No description provided for @widgetEventsCount.
+  ///
+  /// In it, this message translates to:
+  /// **'Eventi registrati'**
+  String get widgetEventsCount;
+
+  /// No description provided for @widgetNoDeadlines.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutto sotto controllo! Nessuna scadenza in arrivo.'**
+  String get widgetNoDeadlines;
+
+  /// No description provided for @widgetNoTherapies.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna terapia prevista per oggi.'**
+  String get widgetNoTherapies;
+
+  /// No description provided for @widgetMuffinWelcome.
+  ///
+  /// In it, this message translates to:
+  /// **'Ciao! Aggiungiamo il tuo primo amico a quattro zampe?'**
+  String get widgetMuffinWelcome;
+
+  /// No description provided for @widgetMuffinOk.
+  ///
+  /// In it, this message translates to:
+  /// **'Ciao! Oggi è tutto sotto controllo. Continua così!'**
+  String get widgetMuffinOk;
+
+  /// No description provided for @widgetMuffinLate.
+  ///
+  /// In it, this message translates to:
+  /// **'C’è una terapia di oggi da controllare. Controlliamo insieme?'**
+  String get widgetMuffinLate;
+
+  /// No description provided for @widgetMuffinOverdue.
+  ///
+  /// In it, this message translates to:
+  /// **'C’è una scadenza superata da controllare.'**
+  String get widgetMuffinOverdue;
+
+  /// No description provided for @widgetMuffinTherapy.
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi hai una terapia da completare. Controlliamo insieme?'**
+  String get widgetMuffinTherapy;
+
+  /// No description provided for @widgetMuffinDue.
+  ///
+  /// In it, this message translates to:
+  /// **'Una scadenza si avvicina. Diamo un’occhiata?'**
+  String get widgetMuffinDue;
+
+  /// No description provided for @widgetGoTherapy.
+  ///
+  /// In it, this message translates to:
+  /// **'Vai alle terapie'**
+  String get widgetGoTherapy;
+
+  /// No description provided for @widgetGoDeadlines.
+  ///
+  /// In it, this message translates to:
+  /// **'Vedi scadenze'**
+  String get widgetGoDeadlines;
+
+  /// No description provided for @widgetCheck.
+  ///
+  /// In it, this message translates to:
+  /// **'Controlla'**
+  String get widgetCheck;
+
+  /// No description provided for @widgetLate.
+  ///
+  /// In it, this message translates to:
+  /// **'In ritardo'**
+  String get widgetLate;
+
+  /// No description provided for @widgetPlanned.
+  ///
+  /// In it, this message translates to:
+  /// **'Programmata'**
+  String get widgetPlanned;
+
+  /// No description provided for @widgetCompleted.
+  ///
+  /// In it, this message translates to:
+  /// **'Completata'**
+  String get widgetCompleted;
+
+  /// No description provided for @widgetTherapyProgress.
+  ///
+  /// In it, this message translates to:
+  /// **'terapie completate'**
+  String get widgetTherapyProgress;
 }
 
 class _AppLocalizationsDelegate

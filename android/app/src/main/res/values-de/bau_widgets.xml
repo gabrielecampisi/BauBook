@@ -1,0 +1,8 @@
+<resources>
+    <string name="bau_widget_deadlines">Nächste Termine</string>
+    <string name="bau_widget_therapy">Heutige Therapien</string>
+    <string name="bau_widget_animals">Meine Tiere</string>
+    <string name="bau_widget_quick">Schnellaktionen</string>
+    <string name="bau_widget_stats">Statistiken</string>
+    <string name="bau_widget_muffin">Muffin</string>
+</resources>

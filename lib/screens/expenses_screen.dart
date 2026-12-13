@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
+import '../premium_purchases.dart';
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -16,15 +18,22 @@ class ExpensesScreen extends StatelessWidget {
   const ExpensesScreen({super.key, this.dog});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: PremiumPurchases.instance,
+    builder: (context, _) =>
+        _buildExpenses(context, PremiumPurchases.instance.plusAccess),
+  );
+
+  Widget _buildExpenses(BuildContext context, bool plus) {
     final store = context.watch<AppStore>();
-    final d = dog == null
+    final palette = BauPalette.of(context);
+    final d = !plus || dog == null
         ? null
         : store.dogs.firstWhere((x) => x.id == dog!.id, orElse: () => dog!);
     final owners = <Entry, Dog>{
       for (final o in d == null ? store.dogs : [d])
         for (final e in o.entries)
-          if (e.cost != null && e.cost! > 0) e: o,
+          if (e.cost != null && e.cost!.isFinite && e.cost! > 0) e: o,
     };
     final items = owners.keys.toList()
       ..sort((a, b) => b.date.compareTo(a.date));
@@ -49,7 +58,9 @@ class ExpensesScreen extends StatelessWidget {
         MediaQuery.textScalerOf(context).scale(10) <= 13;
     return Scaffold(
       appBar: BauAppBar(
-        title: d == null ? l10n.msgLeMieSpese : '${l10n.msgSpese} · ${d.name}',
+        title: d == null
+            ? l10n.msgLeMieSpese
+            : '${l10n.msgSpese} · ${d.displayName}',
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -60,7 +71,7 @@ class ExpensesScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
               decoration: BoxDecoration(
-                gradient: Pal.gradient,
+                gradient: palette.actionGradient(Pal.gradient),
                 borderRadius: BorderRadius.circular(26),
                 border: Border.all(color: const Color(0xffbfe3fb), width: 2.5),
                 boxShadow: const [BauDesign.shadow],
@@ -141,7 +152,9 @@ class ExpensesScreen extends StatelessWidget {
                                     vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xffdff2fd),
+                                    color: palette.surfaceTint(
+                                      const Color(0xffdff2fd),
+                                    ),
                                     borderRadius: BorderRadius.circular(999),
                                   ),
                                   child: FittedBox(
@@ -149,7 +162,7 @@ class ExpensesScreen extends StatelessWidget {
                                     child: Text(
                                       '$y · ${formatTotals(byYear[y]!)}',
                                       style: BauDesign.title.copyWith(
-                                        color: BauDesign.action,
+                                        color: palette.accent,
                                         fontSize: 15,
                                         height: 1.15,
                                       ),
@@ -166,7 +179,7 @@ class ExpensesScreen extends StatelessWidget {
               ),
             ),
           ),
-          if (d == null && types.isNotEmpty)
+          if (plus && d == null && types.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 18),
               child: BauPanel(
@@ -176,10 +189,7 @@ class ExpensesScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(
-                          Icons.pie_chart_outline,
-                          color: BauDesign.action,
-                        ),
+                        Icon(Icons.pie_chart_outline, color: palette.accent),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -214,7 +224,7 @@ class ExpensesScreen extends StatelessWidget {
                                   style: BauDesign.title.copyWith(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w800,
-                                    color: BauDesign.action,
+                                    color: palette.accent,
                                   ),
                                 ),
                               ),
@@ -235,7 +245,7 @@ class ExpensesScreen extends StatelessWidget {
                 message: l10n.msgInserisciIlCostoNelleVociDiVaccini,
               ),
             )
-          else
+          else if (plus)
             for (final y in years) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 20, bottom: 10),
@@ -261,14 +271,14 @@ class ExpensesScreen extends StatelessWidget {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xffdff2fd),
+                        color: palette.surfaceTint(const Color(0xffdff2fd)),
                         borderRadius: BorderRadius.circular(999),
                         border: Border.all(color: Colors.white, width: 1.5),
                       ),
                       child: Text(
                         '${l10n.expenseEntryCount(items.where((e) => e.date.year == y).length)} · ${formatTotals(byYear[y]!)}',
                         style: BauDesign.title.copyWith(
-                          color: BauDesign.action,
+                          color: palette.accent,
                           fontSize: 15,
                         ),
                       ),
@@ -325,7 +335,7 @@ class ExpensesScreen extends StatelessWidget {
                               child: Text(
                                 fmtCost(e),
                                 style: BauDesign.title.copyWith(
-                                  color: BauDesign.action,
+                                  color: palette.accent,
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
                                 ),

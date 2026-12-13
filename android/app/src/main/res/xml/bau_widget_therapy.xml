@@ -1,0 +1,5 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+ android:minWidth="250dp" android:minResizeWidth="180dp" android:targetCellWidth="4" android:minHeight="200dp" android:minResizeHeight="150dp" android:targetCellHeight="3" android:initialLayout="@layout/bau_widget_initial_therapy"
+ android:previewImage="@drawable/bau_widget_preview_therapy"
+ android:previewLayout="@layout/bau_widget_preview_therapy" android:resizeMode="horizontal|vertical"
+ android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" />

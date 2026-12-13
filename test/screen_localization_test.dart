@@ -6,6 +6,7 @@ import 'package:baubook/screens/dog_detail_screen.dart';
 import 'package:baubook/screens/dog_form_screen.dart';
 import 'package:baubook/screens/expenses_screen.dart';
 import 'package:baubook/screens/nearby_vets_screen.dart';
+import 'package:baubook/screens/plus_info_screen.dart';
 import 'package:baubook/screens/qr_screen.dart';
 import 'package:baubook/screens/stickers_screen.dart';
 import 'package:baubook/store.dart';
@@ -59,6 +60,7 @@ void main() {
         ('QR', QrScreen(dog: dog)),
         ('stickers', const StickersScreen()),
         ('AI models', const AiModelsScreen()),
+        ('plus info', const PlusInfoScreen()),
         ('assistant', const Scaffold(body: AssistantScreen())),
       ]) {
         await t.pumpWidget(const SizedBox());

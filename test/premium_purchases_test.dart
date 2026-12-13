@@ -1,4 +1,5 @@
 import 'package:baubook/premium_purchases.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
@@ -24,9 +25,26 @@ GooglePlayPurchaseDetails sample({
   ),
 ).single..status = status;
 
+PurchaseDetails appStore({
+  String product = PremiumPurchases.productId,
+  String receipt = 'app-store-receipt',
+  PurchaseStatus status = PurchaseStatus.purchased,
+}) => PurchaseDetails(
+  productID: product,
+  verificationData: PurchaseVerificationData(
+    localVerificationData: 'local-receipt',
+    serverVerificationData: receipt,
+    source: 'app_store',
+  ),
+  transactionDate: '0',
+  status: status,
+);
+
 void main() {
   test('Premium test is not exposed in the default build', () {
     expect(premiumTestVisible, isFalse);
+    expect(plusPreview, isFalse);
+    expect(plusMenuVisible, isFalse);
   });
   test('only completed purchases of the configured product are recognized', () {
     expect(PremiumPurchases.isCompletedPurchase(sample()), isTrue);
@@ -68,5 +86,40 @@ void main() {
       ),
       isFalse,
     );
+  });
+  test('App Store purchases are recognized too', () {
+    expect(PremiumPurchases.isCompletedPurchase(appStore()), isTrue);
+    expect(
+      PremiumPurchases.isCompletedPurchase(
+        appStore(status: PurchaseStatus.restored),
+      ),
+      isTrue,
+    );
+    expect(
+      PremiumPurchases.isCompletedPurchase(
+        appStore(product: 'another_product'),
+      ),
+      isFalse,
+    );
+    expect(
+      PremiumPurchases.isCompletedPurchase(appStore(receipt: '')),
+      isFalse,
+    );
+    expect(
+      PremiumPurchases.isCompletedPurchase(
+        appStore(status: PurchaseStatus.pending),
+      ),
+      isFalse,
+    );
+  });
+  test('the store checkout is available on Android and iOS only', () {
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(storeSupported, isTrue);
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    expect(storeSupported, isTrue);
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    expect(storeSupported, isFalse);
+    expect(PremiumPurchases.instance.plusAccess, isFalse);
   });
 }

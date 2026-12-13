@@ -72,9 +72,18 @@ List<String> leaks(
 // Exact catalog comparison, ignoring terms legitimately shared by languages.
 List<String> catalogLeaks(WidgetTester t, String lang) {
   if (lang == 'it') return [];
-  final keys = jsonDecode(
-    File('lib/l10n/legacy_ids.json').readAsStringSync(),
+  final source = jsonDecode(
+    File('lib/l10n/app_it.arb').readAsStringSync(),
   ) as Map<String, dynamic>;
+  final italian = source.entries
+      .where(
+        (e) =>
+            !e.key.startsWith('@') &&
+            e.value is String &&
+            !(e.value as String).contains('{'),
+      )
+      .map((e) => (e.value as String).replaceAll("''", "'"))
+      .toSet();
   final translated = jsonDecode(
     File('lib/l10n/app_$lang.arb').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -84,8 +93,7 @@ List<String> catalogLeaks(WidgetTester t, String lang) {
       .toSet();
   return visibleTexts(t)
       .where((s) {
-        final id = keys[s];
-        return id != null && !localizedValues.contains(s);
+        return italian.contains(s) && !localizedValues.contains(s);
       })
       .toSet()
       .toList()

@@ -36,7 +36,7 @@ class ProposedAction {
   });
 
   String get summary {
-    final names = dogs.map((d) => d.name).join(', ');
+    final names = dogs.map((d) => d.displayName).join(', ');
     if (kind == ActionKind.therapyAdministration) {
       final day = patch['day'] as DateTime;
       final label = patch['done'] == false
@@ -716,7 +716,7 @@ class GeminiService {
     }
     if (named.length != 1) {
       return _therapyClarification(
-        '${l10n.assistantTherapyWhichAnimal} ${dogs.map((d) => d.name).join(', ')}',
+        '${l10n.assistantTherapyWhichAnimal} ${dogs.map((d) => d.displayName).join(', ')}',
       );
     }
     final dog = named.single;
@@ -1210,21 +1210,42 @@ class GeminiService {
     final requestedAnimals = privacy.animals.keys
         .where((alias) => RegExp('\\b$alias\\b').hasMatch(combined))
         .toSet();
-    // Per un inserimento esplicito limita lo storico agli animali richiesti;
-    // per consultazioni e richieste generali mantieni il contesto completo.
+    // Restrict a standalone query to its explicit animals, except broad or
+    // comparative requests. Conversation turns can reference other animals.
     final onlySelected =
         safeConversation.isEmpty &&
         requestedAnimals.isNotEmpty &&
-        RegExp(
-          r'\b(registra|aggiungi|inserisci|add|record)\b',
-          caseSensitive: false,
-        ).hasMatch(combined) &&
+        (readOnly ||
+            RegExp(
+              r'\b(registra|aggiungi|inserisci|add|record)\b',
+              caseSensitive: false,
+            ).hasMatch(combined)) &&
         !RegExp(
-          r'\b(tutti|tutte|all|altri|altre)\b',
+          r'\b(tutti|tutte|all|altri|altre|entrambi|entrambe|both|others|tous|toutes|autres|todos|todas|otros|otras|alle|anderen|beide)\b|confront|compar|vergleich',
           caseSensitive: false,
-        ).hasMatch(combined);
+        ).hasMatch('$message $previousRequest');
+    // Search the original local archive before pseudonymization. Explicit
+    // references in recent turns also keep older records reachable.
+    final followUp =
+        clarifying ||
+        _also.hasMatch(message.trim()) ||
+        message.trim().split(RegExp(r'\s+')).length <= 4;
+    final localQuery = [
+      message,
+      if (clarifying) previousRequest,
+      if (followUp && conversation.isNotEmpty) conversation.last.request,
+    ].join(' ');
+    final references = <String>{
+      for (final turn in safeConversation.reversed.take(2))
+        ...RegExp(r'\bVOCE_\d+\b')
+            .allMatches('${turn.request} ${turn.reply}')
+            .map((m) => m[0]!),
+    };
     final safeHistory = privacy.history(
       onlyAnimals: onlySelected ? requestedAnimals : null,
+      query: localQuery,
+      referencedEntries: references,
+      focused: readOnly,
     );
     final now = DateTime.now();
     final today =
@@ -1257,7 +1278,7 @@ class GeminiService {
         'richiami, pesi, terapie e interventi (es. "quando è stata l\'ultima vaccinazione"). '
         'Per correggere o eliminare una voce esistente usa update_entry o delete_entry con l\'id '
         'indicato tra parentesi quadre nello storico; non aggiungere una voce nuova per correggerne una. '
-        'Usa solo i dati dello storico, non inventare; se un dato non c\'è, dillo chiaramente. '
+        'Usa solo i dati dello storico, non inventare. Se lo storico è PARZIALE, non concludere che una voce assente non esista nel libretto: spiega che non è presente nelle voci consultate e chiedi una ricerca più specifica. Non presentare conteggi parziali come completi. '
         'I nomi ANIMALE_n, VOCE_n e TESTO_n sono alias locali: restituiscili esattamente come appaiono, senza interpretarli o cambiarli. '
         'Se il comando non è pertinente o non riconoscibile rispondi soltanto BAUBOOK_UNSUPPORTED. '
         'Rispondi nella lingua dell’app (codice ISO: ${L10n.code}), in modo breve. Non tradurre i dati personali o i valori inseriti dall’utente.';

@@ -32,11 +32,13 @@ void main() {
   });
 
   test('novità e aiuto predefinito seguono il cambio lingua', () {
+    List<String> changes(String version) =>
+        changelog.firstWhere((r) => r.version == version).changes;
     L10n.code = 'it';
-    expect(changelog.first.changes.last, contains('Condivisione'));
+    expect(changes('1.0.5').last, contains('Condivisione'));
     for (final lang in _langs) {
       L10n.code = lang;
-      expect(changelog.first.changes.last, isNot(contains('Condivisione')));
+      expect(changes('1.0.5').last, isNot(contains('Condivisione')));
       expect(
         GeminiService.supportedCapabilities,
         isNot(contains('Ecco cosa posso fare')),

@@ -2,7 +2,8 @@ import 'nearby_vets_screen.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../external_links.dart';
 
 import '../utils.dart';
 import '../bau_design.dart';
@@ -155,7 +156,11 @@ class _UsefulContactsScreenState extends State<UsefulContactsScreen> {
 
   Future<void> _call(String phone) async {
     if (phone.isEmpty) return;
-    await launchUrl(Uri(scheme: 'tel', path: phone));
+    await openExternalLink(
+      context,
+      Uri(scheme: 'tel', path: phone.trim()),
+      errorMessage: l10n.msgImpossibileAvviareLaChiamata,
+    );
   }
 
   Widget _line(IconData icon, String text, {double size = 13}) => Padding(

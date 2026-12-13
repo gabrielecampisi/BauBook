@@ -2,7 +2,7 @@ import 'l10n.dart';
 import 'utils.dart';
 
 /// Versione mostrata in home. Tenerla allineata a `version:` in pubspec.yaml.
-const appVersion = '1.0.5';
+const appVersion = '1.0.6';
 
 class Release {
   final String version;
@@ -13,6 +13,16 @@ class Release {
 
 /// Cronologia delle versioni, dalla più recente. Le voci usano i cataloghi ARB generati.
 List<Release> get changelog => <Release>[
+  Release('1.0.6', fmtDate(DateTime(2026, 12, 13)), [
+    l10n.msgPlusUnSoloAcquistoNessunAbbonamento,
+    l10n.msgStatisticheSpeseConFiltriAndamentoMensile,
+    l10n.msgReportSanitariAvanzatiConScadenzeEdEsportazione,
+    l10n.msgDiarioEAlimentazionePerOgniAnimale,
+    l10n.msgSchedaPetSitterCondivisibileInTestoOPdf,
+    l10n.msgTemiSfondoColoriEHomePersonalizzabili,
+    l10n.msgWidgetConScadenzeTerapieEAzioniRapide,
+    l10n.msgFunzioniGratuiteRestanoGratuitePlusSuAndroid,
+  ]),
   Release('1.0.5', fmtDate(DateTime(2026, 12, 10)), [
     l10n.msgIlQRDiEmergenzaMostraLeEtichette,
     l10n.msgRicercaDiVeterinariEClinicheSuOpenStreetMap,

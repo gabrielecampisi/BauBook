@@ -1,9 +1,64 @@
 # BauBook – Note di rilascio Google Play
 
-## Versione 1.0.5 (build 2020)
-
 Note multilingue pronte per essere copiate nella Play Console. Play accetta al
 massimo 500 caratteri per lingua, quindi tieni le voci corte.
+
+## Versione 1.0.6 (build 2037)
+
+```text
+<it-IT>
+• BauBook Plus: un solo acquisto, senza abbonamento.
+• Statistiche spese con filtri, andamento mensile e confronto tra anni.
+• Report sanitari avanzati con scadenze ed esportazione CSV.
+• Diario e alimentazione per ogni animale.
+• Scheda pet sitter condivisibile in testo o PDF.
+• Temi, sfondo, colori e Home personalizzabili.
+• Widget con scadenze, terapie e azioni rapide.
+• Le funzioni gratuite restano gratuite. Plus è disponibile solo su Android.
+</it-IT>
+<de-DE>
+• BauBook Plus: ein Kauf, kein Abo.
+• Ausgabenstatistik mit Filtern, Monatsverlauf und Jahresvergleich.
+• Erweiterte Gesundheitsberichte mit Fristen und CSV-Export.
+• Tagebuch und Fütterung für jedes Tier.
+• Pet-Sitter-Blatt zum Teilen als Text oder PDF.
+• Eigene Themes, Hintergrund, Farben und Startseite.
+• Widgets mit Fristen, Therapien und Schnellaktionen.
+• Kostenlose Funktionen bleiben kostenlos. Plus ist derzeit nur auf Android verfügbar.
+</de-DE>
+<en-US>
+• BauBook Plus: one purchase, no subscription.
+• Expense statistics with filters, monthly trends and year comparison.
+• Advanced health reports with deadlines and CSV export.
+• Journal and feeding for each pet.
+• Pet sitter sheet to share as text or PDF.
+• Custom themes, wallpaper, colors and Home.
+• Widgets with deadlines, therapies and quick actions.
+• Free features stay free. Plus is available on Android only.
+</en-US>
+<es-ES>
+• BauBook Plus: una compra, sin suscripción.
+• Estadísticas de gastos con filtros, evolución mensual y comparación anual.
+• Informes de salud avanzados con vencimientos y exportación CSV.
+• Diario y alimentación para cada mascota.
+• Ficha pet sitter para compartir en texto o PDF.
+• Temas, fondo, colores e inicio personalizables.
+• Widgets con vencimientos, terapias y acciones rápidas.
+• Las funciones gratuitas siguen siendo gratuitas. Plus está disponible solo en Android.
+</es-ES>
+<fr-FR>
+• BauBook Plus : un achat, sans abonnement.
+• Statistiques de dépenses avec filtres, évolution mensuelle et comparaison annuelle.
+• Rapports de santé avancés avec échéances et export CSV.
+• Journal et alimentation pour chaque animal.
+• Fiche pet sitter à partager en texte ou PDF.
+• Thèmes, fond d’écran, couleurs et accueil personnalisables.
+• Widgets avec échéances, thérapies et actions rapides.
+• Les fonctions gratuites restent gratuites. Plus est disponible uniquement sur Android.
+</fr-FR>
+```
+
+## Versione 1.0.5 (build 2020)
 
 ```text
 <it-IT>

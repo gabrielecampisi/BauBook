@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:baubook/l10n.dart';
 import 'package:baubook/models.dart';
 import 'package:baubook/screens/nearby_vets_screen.dart';
@@ -180,6 +182,11 @@ void main() {
     final notFound = k(StateError('Locality not found'), loc: true);
     final net = k(Exception('offline'), loc: true);
     expect({denied, off, late, other, notFound, net}, hasLength(6));
+    expect(k(Exception('GPS unavailable')), other);
+    expect(k(TimeoutException('timeout')), late);
+    expect(k(PlatformException(code: 'permission_denied'), loc: true), net);
+    expect(k(Exception('GPS unavailable')), isNot(denied));
+
     expect(
       vetErrorIsPermission(PlatformException(code: 'permission_denied')),
       isTrue,

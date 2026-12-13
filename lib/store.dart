@@ -10,12 +10,17 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_backup.dart';
+import 'appearance.dart';
+import 'home_layout.dart';
 import 'pdf_sections.dart';
 import 'gemini_service.dart' show AiProvider, GeminiService;
 import 'l10n.dart';
 import 'models.dart';
+import 'pet_journal.dart';
+import 'pet_sitter_plan.dart';
 import 'muffin_content.dart';
 import 'regional_formats.dart';
+import 'record_id.dart';
 import 'utils.dart';
 import 'notifications.dart';
 
@@ -88,6 +93,8 @@ class AppStore extends ChangeNotifier {
   static const _muffinTopicsKey = 'muffin_topics_v1';
   static const _regionalKey = 'regional_formats_v1';
   static const _languageKey = 'app_language_v1';
+  static const _appearanceKey = 'bau_appearance_v1';
+  static const _homeLayoutKey = 'bau_home_layout_v1';
   static const _autoBackupKeepKey = 'auto_backup_keep';
   static const _contactsKey = 'useful_contacts_v1';
   static const _wizardDoneKey = 'wizard_done';
@@ -133,6 +140,8 @@ class AppStore extends ChangeNotifier {
   /// 'system' (predefinita) o un codice lingua supportato.
   String languagePreference = L10n.system;
   RegionalFormats regionalFormats = const RegionalFormats();
+  BauAppearance appearance = const BauAppearance();
+  HomeLayout homeLayout = const HomeLayout();
   bool muffinCuriositiesEnabled = true;
   int muffinTopics = MuffinTopics.all;
   String? muffinLastContentId;
@@ -344,7 +353,13 @@ class AppStore extends ChangeNotifier {
         // Non promuovere una copia nella quale il parser tollerante ha perso voci.
         for (var i = 0; i < decoded.length; i++) {
           final entries = decoded[i]['entries'];
-          if (entries is List && entries.length != parsed[i].entries.length) {
+          final journal = decoded[i]['journal'];
+          final sitter = decoded[i]['petSitter'];
+          if ((entries is List && entries.length != parsed[i].entries.length) ||
+              (journal != null &&
+                  (journal is! List ||
+                      journal.length != parsed[i].journal.length)) ||
+              (sitter != null && PetSitterPlan.fromJson(sitter) == null)) {
             throw const FormatException('Incomplete archive');
           }
         }
@@ -382,6 +397,20 @@ class AppStore extends ChangeNotifier {
         (_prefs.getInt(_muffinTopicsKey) ?? MuffinTopics.all) &
         MuffinTopics.all;
     RegionalFormats.current = regionalFormats;
+    try {
+      appearance = BauAppearance.fromJson(
+        jsonDecode(_prefs.getString(_appearanceKey) ?? '{}'),
+      );
+    } catch (_) {
+      appearance = const BauAppearance();
+    }
+    try {
+      homeLayout = HomeLayout.fromJson(
+        jsonDecode(_prefs.getString(_homeLayoutKey) ?? '{}'),
+      );
+    } catch (_) {
+      homeLayout = const HomeLayout();
+    }
     final savedLanguage = _prefs.getString(_languageKey);
     if (L10n.supported.contains(savedLanguage)) {
       languagePreference = savedLanguage!;
@@ -487,6 +516,23 @@ class AppStore extends ChangeNotifier {
     await _persistSettings({_regionalKey: jsonEncode(value.toJson())});
     regionalFormats = value;
     RegionalFormats.current = value;
+    notifyListeners();
+  }
+
+  Future<void> setAppearance(BauAppearance value) async {
+    if (!value.withinWallpaperBudget) {
+      throw StateError(l10n.appearanceWallpaperLimit);
+    }
+    final verified = BauAppearance.fromJson(value.toJson());
+    await _persistSettings({_appearanceKey: jsonEncode(verified.toJson())});
+    appearance = verified;
+    notifyListeners();
+  }
+
+  Future<void> setHomeLayout(HomeLayout value) async {
+    final verified = HomeLayout.fromJson(value.toJson());
+    await _persistSettings({_homeLayoutKey: jsonEncode(verified.toJson())});
+    homeLayout = verified;
     notifyListeners();
   }
 
@@ -671,7 +717,7 @@ class AppStore extends ChangeNotifier {
   bool get backupDue =>
       dogs.isNotEmpty &&
       (lastBackup == null ||
-          DateTime.now().difference(lastBackup!).inDays >= 14);
+          calendarDaysBetween(lastBackup!, DateTime.now()) >= 14);
 
   Future<void> _persistDogs(String data, {bool restoring = false}) async {
     if (_unreadableArchive && !restoring) {
@@ -776,7 +822,7 @@ class AppStore extends ChangeNotifier {
     await _saveContacts();
   }
 
-  String newId() => DateTime.now().microsecondsSinceEpoch.toString();
+  String newId() => newRecordId();
 
   /// Nome del file di backup, con la data di oggi.
   String get backupFileName {
@@ -786,27 +832,44 @@ class AppStore extends ChangeNotifier {
   }
 
   /// Contenuto del backup: dati + foto e allegati (dove il file system esiste).
-  Future<Map<String, dynamic>> _backupData() async {
+  Future<Map<String, dynamic>> _backupData({
+    required bool includeApiKeys,
+  }) async {
     final snapshot = dogs.map((d) => Dog.fromJson(d.toJson())).toList();
     final contacts = usefulContacts.map((c) => c.toJson()).toList();
     final files = <String, String>{};
     if (!kIsWeb) {
-      Future<void> add(String? path) async {
-        if (path == null || path.isEmpty) return;
+      // Keep v1 compatibility: each embedded file must have a distinct basename.
+      // Rewrite references only in the snapshot, never in the live archive.
+      final names = <String, String>{};
+      final used = <String>{};
+      Future<String?> add(String? path) async {
+        if (path == null || path.isEmpty) return path;
+        if (names.containsKey(path)) return names[path];
+        final basename = p.basename(path.replaceAll(r'\', '/'));
+        var name = basename;
+        while (!used.add(name.toLowerCase())) {
+          name = '${newId()}${p.extension(basename)}';
+        }
+        final reference = name == basename ? path : name;
+        names[path] = reference;
         try {
           final f = File(path);
           if (await f.exists()) {
-            files[p.basename(path)] = base64Encode(await f.readAsBytes());
+            files[name] = base64Encode(await f.readAsBytes());
           }
         } catch (_) {}
+        return reference;
       }
 
       for (final d in snapshot) {
-        await add(d.photoPath);
+        d.photoPath = await add(d.photoPath);
         for (final e in d.entries) {
-          for (final path in e.attachments) {
-            await add(path);
-          }
+          final attachments = [
+            for (final path in e.attachments) (await add(path))!,
+          ];
+          e.path = attachments.firstOrNull;
+          e.extraPaths = attachments.skip(1).toList();
         }
       }
     }
@@ -814,7 +877,7 @@ class AppStore extends ChangeNotifier {
     // sono semplici elenchi di ID e vanno in chiaro.
     final keys = {
       for (final e in apiKeys.entries)
-        if (e.value.isNotEmpty) e.key.name: e.value,
+        if (includeApiKeys && e.value.isNotEmpty) e.key.name: e.value,
     };
     return {
       'app': 'baubook',
@@ -828,6 +891,8 @@ class AppStore extends ChangeNotifier {
         'autoBackupDays': autoBackupDays,
         'autoBackupKeep': autoBackupKeep,
         'regionalFormats': regionalFormats.toJson(),
+        'appearance': appearance.toJson(),
+        'homeLayout': homeLayout.toJson(),
       },
       'defaults': {
         'ownerName': defaultOwnerName,
@@ -849,9 +914,13 @@ class AppStore extends ChangeNotifier {
 
   /// Backup in memoria: funziona su tutte le piattaforme, browser incluso.
   /// Con [password] l'intero file viene cifrato (AES-GCM + PBKDF2).
-  Future<Uint8List> createBackupBytes({String? password}) async {
-    final data = await _backupData();
-    if (password != null && password.isNotEmpty) {
+  Future<Uint8List> createBackupBytes({
+    String? password,
+    bool includeApiKeys = true,
+  }) async {
+    final protected = password != null && password.isNotEmpty;
+    final data = await _backupData(includeApiKeys: protected && includeApiKeys);
+    if (protected) {
       final box = await BackupCrypto.encrypt(password, data);
       return Uint8List.fromList(utf8.encode(jsonEncode(box)));
     }
@@ -898,6 +967,7 @@ class AppStore extends ChangeNotifier {
     }
 
     var declaredEntries = 0;
+    var skippedSitterPlans = 0;
     final restored = <Dog>[];
     for (final raw in rawDogs) {
       if (raw is! Map) continue;
@@ -905,6 +975,15 @@ class AppStore extends ChangeNotifier {
       declaredEntries += map['entries'] is List
           ? (map['entries'] as List).length
           : 0;
+      if (map['journal'] is List) {
+        declaredEntries += (map['journal'] as List).length;
+      } else if (map['journal'] != null) {
+        declaredEntries++;
+      }
+      if (map['petSitter'] != null &&
+          PetSitterPlan.fromJson(map['petSitter']) == null) {
+        skippedSitterPlans++;
+      }
       try {
         restored.add(Dog.fromJson(map));
       } catch (_) {}
@@ -913,7 +992,12 @@ class AppStore extends ChangeNotifier {
       throw BackupException(l10n.msgIlBackupNonContieneAnimaliLeggibiliFile);
     }
     final skippedEntries =
-        declaredEntries - restored.fold<int>(0, (s, d) => s + d.entries.length);
+        declaredEntries +
+        skippedSitterPlans -
+        restored.fold<int>(
+          0,
+          (s, d) => s + d.entries.length + d.journal.length,
+        );
 
     final rawContacts = data['contacts'];
     final restoredContacts = rawContacts is List
@@ -1124,6 +1208,14 @@ class AppStore extends ChangeNotifier {
             RegionalFormats.fromJson(preferences['regionalFormats'] as Map),
           );
         }
+        if (preferences['appearance'] is Map) {
+          await setAppearance(
+            BauAppearance.fromJson(preferences['appearance']),
+          );
+        }
+        if (preferences['homeLayout'] is Map) {
+          await setHomeLayout(HomeLayout.fromJson(preferences['homeLayout']));
+        }
         int? positive(dynamic n) => n is int && n > 0 ? n : null;
         await setAutoBackup(
           enabled: preferences['autoBackupEnabled'] is bool
@@ -1288,6 +1380,38 @@ class AppStore extends ChangeNotifier {
       }
       await refreshTherapyNotifications();
     });
+  }
+
+  Future<void> savePetSitter(String animalId, PetSitterPlan plan) async {
+    final dog = dogs.where((d) => d.id == animalId).firstOrNull;
+    if (dog == null || !plan.isValid) {
+      throw StateError('Invalid pet sitter plan');
+    }
+    dog.petSitter = plan;
+    await _save();
+  }
+
+  /// Journal mutations use the same serialized persistence and rollback as
+  /// health records, without scheduling notifications or modifying entries.
+  Future<void> saveJournal(String animalId, JournalRecord record) async {
+    final dog = dogs.where((d) => d.id == animalId).firstOrNull;
+    if (dog == null || !record.isValid) {
+      throw StateError('Invalid journal record');
+    }
+    final index = dog.journal.indexWhere((entry) => entry.id == record.id);
+    if (index < 0) {
+      dog.journal.add(record);
+    } else {
+      dog.journal[index] = record;
+    }
+    await _save();
+  }
+
+  Future<void> deleteJournal(String animalId, String recordId) async {
+    final dog = dogs.where((d) => d.id == animalId).firstOrNull;
+    if (dog == null) return;
+    dog.journal.removeWhere((entry) => entry.id == recordId);
+    await _save();
   }
 
   Future<void> saveEntry(Dog dog, Entry entry) async {
@@ -1502,7 +1626,7 @@ class AppStore extends ChangeNotifier {
     if (e.type != EntryType.therapy && e.nextDate != null) {
       await Notifications.schedule(
         e.id,
-        l10n.msgNT_35763ab9(dog.name, e.type.singular),
+        l10n.msgNT_35763ab9(dog.displayName, e.type.singular),
         e.displayTitle,
         e.nextDate!,
         appointment: e.isAppointment,

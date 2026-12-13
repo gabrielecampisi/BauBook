@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n.dart';
+import 'appearance.dart';
 
 /// Riserva la barra di stato una sola volta, prima del Navigator: anche le
 /// testate disegnate a mano e le route edge-to-edge restano sotto di essa.
@@ -55,17 +56,82 @@ abstract final class BauDesign {
     offset: Offset(0, 3),
   );
   static const title = TextStyle(
-    color: ink,
     fontSize: 20,
     fontWeight: FontWeight.w700,
     height: 1.2,
   );
-  static const body = TextStyle(color: ink, fontSize: 16, height: 1.35);
+  static const body = TextStyle(fontSize: 16, height: 1.35);
   static double inset(double width) => width < 390
       ? 12
       : width < 430
       ? 16
       : 20;
+}
+
+/// Provides the actual surface foreground to inherited text and controls.
+class BauSurfaceInk extends StatelessWidget {
+  const BauSurfaceInk({super.key, required this.surface, required this.child});
+  final Color surface;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = BauPalette.of(context);
+    if (palette.original) return child;
+    final ink = BauPalette.foregroundFor(surface);
+    final action = palette.accentOn(surface);
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        colorScheme: theme.colorScheme.copyWith(
+          onSurface: ink,
+          onSurfaceVariant: ink,
+          primary: action,
+          onPrimary: BauPalette.foregroundFor(action, preferred: Colors.white),
+        ),
+        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+          fillColor: BauPalette.safeBlend(surface, Colors.white, .12, ink),
+          hintStyle: theme.inputDecorationTheme.hintStyle?.copyWith(color: ink),
+          labelStyle: theme.inputDecorationTheme.labelStyle?.copyWith(
+            color: ink,
+          ),
+          floatingLabelStyle: theme.inputDecorationTheme.floatingLabelStyle
+              ?.copyWith(color: action),
+          prefixIconColor: ink,
+          suffixIconColor: ink,
+        ),
+        listTileTheme: theme.listTileTheme.copyWith(
+          titleTextStyle: theme.listTileTheme.titleTextStyle?.copyWith(
+            color: ink,
+          ),
+          subtitleTextStyle: theme.listTileTheme.subtitleTextStyle?.copyWith(
+            color: ink,
+          ),
+          iconColor: action,
+        ),
+        textTheme: theme.textTheme.apply(bodyColor: ink, displayColor: ink),
+        iconTheme: theme.iconTheme.copyWith(color: ink),
+        hintColor: ink,
+        textButtonTheme: TextButtonThemeData(
+          style: theme.textButtonTheme.style?.copyWith(
+            foregroundColor: WidgetStatePropertyAll(action),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: theme.outlinedButtonTheme.style?.copyWith(
+            foregroundColor: WidgetStatePropertyAll(ink),
+          ),
+        ),
+      ),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: ink),
+        child: IconTheme.merge(
+          data: IconThemeData(color: ink),
+          child: child,
+        ),
+      ),
+    );
+  }
 }
 
 /// Pannello chiaro con bordo bianco e cucitura tratteggiata, come nel template.
@@ -79,6 +145,7 @@ class BauPanel extends StatelessWidget {
     this.stitch = BauDesign.stitch,
     this.radius = 26,
     this.shadow = true,
+    this.semanticColor = false,
   });
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -88,20 +155,34 @@ class BauPanel extends StatelessWidget {
   final double radius;
   final bool shadow;
 
+  /// Only true for a colour that conveys functional status.
+  final bool semanticColor;
+
   @override
-  Widget build(BuildContext context) => Container(
-    margin: margin,
-    decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(radius),
-      border: Border.all(color: Colors.white, width: 2),
-      boxShadow: shadow ? const [BauDesign.shadow] : null,
-    ),
-    child: CustomPaint(
-      painter: BauStitchPainter(radius: radius - 2, color: stitch),
-      child: Padding(padding: padding, child: child),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final palette = BauPalette.of(context);
+    final corner = palette.corner(radius);
+    final surface = semanticColor ? color : palette.surface(color);
+    return Container(
+      margin: margin,
+      decoration: BoxDecoration(
+        color: surface,
+        borderRadius: BorderRadius.circular(corner),
+        border: Border.all(color: Colors.white, width: 2),
+        boxShadow: shadow ? palette.shadows(const [BauDesign.shadow]) : null,
+      ),
+      child: CustomPaint(
+        painter: BauStitchPainter(
+          radius: corner - 2,
+          color: semanticColor ? stitch : palette.surfaceOutline(color, stitch),
+        ),
+        child: Padding(
+          padding: padding,
+          child: BauSurfaceInk(surface: surface, child: child),
+        ),
+      ),
+    );
+  }
 }
 
 /// Cucitura tratteggiata interna a un pannello arrotondato.
@@ -171,18 +252,26 @@ class MuffinSpeechBubble extends StatelessWidget {
               children: [
                 Expanded(
                   child: CustomPaint(
-                    painter: const _Bubble(),
+                    painter: _Bubble(BauPalette.of(context)),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(14, 14, 20, 14),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(greeting, style: BauDesign.title),
+                          Text(
+                            greeting,
+                            style: BauDesign.title.copyWith(
+                              color: BauPalette.of(context).panelInk,
+                            ),
+                          ),
                           const SizedBox(height: 6),
                           Text(
                             message,
-                            style: BauDesign.body.copyWith(fontSize: 15),
+                            style: BauDesign.body.copyWith(
+                              fontSize: 15,
+                              color: BauPalette.of(context).panelInk,
+                            ),
                           ),
                         ],
                       ),
@@ -210,14 +299,48 @@ class MuffinSpeechBubble extends StatelessWidget {
 class BauBackdrop extends StatelessWidget {
   const BauBackdrop({super.key});
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: const BauBackdropPainter(),
-    child: const SizedBox.expand(),
-  );
+  Widget build(BuildContext context) {
+    final palette = BauPalette.of(context);
+    final image = palette.wallpaper;
+    if (!palette.original &&
+        palette.mode == BauBackground.image &&
+        image != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          ColoredBox(color: palette.background),
+          Opacity(
+            opacity: palette.wallpaperOpacity,
+            child: Image.memory(
+              image.bytes,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              gaplessPlayback: false,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          if (palette.pattern != BauPattern.none)
+            CustomPaint(painter: BauPatternPainter(palette)),
+        ],
+      );
+    }
+    return CustomPaint(
+      painter: BauBackdropPainter(palette),
+      foregroundPainter:
+          palette.pattern == BauPattern.none ||
+              (palette.pattern == BauPattern.original &&
+                  (palette.original ||
+                      palette.mode == BauBackground.watercolor))
+          ? null
+          : BauPatternPainter(palette),
+      child: const SizedBox.expand(),
+    );
+  }
 }
 
 class BauBackdropPainter extends CustomPainter {
-  const BauBackdropPainter();
+  const BauBackdropPainter([this.palette = BauPalette.baseline]);
+  final BauPalette palette;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -225,14 +348,39 @@ class BauBackdropPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
+    if (!palette.original && palette.mode != BauBackground.watercolor) {
+      final paint = Paint()..color = palette.background;
+      if (palette.mode == BauBackground.gradient) {
+        paint.shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            palette.background,
+            palette.backdropBlend(Colors.white, .35),
+          ],
+        ).createShader(rect);
+      }
+      canvas.drawRect(rect, paint);
+      return;
+    }
+    Color themed(Color original, double blend) => palette.original
+        ? original
+        : palette.backdropBlend(
+            blend < 0 ? palette.accent : Colors.white,
+            blend.abs(),
+          );
     // Cielo acquerello: base quasi uniforme con macchie morbide.
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xff93d4fb), Color(0xffa6ddfb), Color(0xffa5dcfa)],
+          colors: [
+            themed(const Color(0xff93d4fb), 0),
+            themed(const Color(0xffa6ddfb), .15),
+            themed(const Color(0xffa5dcfa), .12),
+          ],
         ).createShader(rect),
     );
 
@@ -246,7 +394,10 @@ class BauBackdropPainter extends CustomPainter {
     }
 
     final lightWash = Colors.white.withValues(alpha: .16);
-    final deepWash = const Color(0xff6fbde9).withValues(alpha: .13);
+    final deepWash = themed(
+      const Color(0xff6fbde9),
+      -.30,
+    ).withValues(alpha: .13);
     wash(Offset(w * .18, h * .05), w * .30, h * .05, lightWash);
     wash(Offset(w * .78, h * .11), w * .26, h * .04, lightWash);
     wash(Offset(w * .62, h * .22), w * .20, h * .05, lightWash);
@@ -267,7 +418,10 @@ class BauBackdropPainter extends CustomPainter {
       ..lineTo(w, h)
       ..lineTo(0, h)
       ..close();
-    canvas.drawPath(wave, Paint()..color = const Color(0xff7fc4f0));
+    canvas.drawPath(
+      wave,
+      Paint()..color = themed(const Color(0xff7fc4f0), -.12),
+    );
     final crest = Path()
       ..moveTo(0, h * .902)
       ..cubicTo(w * .22, h * .862, w * .40, h * .936, w * .60, h * .921)
@@ -275,33 +429,239 @@ class BauBackdropPainter extends CustomPainter {
     canvas.drawPath(
       crest,
       Paint()
-        ..color = const Color(0xffbdeafa).withValues(alpha: .8)
+        ..color = themed(const Color(0xffbdeafa), .38).withValues(alpha: .8)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3
         ..strokeCap = StrokeCap.round,
     );
 
-    // Impronte azzurre sparse, alcune inclinate.
-    final pawColor = const Color(0xff3f97d3).withValues(alpha: .40);
-    _paintPaw(canvas, Offset(w * .06, h * .20), .95, pawColor, -.35);
-    _paintPaw(canvas, Offset(w * .92, h * .075), .75, pawColor, .30);
-    _paintPaw(canvas, Offset(w * .97, h * .165), .60, pawColor, -.45);
-    _paintPaw(canvas, Offset(w * .10, h * .845), .80, pawColor, .25);
-    _paintPaw(canvas, Offset(w * .27, h * .885), .65, pawColor, -.40);
-    _paintPaw(canvas, Offset(w * .55, h * .855), .70, pawColor, .35);
-    _paintPaw(canvas, Offset(w * .73, h * .905), .75, pawColor, -.20);
-
-    // Cuore disegnato a tratto, in tinta sabbia.
-    _paintHeart(
-      canvas,
-      Offset(w * .37, h * .915),
-      29,
-      const Color(0xffc9b28c).withValues(alpha: .85),
-    );
+    if (palette.pattern == BauPattern.original) {
+      _paintOriginalPattern(
+        canvas,
+        size,
+        palette,
+        subtleInk: palette.original ? null : palette.motifInk,
+      );
+    }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant BauBackdropPainter oldDelegate) =>
+      oldDelegate.palette != palette;
+}
+
+// Original Free motif: keep its exact positions, scale and colors.
+void _paintOriginalPattern(
+  Canvas canvas,
+  Size size,
+  BauPalette palette, {
+  Color? subtleInk,
+}) {
+  final w = size.width, h = size.height;
+  // Impronte azzurre sparse, alcune inclinate.
+  final pawColor =
+      subtleInk ??
+      (palette.original
+              ? const Color(0xff3f97d3)
+              : Color.lerp(palette.background, palette.accent, .65)!)
+          .withValues(alpha: .40);
+  _paintPaw(canvas, Offset(w * .06, h * .20), .95, pawColor, -.35);
+  _paintPaw(canvas, Offset(w * .92, h * .075), .75, pawColor, .30);
+  _paintPaw(canvas, Offset(w * .97, h * .165), .60, pawColor, -.45);
+  _paintPaw(canvas, Offset(w * .10, h * .845), .80, pawColor, .25);
+  _paintPaw(canvas, Offset(w * .27, h * .885), .65, pawColor, -.40);
+  _paintPaw(canvas, Offset(w * .55, h * .855), .70, pawColor, .35);
+  _paintPaw(canvas, Offset(w * .73, h * .905), .75, pawColor, -.20);
+
+  // Cuore disegnato a tratto, in tinta sabbia.
+  _paintHeart(
+    canvas,
+    Offset(w * .37, h * .915),
+    29,
+    subtleInk ?? const Color(0xffc9b28c).withValues(alpha: .85),
+  );
+}
+
+/// Procedural low-contrast motifs, independent of the background and images.
+class BauPatternPainter extends CustomPainter {
+  const BauPatternPainter(this.palette);
+  final BauPalette palette;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (palette.pattern == BauPattern.none || size.isEmpty) return;
+    final ink = palette.motifInk;
+    if (palette.pattern == BauPattern.original) {
+      _paintOriginalPattern(canvas, size, palette, subtleInk: ink);
+      return;
+    }
+    final fill = Paint()..color = ink;
+    final stroke = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.7
+      ..strokeCap = StrokeCap.round;
+    final spacing = math.max(67.0, math.sqrt(size.width * size.height / 500));
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    if (palette.pattern == BauPattern.stripes) {
+      for (var x = -size.height; x < size.width; x += spacing * .42) {
+        canvas.drawLine(
+          Offset(x, size.height),
+          Offset(x + size.height, 0),
+          stroke,
+        );
+      }
+      canvas.restore();
+      return;
+    }
+    var row = 0;
+    for (var y = spacing / 2; y < size.height + 20; y += spacing, row++) {
+      for (
+        var x = spacing / 2 + (row.isOdd ? spacing / 2 : 0);
+        x < size.width + 20;
+        x += spacing
+      ) {
+        canvas.save();
+        canvas.translate(x, y);
+        switch (palette.pattern) {
+          case BauPattern.paws:
+            _paintPaw(canvas, Offset.zero, .65, ink, row.isOdd ? .25 : -.25);
+          case BauPattern.puppies:
+            _paintPetFace(canvas, fill, stroke, cat: false);
+          case BauPattern.kittens:
+            _paintPetFace(canvas, fill, stroke, cat: true);
+          case BauPattern.hearts:
+            _paintHeart(canvas, Offset.zero, 10, ink);
+          case BauPattern.bones:
+            canvas.rotate(row.isOdd ? .45 : -.45);
+            canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                const Rect.fromLTWH(-12, -3, 24, 6),
+                const Radius.circular(3),
+              ),
+              fill,
+            );
+            for (final side in [-1, 1]) {
+              for (final dy in [-4.0, 4.0]) {
+                canvas.drawCircle(Offset(side * 12.0, dy), 4.8, fill);
+              }
+            }
+          case BauPattern.stars:
+            final star = Path();
+            for (var i = 0; i < 10; i++) {
+              final angle = -math.pi / 2 + i * math.pi / 5;
+              final r = i.isEven ? 12.0 : 5.1;
+              final p = Offset(math.cos(angle) * r, math.sin(angle) * r);
+              if (i == 0) {
+                star.moveTo(p.dx, p.dy);
+              } else {
+                star.lineTo(p.dx, p.dy);
+              }
+            }
+            canvas.drawPath(star..close(), fill);
+          case BauPattern.dots:
+            canvas.drawCircle(Offset.zero, 5, fill);
+            canvas.drawCircle(const Offset(13, 12), 2.4, fill);
+          case BauPattern.diamonds:
+            canvas.drawPath(
+              Path()
+                ..moveTo(0, -13)
+                ..lineTo(10, 0)
+                ..lineTo(0, 13)
+                ..lineTo(-10, 0)
+                ..close(),
+              stroke,
+            );
+          case BauPattern.bubbles:
+            canvas.drawCircle(Offset.zero, 10, stroke);
+            canvas.drawCircle(const Offset(12, -10), 4.4, stroke);
+            canvas.drawCircle(const Offset(-10, 12), 3.2, stroke);
+          case BauPattern.leaves:
+            canvas.rotate(row.isOdd ? .55 : -.55);
+            canvas.drawPath(
+              Path()
+                ..moveTo(0, 13)
+                ..quadraticBezierTo(-17, -5, 0, -15)
+                ..quadraticBezierTo(17, -5, 0, 13)
+                ..close(),
+              stroke,
+            );
+            canvas.drawLine(const Offset(0, -11), const Offset(0, 13), stroke);
+          case BauPattern.waves:
+            for (final dy in [-4.0, 5.0]) {
+              canvas.drawPath(
+                Path()
+                  ..moveTo(-19, dy)
+                  ..quadraticBezierTo(-9, dy - 9, 0, dy)
+                  ..quadraticBezierTo(9, dy + 9, 19, dy),
+                stroke,
+              );
+            }
+          case BauPattern.original:
+          case BauPattern.none:
+          case BauPattern.stripes:
+            break;
+        }
+        canvas.restore();
+      }
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(BauPatternPainter oldDelegate) =>
+      oldDelegate.palette != palette;
+}
+
+// Small, original line-art faces: floppy puppy ears vs pointed kitten
+// ears and whiskers. Their ink is derived from the same contrast-safe palette.
+void _paintPetFace(
+  Canvas canvas,
+  Paint fill,
+  Paint stroke, {
+  required bool cat,
+}) {
+  if (cat) {
+    final head = Path()
+      ..moveTo(-13, -3)
+      ..lineTo(-13, -16)
+      ..quadraticBezierTo(-12, -18, -10, -16)
+      ..lineTo(-5, -10)
+      ..quadraticBezierTo(0, -12, 5, -10)
+      ..lineTo(10, -16)
+      ..quadraticBezierTo(12, -18, 13, -16)
+      ..lineTo(13, -3)
+      ..cubicTo(19, 12, -19, 12, -13, -3)
+      ..close();
+    canvas.drawPath(head, stroke);
+    for (final side in [-1.0, 1.0]) {
+      for (final y in [1.0, 5.0]) {
+        canvas.drawLine(Offset(side * 11, y), Offset(side * 19, y - 1), stroke);
+      }
+    }
+  } else {
+    canvas.drawOval(const Rect.fromLTRB(-12, -13, 12, 13), stroke);
+    for (final side in [-1.0, 1.0]) {
+      final ear = Path()
+        ..moveTo(side * 7, -10)
+        ..cubicTo(side * 15, -16, side * 21, -7, side * 17, 5)
+        ..quadraticBezierTo(side * 14, 11, side * 11, 4);
+      canvas.drawPath(ear, stroke);
+    }
+    canvas.drawOval(const Rect.fromLTRB(-7, 0, 7, 9), stroke);
+  }
+  for (final x in [-5.0, 5.0]) {
+    canvas.drawCircle(Offset(x, -3), 1.6, fill);
+  }
+  canvas.drawOval(const Rect.fromLTRB(-2.6, 0, 2.6, 3), fill);
+  canvas.drawPath(
+    Path()
+      ..moveTo(0, 3)
+      ..quadraticBezierTo(-2, 7, -4, 5)
+      ..moveTo(0, 3)
+      ..quadraticBezierTo(2, 7, 4, 5),
+    stroke,
+  );
 }
 
 void _paintHeart(Canvas canvas, Offset c, double s, Color color) {
@@ -367,7 +727,8 @@ void _paintPaw(
 }
 
 class _Bubble extends CustomPainter {
-  const _Bubble();
+  const _Bubble(this.palette);
+  final BauPalette palette;
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Rect.fromLTWH(0, 0, size.width - 14, size.height);
@@ -383,10 +744,15 @@ class _Bubble extends CustomPainter {
         ..lineTo(rect.right - 2, y + 9)
         ..close(),
     );
-    canvas.drawShadow(shape, BauDesign.shadow.color, 3, false);
-    canvas.drawPath(shape, Paint()..color = BauDesign.cream);
+    canvas.drawShadow(
+      shape,
+      palette.shadows(const [BauDesign.shadow]).first.color,
+      3,
+      false,
+    );
+    canvas.drawPath(shape, Paint()..color = palette.panel);
     final thread = Paint()
-      ..color = BauDesign.stitch
+      ..color = palette.outline(BauDesign.stitch)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     final seam = Path()
@@ -404,7 +770,7 @@ class _Bubble extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Bubble oldDelegate) => false;
+  bool shouldRepaint(_Bubble oldDelegate) => oldDelegate.palette != palette;
 }
 
 /// Titolo "a pillola" con zampe, identico in tutte le AppBar dell'app.
@@ -425,17 +791,24 @@ class BauTitle extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) {
           final showPaws = paws && box.maxWidth >= (dropdown ? 220 : 150);
-          const paw = Icon(Icons.pets, color: BauDesign.brown, size: 16);
+          final palette = BauPalette.of(context);
+          final titleInk = palette.original ? BauDesign.ink : palette.panelInk;
+          final paw = Icon(
+            Icons.pets,
+            color: palette.original ? BauDesign.brown : titleInk,
+            size: 16,
+          );
           return Container(
             padding: EdgeInsets.symmetric(
               horizontal: dropdown && box.maxWidth < 185 ? 8 : 12,
               vertical: 6,
             ),
             decoration: BoxDecoration(
-              color: BauDesign.cream,
+              color: BauPalette.of(context).panel,
               borderRadius: BorderRadius.circular(999),
               border: Border.all(color: Colors.white, width: 2),
-              boxShadow: const [BauDesign.shadow],
+              boxShadow: BauPalette.of(context)
+                  .shadows(const [BauDesign.shadow]),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -449,6 +822,7 @@ class BauTitle extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: BauDesign.title.copyWith(
                             fontFamily: 'Baloo2',
+                            color: titleInk,
                             fontSize: 22,
                             height: 1.15,
                           ),
@@ -460,6 +834,7 @@ class BauTitle extends StatelessWidget {
                             maxLines: 1,
                             style: BauDesign.title.copyWith(
                               fontFamily: 'Baloo2',
+                              color: titleInk,
                               fontSize: 22,
                               height: 1.15,
                             ),
@@ -468,9 +843,9 @@ class BauTitle extends StatelessWidget {
                 ),
                 if (dropdown) ...[
                   const SizedBox(width: 4),
-                  const Icon(
+                  Icon(
                     Icons.expand_more,
-                    color: BauDesign.brown,
+                    color: palette.original ? BauDesign.brown : titleInk,
                     size: 18,
                   ),
                 ] else if (showPaws) ...[
@@ -509,9 +884,9 @@ class BauRoundButton extends StatelessWidget {
       height: 44,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: BauDesign.cream,
+        color: BauPalette.of(context).panel,
         border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BauDesign.shadow],
+        boxShadow: BauPalette.of(context).shadows(const [BauDesign.shadow]),
       ),
       child: Material(
         color: Colors.transparent,
@@ -524,7 +899,18 @@ class BauRoundButton extends StatelessWidget {
                   padding: const EdgeInsets.all(3),
                   child: Image.asset(image!, fit: BoxFit.contain),
                 )
-              : Icon(icon, color: color, size: 24),
+              : Icon(
+                  icon,
+                  color: BauPalette.of(context).original
+                      ? color
+                      : BauPalette.foregroundFor(
+                          BauPalette.of(context).panel,
+                          preferred: color == BauDesign.action
+                              ? BauPalette.of(context).accent
+                              : color,
+                        ),
+                  size: 24,
+                ),
         ),
       ),
     );
@@ -540,7 +926,7 @@ class BauBackButton extends StatelessWidget {
   Widget build(BuildContext context) => BauRoundButton(
     icon: Icons.arrow_back_rounded,
     tooltip: l10n.msgIndietro,
-    color: BauDesign.action,
+    color: BauPalette.of(context).accent,
     onTap: onTap ?? () => Navigator.maybePop(context),
   );
 }
@@ -716,14 +1102,19 @@ class BauPrimaryButton extends StatelessWidget {
       onTap: busy ? null : onTap,
       child: Ink(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF176ABB), Color(0xFF2F86D6)],
+            colors: [
+              BauPalette.of(context).accent,
+              BauPalette.of(context).original
+                  ? const Color(0xFF2F86D6)
+                  : BauPalette.of(context).accentEnd,
+            ],
           ),
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: Colors.white, width: 3),
-          boxShadow: const [BauDesign.shadow],
+          boxShadow: BauPalette.of(context).shadows(const [BauDesign.shadow]),
         ),
         child: Container(
           constraints: const BoxConstraints(minHeight: 54),
@@ -734,35 +1125,43 @@ class BauPrimaryButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (busy) ...[
-                  const SizedBox(
+                  SizedBox(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: BauPalette.of(context).accentInk,
                     ),
                   ),
                   const SizedBox(width: 8),
                 ] else if (leading != null) ...[
-                  Icon(leading, color: Colors.white, size: 24),
+                  Icon(
+                    leading,
+                    color: BauPalette.of(context).accentInk,
+                    size: 24,
+                  ),
                   const SizedBox(width: 8),
                 ],
                 Flexible(
                   child: Text(
                     busy ? l10n.msgSalvataggioInCorso : label,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Baloo2',
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                      color: BauPalette.of(context).accentInk,
                       height: 1.15,
                     ),
                   ),
                 ),
                 if (!busy && trailing != null) ...[
                   const SizedBox(width: 8),
-                  Icon(trailing, color: Colors.white, size: 24),
+                  Icon(
+                    trailing,
+                    color: BauPalette.of(context).accentInk,
+                    size: 24,
+                  ),
                 ],
               ],
             ),
@@ -778,8 +1177,11 @@ class BauChevron extends StatelessWidget {
   const BauChevron({super.key, this.size = 28});
   final double size;
   @override
-  Widget build(BuildContext context) =>
-      Icon(Icons.chevron_right_rounded, color: BauDesign.action, size: size);
+  Widget build(BuildContext context) => Icon(
+    Icons.chevron_right_rounded,
+    color: BauPalette.of(context).accent,
+    size: size,
+  );
 }
 
 /// Pulsante secondario: pillola crema cucita con icona e testo.
@@ -804,13 +1206,17 @@ class BauSecondaryButton extends StatelessWidget {
       onTap: onTap,
       child: Ink(
         decoration: BoxDecoration(
-          color: BauDesign.cream,
+          color: BauPalette.of(context).panel,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: Colors.white, width: 2),
-          boxShadow: const [BauDesign.shadow],
+          boxShadow: BauPalette.of(context).shadows(const [BauDesign.shadow]),
         ),
         child: CustomPaint(
-          painter: const BauStitchPainter(radius: 22, inset: 4),
+          painter: BauStitchPainter(
+            radius: 22,
+            inset: 4,
+            color: BauPalette.of(context).outline(BauDesign.stitch),
+          ),
           child: Container(
             constraints: const BoxConstraints(minHeight: 46),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -821,7 +1227,18 @@ class BauSecondaryButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, color: color, size: 20),
+                    Icon(
+                      icon,
+                      color: BauPalette.of(context).original
+                          ? color
+                          : BauPalette.foregroundFor(
+                              BauPalette.of(context).panel,
+                              preferred: color == BauDesign.action
+                                  ? BauPalette.of(context).accent
+                                  : color,
+                            ),
+                      size: 20,
+                    ),
                     const SizedBox(width: 6),
                   ],
                   Text(
@@ -831,7 +1248,14 @@ class BauSecondaryButton extends StatelessWidget {
                       fontFamily: 'Baloo2',
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
-                      color: color,
+                      color: BauPalette.of(context).original
+                          ? color
+                          : BauPalette.foregroundFor(
+                              BauPalette.of(context).panel,
+                              preferred: color == BauDesign.action
+                                  ? BauPalette.of(context).accent
+                                  : color,
+                            ),
                       height: 1.15,
                     ),
                   ),
@@ -855,12 +1279,14 @@ class MuffinPerch extends StatelessWidget {
     this.asset = 'assets/muffin_home.webp',
     this.size = 124,
     this.centered = false,
+    this.verticalOffset = 0,
   });
   final Widget child;
   final String? message;
   final String asset;
   final double size;
   final bool centered;
+  final double verticalOffset;
 
   static const _visible = .96;
   static const _overlap = .045;
@@ -893,7 +1319,9 @@ class MuffinPerch extends StatelessWidget {
                             style: BauDesign.body.copyWith(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
-                              color: BauDesign.brown,
+                              color: BauPalette.of(context).original
+                                  ? BauDesign.brown
+                                  : BauPalette.of(context).backgroundInk,
                             ),
                           ),
                         ),
@@ -904,7 +1332,7 @@ class MuffinPerch extends StatelessWidget {
           ),
           Positioned(
             left: centered ? (box.maxWidth - m) / 2 : 0,
-            top: head - h,
+            top: head - h + verticalOffset,
             width: m,
             height: m,
             child: IgnorePointer(

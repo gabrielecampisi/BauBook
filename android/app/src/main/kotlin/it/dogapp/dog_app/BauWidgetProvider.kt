@@ -1,0 +1,313 @@
+package it.dogapp.dog_app
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.net.Uri
+import android.os.Bundle
+import android.os.Build
+import android.view.View
+import android.widget.RemoteViews
+import org.json.JSONObject
+
+abstract class BauWidgetProvider(
+    private val kind: String,
+    private val muffin: Int,
+    private val title: Int,
+    private val list: Boolean = false,
+) : AppWidgetProvider() {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        ids.forEach { render(context, manager, it) }
+    }
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
+        render(context, manager, id)
+    }
+
+    private fun action(context: Context, id: Int, slot: Int, action: String, animal: String?, collection: Boolean = false): PendingIntent {
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            if (action.isNotEmpty()) putExtra("bau_widget_action", action)
+            if (!animal.isNullOrEmpty()) putExtra("bau_widget_animal", animal)
+        }
+        val mutability = if (collection) {
+            if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
+        } else PendingIntent.FLAG_IMMUTABLE
+        return PendingIntent.getActivity(context, id * 32 + slot, intent, PendingIntent.FLAG_UPDATE_CURRENT or mutability)
+    }
+
+    private fun render(context: Context, manager: AppWidgetManager, id: Int) {
+        if (list) return renderList(context, manager, id)
+        if (kind == "stats" || kind == "muffin") return renderDashboard(context, manager, id)
+        val snapshot = runCatching { JSONObject(context.getSharedPreferences("baubook_widgets", Context.MODE_PRIVATE).getString("snapshot", "{}") ?: "{}") }.getOrDefault(JSONObject())
+        val labels = snapshot.optJSONObject("labels") ?: JSONObject()
+        val colors = snapshot.optJSONObject("colors") ?: JSONObject()
+        fun label(key: String, fallback: String) = labels.optString(key, fallback)
+        fun color(key: String, fallback: Int) = colors.optLong(key, fallback.toLong()).toInt()
+        val ink = color("panelInk", 0xff51291d.toInt())
+        // Testi secondari più leggeri, stessa tinta del testo principale.
+        val softInk = (ink and 0x00FFFFFF) or 0xD9000000.toInt()
+        val accent = color("accent", 0xffa05c32.toInt())
+        val enabled = snapshot.optBoolean("enabled")
+        val fresh = snapshot.optLong("expires") > System.currentTimeMillis()
+        val active = enabled && fresh
+        val selected = snapshot.optString("selectedId").ifEmpty { null }
+        val views = RemoteViews(context.packageName, R.layout.bau_widget)
+        val panel = color("panel", 0xfffaf5e9.toInt())
+        // Lo sfondo è disegnato qui, pixel per pixel: pannello beige, bordo
+        // bianco e cucitura nel colore accento. La tinta dei drawable tinge
+        // tutto il pannello, quindi non si usa.
+        val options = manager.getAppWidgetOptions(id)
+        val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
+        val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 140
+        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26)) }.getOrNull()
+        if (card != null) {
+            views.setImageViewBitmap(R.id.bau_bg, card)
+        } else {
+            views.setInt(R.id.bau_root, "setBackgroundColor", panel)
+        }
+        views.setImageViewResource(R.id.bau_muffin, muffin)
+        views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
+        views.setTextColor(R.id.bau_title, ink)
+        views.setTextColor(R.id.bau_summary, softInk)
+        val route = "settings"
+        views.setOnClickPendingIntent(R.id.bau_root, action(context, id, 0, route, selected))
+        views.setOnClickPendingIntent(R.id.bau_header, action(context, id, 0, route, selected))
+        listOf(R.id.bau_quick0, R.id.bau_quick1).forEach { views.setViewVisibility(it, View.GONE) }
+        views.setViewVisibility(R.id.bau_summary, View.VISIBLE)
+        if (!active) {
+            views.setTextViewText(R.id.bau_summary, if (enabled || !snapshot.has("enabled")) label("refresh", "Open BauBook") else label("locked", "BauBook Plus"))
+        } else {
+            views.setViewVisibility(R.id.bau_summary, View.GONE)
+            listOf(R.id.bau_quick0, R.id.bau_quick1).forEach { views.setViewVisibility(it, View.VISIBLE) }
+            val buttons = intArrayOf(R.id.bau_action0, R.id.bau_action1, R.id.bau_action2, R.id.bau_action3)
+            val pills = intArrayOf(R.id.bau_pill0, R.id.bau_pill1, R.id.bau_pill2, R.id.bau_pill3)
+            val slots = intArrayOf(R.id.bau_slot0, R.id.bau_slot1, R.id.bau_slot2, R.id.bau_slot3)
+            val icons = intArrayOf(R.id.bau_ic0, R.id.bau_ic1, R.id.bau_ic2, R.id.bau_ic3)
+            val accentInk = color("accentInk", -1)
+            val pillWidthDp = ((widthDp - 34) / 2).coerceAtLeast(60)
+            val secondary = color("secondaryPanel", 0xffdff2fd.toInt())
+            val secondaryInk = color("secondaryInk", ink)
+            listOf("event", "newTherapy", "weight", "note").forEachIndexed { index, key ->
+                views.setTextViewText(buttons[index], label(if (key == "weight") "logWeight" else key, key))
+                val tileColor = if (index % 2 == 0) secondary else accent
+                val tileInk = if (index % 2 == 0) secondaryInk else accentInk
+                val pill = runCatching { surfaceBitmap(context, pillWidthDp, 44, tileColor, 12f) }.getOrNull()
+                views.setTextColor(buttons[index], tileInk)
+                views.setInt(icons[index], "setColorFilter", tileInk)
+                if (pill != null) {
+                    views.setImageViewBitmap(pills[index], pill)
+                } else {
+                    views.setInt(slots[index], "setBackgroundColor", tileColor)
+                }
+                views.setOnClickPendingIntent(slots[index], action(context, id, index + 8, key, selected))
+            }
+        }
+        manager.updateAppWidget(id, views)
+    }
+
+    /// Widget con elenco scorrevole: animali, scadenze e terapie del giorno.
+    private fun renderList(context: Context, manager: AppWidgetManager, id: Int) {
+        val snapshot = runCatching {
+            JSONObject(
+                context.getSharedPreferences("baubook_widgets", Context.MODE_PRIVATE)
+                    .getString("snapshot", "{}") ?: "{}"
+            )
+        }.getOrDefault(JSONObject())
+        val labels = snapshot.optJSONObject("labels") ?: JSONObject()
+        val colors = snapshot.optJSONObject("colors") ?: JSONObject()
+        fun label(key: String, fallback: String) = labels.optString(key, fallback)
+        fun color(key: String, fallback: Int) = colors.optLong(key, fallback.toLong()).toInt()
+        val ink = color("panelInk", 0xff51291d.toInt())
+        val softInk = (ink and 0x00FFFFFF) or 0xD9000000.toInt()
+        val accent = color("accent", 0xffa05c32.toInt())
+        val enabled = snapshot.optBoolean("enabled")
+        val active = enabled && snapshot.optLong("expires") > System.currentTimeMillis()
+        val selected = snapshot.optString("selectedId").ifEmpty { null }
+        val views = RemoteViews(context.packageName, if (kind == "therapy") R.layout.bau_widget_therapy_list else R.layout.bau_widget_list)
+        val options = manager.getAppWidgetOptions(id)
+        val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
+        val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 160
+        val panel = color("panel", 0xfffaf5e9.toInt())
+        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26)) }.getOrNull()
+        if (card != null) views.setImageViewBitmap(R.id.bau_bg, card)
+        views.setImageViewResource(R.id.bau_muffin, muffin)
+        views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
+        views.setTextColor(R.id.bau_title, ink)
+        views.setTextColor(R.id.bau_summary, softInk)
+        views.setOnClickPendingIntent(
+            R.id.bau_header,
+            action(context, id, 0, if (active) kind else "settings", selected)
+        )
+        views.setViewVisibility(R.id.bau_progress, View.GONE)
+        views.setViewVisibility(R.id.bau_all, View.GONE)
+        views.setViewVisibility(R.id.bau_all_bg, View.GONE)
+        if (active) {
+            val section = widgetListSection(snapshot, kind)
+            views.setTextViewText(R.id.bau_summary, section?.optString("summary") ?: label("refresh", "BauBook"))
+            if (kind == "therapy") {
+                val count = section?.optInt("count") ?: 0
+                val done = section?.optInt("done") ?: 0
+                if (count > 0) {
+                    views.setViewVisibility(R.id.bau_progress, View.VISIBLE)
+                    views.setProgressBar(R.id.bau_progress, count, done, false)
+                }
+            }
+            views.setViewVisibility(R.id.bau_all, View.VISIBLE)
+            views.setViewVisibility(R.id.bau_all_bg, View.VISIBLE)
+            views.setTextViewText(R.id.bau_all, label("all", "View all"))
+            views.setTextColor(R.id.bau_all, color("accentInk", -1))
+            views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (widthDp - 24).coerceAtLeast(60), 25, accent, 13f))
+            views.setOnClickPendingIntent(R.id.bau_all, action(context, id, 18, kind, selected))
+            views.setViewVisibility(R.id.bau_list, View.VISIBLE)
+            views.setTextViewText(R.id.bau_empty, if (snapshot.optBoolean("details")) label(if (kind == "therapy") "noTherapies" else "noDeadlines", "—") else label("privacy", "Details hidden"))
+            views.setTextColor(R.id.bau_empty, softInk)
+            views.setEmptyView(R.id.bau_list, R.id.bau_empty)
+            views.setRemoteAdapter(
+                R.id.bau_list,
+                Intent(context, BauAnimalsWidgetService::class.java).apply {
+                    // RemoteViews factories are cached by Intent identity, not extras.
+                    // Keep each widget and each type independent.
+                    data = Uri.parse("baubook-widget://list/$kind/$id")
+                    putExtra("kind", kind)
+                }
+            )
+            views.setPendingIntentTemplate(
+                R.id.bau_list,
+                action(context, id, 16, "", null, collection = true)
+            )
+        } else {
+            views.setTextViewText(
+                R.id.bau_summary,
+                if (enabled || !snapshot.has("enabled")) label("refresh", "BauBook") else label("locked", "BauBook Plus")
+            )
+            views.setViewVisibility(R.id.bau_list, View.GONE)
+            views.setViewVisibility(R.id.bau_empty, View.GONE)
+        }
+        manager.updateAppWidget(id, views)
+        if (active) manager.notifyAppWidgetViewDataChanged(id, R.id.bau_list)
+    }
+
+    private fun renderDashboard(context: Context, manager: AppWidgetManager, id: Int) {
+        val snapshot = runCatching { JSONObject(context.getSharedPreferences("baubook_widgets", Context.MODE_PRIVATE).getString("snapshot", "{}") ?: "{}") }.getOrDefault(JSONObject())
+        val labels = snapshot.optJSONObject("labels") ?: JSONObject()
+        val colors = snapshot.optJSONObject("colors") ?: JSONObject()
+        fun label(key: String, fallback: String = "") = labels.optString(key, fallback)
+        fun color(key: String, fallback: Int) = colors.optLong(key, fallback.toLong()).toInt()
+        val active = snapshot.optBoolean("enabled") && snapshot.optLong("expires") > System.currentTimeMillis()
+        val selected = snapshot.optString("selectedId").ifEmpty { null }
+        val muffinCard = kind == "muffin"
+        val views = RemoteViews(context.packageName, if (muffinCard) R.layout.bau_widget_muffin else R.layout.bau_widget_stats)
+        val options = manager.getAppWidgetOptions(id)
+        val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
+        val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 160
+        val panel = color("panel", 0xfffbf6ea.toInt())
+        val accent = color("accent", 0xff176abb.toInt())
+        val ink = color("panelInk", 0xff542719.toInt())
+        val secondary = color("secondaryPanel", 0xffdff2fd.toInt())
+        val secondaryInk = color("secondaryInk", ink)
+        val accentInk = color("accentInk", -1)
+        views.setImageViewBitmap(R.id.bau_bg, cardBitmap(context, width, height, panel, accent, colors.optInt("radius", 26)))
+        views.setImageViewResource(R.id.bau_muffin, muffin)
+        views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
+        views.setTextColor(R.id.bau_title, ink)
+        views.setTextColor(R.id.bau_summary, ink)
+        views.setOnClickPendingIntent(R.id.bau_root, action(context, id, 0, "settings", selected))
+        val today = java.time.LocalDate.now().toString()
+        if (muffinCard) {
+            val state = snapshot.optJSONObject("muffinDays")?.optJSONObject(today)
+            val scenario = if (state == null) "" else state.optString("scenario")
+            val calendar = java.util.Calendar.getInstance()
+            val minute = calendar.get(java.util.Calendar.HOUR_OF_DAY) * 60 + calendar.get(java.util.Calendar.MINUTE)
+            val current = if (state != null && state.has("pending") && !state.isNull("pending") && minute > state.optInt("pending")) "late" else scenario
+            val (msg, button, route) = when (current) {
+                "welcome" -> Triple("muffinWelcome", "newAnimal", "newAnimal")
+                "late" -> Triple("muffinLate", "goTherapy", "therapy")
+                "overdue" -> Triple("muffinOverdue", "check", "deadlines")
+                "therapy" -> Triple("muffinTherapy", "goTherapy", "therapy")
+                "due" -> Triple("muffinDue", "goDeadlines", "deadlines")
+                "ok" -> Triple("muffinOk", "assistant", "assistant")
+                else -> Triple("refresh", "refresh", "settings")
+            }
+            views.setTextViewText(R.id.bau_summary, if (active) label(msg, "BauBook") else label("locked", "BauBook Plus"))
+            views.setTextViewText(R.id.bau_all, if (active) label(button, "BauBook") else "BauBook Plus")
+            views.setTextColor(R.id.bau_all, accentInk)
+            views.setTextColor(R.id.bau_summary, secondaryInk)
+            views.setImageViewBitmap(R.id.bau_message_bg, surfaceBitmap(context, (width * 3 / 5 - 24).coerceAtLeast(60), 85, secondary, 15f))
+            views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (width * 3 / 5 - 24).coerceAtLeast(60), 32, accent, 15f))
+            views.setOnClickPendingIntent(R.id.bau_all, action(context, id, 20, if (active) route else "settings", selected))
+        } else {
+            val values = snapshot.optJSONObject("statsDays")?.optJSONObject(today)?.optJSONArray("values")
+            val slots = intArrayOf(R.id.bau_stat_slot0, R.id.bau_stat_slot1, R.id.bau_stat_slot2, R.id.bau_stat_slot3)
+            val backgrounds = intArrayOf(R.id.bau_stat_bg0, R.id.bau_stat_bg1, R.id.bau_stat_bg2, R.id.bau_stat_bg3)
+            val icons = intArrayOf(R.id.bau_stat_icon0, R.id.bau_stat_icon1, R.id.bau_stat_icon2, R.id.bau_stat_icon3)
+            val counts = intArrayOf(R.id.bau_stat_value0, R.id.bau_stat_value1, R.id.bau_stat_value2, R.id.bau_stat_value3)
+            val titles = intArrayOf(R.id.bau_stat_label0, R.id.bau_stat_label1, R.id.bau_stat_label2, R.id.bau_stat_label3)
+            views.setViewVisibility(R.id.bau_summary, if (active && values != null) View.GONE else View.VISIBLE)
+            views.setTextViewText(R.id.bau_summary, if (active) label("refresh", "BauBook") else label("locked", "BauBook Plus"))
+            listOf("petsCount", "activeCount", "dueCount", "eventsCount").forEachIndexed { i, key ->
+                val bg = if (i % 2 == 0) secondary else accent
+                val fg = if (i % 2 == 0) secondaryInk else accentInk
+                views.setImageViewBitmap(backgrounds[i], surfaceBitmap(context, (width / 2 - 12).coerceAtLeast(60), 50, bg, 12f))
+                views.setInt(icons[i], "setColorFilter", fg)
+                views.setTextColor(counts[i], fg)
+                views.setTextColor(titles[i], fg)
+                views.setTextViewText(counts[i], if (active && values != null) values.optInt(i).toString() else "—")
+                views.setTextViewText(titles[i], label(key))
+                views.setOnClickPendingIntent(slots[i], action(context, id, 21 + i, if (active) listOf("animals", "therapy", "deadlines", "events")[i] else "settings", null))
+            }
+        }
+        manager.updateAppWidget(id, views)
+    }
+
+    companion object {
+        /// Pannello dello stile dell'app: riempimento, bordo bianco 2dp,
+        /// cucitura tratteggiata nel colore accento.
+        fun cardBitmap(context: Context, widthDp: Int, heightDp: Int, panel: Int, accent: Int, corner: Int = 26): Bitmap {
+            val d = minOf(context.resources.displayMetrics.density, 2f, 900f / maxOf(widthDp, heightDp).coerceAtLeast(1))
+            val w = (widthDp * d).toInt().coerceAtLeast(8)
+            val h = (heightDp * d).toInt().coerceAtLeast(8)
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            val radius = corner.coerceIn(14, 32) * d
+            val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = panel; style = Paint.Style.FILL }
+            canvas.drawRoundRect(0f, 0f, w.toFloat(), h.toFloat(), radius, radius, fill)
+            val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 2f * d }
+            canvas.drawRoundRect(d, d, w - d, h - d, radius - d, radius - d, edge)
+            return bitmap
+        }
+
+        /// Small secondary surface or action tile. Kept bounded for RemoteViews.
+        fun surfaceBitmap(context: Context, widthDp: Int, heightDp: Int, fillColor: Int, corner: Float): Bitmap {
+            val d = minOf(context.resources.displayMetrics.density, 2f)
+            val w = (widthDp * d).toInt().coerceIn(8, 800)
+            val h = (heightDp * d).toInt().coerceIn(8, 200)
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            val radius = corner * d
+            val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = fillColor; style = Paint.Style.FILL }
+            canvas.drawRoundRect(0f, 0f, w.toFloat(), h.toFloat(), radius, radius, fill)
+            return bitmap
+        }
+
+        fun updateAll(context: Context) {
+            val manager = AppWidgetManager.getInstance(context)
+            listOf(DeadlinesWidget(), TherapyWidget(), AnimalsWidget(), QuickWidget(), StatsWidget()).forEach {
+                it.onUpdate(context, manager, manager.getAppWidgetIds(ComponentName(context, it.javaClass)))
+            }
+        }
+    }
+}
+
+class DeadlinesWidget : BauWidgetProvider("deadlines", R.drawable.bau_widget_muffin_deadlines, R.string.bau_widget_deadlines, list = true)
+class TherapyWidget : BauWidgetProvider("therapy", R.drawable.bau_widget_muffin_therapy, R.string.bau_widget_therapy, list = true)
+class AnimalsWidget : BauWidgetProvider("muffin", R.drawable.bau_widget_muffin_muffin, R.string.bau_widget_muffin)
+class StatsWidget : BauWidgetProvider("stats", R.drawable.bau_widget_muffin_stats, R.string.bau_widget_stats)
+class QuickWidget : BauWidgetProvider("quick", R.drawable.bau_widget_muffin_quick, R.string.bau_widget_quick)

@@ -8,6 +8,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
 import '../dictation.dart';
 import '../models.dart';
 import '../store.dart';
@@ -268,7 +269,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
       child: Theme(
         data: _screenTheme(Theme.of(context)),
         child: Scaffold(
-          backgroundColor: BauDesign.sky,
+          backgroundColor: BauPalette.of(context).background,
           body: AbsorbPointer(
             absorbing: _saving,
             child: Stack(
@@ -483,7 +484,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
         child: SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(
-            _sex == 'Femmina' ? 'Sterilizzata' : 'Sterilizzato / castrato',
+            _sex == 'Femmina' ? l10n.petSpayed : l10n.petNeutered,
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
           value: _neutered,
@@ -605,6 +606,7 @@ class _DogFormScreenState extends State<DogFormScreen> {
 /// Tema locale della pagina: campi bianchi con bordo sabbia e controlli
 /// arrotondati, come nel template approvato. Non tocca il tema globale.
 ThemeData _screenTheme(ThemeData base) {
+  final palette = base.extension<BauPalette>() ?? BauPalette.baseline;
   OutlineInputBorder line(Color color, [double width = 1.5]) =>
       OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -612,10 +614,10 @@ ThemeData _screenTheme(ThemeData base) {
       );
   const brown = BauDesign.brown;
   return base.copyWith(
-    scaffoldBackgroundColor: BauDesign.sky,
+    scaffoldBackgroundColor: palette.background,
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xfffffdf6),
+      fillColor: palette.surface(const Color(0xfffffdf6)),
       isDense: false,
       floatingLabelBehavior: FloatingLabelBehavior.always,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
@@ -638,10 +640,10 @@ ThemeData _screenTheme(ThemeData base) {
       ),
       prefixIconColor: const Color(0xffb3742f),
       suffixIconColor: BauDesign.action,
-      border: line(const Color(0xffd0985e)),
-      enabledBorder: line(const Color(0xffd0985e)),
+      border: line(palette.outline(const Color(0xffd0985e))),
+      enabledBorder: line(palette.outline(const Color(0xffd0985e))),
       disabledBorder: line(const Color(0xffe5d3b4)),
-      focusedBorder: line(BauDesign.action, 1.8),
+      focusedBorder: line(palette.accent, 1.8),
       errorBorder: line(Pal.red, 1.2),
       focusedErrorBorder: line(Pal.red, 1.6),
     ),
@@ -649,8 +651,8 @@ ThemeData _screenTheme(ThemeData base) {
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? const Color(0xfff6e2ba)
-              : const Color(0xfffffdf6),
+              ? palette.surfaceTint(const Color(0xfff6e2ba))
+              : palette.surface(const Color(0xfffffdf6)),
         ),
         foregroundColor: const WidgetStatePropertyAll(BauDesign.brown),
         textStyle: const WidgetStatePropertyAll(
@@ -891,7 +893,8 @@ class _PhotoPicker extends StatelessWidget {
                 width: 116,
                 height: 116,
                 decoration: BoxDecoration(
-                  color: const Color(0xfffffdf6),
+                  color: BauPalette.of(context)
+                      .surface(const Color(0xfffffdf6)),
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(
                     color: const Color(0xffd0985e),

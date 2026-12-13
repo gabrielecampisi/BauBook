@@ -32,6 +32,35 @@ if [ -z "$ADB_CMD" ]; then
   fi
 fi
 
+# --- Bundle ID (Store e collaudo) ---
+STORE_ID="it.baubook.app"
+# Build di collaudo: bundle id separato dallo Store, così le due app convivono.
+# Il rename modifica file tracciati: a fine script si torna sempre allo Store ID,
+# anche in caso di errore, per non pubblicare per errore quello di collaudo.
+TEST_ID="it.baubook.col"
+DART_CMD="${DART_CMD:-dart}"
+[ -x ".tooling/flutter/bin/dart" ] && DART_CMD=".tooling/flutter/bin/dart"
+STORE_NAME="BauBook"
+TEST_NAME="BauBook Coll"
+rename_id() {
+  "$DART_CMD" pub global run rename setBundleId --targets ios,android --value "$1"
+}
+rename_name() {
+  "$DART_CMD" pub global run rename setAppName --targets ios,android --value "$1"
+}
+use_test_identity() {
+  rename_id "$TEST_ID"
+  rename_name "$TEST_NAME"
+}
+restore_store_identity() {
+  if rename_id "$STORE_ID" && rename_name "$STORE_NAME"; then
+    echo "Nome e bundle id riportati a $STORE_NAME / $STORE_ID."
+  else
+    echo "*** ATTENZIONE: nome o bundle id non ripristinati a $STORE_NAME / $STORE_ID. Controlla prima di pubblicare. ***" >&2
+  fi
+}
+trap restore_store_identity EXIT
+
 # --- Modalita' (MODE o flag; altrimenti domanda) ---
 SERIAL=""
 for arg in "$@"; do
@@ -89,7 +118,8 @@ check_assets() {
 
 if [ "$MODE" != "install" ]; then
   echo
-  echo "=== 1/4 Chiusura dei dev server Flutter attivi ==="
+  echo "=== 1/4 Bundle ID di collaudo e chiusura dei dev server Flutter ==="
+  use_test_identity || { echo; echo "*** Bundle ID o nome non cambiati. Installa lo strumento con: dart pub global activate rename ***"; fail; }
   # Una build lanciata mentre un "flutter run" e' attivo esce senza assets
   # (icone e allegati vuoti): chiudo quei processi dart prima di compilare.
   for pid in $(pgrep -f "flutter_tools.*[[:space:]]run([[:space:]]|$)" 2>/dev/null); do
@@ -106,7 +136,10 @@ if [ "$MODE" != "install" ]; then
     # --no-tree-shake-icons: con Flutter 3.50.1 la tree-shaking delle icone puo'
     # produrre un APK senza assets/flutter_assets.
     rm -f "$APK"
-    if "$FLUTTER_CMD" build apk --release --no-tree-shake-icons; then
+    # Build di collaudo: funzioni Plus attive senza acquisto reale.
+    # Non deve mai finire in release.command.
+    if "$FLUTTER_CMD" build apk --release --no-tree-shake-icons \
+        --dart-define=BAUBOOK_PLUS_PREVIEW=true; then
       if check_assets; then
         build_ok=1
         break
@@ -162,7 +195,7 @@ fi
 
 # -r = aggiornamento in place: NON si disinstalla e i dati dell'app restano.
 # (mai usare "flutter install": disinstalla e cancella cani, foto e allegati)
-if "$ADB_CMD" -s "$DEVICE" shell pm list packages | grep -qi "it.baubook.app"; then
+if "$ADB_CMD" -s "$DEVICE" shell pm list packages | grep -qi "$TEST_ID"; then
   echo "L'app e' gia' installata: aggiornamento in place, i dati restano."
 fi
 echo
@@ -171,7 +204,7 @@ echo "=== 4/4 Installazione su $DEVICE (i dati esistenti vengono mantenuti) ==="
 
 echo
 echo "Avvio dell'app..."
-"$ADB_CMD" -s "$DEVICE" shell monkey -p it.baubook.app -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+"$ADB_CMD" -s "$DEVICE" shell monkey -p "$TEST_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 
 echo
 echo "Fatto: BauBook aggiornata sul dispositivo $DEVICE."

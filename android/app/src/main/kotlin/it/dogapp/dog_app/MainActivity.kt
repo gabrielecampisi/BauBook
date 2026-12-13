@@ -119,8 +119,43 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
 
+    private var widgetChannel: MethodChannel? = null
+    private var widgetReady = false
+
+    private fun takeWidgetAction(): Map<String, String>? {
+        val action = intent?.getStringExtra("bau_widget_action") ?: return null
+        val animal = intent?.getStringExtra("bau_widget_animal")
+        val entry = intent?.getStringExtra("bau_widget_entry")
+        intent?.removeExtra("bau_widget_action")
+        intent?.removeExtra("bau_widget_animal")
+        intent?.removeExtra("bau_widget_entry")
+        return buildMap { put("action", action); if (animal != null) put("animal", animal); if (entry != null) put("entry", entry) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (widgetReady) takeWidgetAction()?.let { widgetChannel?.invokeMethod("openAction", it) }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        widgetChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "it.baubook.app/widgets")
+        widgetChannel?.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "takeAction" -> { widgetReady = true; result.success(takeWidgetAction()) }
+                "publish" -> {
+                    val value = call.arguments as? String
+                    if (value == null || value.length > 500000) result.success(false)
+                    else {
+                        val saved = getSharedPreferences("baubook_widgets", MODE_PRIVATE).edit().putString("snapshot", value).commit()
+                        if (saved) BauWidgetProvider.updateAll(this)
+                        result.success(saved)
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         MethodChannel(messenger, "it.baubook.app/local_backup").setMethodCallHandler { call, result ->
             when (call.method) {

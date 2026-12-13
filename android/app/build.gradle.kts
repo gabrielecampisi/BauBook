@@ -2,7 +2,7 @@ import java.io.FileInputStream
 import java.util.Properties
 
 // Firme di release lette da android/key.properties (non incluso nel repo).
-// Senza il file, la build di release usa la chiave di debug.
+// La build di release richiede una chiave di release valida.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -27,7 +27,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "it.baubook.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -42,7 +41,9 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (listOf("keyAlias", "keyPassword", "storeFile", "storePassword").all {
+                !keystoreProperties.getProperty(it).isNullOrBlank()
+            }) {
             create("release") {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
@@ -54,7 +55,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 }
@@ -71,4 +72,19 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+}
+
+// Debug e sincronizzazione IDE restano disponibili senza credenziali di release.
+val checkBauBookReleaseSigning = tasks.register("checkBauBookReleaseSigning") {
+    doLast {
+        val required = listOf("keyAlias", "keyPassword", "storeFile", "storePassword")
+        if (!keystorePropertiesFile.isFile ||
+            required.any { keystoreProperties.getProperty(it).isNullOrBlank() } ||
+            !file(keystoreProperties.getProperty("storeFile")).isFile) {
+            throw GradleException("Release signing requires a valid android/key.properties and keystore.")
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(checkBauBookReleaseSigning)
 }

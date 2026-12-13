@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="top|center_horizontal"
+    android:padding="13dp" android:background="@drawable/bau_widget_loading_panel">
+  <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+      android:fontFamily="@font/bau_baloo_bold" android:textSize="16sp" android:textColor="#542719"
+      android:text="@string/bau_widget_stats" android:maxLines="2" android:ellipsize="end" />
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="3dp"
+      android:scaleType="fitCenter" android:src="@drawable/bau_widget_muffin_stats"
+      android:contentDescription="Muffin" />
+</LinearLayout>

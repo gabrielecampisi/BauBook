@@ -2,10 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:baubook/ai_privacy.dart';
+import 'package:baubook/ai_backup.dart';
 import 'package:baubook/gemini_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:baubook/models.dart';
+import 'package:baubook/pet_journal.dart';
+import 'package:baubook/pet_sitter_plan.dart';
 import 'package:baubook/regional_formats.dart';
 import 'package:baubook/notifications.dart';
 import 'package:flutter/foundation.dart';
@@ -84,6 +87,66 @@ void main() {
     await temp.delete(recursive: true);
   });
 
+  test(
+    'diario: modifica, riapertura, backup e cancellazione per animale',
+    () async {
+      final store = AppStore();
+      await store.load();
+      final a = _dog('journal-a'), b = _dog('journal-b');
+      await store.saveDog(a);
+      await store.saveDog(b);
+      final original = JournalRecord(
+        id: 'j',
+        kind: JournalKind.meal,
+        date: DateTime(2026, 12, 13, 8),
+        text: 'Pasto',
+        grams: 45,
+      );
+      await store.saveJournal(a.id, original);
+      final updated = JournalRecord(
+        id: 'j',
+        kind: JournalKind.meal,
+        date: original.date,
+        text: 'Pasto modificato',
+        grams: 50,
+      );
+      await store.saveJournal(a.id, updated);
+      expect(a.journal.single.grams, 50);
+      expect(b.journal, isEmpty);
+      expect(a.entries, isEmpty);
+      final reopened = AppStore();
+      await reopened.load();
+      expect(reopened.dogs.first.journal.single.text, 'Pasto modificato');
+      final backup = await store.createBackupBytes();
+      await store.deleteJournal(a.id, 'j');
+      expect(a.journal, isEmpty);
+      final result = await store.restoreBackupBytes(backup);
+      expect(result.skippedEntries, 0);
+      expect(store.dogs.first.journal.single.grams, 50);
+      expect(store.dogs.last.journal, isEmpty);
+    },
+  );
+
+  test('pet sitter: piano locale e ripristino isolato per animale', () async {
+    final store = AppStore();
+    await store.load();
+    final a = _dog('sitter-a'), b = _dog('sitter-b');
+    await store.saveDog(a);
+    await store.saveDog(b);
+    const plan = PetSitterPlan(feeding: 'Istruzioni', includeVet: true);
+    await store.savePetSitter(a.id, plan);
+    expect(a.petSitter.toJson(), plan.toJson());
+    expect(b.petSitter.isEmpty, true);
+    final reopened = AppStore();
+    await reopened.load();
+    expect(reopened.dogs.first.petSitter.feeding, 'Istruzioni');
+    final backup = await store.createBackupBytes();
+    await store.savePetSitter(a.id, const PetSitterPlan());
+    final result = await store.restoreBackupBytes(backup);
+    expect(result.skippedEntries, 0);
+    expect(store.dogs.first.petSitter.includeVet, true);
+    expect(store.dogs.last.petSitter.isEmpty, true);
+  });
   test('backup regionale: ripristino preferenze, peso e valute', () async {
     final store = AppStore();
     await store.load();
@@ -169,6 +232,98 @@ void main() {
     await restored.load();
     expect(restored.dogs.single.photoPath, store.dogs.single.photoPath);
   });
+
+  test('nuovi ID univoci e ID precedenti invariati', () {
+    final store = AppStore();
+    final ids = {for (var i = 0; i < 10000; i++) store.newId()};
+    expect(ids, hasLength(10000));
+    expect(ids.every((id) => RegExp(r'^[0-9a-f]{32}$').hasMatch(id)), isTrue);
+    final old = _dog('123456789');
+    expect(Dog.fromJson(old.toJson()).id, old.id);
+  });
+
+  test(
+    'backup: esportazione con due file omonimi e riferimenti condivisi',
+    () async {
+      final a = File('${temp.path}/a/referto.pdf');
+      final b = File('${temp.path}/b/referto.pdf');
+      await a.parent.create();
+      await b.parent.create();
+      await a.writeAsString('referto A');
+      await b.writeAsString('referto B');
+      final store = AppStore();
+      await store.load();
+      final dog = _dog('dog');
+      dog.entries.add(
+        Entry(
+          id: 'old-entry',
+          type: EntryType.analysis,
+          date: DateTime(2026),
+          path: a.path,
+          extraPaths: [b.path, a.path],
+        ),
+      );
+      await store.saveDog(dog);
+      final bytes = await store.createBackupBytes();
+      final decoded = jsonDecode(utf8.decode(bytes)) as Map;
+      expect(decoded['files'], hasLength(2));
+      expect(dog.entries.single.attachments, [a.path, b.path, a.path]);
+      final restored = await store.restoreBackupBytes(bytes);
+      expect(restored.skippedFiles, 0);
+      final paths = store.dogs.single.entries.single.attachments;
+      expect(paths[0], paths[2]);
+      expect(paths[0], isNot(paths[1]));
+      expect(await File(paths[0]).readAsString(), 'referto A');
+      expect(await File(paths[1]).readAsString(), 'referto B');
+    },
+  );
+
+  test(
+    'backup: solo con password si possono esportare le chiavi API',
+    () async {
+      final store = AppStore();
+      await store.load();
+      await store.setApiKey(AiProvider.gemini, 'regression-test-key');
+      final plain = jsonDecode(utf8.decode(await store.createBackupBytes()));
+      expect(plain['ai'], isNot(contains('keys')));
+      final protected = await store.createBackupBytes(
+        password: 'test-password',
+      );
+      final outer = jsonDecode(utf8.decode(protected)) as Map;
+      expect(outer['encrypted'], true);
+      final clear = await BackupCrypto.decrypt('test-password', outer);
+      expect(await AiBackupCrypto.decrypt(clear!['ai']['keys']), {
+        'gemini': 'regression-test-key',
+      });
+      final excluded = await store.createBackupBytes(
+        password: 'test-password',
+        includeApiKeys: false,
+      );
+      final noKeys = await BackupCrypto.decrypt(
+        'test-password',
+        jsonDecode(utf8.decode(excluded)) as Map,
+      );
+      expect(noKeys!['ai'], isNot(contains('keys')));
+      await store.setApiKey(AiProvider.gemini, 'current-key');
+      await store.restoreBackupBytes(
+        Uint8List.fromList(utf8.encode(jsonEncode(plain))),
+      );
+      expect(store.keyFor(AiProvider.gemini), 'current-key');
+      final legacy = {
+        'app': 'baubook',
+        'version': 1,
+        'dogs': [],
+        'ai': {
+          'keys': await AiBackupCrypto.encrypt({'gemini': 'legacy-key'}),
+        },
+      };
+      final result = await store.restoreBackupBytes(
+        Uint8List.fromList(utf8.encode(jsonEncode(legacy))),
+      );
+      expect(result.restoredKeys, 1);
+      expect(store.keyFor(AiProvider.gemini), 'legacy-key');
+    },
+  );
 
   test('backup senza animali e preferenze: ripristino valido', () async {
     final store = AppStore();

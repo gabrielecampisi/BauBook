@@ -202,13 +202,10 @@ void main() {
                 await t.ensureVisible(find.text('Spese'));
                 await t.tap(find.text('Spese'));
                 await t.pumpAndSettle();
-                if (count > 1) {
-                  await t.tap(find.text('Milo').last);
-                  await t.pumpAndSettle();
-                }
+                expect(find.byType(ExpensesScreen), findsOneWidget);
                 expect(
-                  t.widget<ExpensesScreen>(find.byType(ExpensesScreen)).dog!.id,
-                  count == 1 ? '0' : '1',
+                  t.widget<ExpensesScreen>(find.byType(ExpensesScreen)).dog,
+                  isNull,
                 );
               }
             }

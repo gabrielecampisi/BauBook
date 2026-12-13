@@ -29,7 +29,7 @@ String emergencyText(
   };
   final lines = <String>[
     'Specie / Species: $species',
-    'Nome / Name: ${d.name}',
+    'Nome / Name: ${d.displayName}',
     if (d.breed.isNotEmpty) 'Razza / Breed: ${d.breed}',
     if (d.microchip.isNotEmpty) 'Microchip: ${d.microchip}',
     if (includeHealth && d.bloodType.isNotEmpty)
@@ -117,7 +117,9 @@ class _QrScreenState extends State<QrScreen> {
 
   String get _fileName {
     // Si tolgono solo i caratteri non validi nei nomi file: gli accenti restano.
-    final safe = dog.name.replaceAll(RegExp(r'[\\/:*?"<>|\r\n]+'), '').trim();
+    final safe = dog.displayName
+        .replaceAll(RegExp(r'[\\/:*?"<>|\r\n]+'), '')
+        .trim();
     return 'qr_${safe.isEmpty ? 'animale' : safe}.png';
   }
 
@@ -137,7 +139,7 @@ class _QrScreenState extends State<QrScreen> {
         ShareParams(
           files: [XFile.fromData(bytes, mimeType: 'image/png', name: name)],
           fileNameOverrides: [name],
-          text: l10n.msgQRDiEmergenzaDiName(dog.name),
+          text: l10n.msgQRDiEmergenzaDiName(dog.displayName),
         ),
       );
       if (!mounted) return;
@@ -206,7 +208,7 @@ class _QrScreenState extends State<QrScreen> {
       children: [dash(18), const SizedBox(height: 7), dash(12)],
     );
     return Scaffold(
-      appBar: BauAppBar(title: '${l10n.msgQRDiEmergenza} · ${dog.name}'),
+      appBar: BauAppBar(title: '${l10n.msgQRDiEmergenza} · ${dog.displayName}'),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
@@ -291,7 +293,7 @@ class _QrScreenState extends State<QrScreen> {
                             const SizedBox(width: 6),
                             Flexible(
                               child: Text(
-                                dog.name,
+                                dog.displayName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: BauDesign.body.copyWith(

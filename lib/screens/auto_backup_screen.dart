@@ -377,6 +377,8 @@ class _AutoBackupScreenState extends State<AutoBackupScreen> {
                 ],
               ),
               const SizedBox(height: 12),
+              Text(l10n.autoBackupKeysExcluded, style: _small),
+              const SizedBox(height: 12),
               BauPrimaryButton(
                 label: l10n.msgFaiUnaCopiaOra,
                 leading: Icons.settings_backup_restore,

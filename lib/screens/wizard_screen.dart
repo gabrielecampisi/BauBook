@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../external_links.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../gemini_service.dart' show AiProvider;
@@ -232,7 +234,9 @@ class _WizardScreenState extends State<WizardScreen> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: active ? Pal.gradient : null,
+            gradient: active
+                ? BauPalette.of(context).actionGradient(Pal.gradient)
+                : null,
             color: done
                 ? const Color(0xff3aa864)
                 : (active ? null : const Color(0xfffbf3e0)),
@@ -608,7 +612,8 @@ class _WizardScreenState extends State<WizardScreen> {
           : EdgeInsets.zero,
       decoration: highlight
           ? BoxDecoration(
-              color: const Color(0xffd9ecfb),
+              color: BauPalette.of(context)
+                  .surfaceTint(const Color(0xffd9ecfb)),
               borderRadius: BorderRadius.circular(16),
             )
           : null,
@@ -618,9 +623,12 @@ class _WizardScreenState extends State<WizardScreen> {
 
   Widget _cream(Widget field) => Container(
     decoration: BoxDecoration(
-      color: const Color(0xfffff9ec),
+      color: BauPalette.of(context).surface(const Color(0xfffff9ec)),
       borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: const Color(0xffe3c9a0), width: 1.5),
+      border: Border.all(
+        color: BauPalette.of(context).outline(const Color(0xffe3c9a0)),
+        width: 1.5,
+      ),
     ),
     child: field,
   );
@@ -970,13 +978,14 @@ class _WizardScreenState extends State<WizardScreen> {
                 ),
                 const SizedBox(height: 12),
                 Material(
-                  color: const Color(0xffd9ecfb),
+                  color: BauPalette.of(context)
+                      .surfaceTint(const Color(0xffd9ecfb)),
                   borderRadius: BorderRadius.circular(16),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
-                    onTap: () => launchUrl(
+                    onTap: () => openExternalLink(
+                      context,
                       Uri.parse('https://${_aiProv.keyUrl}'),
-                      mode: LaunchMode.externalApplication,
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
@@ -1106,7 +1115,8 @@ class _WizardScreenState extends State<WizardScreen> {
           final summary = Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
             decoration: BoxDecoration(
-              color: const Color(0xffd9ecfb),
+              color: BauPalette.of(context)
+                  .surfaceTint(const Color(0xffd9ecfb)),
               borderRadius: BorderRadius.circular(18),
             ),
             child: Column(
@@ -1255,7 +1265,7 @@ class _WizardScreenState extends State<WizardScreen> {
                     Text(
                       l10n.petsAdded(
                         dogs.length,
-                        dogs.map((d) => d.name).join(', '),
+                        dogs.map((d) => d.displayName).join(', '),
                       ),
                       textAlign: TextAlign.center,
                       style: const TextStyle(

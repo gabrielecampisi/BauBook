@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../external_links.dart';
 
 import '../utils.dart';
 import '../bau_design.dart';
+import '../appearance.dart';
 import '../gemini_service.dart';
 import '../store.dart';
 import '../theme.dart';
@@ -183,10 +185,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
                 title: Text(p.label),
                 subtitle: Text(p.keyUrl, style: const TextStyle(fontSize: 12)),
                 trailing: const Icon(Icons.open_in_new),
-                onTap: () => launchUrl(
-                  Uri.parse('https://${p.keyUrl}'),
-                  mode: LaunchMode.externalApplication,
-                ),
+                onTap: () =>
+                    openExternalLink(context, Uri.parse('https://${p.keyUrl}')),
               ),
           Text(
             l10n.msg4AltroProviderCompatibileOpenAI,
@@ -456,9 +456,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
                           ),
                           icon: const Icon(Icons.open_in_new, size: 16),
                           label: Text(l10n.msgRegistratiSuU(prov.keyUrl)),
-                          onPressed: () => launchUrl(
+                          onPressed: () => openExternalLink(
+                            context,
                             Uri.parse('https://${prov.keyUrl}'),
-                            mode: LaunchMode.externalApplication,
                           ),
                         ),
                       ),
@@ -784,10 +784,16 @@ class _AssistantScreenState extends State<AssistantScreen> {
           maxWidth: MediaQuery.of(context).size.width * .86,
         ),
         decoration: BoxDecoration(
-          gradient: user ? Pal.gradient : null,
-          color: user ? null : BauDesign.cream,
-          border: user ? null : Border.all(color: BauDesign.stitch),
-          boxShadow: user ? null : cardShadow,
+          gradient: user
+              ? BauPalette.of(context).actionGradient(Pal.gradient)
+              : null,
+          color: user ? null : BauPalette.of(context).panel,
+          border: user
+              ? null
+              : Border.all(
+                  color: BauPalette.of(context).outline(BauDesign.stitch),
+                ),
+          boxShadow: user ? null : BauPalette.of(context).shadows(cardShadow),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(user ? 18 : 6),
             topRight: Radius.circular(user ? 6 : 18),

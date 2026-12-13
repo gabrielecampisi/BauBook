@@ -12,7 +12,12 @@ import '../store.dart';
 import 'settings_layout.dart';
 
 class HomeMuffinContent extends StatefulWidget {
-  const HomeMuffinContent({super.key});
+  const HomeMuffinContent({
+    super.key,
+    this.showCuriosity = true,
+    this.showQuiz = true,
+  });
+  final bool showCuriosity, showQuiz;
 
   @override
   State<HomeMuffinContent> createState() => _HomeMuffinContentState();
@@ -72,7 +77,7 @@ class _HomeMuffinContentState extends State<HomeMuffinContent>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (store.muffinCuriositiesEnabled)
+        if (widget.showCuriosity && store.muffinCuriositiesEnabled)
           Padding(
             padding: const EdgeInsets.only(top: 14),
             child: FutureBuilder<List<MuffinContent>>(
@@ -178,62 +183,64 @@ class _HomeMuffinContentState extends State<HomeMuffinContent>
               },
             ),
           ),
-        const SizedBox(height: 12),
-        BauPanel(
-          key: const ValueKey('muffin-quiz-card'),
-          padding: EdgeInsets.zero,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(24),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const MuffinQuizScreen()),
-              ),
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  // On narrow screens the Agent button floats over this last
-                  // card: keep the text clear of it and drop the chevron.
-                  final compact = box.maxWidth < 520;
-                  return Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          MuffinContentAssets.quiz,
-                          width: 88,
-                          height: 88,
-                          excludeFromSemantics: true,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.muffinChallenge,
-                                style: BauDesign.title,
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                l10n.muffinQuizSubtitle,
-                                style: BauDesign.body.copyWith(fontSize: 13),
-                              ),
-                            ],
+        if (widget.showQuiz) ...[
+          const SizedBox(height: 12),
+          BauPanel(
+            key: const ValueKey('muffin-quiz-card'),
+            padding: EdgeInsets.zero,
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const MuffinQuizScreen()),
+                ),
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    // On narrow screens the Agent button floats over this last
+                    // card: keep the text clear of it and drop the chevron.
+                    final compact = box.maxWidth < 520;
+                    return Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            MuffinContentAssets.quiz,
+                            width: 88,
+                            height: 88,
+                            excludeFromSemantics: true,
                           ),
-                        ),
-                        if (compact)
-                          const SizedBox(width: 64)
-                        else
-                          const BauChevron(),
-                      ],
-                    ),
-                  );
-                },
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.muffinChallenge,
+                                  style: BauDesign.title,
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  l10n.muffinQuizSubtitle,
+                                  style: BauDesign.body.copyWith(fontSize: 13),
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (compact)
+                            const SizedBox(width: 64)
+                          else
+                            const BauChevron(),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ],
     );
   }
@@ -456,6 +463,7 @@ class _MuffinQuizScreenState extends State<MuffinQuizScreen> {
           ),
         ] else ...[
           BauPanel(
+            semanticColor: true,
             color: correct ? const Color(0xffe7f6dc) : const Color(0xffffefd4),
             shadow: false,
             child: Column(

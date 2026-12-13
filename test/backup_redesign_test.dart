@@ -148,6 +148,17 @@ void main() {
         await t.tap(find.text(title));
         await t.pumpAndSettle();
         expect(find.text('Proteggi il backup'), findsOneWidget);
+        final keys = find.widgetWithText(
+          CheckboxListTile,
+          l10n.backupIncludeApiKeys,
+        );
+        expect(t.widget<CheckboxListTile>(keys).value, false);
+        expect(t.widget<CheckboxListTile>(keys).onChanged, isNull);
+        await t.enterText(find.byType(TextField), 'test-password');
+        await t.pumpAndSettle();
+        expect(t.widget<CheckboxListTile>(keys).value, true);
+        expect(t.widget<CheckboxListTile>(keys).onChanged, isNotNull);
+
         await t.tap(find.text('Annulla'));
         await t.pumpAndSettle();
       }

@@ -1,4 +1,5 @@
 import 'pdf_sections.dart';
+import 'pdf_footer.dart';
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -209,6 +210,15 @@ pw.Widget _weightChart(List<Entry> items) {
   );
 }
 
+// Reserve footer space on single attachment pages as well as MultiPage pages.
+pw.Widget _withAttachmentFooter(pw.ImageProvider logo, pw.Widget content) =>
+    pw.Column(
+      children: [
+        pw.Expanded(child: content),
+        bauBookPdfFooter(logo),
+      ],
+    );
+
 /// Genera il libretto sanitario in PDF, senza aprire o condividere il file.
 Future<Uint8List> buildDogPdf(
   Dog dog, {
@@ -226,16 +236,23 @@ Future<Uint8List> buildDogPdf(
   final qrQuietZone = qrCode == null
       ? 0.0
       : qrSize * 4 / (qrCode.moduleCount + 8);
-  // Mantieni Helvetica per i caratteri già supportati; usa un font incluso
-  // nell'app esclusivamente per i glifi mancanti, senza cambiare il layout.
-  pw.ThemeData? theme;
-  try {
-    final fallback = pw.Font.ttf(
-      await rootBundle.load('assets/fonts/Baloo2-Regular.ttf'),
-    );
-    theme = pw.ThemeData.withFont(fontFallback: [fallback]);
-  } catch (_) {}
-  final title = l10n.pdfHealthRecordTitle(dog.name);
+  // Keep the regular body text in Helvetica and use the Pet Sitter font
+  // for all bold text, headings and table headers.
+  final titleFont = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/Baloo2-Bold.ttf'),
+  );
+  final regularFallback = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/Baloo2-Regular.ttf'),
+  );
+  final theme = pw.ThemeData.withFont(
+    bold: titleFont,
+    fontFallback: [regularFallback],
+  );
+  final title = l10n.pdfHealthRecordTitle(dog.displayName);
+  final logoData = await rootBundle.load('assets/logo_baubook.png');
+  final logo = pw.MemoryImage(
+    logoData.buffer.asUint8List(logoData.offsetInBytes, logoData.lengthInBytes),
+  );
   final doc = pw.Document(theme: theme, title: title);
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -295,6 +312,7 @@ Future<Uint8List> buildDogPdf(
     pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
+      footer: (_) => bauBookPdfFooter(logo),
       header: (ctx) {
         final page = pw.Text(
           l10n.msgPaginaNDiT('${ctx.pageNumber}', '${ctx.pagesCount}'),
@@ -312,8 +330,8 @@ Future<Uint8List> buildDogPdf(
                     child: pw.Text(
                       title,
                       style: pw.TextStyle(
+                        font: titleFont,
                         fontSize: 24,
-                        fontWeight: pw.FontWeight.bold,
                         color: _ink,
                       ),
                     ),
@@ -339,8 +357,8 @@ Future<Uint8List> buildDogPdf(
                     child: pw.Text(
                       title,
                       style: pw.TextStyle(
+                        font: titleFont,
                         fontSize: 14,
-                        fontWeight: pw.FontWeight.bold,
                         color: _ink,
                       ),
                     ),
@@ -367,7 +385,7 @@ Future<Uint8List> buildDogPdf(
                 children: [
                   _pair(
                     'Nome dell\'animale',
-                    dog.name,
+                    dog.displayName,
                     l10n.msgSpecieERazza,
                     '${dog.type.label}${dog.breed.isEmpty ? '' : ' - ${dog.breed}'}',
                   ),
@@ -585,7 +603,7 @@ Future<Uint8List> buildDogPdf(
             [
               for (final e in dog.of(EntryType.visit))
                 [
-                  '${fmtDate(e.date)}${e.isAppointment && !e.date.isBefore(today) ? '\n(${l10n.msgProgrammata})' : ''}',
+                  '${fmtDate(e.date)}${e.isAppointment ? '\n(${l10n.msgProgrammata})' : ''}',
                   e.displayTitle,
                   [
                     if (e.nextDate != null && !e.isAppointment)
@@ -693,47 +711,50 @@ Future<Uint8List> buildDogPdf(
         pw.Page(
           pageFormat: PdfPageFormat.a4,
           margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
-          build: (_) => pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              pw.Text(
-                title,
-                style: pw.TextStyle(
-                  fontSize: 14,
-                  fontWeight: pw.FontWeight.bold,
-                  color: _ink,
-                ),
-              ),
-              _h(l10n.msgEsameODocumento),
-              pw.Text(
-                [
-                  fmtDate(e.date),
-                  if (e.title.isEmpty) l10n.msgAnalisi else e.displayTitle,
-                ].join('  -  '),
-                style: pw.TextStyle(
-                  fontSize: 12,
-                  fontWeight: pw.FontWeight.bold,
-                  color: _ink,
-                ),
-              ),
-              if (e.notes.isNotEmpty)
-                pw.Padding(
-                  padding: const pw.EdgeInsets.only(top: 4),
-                  child: pw.Text(e.notes),
-                ),
-              pw.SizedBox(height: 10),
-              if (img != null)
-                pw.Expanded(
-                  child: pw.Center(
-                    child: pw.Image(img, fit: pw.BoxFit.contain),
-                  ),
-                )
-              else if (pdfPages.isEmpty && path != null)
+          build: (_) => _withAttachmentFooter(
+            logo,
+            pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
                 pw.Text(
-                  '${l10n.msgAllegato}: ${path.split(RegExp(r'[\\/]')).last}',
-                  style: const pw.TextStyle(fontSize: 10),
+                  title,
+                  style: pw.TextStyle(
+                    font: titleFont,
+                    fontSize: 14,
+                    color: _ink,
+                  ),
                 ),
-            ],
+                _h(l10n.msgEsameODocumento),
+                pw.Text(
+                  [
+                    fmtDate(e.date),
+                    if (e.title.isEmpty) l10n.msgAnalisi else e.displayTitle,
+                  ].join('  -  '),
+                  style: pw.TextStyle(
+                    fontSize: 12,
+                    fontWeight: pw.FontWeight.bold,
+                    color: _ink,
+                  ),
+                ),
+                if (e.notes.isNotEmpty)
+                  pw.Padding(
+                    padding: const pw.EdgeInsets.only(top: 4),
+                    child: pw.Text(e.notes),
+                  ),
+                pw.SizedBox(height: 10),
+                if (img != null)
+                  pw.Expanded(
+                    child: pw.Center(
+                      child: pw.Image(img, fit: pw.BoxFit.contain),
+                    ),
+                  )
+                else if (pdfPages.isEmpty && path != null)
+                  pw.Text(
+                    '${l10n.msgAllegato}: ${path.split(RegExp(r'[\\/]')).last}',
+                    style: const pw.TextStyle(fontSize: 10),
+                  ),
+              ],
+            ),
           ),
         ),
       );
@@ -743,44 +764,47 @@ Future<Uint8List> buildDogPdf(
           pw.Page(
             pageFormat: PdfPageFormat.a4,
             margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 36),
-            build: (_) => pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Expanded(
-                      child: pw.Text(
-                        title,
-                        style: pw.TextStyle(
-                          fontSize: 14,
-                          fontWeight: pw.FontWeight.bold,
-                          color: _ink,
+            build: (_) => _withAttachmentFooter(
+              logo,
+              pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Row(
+                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    children: [
+                      pw.Expanded(
+                        child: pw.Text(
+                          title,
+                          style: pw.TextStyle(
+                            font: titleFont,
+                            fontSize: 14,
+                            color: _ink,
+                          ),
                         ),
                       ),
-                    ),
-                    pw.SizedBox(width: 12),
-                    pw.Text(
-                      l10n.msgAllegatoNDiT('${i + 1}', '${pdfPages.length}'),
-                      style: const pw.TextStyle(fontSize: 8, color: _gray),
-                    ),
-                  ],
-                ),
-                pw.SizedBox(height: 5),
-                pw.Text(
-                  [
-                    fmtDate(e.date),
-                    if (e.title.isEmpty) l10n.msgAnalisi else e.displayTitle,
-                  ].join('  -  '),
-                  style: const pw.TextStyle(fontSize: 9, color: _gray),
-                ),
-                pw.SizedBox(height: 8),
-                pw.Expanded(
-                  child: pw.Center(
-                    child: pw.Image(pdfPages[i], fit: pw.BoxFit.contain),
+                      pw.SizedBox(width: 12),
+                      pw.Text(
+                        l10n.msgAllegatoNDiT('${i + 1}', '${pdfPages.length}'),
+                        style: const pw.TextStyle(fontSize: 8, color: _gray),
+                      ),
+                    ],
                   ),
-                ),
-              ],
+                  pw.SizedBox(height: 5),
+                  pw.Text(
+                    [
+                      fmtDate(e.date),
+                      if (e.title.isEmpty) l10n.msgAnalisi else e.displayTitle,
+                    ].join('  -  '),
+                    style: const pw.TextStyle(fontSize: 9, color: _gray),
+                  ),
+                  pw.SizedBox(height: 8),
+                  pw.Expanded(
+                    child: pw.Center(
+                      child: pw.Image(pdfPages[i], fit: pw.BoxFit.contain),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
@@ -796,7 +820,10 @@ Future<void> exportDogPdf(
   Set<PdfSection> sections = PdfSection.all,
 }) async {
   final bytes = await buildDogPdf(dog, sections: sections);
-  final safeName = dog.name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_');
+  final safeName = dog.displayName.replaceAll(
+    RegExp(r'[\\/:*?"<>|\x00-\x1f]'),
+    '_',
+  );
   final name = 'baubook_$safeName.pdf';
   if (kIsWeb) {
     await Printing.sharePdf(bytes: bytes, filename: name);

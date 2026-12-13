@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../bau_design.dart';
+import '../home_layout.dart';
 import '../l10n.dart';
 import '../models.dart';
 import '../store.dart';
@@ -37,11 +38,13 @@ class HomeBoxes extends StatelessWidget {
   final AppStore store;
   final bool wide;
   final VoidCallback onExpenses;
+  final HomeSection? section;
   const HomeBoxes({
     super.key,
     required this.store,
     required this.wide,
     required this.onExpenses,
+    this.section,
   });
 
   @override
@@ -82,6 +85,28 @@ class HomeBoxes extends StatelessWidget {
     final tasks = upcoming
         .where((x) => x.$2.nextDate!.isBefore(limit))
         .toList();
+    if (section != null) {
+      final Widget? box = switch (section!) {
+        HomeSection.reminder =>
+          reminder == null
+              ? null
+              : _ReminderBox(
+                  dog: reminder.$1,
+                  entry: reminder.$2,
+                  onTap: () => _openDog(context, reminder.$1),
+                ),
+        HomeSection.activities =>
+          tasks.isEmpty ? null : _ActivitiesBox(items: tasks),
+        HomeSection.expenses =>
+          !any
+              ? null
+              : _RecentExpensesBox(month: month, year: year, onTap: onExpenses),
+        _ => null,
+      };
+      return box == null
+          ? const SizedBox.shrink()
+          : Padding(padding: const EdgeInsets.only(top: 14), child: box);
+    }
     final lower = <Widget>[
       if (tasks.isNotEmpty) _ActivitiesBox(items: tasks),
       if (any) _RecentExpensesBox(month: month, year: year, onTap: onExpenses),
@@ -197,7 +222,7 @@ class _ReminderBox extends StatelessWidget {
                           TextSpan(text: parts.first),
                           if (parts.length > 1) ...[
                             TextSpan(
-                              text: dog.name,
+                              text: dog.displayName,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w900,
                               ),
@@ -309,7 +334,7 @@ class _ActivitiesBox extends StatelessWidget {
                             children: [
                               TextSpan(text: '${_entryLabel(e)} · '),
                               TextSpan(
-                                text: dog.name,
+                                text: dog.displayName,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w900,
                                 ),

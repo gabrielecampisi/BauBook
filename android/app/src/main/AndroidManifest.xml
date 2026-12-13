@@ -43,6 +43,30 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <receiver android:name=".DeadlinesWidget" android:label="@string/bau_widget_deadlines" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bau_widget_deadlines" />
+        </receiver>
+        <receiver android:name=".TherapyWidget" android:label="@string/bau_widget_therapy" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bau_widget_therapy" />
+        </receiver>
+        <receiver android:name=".AnimalsWidget" android:label="@string/bau_widget_muffin" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bau_widget_animals" />
+        </receiver>
+        <receiver android:name=".StatsWidget" android:label="@string/bau_widget_stats" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bau_widget_stats" />
+        </receiver>
+        <service
+            android:name=".BauAnimalsWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+        <receiver android:name=".QuickWidget" android:label="@string/bau_widget_quick" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bau_widget_quick" />
+        </receiver>
         <provider
             android:name=".MuffinStickerProvider"
             android:authorities="${applicationId}.stickers"

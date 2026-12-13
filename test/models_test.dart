@@ -3,6 +3,21 @@ import 'package:baubook/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('giorni civili indipendenti dalle ore e dal cambio DST', () {
+    expect(
+      calendarDaysBetween(DateTime(2026, 3, 29, 23), DateTime(2026, 3, 30)),
+      1,
+    );
+    expect(
+      calendarDaysBetween(DateTime(2026, 10, 25), DateTime(2026, 10, 26)),
+      1,
+    );
+    expect(
+      calendarDaysBetween(DateTime(2026, 3, 30), DateTime(2026, 3, 29, 23)),
+      -1,
+    );
+  });
+
   test('addMonths gestisce fine mese e cambio anno', () {
     expect(addMonths(DateTime(2026, 1, 31), 1), DateTime(2026, 2, 28));
     expect(addMonths(DateTime(2026, 11, 30), 3), DateTime(2027, 2, 28));

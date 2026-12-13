@@ -107,7 +107,9 @@ void main() {
     }
   });
 
-  testWidgets('spese totali raggruppate per tipologia e sommate', (t) async {
+  testWidgets('spese Free: totale aggregato senza filtri o dettaglio', (
+    t,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final first = dogWith()
       ..entries.addAll([
@@ -141,13 +143,14 @@ void main() {
         value: store,
         child: MaterialApp(
           theme: buildTheme(false),
-          home: const ExpensesScreen(),
+          home: ExpensesScreen(dog: first),
         ),
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('Spese per tipologia'), findsOneWidget);
-    expect(find.text('€ 17,00'), findsWidgets);
-    expect(find.text('€ 5,00'), findsWidgets);
+    expect(find.text('Spese per tipologia'), findsNothing);
+    expect(find.text('€ 22,00'), findsWidgets);
+    expect(find.text('€ 17,00'), findsNothing);
+    expect(find.text('€ 5,00'), findsNothing);
   });
 }

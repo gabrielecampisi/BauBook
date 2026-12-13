@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
+import '../premium_purchases.dart';
 import 'expenses_screen.dart';
 import '../models.dart';
 import '../store.dart';
@@ -18,6 +20,9 @@ import 'dog_form_screen.dart';
 import 'wizard_screen.dart';
 import 'more_sheet.dart';
 import 'home_boxes.dart';
+import 'home_plus_shortcuts.dart';
+import '../home_layout.dart';
+import 'plus_home_layout_screen.dart';
 import 'muffin_content_screen.dart';
 import '../l10n.dart';
 
@@ -25,7 +30,12 @@ class DogListScreen extends StatelessWidget {
   const DogListScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: PremiumPurchases.instance,
+    builder: (context, _) => _buildHome(context),
+  );
+
+  Widget _buildHome(BuildContext context) {
     final store = context.watch<AppStore>();
     if (!store.wizardCompleted &&
         (store.dogs.isEmpty || store.wizardInProgress)) {
@@ -39,11 +49,21 @@ class DogListScreen extends StatelessWidget {
       (s, d) =>
           s +
           d.upcoming
-              .where((e) => e.nextDate!.difference(d0).inDays <= 7)
+              .where((e) => calendarDaysBetween(d0, e.nextDate!) <= 7)
               .length,
     );
+    final plus = PremiumPurchases.instance.plusAccess;
+    final stats = _StatsStrip(store: store, soon: soon, overdue: overdue);
+    Widget customize() => TextButton.icon(
+      onPressed: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const PlusHomeLayoutScreen()),
+      ),
+      icon: const Icon(Icons.tune, size: 18),
+      label: Text(l10n.homeLayoutTitle),
+    );
     return Scaffold(
-      backgroundColor: BauDesign.sky,
+      backgroundColor: BauPalette.of(context).background,
       floatingActionButton: Semantics(
         button: true,
         label: 'Agent',
@@ -67,63 +87,63 @@ class DogListScreen extends StatelessWidget {
                     padding: EdgeInsets.fromLTRB(pad, 0, pad, 96),
                     children: [
                       BauHeaderBlock(
-                        panel: _StatsStrip(
-                          store: store,
-                          soon: soon,
-                          overdue: overdue,
-                        ),
+                        panel: stats,
                         onSettings: () => showMoreSheet(context),
                       ),
-                      const SizedBox(height: 18),
-                      _FriendsHeader(
-                        onAdd: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const DogFormScreen(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      _FriendsList(dogs: store.dogs),
-                      if (store.backupDue)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6, bottom: 4),
-                          child: BauPanel(
-                            color: const Color(0xfffff6e2),
-                            radius: 20,
-                            padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
-                            child: _BackupCard(
-                              onTap: () => Navigator.push(
+                      if (plus) ...[
+                        if (store.backupDue) _backupReminder(context),
+                        for (final section in store.homeLayout.order)
+                          if (store.homeLayout.visible(section))
+                            KeyedSubtree(
+                              key: ValueKey(section),
+                              child: _homeSection(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (_) => const BackupScreen(),
-                                ),
+                                store,
+                                section,
+                                page.maxWidth >= 760,
                               ),
+                            ),
+                        const SizedBox(height: 12),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: customize(),
+                        ),
+                      ] else ...[
+                        const SizedBox(height: 18),
+                        _FriendsHeader(
+                          onAdd: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const DogFormScreen(),
                             ),
                           ),
                         ),
-                      HomeBoxes(
-                        store: store,
-                        wide: page.maxWidth >= 760,
-                        onExpenses: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const ExpensesScreen(),
-                          ),
-                        ),
-                      ),
-                      if (store.dogs.isNotEmpty)
-                        _QuickActions(
-                          onParasite: () => showEntrySheet(
+                        const SizedBox(height: 10),
+                        _FriendsList(dogs: store.dogs),
+                        if (store.backupDue) _backupReminder(context),
+                        HomeBoxes(
+                          store: store,
+                          wide: page.maxWidth >= 760,
+                          onExpenses: () => Navigator.push(
                             context,
-                            null,
-                            EntryType.parasite,
-                            forAll: true,
+                            MaterialPageRoute(
+                              builder: (_) => const ExpensesScreen(),
+                            ),
                           ),
-                          onContacts: () => _contacts(context),
-                          onExpenses: () => _expenses(context),
                         ),
-                      const HomeMuffinContent(),
+                        if (store.dogs.isNotEmpty)
+                          _QuickActions(
+                            onParasite: () => showEntrySheet(
+                              context,
+                              null,
+                              EntryType.parasite,
+                              forAll: true,
+                            ),
+                            onContacts: () => _contacts(context),
+                            onExpenses: () => _expenses(context),
+                          ),
+                        const HomeMuffinContent(),
+                      ],
                     ],
                   );
                 },
@@ -133,6 +153,79 @@ class DogListScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _backupReminder(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 6, bottom: 4),
+    child: BauPanel(
+      color: const Color(0xfffff6e2),
+      radius: 20,
+      padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+      child: _BackupCard(
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const BackupScreen()),
+        ),
+      ),
+    ),
+  );
+
+  Widget _homeSection(
+    BuildContext context,
+    AppStore store,
+    HomeSection section,
+    bool wide,
+  ) {
+    switch (section) {
+      case HomeSection.animals:
+        return Column(
+          children: [
+            const SizedBox(height: 18),
+            _FriendsHeader(
+              onAdd: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const DogFormScreen()),
+              ),
+            ),
+            const SizedBox(height: 10),
+            _FriendsList(dogs: store.dogs),
+          ],
+        );
+      case HomeSection.reminder:
+      case HomeSection.activities:
+      case HomeSection.expenses:
+        return HomeBoxes(
+          store: store,
+          wide: wide,
+          section: section,
+          onExpenses: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const ExpensesScreen()),
+          ),
+        );
+      case HomeSection.journal:
+      case HomeSection.sitter:
+      case HomeSection.advancedExpenses:
+      case HomeSection.healthReport:
+        return HomePlusShortcut(section: section);
+      case HomeSection.quick:
+        return store.dogs.isEmpty
+            ? const SizedBox.shrink()
+            : _QuickActions(
+                onParasite: () => showEntrySheet(
+                  context,
+                  null,
+                  EntryType.parasite,
+                  forAll: true,
+                ),
+                onContacts: () => _contacts(context),
+                onExpenses: () => _expenses(context),
+              );
+      case HomeSection.curiosity:
+        return const HomeMuffinContent(showQuiz: false);
+      case HomeSection.quiz:
+        return const HomeMuffinContent(showCuriosity: false);
+    }
   }
 }
 
@@ -490,7 +583,7 @@ class _SettingsButton extends StatelessWidget {
       child: Ink(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: const Color(0xfff9efdd),
+          color: BauPalette.of(context).surface(const Color(0xfff9efdd)),
           border: Border.all(color: Colors.white, width: 3),
           boxShadow: const [
             BoxShadow(
@@ -605,14 +698,16 @@ class _StatsStrip extends StatelessWidget {
           image: 'assets/paw_dog.png',
           value: _dogs,
           label: l10n.dogCount(_dogs),
-          background: const Color(0xffdff2fd),
+          background: BauPalette.of(context)
+              .surfaceTint(const Color(0xffdff2fd)),
         ),
       if (_cats > 0)
         _StatChip(
           image: 'assets/paw_cat.png',
           value: _cats,
           label: l10n.catCount(_cats),
-          background: const Color(0xffffe3ee),
+          background: BauPalette.of(context)
+              .surfaceTint(const Color(0xffffe3ee)),
         ),
       if (soon > 0)
         _StatChip(
@@ -620,7 +715,8 @@ class _StatsStrip extends StatelessWidget {
           iconColor: BauDesign.action,
           value: soon,
           label: l10n.dueCount(soon),
-          background: const Color(0xffd8f3ee),
+          background: BauPalette.of(context)
+              .surfaceTint(const Color(0xffd8f3ee)),
         ),
       if (overdue > 0)
         _StatChip(
@@ -841,10 +937,15 @@ class _AddButton extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Ink(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xff4199ea), Color(0xff0d55a6)],
+            colors: BauPalette.of(context).original
+                ? const [Color(0xff4199ea), Color(0xff0d55a6)]
+                : [
+                    BauPalette.of(context).accent,
+                    BauPalette.of(context).accentEnd,
+                  ],
           ),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: Colors.white, width: 2.5),
@@ -1001,7 +1102,7 @@ class _FriendCard extends StatelessWidget {
               children: [
                 Flexible(
                   child: Text(
-                    dog.name,
+                    dog.displayName,
                     maxLines: narrow ? 2 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -1071,7 +1172,9 @@ class _FriendCard extends StatelessWidget {
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
           decoration: BoxDecoration(
-            color: const Color(0xfffdf6e7),
+            color: BauPalette.of(context).original
+                ? const Color(0xfffdf6e7)
+                : BauPalette.of(context).panel,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: Colors.white, width: 2.5),
             boxShadow: const [
@@ -1088,8 +1191,8 @@ class _FriendCard extends StatelessWidget {
             ],
           ),
           child: CustomPaint(
-            painter: const BauStitchPainter(
-              color: Color(0xffc9a375),
+            painter: BauStitchPainter(
+              color: BauPalette.of(context).outline(const Color(0xffc9a375)),
               radius: 17,
               inset: 5.5,
             ),
@@ -1466,7 +1569,7 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: const Color(0xfffffdf7),
+      color: BauPalette.of(context).surface(const Color(0xfffffdf7)),
       borderRadius: BorderRadius.circular(16),
       border: Border.all(color: Colors.white, width: 1.5),
       boxShadow: const [
@@ -1478,8 +1581,8 @@ class _Tile extends StatelessWidget {
       ],
     ),
     child: CustomPaint(
-      painter: const BauStitchPainter(
-        color: Color(0xffe0a96a),
+      painter: BauStitchPainter(
+        color: BauPalette.of(context).outline(const Color(0xffe0a96a)),
         radius: 12,
         inset: 4,
       ),
@@ -1539,10 +1642,12 @@ class _AgentButton extends StatelessWidget {
       child: Ink(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xff2e88da), Color(0xff0a54a3)],
+          gradient: BauPalette.of(context).actionGradient(
+            const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xff2e88da), Color(0xff0a54a3)],
+            ),
           ),
           border: Border.all(color: const Color(0xffc9ebff), width: 2),
         ),
@@ -1746,6 +1851,13 @@ class _ContactsScreenState extends State<_ContactsScreen> {
 }
 
 Future<void> _expenses(BuildContext context) async {
+  if (!PremiumPurchases.instance.plusAccess) {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ExpensesScreen()),
+    );
+    return;
+  }
   final store = context.read<AppStore>();
   final dogs = List<Dog>.of(store.dogs);
   if (dogs.isEmpty) return;
@@ -1777,7 +1889,7 @@ Future<void> _expenses(BuildContext context) async {
                 for (final dog in dogs)
                   ListTile(
                     leading: DogAvatar(dog, radius: 20),
-                    title: Text(dog.name),
+                    title: Text(dog.displayName),
                     subtitle: Text(dog.breed),
                     onTap: () => Navigator.pop(c, dog.id),
                   ),

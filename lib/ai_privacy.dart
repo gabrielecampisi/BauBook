@@ -47,7 +47,7 @@ class AiPrivacy {
       final alias = 'ANIMALE_${animals.length + 1}';
       animals[alias] = dog;
       _aliases[dog.name.toLowerCase()] = alias;
-      _local[alias] = dog.name;
+      _local[alias] = dog.displayName;
       for (final entry in dog.entries) {
         entries['VOCE_${entries.length + 1}'] = entry;
       }
@@ -197,8 +197,152 @@ modificar borrar borra elimina eliminar quita quitar cancela cancelar deshaz úl
     (m) => _local[m[0]!.toUpperCase()] ?? m[0]!,
   );
 
-  String history({Set<String>? onlyAnimals}) {
+  static const historyLimit = 40;
+
+  // Match only locally. The original query is never appended to the outgoing
+  // history. Type stems cover the five supported interface languages.
+  static final _historyTypes = <EntryType, RegExp>{
+    EntryType.vaccine: RegExp(r'^(vaccin|vacun|impf)'),
+    EntryType.parasite: RegExp(
+      r'^(antiparass|antiparas|parasite|parasiten|pulc|zecc|flea|tick|puce|tique|garrapat|flo[hö]|zeck|spot|collar)',
+    ),
+    EntryType.deworming: RegExp(
+      r'^(svermin|vermif|entwurm|deworm|desparasit|vermifug)',
+    ),
+    EntryType.weight: RegExp(r'^(pes[oaé]|weight|poids|gewicht|weigh)'),
+    EntryType.analysis: RegExp(
+      r'^(analis|analy|esam|untersuch|labor|refert|rapport|report|result|risultat|befund)',
+    ),
+    EntryType.therapy: RegExp(
+      r'^(terap|therap|traitement|tratamiento|behandlung|farmac|medic|dose|dosag|posolog|medikament)',
+    ),
+    EntryType.visit: RegExp(
+      r'^(visit|appuntament|appointment|cita|besuch|farmac)',
+    ),
+    EntryType.surgery: RegExp(
+      r'^(intervent|surg|operat|chirurg|cirug|sterili|castr|kastr|neuter|spay)',
+    ),
+    EntryType.fivfelv: RegExp(r'^(fiv|felv)'),
+  };
+  static final _historyTokens = RegExp(r'[\p{L}\p{N}]+', unicode: true);
+  static Set<String> _historyWords(String value) =>
+      _historyTokens.allMatches(value.toLowerCase()).map((m) => m[0]!).toSet();
+
+  List<Entry> _historySelection(
+    Dog dog,
+    String query,
+    Set<String> referencedEntries,
+    Map<Entry, String> aliases,
+    bool focused,
+  ) {
+    final list = List<Entry>.of(dog.entries)
+      ..sort((a, b) => b.date.compareTo(a.date));
+    if (!focused && list.length <= historyLimit) return list;
+
+    final words = _historyWords(query);
+    final requestedTypes = _historyTypes.entries
+        .where((t) => words.any(t.value.hasMatch))
+        .map((t) => t.key)
+        .toSet();
+    final specific = words
+        .where(
+          (w) =>
+              w.length >= 3 &&
+              !_words.contains(w) &&
+              !_number.hasMatch(w) &&
+              !_historyTypes.values.any((pattern) => pattern.hasMatch(w)) &&
+              !animals.values.any((d) => _historyWords(d.name).contains(w)),
+        )
+        .toSet();
+    final years = RegExp(r'\b(?:19|20|21)\d{2}\b')
+        .allMatches(query)
+        .map((m) => int.parse(m[0]!))
+        .toSet();
+    final dates = <String>{};
+    for (final m in RegExp(
+      r'\b(\d{4})-(\d{1,2})-(\d{1,2})\b',
+    ).allMatches(query)) {
+      dates.add('${m[1]}-${m[2]!.padLeft(2, '0')}-${m[3]!.padLeft(2, '0')}');
+    }
+    for (final m in RegExp(
+      r'\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b',
+    ).allMatches(query)) {
+      dates.add('${m[3]}-${m[2]!.padLeft(2, '0')}-${m[1]!.padLeft(2, '0')}');
+    }
+    final oldest = RegExp(
+      r'\b(?:prim[oa]|first|oldest|premi[eè]r[e]?|primero|primera|erst[eern]*|ältest[eern]*)\b',
+      caseSensitive: false,
+    ).hasMatch(query);
+    final activeTherapy = RegExp(
+      r'\b(?:in corso|attiv[aeo]|ongoing|active|en cours|activ[ae]|laufend|aktuell|en curso)\b',
+      caseSensitive: false,
+    ).hasMatch(query);
+    final now = DateTime.now();
+
+    int score(Entry e) {
+      var value = referencedEntries.contains(aliases[e]) ? 1000 : 0;
+      if (requestedTypes.contains(e.type)) value += 40;
+      final titleWords = _historyWords('${e.title} ${e.kind}');
+      final matching = specific.where(titleWords.contains).length;
+      value += matching * 100;
+      final title = e.title.trim().toLowerCase();
+      if (matching > 0 &&
+          title.isNotEmpty &&
+          query.toLowerCase().contains(title)) {
+        value += 100;
+      }
+      for (final date in [
+        e.date,
+        if (e.nextDate != null) e.nextDate!,
+        if (e.endDate != null) e.endDate!,
+      ]) {
+        if (dates.contains(Entry.dayKey(date))) value += 250;
+        if (years.contains(date.year)) value += 20;
+      }
+      if (activeTherapy &&
+          e.type == EntryType.therapy &&
+          calendarDaysBetween(e.date, now) >= 0 &&
+          (e.endDate == null || calendarDaysBetween(now, e.endDate!) >= 0)) {
+        value += 100;
+      }
+      return value;
+    }
+
+    final scores = {for (final e in list) e: score(e)};
+    final relevant = list.where((e) => scores[e]! > 0).toList()
+      ..sort((a, b) {
+        final byScore = scores[b]!.compareTo(scores[a]!);
+        if (byScore != 0) return byScore;
+        return oldest ? a.date.compareTo(b.date) : b.date.compareTo(a.date);
+      });
+    final selected = <Entry>{...relevant.take(historyLimit)};
+    if (focused && selected.isNotEmpty) {
+      return list.where(selected.contains).toList();
+    }
+    if (selected.length < historyLimit) {
+      // Always keep a recent example of each category when there's room, so
+      // a long series of weights cannot hide the last vaccination or exam.
+      final categories = selected.map((e) => e.type).toSet();
+      for (final e in list) {
+        if (selected.length == historyLimit) break;
+        if (categories.add(e.type)) selected.add(e);
+      }
+      for (final e in list) {
+        if (selected.length == historyLimit) break;
+        selected.add(e);
+      }
+    }
+    return list.where(selected.contains).toList();
+  }
+
+  String history({
+    Set<String>? onlyAnimals,
+    String query = '',
+    Set<String> referencedEntries = const {},
+    bool focused = false,
+  }) {
     final b = StringBuffer();
+    final aliases = {for (final e in entries.entries) e.value: e.key};
     for (final a in animals.entries) {
       if (onlyAnimals != null && !onlyAnimals.contains(a.key)) continue;
       final d = a.value;
@@ -212,10 +356,20 @@ modificar borrar borra elimina eliminar quita quitar cancela cancelar deshaz úl
       if (d.conditions.isNotEmpty) {
         b.writeln('patologie: ${encode(d.conditions)}');
       }
-      final list = List<Entry>.of(d.entries)
-        ..sort((a, b) => b.date.compareTo(a.date));
-      for (final e in list.take(40)) {
-        final id = entries.entries.firstWhere((a) => identical(a.value, e)).key;
+      final selected = _historySelection(
+        d,
+        query,
+        referencedEntries,
+        aliases,
+        focused,
+      );
+      if (selected.length < d.entries.length) {
+        b.writeln(
+          'STORICO PARZIALE: ${selected.length} voci mostrate su ${d.entries.length}. Le altre non sono incluse.',
+        );
+      }
+      for (final e in selected) {
+        final id = aliases[e]!;
         b.writeln(
           '[$id] ${Entry.dayKey(e.date)} — ${e.type.name}'
           ' · ${encode(e.title)}'

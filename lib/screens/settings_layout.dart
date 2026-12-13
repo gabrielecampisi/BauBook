@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
 
 /// Layout condiviso solo dalle Impostazioni e dalle relative sottopagine.
 /// Il contenuto usa tutta la larghezza disponibile, come la Home.
@@ -22,7 +23,7 @@ class SettingsPageLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: BauDesign.sky,
+    backgroundColor: BauPalette.of(context).background,
     floatingActionButton: floatingActionButton,
     body: Stack(
       children: [

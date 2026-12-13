@@ -23,7 +23,12 @@ class SlowStore extends AppStore {
   Future<void> saveEntry(Dog dog, Entry entry) async {
     calls++;
     await gate.future;
-    dog.entries.add(entry);
+    final existing = dog.entries.where((e) => e.id == entry.id).firstOrNull;
+    if (existing == null) {
+      dog.entries.add(entry);
+    } else if (!identical(existing, entry)) {
+      existing.restoreFrom(entry);
+    }
   }
 }
 
@@ -223,4 +228,111 @@ void main() {
     expect(find.text('Apri terapia'), findsOneWidget);
     expect(find.byType(EntrySheet), findsNothing);
   });
+  testWidgets(
+    'Analisi: tutti gli allegati iniziali sono visibili e salvati in una voce',
+    (tester) async {
+      final dog = sample();
+      final store = SlowStore()..dogs = [dog];
+      store.gate.complete();
+      await tester.pumpWidget(
+        ChangeNotifierProvider<AppStore>.value(
+          value: store,
+          child: MaterialApp(
+            theme: buildTheme(false),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => showEntrySheet(
+                    context,
+                    dog,
+                    EntryType.analysis,
+                    attachment: '/tmp/first.pdf',
+                    extraAttachments: ['/tmp/remove.pdf', '/tmp/third.pdf'],
+                  ),
+                  child: const Text('Apri analisi'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Apri analisi'));
+      await tester.pumpAndSettle();
+      expect(find.text('first.pdf'), findsOneWidget);
+      expect(find.text('remove.pdf'), findsOneWidget);
+      expect(find.text('third.pdf'), findsOneWidget);
+      final remove = find.descendant(
+        of: find.widgetWithText(ListTile, 'remove.pdf'),
+        matching: find.byTooltip(l10n.msgRimuoviAllegato),
+      );
+      await tester.ensureVisible(remove);
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(find.text('remove.pdf'), findsNothing);
+      final save = find.widgetWithText(FilledButton, l10n.msgSalva);
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(store.calls, 1);
+      expect(dog.entries.single.attachments, [
+        '/tmp/first.pdf',
+        '/tmp/third.pdf',
+      ]);
+    },
+  );
+
+  testWidgets(
+    'Visita passata programmata non diventa eseguita aprendo la scheda',
+    (tester) async {
+      final dog = sample();
+      final date = DateTime.now().subtract(const Duration(days: 2));
+      final visit = Entry(
+        id: 'appointment',
+        type: EntryType.visit,
+        date: date,
+        nextDate: date,
+      );
+      dog.entries.add(visit);
+      final store = SlowStore()..dogs = [dog];
+      store.gate.complete();
+      await tester.pumpWidget(
+        ChangeNotifierProvider<AppStore>.value(
+          value: store,
+          child: MaterialApp(
+            theme: buildTheme(false),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => showEntrySheet(
+                    context,
+                    dog,
+                    EntryType.visit,
+                    entry: visit,
+                  ),
+                  child: const Text('Apri visita'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Apri visita'));
+      await tester.pumpAndSettle();
+      final toggle = find.widgetWithText(
+        SwitchListTile,
+        l10n.msgVisitaProgrammata,
+      );
+      expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      final save = find.widgetWithText(FilledButton, l10n.msgSalva);
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(dog.entries, hasLength(1));
+      expect(visit.isAppointment, isFalse);
+      expect(visit.nextDate, isNull);
+    },
+  );
 }

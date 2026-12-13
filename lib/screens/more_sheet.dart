@@ -4,15 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../external_links.dart';
+import '../app_share_links.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
 import '../changelog.dart';
 import '../l10n.dart';
 import '../premium_purchases.dart';
 import '../store.dart';
 import '../theme.dart';
 import 'backup_screen.dart';
+import 'plus_info_screen.dart';
 import 'premium_screen.dart';
 import 'settings_layout.dart';
 import 'stickers_screen.dart';
@@ -21,12 +25,7 @@ import 'nearby_vets_screen.dart';
 import 'language_selector.dart';
 import 'muffin_content_screen.dart';
 
-/// Pagina dell'app su Google Play: destinazione di QR, link e condivisione.
-const appDownloadUrl =
-    'https://play.google.com/store/apps/details?id=it.baubook.app';
-
-/// Pagina della versione provvisoria di test per iOS.
-const iosTestUrl = 'https://gabrielecampisi.github.io/BauBook/ios/';
+export '../app_share_links.dart';
 
 const _deviceChannel = MethodChannel('it.baubook.app/device');
 
@@ -57,15 +56,11 @@ Future<void> _payPal(BuildContext context, [String amount = '']) async {
   final uri = Uri.parse(
     'https://www.paypal.me/gabrielecampisi74${amount.isEmpty ? '' : '/${amount}EUR'}',
   );
-  final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      muffinToast(
-        kind: BauToastKind.error,
-        content: Text(l10n.msgImpossibileAprirePayPal),
-      ),
-    );
-  }
+  await openExternalLink(
+    context,
+    uri,
+    errorMessage: l10n.msgImpossibileAprirePayPal,
+  );
 }
 
 class _DonationScreen extends StatefulWidget {
@@ -233,10 +228,12 @@ class _DonationScreenState extends State<_DonationScreen> {
     );
     final price = Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xff00b9f1), Color(0xff0062ce)],
+        gradient: BauPalette.of(context).actionGradient(
+          const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff00b9f1), Color(0xff0062ce)],
+          ),
         ),
         border: Border.all(color: Colors.white, width: 2),
         borderRadius: BorderRadius.circular(999),
@@ -276,12 +273,21 @@ class _DonationScreenState extends State<_DonationScreen> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: selected
-                    ? const [Color(0xffe6f8ff), Color(0xffd0eaff)]
-                    : const [Color(0xfffff9ed), Color(0xfffbe9c8)],
+                colors: BauPalette.of(context).original
+                    ? (selected
+                          ? const [Color(0xffe6f8ff), Color(0xffd0eaff)]
+                          : const [Color(0xfffff9ed), Color(0xfffbe9c8)])
+                    : [
+                        BauPalette.of(context).panel,
+                        selected
+                            ? BauPalette.of(context).surfaceTint(Colors.white)
+                            : BauPalette.of(context).panel,
+                      ],
               ),
               border: Border.all(
-                color: selected ? BauDesign.action : const Color(0xffd79940),
+                color: selected
+                    ? BauPalette.of(context).accent
+                    : BauPalette.of(context).outline(const Color(0xffd79940)),
                 width: selected ? 2 : 1,
               ),
               boxShadow: const [
@@ -426,128 +432,154 @@ class _MoreSheet extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => SettingsPageLayout(
-    title: l10n.msgImpostazioni,
-    children: (width, scale) => [
-      SettingsHero(
-        asset: 'assets/muffin_impostazioni.webp',
-        size: 138 * scale,
-        visibleBottom: .99,
-        child: BauPanel(
-          key: const ValueKey('settings-hero-panel'),
-          color: const Color(0xffdff2fd),
-          stitch: const Color(0xff7fbbe0),
-          radius: 23 * scale,
-          padding: EdgeInsets.all(14 * scale),
-          child: Text(
-            l10n.msgQuiTroviAltreFunzionalitaELeImpostazioni,
-            textAlign: TextAlign.center,
-            style: BauDesign.body.copyWith(
-              fontSize: 15 * scale,
-              fontWeight: FontWeight.w700,
-              height: 1.25,
-              color: BauDesign.brown,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: PremiumPurchases.instance,
+    builder: (context, _) {
+      final purchases = PremiumPurchases.instance;
+      final showPlus =
+          plusMenuVisible || (!purchases.owned && !purchases.plusAccess);
+      return SettingsPageLayout(
+        title: l10n.msgImpostazioni,
+        children: (width, scale) => [
+          SettingsHero(
+            asset: 'assets/muffin_impostazioni.webp',
+            size: 138 * scale,
+            visibleBottom: .99,
+            child: BauPanel(
+              key: const ValueKey('settings-hero-panel'),
+              color: const Color(0xffdff2fd),
+              stitch: const Color(0xff7fbbe0),
+              radius: 23 * scale,
+              padding: EdgeInsets.all(14 * scale),
+              child: Text(
+                l10n.msgQuiTroviAltreFunzionalitaELeImpostazioni,
+                textAlign: TextAlign.center,
+                style: BauDesign.body.copyWith(
+                  fontSize: 15 * scale,
+                  fontWeight: FontWeight.w700,
+                  height: 1.25,
+                  color: BauDesign.brown,
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-      SizedBox(height: 10 * scale),
-      SettingsAdaptiveRows(
-        children: [
-          _SettingsTile(
-            scale: scale,
-            key: const ValueKey('settings-first-panel'),
-            icon: Icons.share,
-            colors: const [Color(0xff33d3ff), Color(0xff0070d5)],
-            title: l10n.msgCondividiLApp,
-            subtitle: l10n.msgConsigliaBauBookAiTuoiAmici,
-            onTap: () => _showShare(context),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.language,
-            colors: const [Color(0xff7cc4ff), Color(0xff2a6fd6)],
-            title: l10n.msgLingua,
-            subtitle: languageLabel(
-              context.watch<AppStore>().languagePreference,
-            ),
-            onTap: () => chooseLanguage(context),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.cloud_sync,
-            colors: const [Color(0xff75e58a), Color(0xff009b70)],
-            title: l10n.msgBackupERipristino,
-            subtitle: l10n.msgSalvaORipristinaDatiEFoto,
-            onTap: () => _openScreen(context, const BackupScreen()),
-          ),
-          if (premiumTestVisible)
-            _SettingsTile(
-              scale: scale,
-              icon: Icons.star_outline,
-              colors: const [Color(0xffffdf54), Color(0xffefa307)],
-              title: 'BauBook Premium',
-              subtitle: l10n.premiumTestNotice,
-              onTap: () => _openScreen(context, const PremiumScreen()),
-            ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.cookie,
-            colors: const [Color(0xffffdf54), Color(0xffefa307)],
-            iconColor: const Color(0xff93500c),
-            title: l10n.msgRegalaUnBiscottoAMuffin,
-            subtitle: l10n.msgSostieniLoSviluppoDiBauBook,
-            heart: true,
-            onTap: () => _openScreen(context, const _DonationScreen()),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.contacts_outlined,
-            colors: const [Color(0xffaa8df9), Color(0xff6542b7)],
-            title: l10n.msgContattiUtili,
-            subtitle: l10n.msgVeterinariToelettatoriPensioniENumeriDiEmergenza,
-            onTap: () => _openScreen(context, const UsefulContactsScreen()),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.location_on_rounded,
-            colors: const [Color(0xff32c8f5), Color(0xff006cbf)],
-            title: l10n.msgRicercaVeterinari,
-            subtitle: l10n.msgRicercaVeterinariEClinicheInZona,
-            onTap: () => _openScreen(context, const NearbyVetsScreen()),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.emoji_emotions_outlined,
-            colors: const [Color(0xff75e58a), Color(0xff009b70)],
-            title: l10n.msgStickerDiMuffin,
-            subtitle: l10n.msgPortaMuffinNelleTueConversazioni,
-            onTap: () => _openScreen(context, const StickersScreen()),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.lightbulb_outline,
-            colors: const [Color(0xffffdf54), Color(0xffefa307)],
-            title: l10n.muffinPreferences,
-            subtitle: l10n.muffinPreferencesSubtitle,
-            onTap: () => _openScreen(context, const MuffinPreferencesScreen()),
-          ),
-          _SettingsTile(
-            scale: scale,
-            icon: Icons.new_releases_outlined,
-            colors: const [Color(0xff38c7ff), Color(0xff1178d0)],
-            title: l10n.msgNovita,
-            subtitle: l10n.msgVersioniECambiamentiDiBauBook,
-            version: 'v$appVersion',
-            onTap: () {
-              final nav = Navigator.of(context);
-              nav.pop();
-              showChangelogDialog(nav.context);
-            },
+          SizedBox(height: 10 * scale),
+          SettingsAdaptiveRows(
+            children: [
+              _SettingsTile(
+                scale: scale,
+                key: const ValueKey('settings-first-panel'),
+                icon: Icons.share,
+                colors: const [Color(0xff33d3ff), Color(0xff0070d5)],
+                title: l10n.msgCondividiLApp,
+                subtitle: l10n.msgConsigliaBauBookAiTuoiAmici,
+                onTap: () => _showShare(context),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.language,
+                colors: const [Color(0xff7cc4ff), Color(0xff2a6fd6)],
+                title: l10n.msgLingua,
+                subtitle: languageLabel(
+                  context.watch<AppStore>().languagePreference,
+                ),
+                onTap: () => chooseLanguage(context),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.cloud_sync,
+                colors: const [Color(0xff75e58a), Color(0xff009b70)],
+                title: l10n.msgBackupERipristino,
+                subtitle: l10n.msgSalvaORipristinaDatiEFoto,
+                onTap: () => _openScreen(context, const BackupScreen()),
+              ),
+              if (showPlus)
+                _SettingsTile(
+                  scale: scale,
+                  key: const ValueKey('settings-plus'),
+                  icon: Icons.star_outline,
+                  colors: const [Color(0xffffdf54), Color(0xffefa307)],
+                  title: l10n.homePlusTitle,
+                  subtitle: plusMenuVisible
+                      ? (plusPreview
+                            ? l10n.plusWebPreview
+                            : l10n.premiumTestNotice)
+                      : plusAndroidOnly
+                      ? l10n.plusAvailableAndroidOnly
+                      : !storeSupported
+                      ? l10n.premiumOnlyMobile
+                      : l10n.plusInfoSettingsSubtitle,
+                  // Con Plus attivo la voce apre subito le funzioni; senza
+                  // acquisto apre la pagina informativa.
+                  onTap: () => _openScreen(
+                    context,
+                    purchases.plusAccess
+                        ? const PremiumScreen()
+                        : const PlusInfoScreen(),
+                  ),
+                ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.cookie,
+                colors: const [Color(0xffffdf54), Color(0xffefa307)],
+                iconColor: const Color(0xff93500c),
+                title: l10n.msgRegalaUnBiscottoAMuffin,
+                subtitle: l10n.msgSostieniLoSviluppoDiBauBook,
+                heart: true,
+                onTap: () => _openScreen(context, const _DonationScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.contacts_outlined,
+                colors: const [Color(0xffaa8df9), Color(0xff6542b7)],
+                title: l10n.msgContattiUtili,
+                subtitle:
+                    l10n.msgVeterinariToelettatoriPensioniENumeriDiEmergenza,
+                onTap: () => _openScreen(context, const UsefulContactsScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.location_on_rounded,
+                colors: const [Color(0xff32c8f5), Color(0xff006cbf)],
+                title: l10n.msgRicercaVeterinari,
+                subtitle: l10n.msgRicercaVeterinariEClinicheInZona,
+                onTap: () => _openScreen(context, const NearbyVetsScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.emoji_emotions_outlined,
+                colors: const [Color(0xff75e58a), Color(0xff009b70)],
+                title: l10n.msgStickerDiMuffin,
+                subtitle: l10n.msgPortaMuffinNelleTueConversazioni,
+                onTap: () => _openScreen(context, const StickersScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.lightbulb_outline,
+                colors: const [Color(0xffffdf54), Color(0xffefa307)],
+                title: l10n.muffinPreferences,
+                subtitle: l10n.muffinPreferencesSubtitle,
+                onTap: () =>
+                    _openScreen(context, const MuffinPreferencesScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.new_releases_outlined,
+                colors: const [Color(0xff38c7ff), Color(0xff1178d0)],
+                title: l10n.msgNovita,
+                subtitle: l10n.msgVersioniECambiamentiDiBauBook,
+                version: 'v$appVersion',
+                onTap: () {
+                  final nav = Navigator.of(context);
+                  nav.pop();
+                  showChangelogDialog(nav.context);
+                },
+              ),
+            ],
           ),
         ],
-      ),
-    ],
+      );
+    },
   );
 }
 
@@ -711,18 +743,7 @@ Future<void> _shareUrl(String url) => SharePlus.instance.share(
 );
 
 Future<void> _openUrl(BuildContext context, String url) async {
-  final ok = await launchUrl(
-    Uri.parse(url),
-    mode: LaunchMode.externalApplication,
-  );
-  if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      muffinToast(
-        kind: BauToastKind.error,
-        content: Text(l10n.msgImpossibileAprireIlLink),
-      ),
-    );
-  }
+  await openExternalLink(context, Uri.parse(url));
 }
 
 /// Dialog «Condividi app»: QR e link Play Store; su iOS anche la versione di test.

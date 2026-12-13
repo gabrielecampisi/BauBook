@@ -255,7 +255,7 @@ class Notifications {
           final key =
               'therapy:${item.e.id}:${item.at.toUtc().toIso8601String()}:v2:${exact ? 'exact' : 'inexact'}';
           desired[key] = (
-            title: l10n.msgNTerapia(item.dog.name),
+            title: l10n.msgNTerapia(item.dog.displayName),
             body: l10n.msgTDaSomministrareOggi(
               '${item.e.displayTitle}${item.e.dosage.isEmpty ? '' : ' · ${item.e.dosage}'}',
             ),

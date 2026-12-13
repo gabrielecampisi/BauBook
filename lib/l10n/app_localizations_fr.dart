@@ -823,7 +823,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get msgIlBackupIncludeAnimaliVacciniTerapiePesi =>
-      'La sauvegarde inclut les animaux, vaccins, traitements, poids, analyses, photos, pièces jointes, clés API chiffrées et modèles IA. Choisissez Google Drive, OneDrive, iCloud ou un autre service cloud installé dans le menu de partage.';
+      'La sauvegarde inclut les animaux, vaccins, traitements, poids, analyses, photos, pièces jointes et modèles IA. Les clés API sont facultatives et nécessitent un mot de passe. Vous pouvez choisir un service cloud installé.';
 
   @override
   String get msgIlBackupNonContieneAnimaliLeggibiliFile =>
@@ -873,7 +873,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get msgIlRipristinoSostituisceIDatiAttualiIncluse =>
-      'La restauration remplace les données actuelles, y compris les clés API et les modèles IA. Les clés sont chiffrées dans le fichier : elles ne sont pas lisibles en ouvrant la sauvegarde, mais l’application peut les déchiffrer. Conservez le fichier en lieu sûr.';
+      'La restauration remplace les données actuelles et récupère les clés API et les modèles IA présents dans le fichier. Conservez les sauvegardes en lieu sûr, surtout les anciennes copies sans mot de passe.';
 
   @override
   String get msgIlServizioDiRicercaVeterinariETemporaneamente =>
@@ -1236,7 +1236,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get msgNelBrowserIlBackupScaricaUnFile =>
-      'Dans le navigateur, la sauvegarde télécharge un fichier contenant les animaux, vaccins, traitements, poids, analyses, clés API chiffrées et modèles IA. Les photos et pièces jointes restent sur leur appareil d’origine.';
+      'Dans le navigateur, la sauvegarde télécharge un fichier avec les animaux, vaccins, traitements, poids, analyses et modèles IA. Les clés API sont facultatives et nécessitent un mot de passe. Les photos et pièces jointes restent sur l’appareil où elles ont été ajoutées.';
 
   @override
   String get msgNelBrowserLaCopiaAutomaticaNonE =>
@@ -3298,7 +3298,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumTestNotice =>
-      'Test interne : les services Premium ne sont pas encore disponibles.';
+      'Test interne de BauBook Plus. Les fonctions en développement ne sont pas encore en vente.';
 
   @override
   String get premiumOwned => 'Achat reconnu.';
@@ -3323,4 +3323,663 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumRetry => 'Réessayer';
+
+  @override
+  String get backupIncludeApiKeys => 'Inclure les clés API';
+
+  @override
+  String get backupKeysRequirePassword =>
+      'Les clés API ne peuvent être incluses que dans une sauvegarde protégée par mot de passe. Sans mot de passe, vous devrez les configurer à nouveau sur un autre appareil.';
+
+  @override
+  String get autoBackupKeysExcluded =>
+      'Les sauvegardes automatiques ne contiennent pas les clés API. Pour les enregistrer, créez une sauvegarde manuelle protégée par mot de passe.';
+
+  @override
+  String get healthTools => 'Outils';
+
+  @override
+  String analysisShareSubject(String name) {
+    return 'Analyses de $name';
+  }
+
+  @override
+  String get petSpayed => 'Stérilisée';
+
+  @override
+  String get petNeutered => 'Stérilisé / castré';
+
+  @override
+  String get plusExpenseTitle => 'Statistiques des dépenses';
+
+  @override
+  String get plusExpenseDescription =>
+      'Analysez les dépenses mensuelles, filtrez par animal, année et devise et comparez le total à l’année précédente.';
+
+  @override
+  String get plusAccessRequired => 'Disponible avec BauBook Plus.';
+
+  @override
+  String get plusOpenExpenses => 'Ouvrir les statistiques';
+
+  @override
+  String get plusExpenseFilter => 'Filtres';
+
+  @override
+  String get plusExpenseAnimal => 'Animal';
+
+  @override
+  String get plusAllAnimals => 'Tous les animaux';
+
+  @override
+  String get plusExpenseYear => 'Année';
+
+  @override
+  String get plusExpenseCurrency => 'Devise';
+
+  @override
+  String plusPreviousYear(String year) {
+    return 'Total $year';
+  }
+
+  @override
+  String get plusActiveMonthAverage => 'Moyenne par mois avec dépenses';
+
+  @override
+  String get plusMonthlyExpenses => 'Dépenses mensuelles';
+
+  @override
+  String get plusNoExpenses => 'Aucune dépense pour les filtres sélectionnés.';
+
+  @override
+  String get plusAppearanceTitle => 'Personnalisation';
+
+  @override
+  String get plusAppearanceDescription =>
+      'Choisissez un thème ou créez votre palette avec aperçu en direct. Muffin reste toujours avec vous.';
+
+  @override
+  String get plusWebPreview =>
+      'Aperçu de test : toutes les fonctions Plus sont débloquées pour les essais. Aucun paiement.';
+
+  @override
+  String get appearanceOriginal => 'BauBook Original';
+
+  @override
+  String get appearanceForest => 'Forêt';
+
+  @override
+  String get appearanceOcean => 'Océan';
+
+  @override
+  String get appearanceSunset => 'Coucher de soleil';
+
+  @override
+  String get appearanceLavender => 'Lavande';
+
+  @override
+  String get appearanceSand => 'Sable';
+
+  @override
+  String get appearanceMidnight => 'Minuit';
+
+  @override
+  String get healthReportTitle => 'Rapports de santé';
+
+  @override
+  String get healthReportDescription =>
+      'Statistiques des dossiers de santé, échéances et export CSV pour Excel.';
+
+  @override
+  String get healthReportAllCategories => 'Toutes les catégories';
+
+  @override
+  String get healthReportRecords => 'Enregistrements de la période';
+
+  @override
+  String get healthReportEmpty =>
+      'Aucun enregistrement ne correspond aux filtres.';
+
+  @override
+  String get healthReportMonthly => 'Enregistrements par mois';
+
+  @override
+  String get healthReportDeadlines => 'Échéances actuelles';
+
+  @override
+  String get healthReportDeadlineScope =>
+      'Les échéances couvrent toutes les années et respectent les filtres animal et catégorie.';
+
+  @override
+  String get healthReportOverdue => 'En retard';
+
+  @override
+  String get healthReportToday => 'Aujourd’hui';
+
+  @override
+  String get healthReportUpcoming => '30 prochains jours';
+
+  @override
+  String get healthReportNoDeadlines =>
+      'Aucune échéance enregistrée dans cet intervalle.';
+
+  @override
+  String get healthReportMore => 'Tout afficher';
+
+  @override
+  String get healthReportLess => 'Afficher moins';
+
+  @override
+  String get healthReportExport => 'Exporter CSV (Excel)';
+
+  @override
+  String get healthReportExportHint =>
+      'Exporte uniquement les enregistrements filtrés. Sans coordonnées du propriétaire ni pièces jointes.';
+
+  @override
+  String get healthReportIncludeNotes => 'Inclure les notes';
+
+  @override
+  String get healthReportExportError => 'Impossible d’exporter le rapport.';
+
+  @override
+  String get healthReportDose => 'Posologie';
+
+  @override
+  String get journalTitle => 'Journal et alimentation';
+
+  @override
+  String get journalDescription =>
+      'Notes quotidiennes et historique des repas de votre animal.';
+
+  @override
+  String get journalAddNote => 'Ajouter une note';
+
+  @override
+  String get journalAddMeal => 'Noter un repas';
+
+  @override
+  String get journalNote => 'Note';
+
+  @override
+  String get journalMeal => 'Repas';
+
+  @override
+  String get journalMealSummary => 'Résumé des repas';
+
+  @override
+  String get journalMealCount => 'Repas enregistrés';
+
+  @override
+  String get journalRecordedQuantity => 'Quantité enregistrée';
+
+  @override
+  String get journalMissingQuantity =>
+      'Certains repas n’ont pas de quantité indiquée.';
+
+  @override
+  String get journalAll => 'Tout';
+
+  @override
+  String get journalEmpty => 'Aucune note ou repas ne correspond aux filtres.';
+
+  @override
+  String get journalFood => 'Aliment';
+
+  @override
+  String get journalObservation => 'Observations';
+
+  @override
+  String get journalQuantity => 'Quantité (g, facultatif)';
+
+  @override
+  String get journalRequired => 'Saisissez un texte.';
+
+  @override
+  String get journalInvalidQuantity =>
+      'Saisissez une quantité positive valide.';
+
+  @override
+  String get sitterTitle => 'Fiche pet sitter';
+
+  @override
+  String get sitterDescription =>
+      'Préparez les instructions pour la personne qui garde votre animal.';
+
+  @override
+  String get sitterInstructions => 'Instructions personnalisées';
+
+  @override
+  String get sitterFeeding => 'Alimentation et horaires des repas';
+
+  @override
+  String get sitterRoutine => 'Routine, promenades et habitudes';
+
+  @override
+  String get sitterCare => 'Soins quotidiens et consignes';
+
+  @override
+  String get sitterEmergency => 'Contacts et consignes d’urgence';
+
+  @override
+  String get sitterInclude => 'Informations à inclure';
+
+  @override
+  String get sitterPrivacy =>
+      'Sélectionnez uniquement les données nécessaires. Vérifiez l’aperçu avant de partager.';
+
+  @override
+  String get sitterTherapies => 'Traitements en cours enregistrés';
+
+  @override
+  String get sitterTherapyNotice =>
+      'Vérifiez les consignes avec le propriétaire et le vétérinaire avant d’administrer des médicaments.';
+
+  @override
+  String get sitterNoTherapies => 'Aucun traitement en cours enregistré.';
+
+  @override
+  String get sitterUnsaved =>
+      'Modifications non enregistrées. Changer d’animal ?';
+
+  @override
+  String get sitterDiscard => 'Ignorer les modifications';
+
+  @override
+  String get sitterSaved => 'Fiche enregistrée';
+
+  @override
+  String get sitterPreview => 'Aperçu de la fiche';
+
+  @override
+  String get sitterSavePdf => 'Enregistrer le PDF';
+
+  @override
+  String get sitterCopy => 'Copier le texte';
+
+  @override
+  String get sitterCopied => 'Texte copié';
+
+  @override
+  String get sitterUseCopy =>
+      'Partage indisponible. Copiez le texte ou enregistrez le PDF.';
+
+  @override
+  String get appearanceThemes => 'Thèmes';
+
+  @override
+  String appearanceActive(String name) {
+    return 'Thème actif : $name';
+  }
+
+  @override
+  String get appearanceApply => 'Appliquer le thème sélectionné';
+
+  @override
+  String get appearanceDelete => 'Supprimer le thème personnalisé';
+
+  @override
+  String get appearancePreview => 'Aperçu';
+
+  @override
+  String get appearanceEdit => 'Personnaliser le thème';
+
+  @override
+  String get appearanceBackground => 'Couleur de fond';
+
+  @override
+  String get appearancePanel => 'Couleur des panneaux principaux (beige)';
+
+  @override
+  String get appearanceSecondaryPanel =>
+      'Couleur des panneaux secondaires (bleu clair)';
+
+  @override
+  String get appearanceAccent => 'Couleur des boutons';
+
+  @override
+  String get appearanceChooseColor => 'Choisir une couleur';
+
+  @override
+  String get appearanceColorHue => 'Teinte';
+
+  @override
+  String get appearanceColorSaturation => 'Saturation';
+
+  @override
+  String get appearanceColorBrightness => 'Luminosité';
+
+  @override
+  String get appearanceBackgroundStyle => 'Style de fond';
+
+  @override
+  String get appearanceWatercolor => 'Aquarelle';
+
+  @override
+  String get appearanceGradient => 'Dégradé';
+
+  @override
+  String get appearanceSolid => 'Uni';
+
+  @override
+  String get appearanceCorners => 'Arrondi des angles';
+
+  @override
+  String get appearanceShadow => 'Ombre';
+
+  @override
+  String get appearanceInvalid =>
+      'Couleur ou paramètres invalides. Utilisez un code hexadécimal à six chiffres (#RRGGBB).';
+
+  @override
+  String get appearanceName => 'Nom du thème';
+
+  @override
+  String get appearanceNameInvalid =>
+      'Nom indisponible ou limite de 30 thèmes atteinte.';
+
+  @override
+  String get appearanceSave => 'Enregistrer et appliquer le thème';
+
+  @override
+  String get appearanceExport => 'Copier le thème';
+
+  @override
+  String get appearanceImport => 'Importer un thème';
+
+  @override
+  String get appearancePaste => 'Collez le code du thème';
+
+  @override
+  String get appearanceCopied => 'Code du thème copié';
+
+  @override
+  String get appearanceReset => 'Rétablir l’aperçu original';
+
+  @override
+  String get appearanceWallpaper => 'Image personnelle';
+
+  @override
+  String get appearanceChooseWallpaper => 'Choisir une image de fond';
+
+  @override
+  String get appearanceWallpaperNote =>
+      'L’image est enregistrée dans les thèmes et les sauvegardes. Copier le thème inclut l’image dans le code. La visibilité est limitée pour garder le texte lisible.';
+
+  @override
+  String get appearanceWallpaperIntensity => 'Visibilité du fond';
+
+  @override
+  String get appearanceRemoveWallpaper => 'Supprimer l’image';
+
+  @override
+  String get appearanceWallpaperError =>
+      'Impossible de charger l’image. Choisissez un fichier JPG, PNG ou WebP de taille raisonnable.';
+
+  @override
+  String get appearanceWallpaperLimit =>
+      'Limite de stockage des images de thème atteinte. Supprimez un fond d’un thème enregistré avant d’en ajouter un autre.';
+
+  @override
+  String get appearanceExportWallpaper => 'Copier le thème avec l’image';
+
+  @override
+  String get appearancePattern => 'Motif de fond';
+
+  @override
+  String get appearancePatternNone => 'Aucun motif';
+
+  @override
+  String get appearancePatternOriginal => 'Original BauBook (Free)';
+
+  @override
+  String get appearancePatternPuppies => 'Chiots';
+
+  @override
+  String get appearancePatternKittens => 'Chatons';
+
+  @override
+  String get appearancePatternPaws => 'Empreintes';
+
+  @override
+  String get appearancePatternHearts => 'Cœurs';
+
+  @override
+  String get appearancePatternBones => 'Os';
+
+  @override
+  String get appearancePatternStars => 'Étoiles';
+
+  @override
+  String get appearancePatternDots => 'Pois';
+
+  @override
+  String get appearancePatternStripes => 'Rayures diagonales';
+
+  @override
+  String get appearancePatternDiamonds => 'Losanges';
+
+  @override
+  String get appearancePatternBubbles => 'Bulles';
+
+  @override
+  String get appearancePatternLeaves => 'Feuilles';
+
+  @override
+  String get appearancePatternWaves => 'Vagues';
+
+  @override
+  String get widgetDeadlines => 'Prochaines échéances';
+
+  @override
+  String get widgetTherapy => 'Traitements du jour';
+
+  @override
+  String get widgetAnimals => 'Mes animaux';
+
+  @override
+  String get widgetQuick => 'Actions rapides';
+
+  @override
+  String get widgetRefresh => 'Ouvrez BauBook pour actualiser';
+
+  @override
+  String get widgetPrivacyHidden => 'Détails masqués';
+
+  @override
+  String get widgetScheduled => 'À administrer';
+
+  @override
+  String get widgetSettingsTitle => 'Widgets BauBook';
+
+  @override
+  String get widgetSettingsDescription =>
+      'Personnalisez les widgets de votre écran d’accueil.';
+
+  @override
+  String get widgetDetails => 'Afficher détails et photos';
+
+  @override
+  String get widgetDetailsNote =>
+      'Les noms, photos et données de santé seront visibles sans ouvrir BauBook.';
+
+  @override
+  String get widgetAddHint => 'Ajoutez les widgets depuis l’écran d’accueil.';
+
+  @override
+  String get widgetWebHint =>
+      'Les widgets système sont disponibles sur Android.';
+
+  @override
+  String get homePlusTitle => 'BauBook Plus';
+
+  @override
+  String get widgetSelectAnimal => 'Sélectionner un animal';
+
+  @override
+  String get widgetNoPets => 'Aucun animal';
+
+  @override
+  String get widgetEmpty => 'Aucun enregistrement';
+
+  @override
+  String get homeLayoutTitle => 'Personnaliser l’accueil';
+
+  @override
+  String get homeLayoutHint =>
+      'Faites glisser les sections et utilisez les interrupteurs pour choisir quoi afficher. Les sections sans données apparaissent lorsqu’elles sont disponibles.';
+
+  @override
+  String get homeLayoutRequired => 'Toujours visible · déplaçable';
+
+  @override
+  String get pdfGeneratedWithBauBook => 'Généré avec BauBook';
+
+  @override
+  String get plusInfoTitle => 'Découvrez BauBook Plus';
+
+  @override
+  String get plusInfoSettingsSubtitle =>
+      'Des fonctions en plus, en un seul paiement';
+
+  @override
+  String get plusInfoIntro =>
+      'BauBook est un projet gratuit né de l’amour pour les animaux, mais le développement a un coût, en temps comme en ressources. Vous pouvez nous soutenir et ajouter d’autres fonctionnalités très utiles en achetant le pack Plus.';
+
+  @override
+  String get plusInfoOneTime => 'Paiement unique';
+
+  @override
+  String get plusInfoIncluded => 'Ce qui est inclus';
+
+  @override
+  String get plusInfoPreview => 'Aperçus';
+
+  @override
+  String get plusInfoBuy => 'Acheter BauBook Plus';
+
+  @override
+  String get plusInfoRestore => 'Déjà acheté ? Restaurez votre achat';
+
+  @override
+  String get plusInfoFreeNote =>
+      'Tout ce que vous utilisez déjà dans BauBook reste gratuit.';
+
+  @override
+  String get plusAvailableAndroidOnly =>
+      'Les fonctions Plus sont actuellement disponibles uniquement sur Android.';
+
+  @override
+  String get premiumOnlyMobile =>
+      'Les achats intégrés sont disponibles uniquement dans l’application Android et iOS.';
+
+  @override
+  String get msgPlusUnSoloAcquistoNessunAbbonamento =>
+      'BauBook Plus : un achat, sans abonnement.';
+
+  @override
+  String get msgStatisticheSpeseConFiltriAndamentoMensile =>
+      'Statistiques de dépenses avec filtres, évolution mensuelle et comparaison annuelle.';
+
+  @override
+  String get msgReportSanitariAvanzatiConScadenzeEdEsportazione =>
+      'Rapports de santé avancés avec échéances et export CSV.';
+
+  @override
+  String get msgDiarioEAlimentazionePerOgniAnimale =>
+      'Journal et alimentation pour chaque animal.';
+
+  @override
+  String get msgSchedaPetSitterCondivisibileInTestoOPdf =>
+      'Fiche pet sitter à partager en texte ou PDF.';
+
+  @override
+  String get msgTemiSfondoColoriEHomePersonalizzabili =>
+      'Thèmes, fond d’écran, couleurs et accueil personnalisables.';
+
+  @override
+  String get msgWidgetConScadenzeTerapieEAzioniRapide =>
+      'Widgets avec échéances, thérapies et actions rapides.';
+
+  @override
+  String get msgFunzioniGratuiteRestanoGratuitePlusSuAndroid =>
+      'Les fonctions gratuites restent gratuites. Plus est disponible uniquement sur Android.';
+
+  @override
+  String get widgetStats => 'Statistiques';
+
+  @override
+  String get widgetMuffin => 'Muffin';
+
+  @override
+  String get widgetEvent => 'Ajouter un événement';
+
+  @override
+  String get widgetNewTherapy => 'Nouveau traitement';
+
+  @override
+  String get widgetLogWeight => 'Noter le poids';
+
+  @override
+  String get widgetAll => 'Tout voir';
+
+  @override
+  String get widgetPetsCount => 'Animaux enregistrés';
+
+  @override
+  String get widgetActiveCount => 'Traitements actifs';
+
+  @override
+  String get widgetDueCount => 'Échéances proches';
+
+  @override
+  String get widgetEventsCount => 'Événements enregistrés';
+
+  @override
+  String get widgetNoDeadlines => 'Tout va bien ! Aucune échéance à venir.';
+
+  @override
+  String get widgetNoTherapies => 'Aucun traitement prévu aujourd’hui.';
+
+  @override
+  String get widgetMuffinWelcome =>
+      'Bonjour ! Ajoutons ton premier compagnon !';
+
+  @override
+  String get widgetMuffinOk => 'Bonjour ! Tout est sous contrôle aujourd’hui.';
+
+  @override
+  String get widgetMuffinLate =>
+      'Un traitement est à vérifier aujourd’hui. On regarde ensemble ?';
+
+  @override
+  String get widgetMuffinOverdue => 'Une échéance dépassée est à vérifier.';
+
+  @override
+  String get widgetMuffinTherapy =>
+      'Il reste un traitement aujourd’hui. On regarde ensemble ?';
+
+  @override
+  String get widgetMuffinDue => 'Une échéance approche. On regarde ?';
+
+  @override
+  String get widgetGoTherapy => 'Voir les traitements';
+
+  @override
+  String get widgetGoDeadlines => 'Voir les échéances';
+
+  @override
+  String get widgetCheck => 'Vérifier';
+
+  @override
+  String get widgetLate => 'En retard';
+
+  @override
+  String get widgetPlanned => 'Prévu';
+
+  @override
+  String get widgetCompleted => 'Terminé';
+
+  @override
+  String get widgetTherapyProgress => 'traitements terminés';
 }

@@ -1,6 +1,7 @@
 import Flutter
 import CoreLocation
 import UIKit
+import WidgetKit
 import UserNotifications
 import UniformTypeIdentifiers
 
@@ -18,6 +19,23 @@ import UniformTypeIdentifiers
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let widgetChannel = FlutterMethodChannel(name: "it.baubook.app/widgets", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    WidgetLinkRouter.shared.channel = widgetChannel
+    widgetChannel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "takeAction": result(WidgetLinkRouter.shared.take())
+      case "publish":
+        guard let value = call.arguments as? String, value.utf8.count < 500000,
+              FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.it.baubook.app.widgets") != nil,
+              let defaults = UserDefaults(suiteName: "group.it.baubook.app.widgets") else {
+          result(false); return
+        }
+        defaults.set(value, forKey: "snapshot")
+        WidgetCenter.shared.reloadAllTimelines()
+        result(true)
+      default: result(FlutterMethodNotImplemented)
+      }
+    }
     let location = FlutterMethodChannel(name: "it.baubook.app/location", binaryMessenger: engineBridge.applicationRegistrar.messenger())
     location.setMethodCallHandler { [weak self] call, result in
       guard call.method == "current" else { result(FlutterMethodNotImplemented); return }
@@ -200,5 +218,28 @@ private final class BackupFolderPicker: NSObject, UIDocumentPickerDelegate {
         }
       }
     }
+  }
+}
+
+final class WidgetLinkRouter {
+  static let shared = WidgetLinkRouter()
+  var channel: FlutterMethodChannel?
+  private var ready = false
+  private var pending: [String: String]?
+  func take() -> [String: String]? {
+    ready = true
+    defer { pending = nil }
+    return pending
+  }
+  func handle(_ url: URL) {
+    guard url.scheme == "baubook-widget", url.host == "open",
+          let action = url.pathComponents.last,
+          ["deadlines", "therapy", "animals", "weight", "meal", "expense", "note", "settings"].contains(action) else { return }
+    var value = ["action": action]
+    if let animal = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "animal" })?.value {
+      value["animal"] = animal
+    }
+    if ready, let channel = channel { channel.invokeMethod("openAction", arguments: value) }
+    else { pending = value }
   }
 }

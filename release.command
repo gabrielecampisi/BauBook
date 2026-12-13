@@ -45,6 +45,15 @@ if [ -z "$FLUTTER_CMD" ]; then
   fi
 fi
 
+DART_CMD="${DART_CMD:-}"
+if [ -z "$DART_CMD" ]; then
+  if [ -x "$(dirname "$FLUTTER_CMD")/dart" ]; then
+    DART_CMD="$(dirname "$FLUTTER_CMD")/dart"
+  else
+    DART_CMD="dart"
+  fi
+fi
+
 PY="${PY:-tools/.venv/bin/python}"
 AAB="build/app/outputs/bundle/release/app-release.aab"
 IPA="build/ios/ipa/baubook.ipa"
@@ -65,6 +74,11 @@ DO_SHUTDOWN=1
 DRY=0
 TRACK="alpha"
 STATUS="inProgress"
+
+"$DART_CMD" pub global run rename setBundleId --targets ios,android --value "it.baubook.app"
+"$DART_CMD" pub global run rename setAppName --targets ios,android --value "BauBook"
+grep -q "PRODUCT_BUNDLE_IDENTIFIER = it.baubook.app;" ios/Runner.xcodeproj/project.pbxproj \
+  || fail "bundle id non impostato su it.baubook.app: lancia 'dart pub global activate rename'"
 
 while [ $# -gt 0 ]; do
   case "$1" in

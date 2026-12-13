@@ -13,6 +13,7 @@ import '../android_local_backups.dart';
 
 import '../utils.dart';
 import '../bau_design.dart';
+import '../appearance.dart';
 import '../store.dart';
 import '../theme.dart';
 import 'auto_backup_screen.dart';
@@ -40,57 +41,83 @@ class _BackupScreenState extends State<BackupScreen> {
     return l10n.msgImpossibileCompletareLaRichiestaRiprova;
   }
 
-  /// null = annullato, '' = senza password.
-  Future<String?> _askPassword({bool required = false}) async {
+  /// null = annullato; password vuota = backup senza password e senza chiavi.
+  Future<({String password, bool includeApiKeys})?> _askPassword({
+    bool required = false,
+  }) async {
     final c = TextEditingController();
-    final res = await showDialog<String>(
+    var includeApiKeys = true;
+    final res = await showDialog<({String password, bool includeApiKeys})>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          (required ? l10n.msgPasswordDelBackup : l10n.msgProteggiIlBackup),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              (required
-                  ? l10n.msgQuestoBackupECifratoInserisciLaPassword
-                  : l10n.msgConUnaPasswordIlFileVieneCifrato),
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.4,
-                color: Theme.of(ctx).hintColor,
-              ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, update) {
+          void submit() => Navigator.pop(ctx, (
+            password: c.text,
+            includeApiKeys: c.text.isNotEmpty && includeApiKeys,
+          ));
+          return AlertDialog(
+            scrollable: true,
+            title: Text(
+              required ? l10n.msgPasswordDelBackup : l10n.msgProteggiIlBackup,
             ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: c,
-              obscureText: true,
-              autofocus: true,
-              decoration: InputDecoration(
-                labelText: (required
-                    ? l10n.msgPassword
-                    : l10n.msgPasswordOpzionale),
-              ),
-              onSubmitted: (v) => Navigator.pop(ctx, v),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  required
+                      ? l10n.msgQuestoBackupECifratoInserisciLaPassword
+                      : l10n.msgConUnaPasswordIlFileVieneCifrato,
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    color: Theme.of(ctx).hintColor,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: c,
+                  obscureText: true,
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    labelText: required
+                        ? l10n.msgPassword
+                        : l10n.msgPasswordOpzionale,
+                  ),
+                  onChanged: required ? null : (_) => update(() {}),
+                  onSubmitted: (_) => submit(),
+                ),
+                if (!required) ...[
+                  const SizedBox(height: 12),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.backupIncludeApiKeys),
+                    value: c.text.isNotEmpty && includeApiKeys,
+                    onChanged: c.text.isEmpty
+                        ? null
+                        : (v) => update(() => includeApiKeys = v ?? false),
+                    controlAffinity: ListTileControlAffinity.leading,
+                  ),
+                  Text(l10n.backupKeysRequirePassword),
+                ],
+              ],
             ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.msgAnnulla),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, c.text),
-            child: Text((required ? l10n.msgSblocca : l10n.msgContinua)),
-          ),
-        ],
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(l10n.msgAnnulla),
+              ),
+              TextButton(
+                onPressed: submit,
+                child: Text(required ? l10n.msgSblocca : l10n.msgContinua),
+              ),
+            ],
+          );
+        },
       ),
     );
     disposeLater([c]);
-    if (res == null || !required) return res;
-    return res.isEmpty ? null : res;
+    if (required && res?.password.isEmpty == true) return null;
+    return res;
   }
 
   bool get _isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
@@ -111,7 +138,10 @@ class _BackupScreenState extends State<BackupScreen> {
       setState(() => _busy = true);
       final store = context.read<AppStore>();
       final name = store.backupFileName;
-      final bytes = await store.createBackupBytes(password: pw);
+      final bytes = await store.createBackupBytes(
+        password: pw.password,
+        includeApiKeys: pw.includeApiKeys,
+      );
       final local = _isIOS && !cloud;
       if (local) {
         final backups = IosLocalBackups(
@@ -270,7 +300,7 @@ class _BackupScreenState extends State<BackupScreen> {
           if (mounted) setState(() => _busy = false);
           return;
         }
-        r = await store.restoreBackupBytes(bytes, password: pw);
+        r = await store.restoreBackupBytes(bytes, password: pw.password);
       }
       if (mounted) {
         await store.completeWizard();
@@ -598,7 +628,8 @@ class _BackupTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = 23 * scale;
+    final palette = BauPalette.of(context);
+    final radius = palette.corner(23 * scale);
     final compact =
         MediaQuery.sizeOf(context).width < 380 ||
         MediaQuery.textScalerOf(context).scale(14) > 18;
@@ -620,13 +651,15 @@ class _BackupTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius - 2),
           child: Stack(
             children: [
-              const Positioned.fill(
+              Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0xfffff8e9), Color(0xfff9ecd4)],
+                    gradient: palette.surfaceGradient(
+                      const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xfffff8e9), Color(0xfff9ecd4)],
+                      ),
                     ),
                   ),
                 ),
@@ -655,7 +688,7 @@ class _BackupTile extends StatelessWidget {
               CustomPaint(
                 foregroundPainter: BauStitchPainter(
                   radius: radius - 4,
-                  color: const Color(0xffcd873c),
+                  color: palette.outline(const Color(0xffcd873c)),
                 ),
                 child: Material(
                   color: Colors.transparent,

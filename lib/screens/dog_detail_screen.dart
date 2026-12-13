@@ -24,6 +24,8 @@ import 'package:open_filex/open_filex.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
+import '../premium_purchases.dart';
 import '../models.dart';
 import '../screenshot_mode.dart';
 import 'pdf_options_screen.dart';
@@ -34,6 +36,8 @@ import '../regional_formats.dart';
 import 'assistant_screen.dart';
 import 'dog_form_screen.dart';
 import 'expenses_screen.dart';
+import 'plus_journal_screen.dart';
+import 'plus_pet_sitter_screen.dart';
 import 'qr_screen.dart';
 import '../dictation.dart';
 import '../whatsapp_icon.dart';
@@ -121,7 +125,7 @@ class _AnimalTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dogs = context.watch<AppStore>().dogs;
-    if (dogs.length < 2) return BauTitle(dog.name);
+    if (dogs.length < 2) return BauTitle(dog.displayName);
     return Tooltip(
       message: l10n.switchAnimal,
       child: Semantics(
@@ -138,7 +142,7 @@ class _AnimalTitle extends StatelessWidget {
                     ListTile(
                       enabled: !catsOnly || d.type == AnimalType.cat,
                       leading: Icon(Icons.pets, color: BauDesign.brown),
-                      title: Text(d.name),
+                      title: Text(d.displayName),
                       trailing: d.id == dog.id
                           ? const Icon(Icons.check, color: BauDesign.action)
                           : null,
@@ -154,7 +158,7 @@ class _AnimalTitle extends StatelessWidget {
               onChanged(selected);
             }
           },
-          child: BauTitle(dog.name, dropdown: true),
+          child: BauTitle(dog.displayName, dropdown: true),
         ),
       ),
     );
@@ -203,7 +207,7 @@ class _DogDetailScreenState extends State<DogDetailScreen> {
     Future<void> delete() async {
       final ok = await confirmDelete(
         context,
-        l10n.deleteAnimalConfirmation(dog.name),
+        l10n.deleteAnimalConfirmation(dog.displayName),
       );
       if (!ok || !context.mounted) return;
       await store.deleteDog(dog);
@@ -761,10 +765,12 @@ class _SummaryState extends State<_Summary> {
 
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xff2f86dc), Color(0xff1b5fb4)],
+        gradient: BauPalette.of(context).actionGradient(
+          const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff2f86dc), Color(0xff1b5fb4)],
+          ),
         ),
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: const Color(0xffbfe3fb), width: 2.5),
@@ -782,7 +788,7 @@ class _SummaryState extends State<_Summary> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      dog.name,
+                      dog.displayName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: BauDesign.title.copyWith(
@@ -926,12 +932,7 @@ class _SummaryState extends State<_Summary> {
     for (final e in widget.dog.entries) {
       if (e.isAppointment) {
         if (same(e.date)) {
-          out.add((
-            e: e,
-            label: day.isBefore(DateTime.now())
-                ? 'Eseguito'
-                : 'Visita programmata',
-          ));
+          out.add((e: e, label: 'Visita programmata'));
         }
         continue;
       }
@@ -1059,8 +1060,8 @@ class _SummaryState extends State<_Summary> {
               ),
             ),
           ),
-        const SectionHeader(
-          'Strumenti',
+        SectionHeader(
+          l10n.healthTools,
           subtitle: 'Codice di emergenza e spese',
         ),
         Padding(
@@ -1080,11 +1081,46 @@ class _SummaryState extends State<_Summary> {
               _LinkCard(
                 icon: Icons.payments_outlined,
                 title: l10n.msgSpese,
-                subtitle: 'Totali per anno e dettaglio.',
+                subtitle: PremiumPurchases.instance.plusAccess
+                    ? l10n.plusExpenseDescription
+                    : l10n.plusAllAnimals,
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => ExpensesScreen(dog: dog)),
                 ),
+              ),
+              ListenableBuilder(
+                listenable: PremiumPurchases.instance,
+                builder: (context, _) => PremiumPurchases.instance.plusAccess
+                    ? _LinkCard(
+                        icon: Icons.menu_book_outlined,
+                        title: l10n.journalTitle,
+                        subtitle: l10n.journalDescription,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => PlusJournalScreen(animalId: dog.id),
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+              ListenableBuilder(
+                listenable: PremiumPurchases.instance,
+                builder: (context, _) => PremiumPurchases.instance.plusAccess
+                    ? _LinkCard(
+                        icon: Icons.assignment_ind_outlined,
+                        title: l10n.sitterTitle,
+                        subtitle: l10n.sitterDescription,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                PlusPetSitterScreen(animalId: dog.id),
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
               ),
             ],
           ),
@@ -1316,10 +1352,12 @@ class _AgentBubble extends StatelessWidget {
       child: Ink(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xff2e88da), Color(0xff0a54a3)],
+          gradient: BauPalette.of(context).actionGradient(
+            const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xff2e88da), Color(0xff0a54a3)],
+            ),
           ),
           border: Border.all(color: const Color(0xffc9ebff), width: 2),
         ),
@@ -1602,11 +1640,7 @@ class _DaysChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final days = DateTime(
-      date.year,
-      date.month,
-      date.day,
-    ).difference(DateTime(now.year, now.month, now.day)).inDays;
+    final days = calendarDaysBetween(now, date);
     final color = days <= 14 ? Pal.orange : Pal.green;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
@@ -1615,7 +1649,7 @@ class _DaysChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        days == 0 ? 'Oggi' : 'Tra $days g',
+        days == 0 ? l10n.msgOggi : l10n.dueInDays(days),
         style: TextStyle(
           color: color,
           fontWeight: FontWeight.w700,
@@ -1819,7 +1853,10 @@ class _EntryListState extends State<EntryList> {
     ];
     if (files.isEmpty) return;
     await SharePlus.instance.share(
-      ShareParams(files: files, subject: 'Analisi di ${dog.name}'),
+      ShareParams(
+        files: files,
+        subject: l10n.analysisShareSubject(dog.displayName),
+      ),
     );
   }
 
@@ -2343,10 +2380,16 @@ class _EntryCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: healthStyle
-                    ? BauDesign.paper
-                    : Pal.tint.withValues(alpha: .7),
+                    ? BauPalette.of(context).surface(BauDesign.paper)
+                    : BauPalette.of(context)
+                          .surfaceTint(Pal.tint)
+                          .withValues(alpha: .7),
                 borderRadius: BorderRadius.circular(12),
-                border: healthStyle ? Border.all(color: Pal.line) : null,
+                border: healthStyle
+                    ? Border.all(
+                        color: BauPalette.of(context).outline(Pal.line),
+                      )
+                    : null,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2372,6 +2415,11 @@ class _EntryCard extends StatelessWidget {
                   if (e.dosage.isNotEmpty)
                     Text(
                       l10n.msgPosologiaV(e.dosage),
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  if (e.isAppointment)
+                    Text(
+                      l10n.msgVisitaProgrammata,
                       style: const TextStyle(fontSize: 13),
                     ),
                   if (e.nextDate != null && !e.isAppointment)
@@ -2434,7 +2482,10 @@ class _EntryCard extends StatelessWidget {
                       ),
                       label: Text(l10n.msgCalendario),
                       onPressed: () async {
-                        final ok = await addToSystemCalendar(dog.name, e);
+                        final ok = await addToSystemCalendar(
+                          dog.displayName,
+                          e,
+                        );
                         if (!ok && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             muffinToast(
@@ -2719,6 +2770,7 @@ class _EntrySheetState extends State<EntrySheet> {
   late final _attachments = <String>[
     ...?widget.entry?.attachments,
     if (widget.attachment != null) widget.attachment!,
+    ...widget.extraAttachments,
   ];
   late bool _exclude = widget.entry?.excludeFromPdf ?? false;
   late final _reminders = List<TherapyReminder>.of(
@@ -2917,6 +2969,8 @@ class _EntrySheetState extends State<EntrySheet> {
             }
           : null);
   late DateTime _date = widget.entry?.date ?? DateTime.now();
+  late bool _scheduledVisit = widget.entry?.isAppointment ?? _future;
+  bool _visitStatusChanged = false;
   late DateTime? _end = widget.entry?.endDate;
   late bool _all = widget.forAll;
   late DateTime? _next = widget.entry != null
@@ -2927,12 +2981,12 @@ class _EntrySheetState extends State<EntrySheet> {
           _ => null,
         };
 
-  bool get _future {
-    final n = DateTime.now();
-    return !_date.isBefore(DateTime(n.year, n.month, n.day));
-  }
+  bool get _future => calendarDaysBetween(DateTime.now(), _date) >= 0;
 
-  bool get _appointment => widget.type == EntryType.visit && _future;
+  bool get _appointment =>
+      widget.type == EntryType.visit && (_futureDate || _scheduledVisit);
+
+  bool get _futureDate => calendarDaysBetween(DateTime.now(), _date) > 0;
 
   bool get _hasNext =>
       widget.entry?.renewed != true &&
@@ -3088,21 +3142,6 @@ class _EntrySheetState extends State<EntrySheet> {
         await store.saveEntryForAll(e);
       } else {
         await store.saveEntry(widget.dog!, e);
-        for (final (index, extra) in widget.extraAttachments.indexed) {
-          final c =
-              Entry(
-                  id: '${e.id}:attachment:$index',
-                  type: e.type,
-                  date: e.date,
-                  path: extra,
-                )
-                ..title = e.title
-                ..titleIsPreset = e.titleIsPreset
-                ..notes = e.notes
-                ..cost = null
-                ..excludeFromPdf = e.excludeFromPdf;
-          await store.saveEntry(widget.dog!, c);
-        }
       }
       if (mounted) Navigator.pop(context);
     } catch (error) {
@@ -3395,6 +3434,11 @@ class _EntrySheetState extends State<EntrySheet> {
                   lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
                   onChanged: (d) => setState(() {
                     _date = d;
+                    if (t == EntryType.visit &&
+                        widget.entry == null &&
+                        !_visitStatusChanged) {
+                      _scheduledVisit = _future;
+                    }
                     if (_repeat != null) _next = addMonths(d, _repeat!);
                   }),
                 ),
@@ -3407,6 +3451,16 @@ class _EntrySheetState extends State<EntrySheet> {
                     onClear: () => setState(() => _end = null),
                   ),
                 ],
+                if (t == EntryType.visit && !_futureDate)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.msgVisitaProgrammata),
+                    value: _scheduledVisit,
+                    onChanged: (v) => setState(() {
+                      _scheduledVisit = v;
+                      _visitStatusChanged = true;
+                    }),
+                  ),
                 if (_appointment) ...[
                   const SizedBox(height: 12),
                   Row(
@@ -3621,3 +3675,16 @@ class _EntrySheetState extends State<EntrySheet> {
     );
   }
 }
+
+Future<void> openWidgetTherapies(BuildContext context, String dogId) =>
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _HealthEntryScreen(
+          dogId: dogId,
+          type: EntryType.therapy,
+          subtitle: l10n.msgTerapie,
+          onDogChanged: (_) {},
+        ),
+      ),
+    );

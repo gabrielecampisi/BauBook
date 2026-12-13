@@ -19,4 +19,4 @@ if ! command -v "$FLUTTER_CMD" >/dev/null 2>&1; then
 fi
 
 echo "Avvio in Chrome su http://localhost:$PORT"
-exec "$FLUTTER_CMD" run -d chrome --web-port="$PORT"
+exec "$FLUTTER_CMD" run -d chrome --web-port="$PORT" --dart-define=BAUBOOK_PLUS_PREVIEW=false

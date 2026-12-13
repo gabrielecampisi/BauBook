@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:baubook/gemini_service.dart';
+import 'package:baubook/app_share_links.dart';
 import 'package:baubook/l10n.dart';
 import 'package:baubook/models.dart';
 import 'package:baubook/pdf_export.dart';
@@ -109,7 +110,14 @@ void main() {
         () => buildDogPdf(dog, sections: {}),
       );
       expect(result, isNotNull);
-      expect(latin1.decode(result!).startsWith('%PDF'), isTrue);
+      final pdf = latin1.decode(result!);
+      expect(pdf.startsWith('%PDF'), isTrue);
+      final pages = RegExp(r'/Type\s*/Page\b').allMatches(pdf).length;
+      expect(pages, greaterThan(0));
+      expect(
+        RegExp(RegExp.escape(appDownloadUrl)).allMatches(pdf).length,
+        pages,
+      );
     },
   );
 

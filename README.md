@@ -136,7 +136,7 @@ l'ultima vaccinazione di Remì?", "cosa devo dare a Maggie questa settimana?").
 - **Cifratura con password**: AES-256-GCM con chiave derivata da PBKDF2-HMAC-SHA256 (120.000
   iterazioni). Senza la password il file non è leggibile.
 - **Copia automatica** giornaliera delle ultime 7 nella cartella privata dell'app.
-- Il ripristino recupera anche **chiavi API e modelli AI**, cifrati con un secret applicativo.
+- Il ripristino recupera i modelli AI e le chiavi API presenti nei backup, inclusi quelli delle versioni precedenti. Le nuove copie senza password (anche automatiche) escludono le chiavi API; nei backup manuali protetti da password è possibile scegliere se includerle.
 
 ### Cinque lingue
 
@@ -177,7 +177,7 @@ quello della tua architettura.
 
 - **Niente account, niente cloud**: i dati stanno nello storage dell'app; l'unica connessione è
   quella al provider AI scelto, e solo quando usi l'assistente.
-- Le **chiavi API** stanno in `flutter_secure_storage` e viaggiano cifrate anche nel backup.
+- Le **chiavi API** stanno in `flutter_secure_storage` e sono esportabili solo nei backup manuali protetti da password.
 - Il backup contiene dati personali e foto del cane: trattalo come un documento personale.
 - Nessuna analytics, nessun tracciamento, nessuna pubblicità.
 - 

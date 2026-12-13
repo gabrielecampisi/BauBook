@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../bau_design.dart';
+import '../appearance.dart';
 import '../l10n.dart';
 import '../regional_formats.dart';
 import '../store.dart';
@@ -310,8 +311,8 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
         Container(
           width: 28,
           height: 28,
-          decoration: const BoxDecoration(
-            color: Color(0xffe5f1fb),
+          decoration: BoxDecoration(
+            color: BauPalette.of(context).surfaceTint(const Color(0xffe5f1fb)),
             shape: BoxShape.circle,
           ),
           child: Icon(icon, size: 16, color: BauDesign.action),
@@ -356,8 +357,9 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
               Container(
                 width: 40,
                 height: 40,
-                decoration: const BoxDecoration(
-                  color: Color(0xffdff2fd),
+                decoration: BoxDecoration(
+                  color: BauPalette.of(context)
+                      .surfaceTint(const Color(0xffdff2fd)),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -506,7 +508,8 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
               Container(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xffeaf5fd),
+                  color: BauPalette.of(context)
+                      .surfaceTint(const Color(0xffeaf5fd)),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xffbfe3fb)),
                 ),
@@ -1031,8 +1034,10 @@ class _VetCardAction extends StatelessWidget {
     icon: Icon(icon, size: 22),
     style: IconButton.styleFrom(
       minimumSize: const Size(48, 48),
-      foregroundColor: primary ? Colors.white : BauDesign.action,
-      backgroundColor: primary ? BauDesign.action : const Color(0xffe5f1fb),
+      foregroundColor: primary ? Colors.white : BauPalette.of(context).accent,
+      backgroundColor: primary
+          ? BauPalette.of(context).accent
+          : BauPalette.of(context).surfaceTint(const Color(0xffe5f1fb)),
       disabledBackgroundColor: const Color(0xffe3e3e3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),

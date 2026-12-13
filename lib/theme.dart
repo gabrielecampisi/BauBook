@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'l10n.dart';
 
 import 'bau_design.dart';
+import 'appearance.dart';
 
 // Palette ispirata a TernaPlace (valori stimati dagli screenshot).
 class Pal {
@@ -60,22 +61,55 @@ const cardShadow = [
   BoxShadow(color: Color(0x12102A56), blurRadius: 20, offset: Offset(0, 8)),
 ];
 
-ThemeData buildTheme(bool dark) {
+ThemeData buildTheme(bool dark, {BauPalette palette = BauPalette.baseline}) {
+  final action = palette.original ? Pal.action : palette.accent;
+  final blue = palette.original ? Pal.blue : palette.accent;
+  final cream = palette.original ? Pal.cream : palette.panel;
+  final tint = palette.original
+      ? Pal.tint
+      : BauPalette.safeBlend(
+          palette.panel,
+          palette.accent,
+          .12,
+          palette.panelInk,
+        );
+  final paper = palette.original
+      ? Pal.paper
+      : BauPalette.safeBlend(
+          palette.panel,
+          Colors.white,
+          .35,
+          palette.panelInk,
+        );
+  final stitch = palette.original ? Pal.stitch : palette.seam;
+  final line = palette.original ? Pal.line : palette.seam;
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: Pal.action,
-        primary: dark ? const Color(0xFF6CA8F5) : Pal.action,
+        seedColor: action,
+        primary: dark ? const Color(0xFF6CA8F5) : action,
         secondary: Pal.cyan,
         brightness: dark ? Brightness.dark : Brightness.light,
       ).copyWith(
-        surface: dark ? const Color(0xFF172433) : Pal.cream,
-        onSurface: dark ? Colors.white : Pal.ink,
-        surfaceContainerHighest: dark ? const Color(0xFF26374D) : Pal.tint,
+        surface: dark ? const Color(0xFF172433) : cream,
+        onSurface: dark ? Colors.white : palette.panelInk,
+        onSurfaceVariant: palette.original ? Pal.muted : palette.panelInk,
+        onPrimary: palette.accentInk,
+        surfaceContainerHighest: dark ? const Color(0xFF26374D) : tint,
       );
-  final surface = dark ? const Color(0xFF172433) : Pal.cream;
-  final border = dark ? const Color(0xFF26374D) : Pal.line;
-  final ink = dark ? Colors.white : Pal.ink;
-  final muted = dark ? const Color(0xFF9FB0C6) : Pal.muted;
+  final surface = dark ? const Color(0xFF172433) : cream;
+  final border = dark ? const Color(0xFF26374D) : line;
+  final ink = dark ? Colors.white : palette.backgroundInk;
+  final panelInk = dark ? Colors.white : palette.panelInk;
+  final muted = dark
+      ? const Color(0xFF9FB0C6)
+      : palette.original
+      ? Pal.muted
+      : palette.panelInk;
+  final fieldAction = palette.original ? action : palette.accentOn(paper);
+  final panelAction = palette.original ? action : palette.accentOn(surface);
+  final backdropAction = palette.original
+      ? action
+      : palette.accentOn(palette.background);
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
@@ -132,14 +166,23 @@ ThemeData buildTheme(bool dark) {
         ),
       )
       // copyWith sostituisce gli stili e perde la famiglia: la rimetto a tutti.
-      .apply(fontFamily: 'Baloo2');
+      .apply(fontFamily: 'Baloo2', bodyColor: ink, displayColor: ink)
+      .copyWith(
+        bodySmall: TextStyle(
+          fontFamily: 'Baloo2',
+          fontSize: 12.5,
+          height: 1.4,
+          color: palette.original ? muted : ink,
+        ),
+      );
 
   final fieldBorder = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(13),
+    borderRadius: BorderRadius.circular(palette.corner(13)),
     borderSide: BorderSide(color: border),
   );
 
   return ThemeData(
+    extensions: [palette],
     useMaterial3: true,
     fontFamily: 'Baloo2',
     colorScheme: scheme,
@@ -151,7 +194,7 @@ ThemeData buildTheme(bool dark) {
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (context) => Icon(
         Icons.chevron_left,
-        color: dark ? Colors.white : Pal.blue,
+        color: dark ? Colors.white : backdropAction,
         size: 32,
       ),
     ),
@@ -170,8 +213,8 @@ ThemeData buildTheme(bool dark) {
       scrolledUnderElevation: 0,
       centerTitle: true,
       toolbarHeight: 58,
-      iconTheme: IconThemeData(color: dark ? Colors.white : Pal.action),
-      actionsIconTheme: const IconThemeData(color: Pal.action),
+      iconTheme: IconThemeData(color: dark ? Colors.white : backdropAction),
+      actionsIconTheme: IconThemeData(color: backdropAction),
       titleTextStyle: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w700,
@@ -184,7 +227,7 @@ ThemeData buildTheme(bool dark) {
       elevation: 0,
       height: 68,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: dark ? const Color(0xFF24374D) : Pal.tint,
+      indicatorColor: dark ? const Color(0xFF24374D) : tint,
       indicatorShape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(14)),
       ),
@@ -192,7 +235,7 @@ ThemeData buildTheme(bool dark) {
       iconTheme: WidgetStateProperty.resolveWith(
         (s) => IconThemeData(
           size: 24,
-          color: s.contains(WidgetState.selected) ? Pal.blue : muted,
+          color: s.contains(WidgetState.selected) ? panelAction : muted,
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
@@ -201,7 +244,7 @@ ThemeData buildTheme(bool dark) {
           fontWeight: s.contains(WidgetState.selected)
               ? FontWeight.w700
               : FontWeight.w500,
-          color: s.contains(WidgetState.selected) ? Pal.blue : muted,
+          color: s.contains(WidgetState.selected) ? panelAction : muted,
         ),
       ),
     ),
@@ -210,8 +253,8 @@ ThemeData buildTheme(bool dark) {
       backgroundColor: Pal.brown,
       elevation: 3,
       insetPadding: const EdgeInsets.all(16),
-      contentTextStyle: const TextStyle(
-        color: Pal.cream,
+      contentTextStyle: TextStyle(
+        color: palette.original ? cream : BauPalette.foregroundFor(Pal.brown),
         fontSize: 13.5,
         height: 1.35,
       ),
@@ -221,7 +264,7 @@ ThemeData buildTheme(bool dark) {
       backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
-      dragHandleColor: Pal.stitch,
+      dragHandleColor: stitch,
       dragHandleSize: const Size(42, 4),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
@@ -232,30 +275,38 @@ ThemeData buildTheme(bool dark) {
       surfaceTintColor: Colors.transparent,
       elevation: 8,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
-        side: BorderSide(color: Pal.stitch.withValues(alpha: .55), width: 2),
+        borderRadius: BorderRadius.circular(palette.corner(26)),
+        side: BorderSide(color: stitch.withValues(alpha: .55), width: 2),
       ),
       titleTextStyle: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w700,
-        color: ink,
+        color: panelInk,
       ),
       contentTextStyle: TextStyle(fontSize: 14.5, height: 1.45, color: muted),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: surface,
-      selectedColor: dark ? const Color(0xFF24374D) : Pal.tint,
-      checkmarkColor: Pal.action,
-      side: BorderSide(color: Pal.line),
+      selectedColor: dark ? const Color(0xFF24374D) : tint,
+      checkmarkColor: action,
+      side: BorderSide(color: line),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       labelStyle: TextStyle(
         fontSize: 13,
-        color: dark ? Colors.white : Pal.navy,
+        color: dark
+            ? Colors.white
+            : palette.original
+            ? Pal.navy
+            : panelInk,
         fontWeight: FontWeight.w500,
       ),
       secondaryLabelStyle: TextStyle(
         fontSize: 13,
-        color: dark ? Colors.white : Pal.navy,
+        color: dark
+            ? Colors.white
+            : palette.original
+            ? Pal.navy
+            : panelInk,
         fontWeight: FontWeight.w700,
       ),
       shape: const RoundedRectangleBorder(
@@ -270,17 +321,17 @@ ThemeData buildTheme(bool dark) {
       shadowColor: Colors.transparent,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(palette.corner(26)),
         side: const BorderSide(color: Colors.white, width: 2),
       ),
     ),
     listTileTheme: ListTileThemeData(
-      iconColor: Pal.blue,
-      titleTextStyle: const TextStyle(
+      iconColor: panelAction,
+      titleTextStyle: TextStyle(
         fontFamily: 'Baloo2',
         fontSize: 14.5,
         fontWeight: FontWeight.w600,
-        color: Pal.ink,
+        color: panelInk,
       ),
       subtitleTextStyle: TextStyle(
         fontFamily: 'Baloo2',
@@ -291,8 +342,8 @@ ThemeData buildTheme(bool dark) {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Pal.blue,
-      foregroundColor: Colors.white,
+      backgroundColor: blue,
+      foregroundColor: palette.accentInk,
       elevation: 2,
       focusElevation: 2,
       hoverElevation: 3,
@@ -309,38 +360,38 @@ ThemeData buildTheme(bool dark) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: dark ? const Color(0xFF172433) : Pal.paper,
+      fillColor: dark ? const Color(0xFF172433) : paper,
       isDense: false,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       hintStyle: TextStyle(fontSize: 14, color: muted),
       labelStyle: TextStyle(fontSize: 13.5, color: muted),
-      floatingLabelStyle: const TextStyle(
+      floatingLabelStyle: TextStyle(
         fontSize: 12.5,
         fontWeight: FontWeight.w600,
-        color: Pal.action,
+        color: fieldAction,
       ),
-      prefixIconColor: dark ? const Color(0xFF9FB0C6) : Pal.muted,
-      suffixIconColor: Pal.cyan,
+      prefixIconColor: muted,
+      suffixIconColor: palette.original ? Pal.cyan : fieldAction,
       border: fieldBorder,
       enabledBorder: fieldBorder,
       disabledBorder: fieldBorder,
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: Pal.action, width: 1.8),
+        borderRadius: BorderRadius.circular(palette.corner(13)),
+        borderSide: BorderSide(color: action, width: 1.8),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(palette.corner(13)),
         borderSide: const BorderSide(color: Pal.red, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(palette.corner(13)),
         borderSide: const BorderSide(color: Pal.red, width: 1.6),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: Pal.action,
-        foregroundColor: Colors.white,
+        backgroundColor: action,
+        foregroundColor: palette.accentInk,
         elevation: 0,
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
@@ -356,8 +407,8 @@ ThemeData buildTheme(bool dark) {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: Pal.brown,
-        side: const BorderSide(color: Pal.stitch, width: 1.6),
+        foregroundColor: palette.original ? Pal.brown : panelInk,
+        side: BorderSide(color: stitch, width: 1.6),
         minimumSize: const Size(0, 46),
         padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 18),
         textStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
@@ -368,7 +419,7 @@ ThemeData buildTheme(bool dark) {
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: Pal.action,
+        foregroundColor: panelAction,
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         shape: const RoundedRectangleBorder(
@@ -400,16 +451,16 @@ ThemeData buildTheme(bool dark) {
         color: dark ? const Color(0xFF9FB0C6) : Pal.muted,
         width: 1.6,
       ),
+      checkColor: WidgetStatePropertyAll(palette.accentInk),
       fillColor: WidgetStateProperty.resolveWith(
-        (s) =>
-            s.contains(WidgetState.selected) ? Pal.action : Colors.transparent,
+        (s) => s.contains(WidgetState.selected) ? action : Colors.transparent,
       ),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: Pal.action,
-      linearTrackColor: dark ? const Color(0xFF24374D) : Pal.tint,
+      color: action,
+      linearTrackColor: dark ? const Color(0xFF24374D) : tint,
       linearMinHeight: 6,
-      circularTrackColor: dark ? const Color(0xFF24374D) : Pal.tint,
+      circularTrackColor: dark ? const Color(0xFF24374D) : tint,
     ),
   );
 }
@@ -511,7 +562,7 @@ class SurfaceCard extends StatelessWidget {
         color: color ?? BauDesign.cream,
         borderRadius: borderRadius,
         border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BauDesign.shadow],
+        boxShadow: BauPalette.of(context).shadows(const [BauDesign.shadow]),
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
@@ -620,13 +671,17 @@ class FormSection extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: BauDesign.cream,
-        borderRadius: BorderRadius.circular(22),
+        color: BauPalette.of(context).panel,
+        borderRadius: BorderRadius.circular(BauPalette.of(context).corner(22)),
         border: Border.all(color: Colors.white, width: 2),
-        boxShadow: const [BauDesign.shadow],
+        boxShadow: BauPalette.of(context).shadows(const [BauDesign.shadow]),
       ),
       child: CustomPaint(
-        painter: const BauStitchPainter(radius: 18, inset: 5),
+        painter: BauStitchPainter(
+          radius: BauPalette.of(context).corner(22) - 4,
+          inset: 5,
+          color: BauPalette.of(context).outline(BauDesign.stitch),
+        ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
           child: Column(
@@ -708,8 +763,8 @@ class EmptyState extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: const BoxDecoration(
-              color: Pal.tint,
+            decoration: BoxDecoration(
+              color: BauPalette.of(context).surfaceTint(Pal.tint),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, size: 30, color: Pal.blue.withValues(alpha: .8)),
@@ -762,7 +817,7 @@ class NavyBand extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: Pal.gradient,
+        gradient: BauPalette.of(context).actionGradient(Pal.gradient),
         borderRadius: BorderRadius.circular(20),
         boxShadow: cardShadow,
       ),
