@@ -1,12 +1,14 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:baubook/appearance.dart';
 import 'package:baubook/models.dart';
 import 'package:baubook/widget_snapshot.dart';
 
 void main() {
+  setUpAll(() => initializeDateFormatting());
   final now = DateTime(2026, 12, 13);
   final dog = Dog(
     id: 'pet1',
@@ -55,6 +57,60 @@ void main() {
     expect(therapies['2026-12-14']['rows'], isEmpty);
     expect(therapies['2026-12-15']['rows'], hasLength(1));
     expect(jsonEncode(snapshot), isNot(contains('secret-note')));
+  });
+
+  test('Muffin scenarios follow actual therapy and deadline data', () {
+    final actual = DateTime.now();
+    final today = DateTime(actual.year, actual.month, actual.day);
+    final testTime = today.add(const Duration(hours: 9));
+    Dog pet(List<Entry> entries) => Dog(
+      id: 'muffin-pet',
+      name: 'Test',
+      breed: '',
+      microchip: '',
+      birthDate: DateTime(2020),
+      entries: entries,
+    );
+    String scenario(List<Dog> animals) {
+      final result = WidgetSnapshot.build(
+        enabled: true,
+        animals: animals,
+        palette: BauPalette.baseline,
+        details: false,
+        selectedId: null,
+        now: testTime,
+      );
+      return ((result['muffinDays'] as Map)[Entry.dayKey(today)]
+              as Map)['scenario']
+          as String;
+    }
+
+    final therapy = Entry(
+      id: 'therapy',
+      type: EntryType.therapy,
+      date: today,
+      reminders: const [TherapyReminder(hour: 10)],
+    );
+    final deadline = Entry(
+      id: 'due',
+      type: EntryType.vaccine,
+      date: today.subtract(const Duration(days: 30)),
+      nextDate: today.add(const Duration(days: 2)),
+    );
+    expect(scenario([]), 'welcome');
+    expect(scenario([pet([])]), 'ok');
+    expect(
+      scenario([
+        pet([therapy]),
+      ]),
+      'therapy',
+    );
+    expect(
+      scenario([
+        pet([deadline]),
+      ]),
+      'due',
+    );
   });
 
   test('all daily therapies are retained and sorted across animals', () {

@@ -430,24 +430,43 @@ class _WidgetPreview extends StatelessWidget {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      label(kind),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: style(17, ink, bold: true),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 8 * scale,
+                  vertical: 4 * scale,
+                ),
+                decoration: BoxDecoration(
+                  color: accent,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12 * scale),
+                    topRight: Radius.circular(12 * scale),
+                    bottomLeft: Radius.circular(5 * scale),
+                    bottomRight: Radius.circular(16 * scale),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label(kind),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: style(17, palette.accentInk, bold: true),
+                      ),
                     ),
-                  ),
-                  Image.asset(
-                    muffin,
-                    width: 40 * scale,
-                    height: 40 * scale,
-                    fit: BoxFit.contain,
-                  ),
-                ],
+                    Icon(
+                      switch (kind) {
+                        'therapy' => Icons.medication_outlined,
+                        'stats' => Icons.pets,
+                        _ => Icons.event_available,
+                      },
+                      color: palette.accentInk,
+                      size: 25 * scale,
+                    ),
+                  ],
+                ),
               ),
+              SizedBox(height: 4 * scale),
               if (kind == 'quick' || kind == 'stats') ...[
                 Row(
                   children: [
@@ -481,7 +500,7 @@ class _WidgetPreview extends StatelessWidget {
                           : ((section?['done'] as int? ?? 0) /
                                 (section?['count'] as int)),
                       minHeight: 5 * scale,
-                      color: const Color(0xff328d49),
+                      color: accent,
                       backgroundColor: palette.secondaryPanel,
                     ),
                   ),

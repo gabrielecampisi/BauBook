@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "it.baubook.app"
+        applicationId = "it.baubook.col"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -72,6 +72,7 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    testImplementation("junit:junit:4.13.2")
 }
 
 // Debug e sincronizzazione IDE restano disponibili senza credenziali di release.

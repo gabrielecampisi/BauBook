@@ -10,6 +10,9 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.os.Build
@@ -67,16 +70,18 @@ abstract class BauWidgetProvider(
         val options = manager.getAppWidgetOptions(id)
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 140
-        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26)) }.getOrNull()
+        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26), 58) }.getOrNull()
         if (card != null) {
             views.setImageViewBitmap(R.id.bau_bg, card)
         } else {
             views.setInt(R.id.bau_root, "setBackgroundColor", panel)
         }
-        views.setImageViewResource(R.id.bau_muffin, muffin)
+        views.setImageViewResource(R.id.bau_muffin, R.drawable.bau_widget_ic_event)
+        views.setInt(R.id.bau_muffin, "setColorFilter", color("accentInk", -1))
+        views.setContentDescription(R.id.bau_muffin, null)
         views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
-        views.setTextColor(R.id.bau_title, ink)
-        views.setTextColor(R.id.bau_summary, softInk)
+        views.setTextColor(R.id.bau_title, color("accentInk", -1))
+        views.setTextColor(R.id.bau_summary, color("accentInk", -1))
         val route = "settings"
         views.setOnClickPendingIntent(R.id.bau_root, action(context, id, 0, route, selected))
         views.setOnClickPendingIntent(R.id.bau_header, action(context, id, 0, route, selected))
@@ -136,11 +141,13 @@ abstract class BauWidgetProvider(
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 160
         val panel = color("panel", 0xfffaf5e9.toInt())
-        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26)) }.getOrNull()
+        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26), 48) }.getOrNull()
         if (card != null) views.setImageViewBitmap(R.id.bau_bg, card)
-        views.setImageViewResource(R.id.bau_muffin, muffin)
+        views.setImageViewResource(R.id.bau_muffin, if (kind == "therapy") R.drawable.bau_widget_ic_therapy else R.drawable.bau_widget_ic_event)
+        views.setInt(R.id.bau_muffin, "setColorFilter", color("accentInk", -1))
+        views.setContentDescription(R.id.bau_muffin, null)
         views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
-        views.setTextColor(R.id.bau_title, ink)
+        views.setTextColor(R.id.bau_title, color("accentInk", -1))
         views.setTextColor(R.id.bau_summary, softInk)
         views.setOnClickPendingIntent(
             R.id.bau_header,
@@ -158,6 +165,9 @@ abstract class BauWidgetProvider(
                 if (count > 0) {
                     views.setViewVisibility(R.id.bau_progress, View.VISIBLE)
                     views.setProgressBar(R.id.bau_progress, count, done, false)
+                    if (Build.VERSION.SDK_INT >= 31) {
+                        views.setColorStateList(R.id.bau_progress, "setProgressTintList", ColorStateList.valueOf(accent))
+                    }
                 }
             }
             views.setViewVisibility(R.id.bau_all, View.VISIBLE)
@@ -214,10 +224,14 @@ abstract class BauWidgetProvider(
         val secondary = color("secondaryPanel", 0xffdff2fd.toInt())
         val secondaryInk = color("secondaryInk", ink)
         val accentInk = color("accentInk", -1)
-        views.setImageViewBitmap(R.id.bau_bg, cardBitmap(context, width, height, panel, accent, colors.optInt("radius", 26)))
-        views.setImageViewResource(R.id.bau_muffin, muffin)
+        views.setImageViewBitmap(R.id.bau_bg, cardBitmap(context, width, height, panel, accent, colors.optInt("radius", 26), if (muffinCard) 0 else 48))
+        views.setImageViewResource(R.id.bau_muffin, if (muffinCard) muffin else R.drawable.bau_widget_ic_pets)
+        if (!muffinCard) {
+            views.setInt(R.id.bau_muffin, "setColorFilter", accentInk)
+            views.setContentDescription(R.id.bau_muffin, null)
+        }
         views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
-        views.setTextColor(R.id.bau_title, ink)
+        views.setTextColor(R.id.bau_title, if (muffinCard) ink else accentInk)
         views.setTextColor(R.id.bau_summary, ink)
         views.setOnClickPendingIntent(R.id.bau_root, action(context, id, 0, "settings", selected))
         val today = java.time.LocalDate.now().toString()
@@ -226,23 +240,16 @@ abstract class BauWidgetProvider(
             val scenario = if (state == null) "" else state.optString("scenario")
             val calendar = java.util.Calendar.getInstance()
             val minute = calendar.get(java.util.Calendar.HOUR_OF_DAY) * 60 + calendar.get(java.util.Calendar.MINUTE)
-            val current = if (state != null && state.has("pending") && !state.isNull("pending") && minute > state.optInt("pending")) "late" else scenario
-            val (msg, button, route) = when (current) {
-                "welcome" -> Triple("muffinWelcome", "newAnimal", "newAnimal")
-                "late" -> Triple("muffinLate", "goTherapy", "therapy")
-                "overdue" -> Triple("muffinOverdue", "check", "deadlines")
-                "therapy" -> Triple("muffinTherapy", "goTherapy", "therapy")
-                "due" -> Triple("muffinDue", "goDeadlines", "deadlines")
-                "ok" -> Triple("muffinOk", "assistant", "assistant")
-                else -> Triple("refresh", "refresh", "settings")
-            }
-            views.setTextViewText(R.id.bau_summary, if (active) label(msg, "BauBook") else label("locked", "BauBook Plus"))
-            views.setTextViewText(R.id.bau_all, if (active) label(button, "BauBook") else "BauBook Plus")
+            val pending = if (state != null && state.has("pending") && !state.isNull("pending")) state.optInt("pending") else null
+            val suggestion = widgetSuggestion(scenario, pending, minute)
+            val inactiveLabel = if (snapshot.optBoolean("enabled") || !snapshot.has("enabled")) label("refresh", "BauBook") else label("locked", "BauBook Plus")
+            views.setTextViewText(R.id.bau_summary, if (active) label(suggestion.message, "BauBook") else inactiveLabel)
+            views.setTextViewText(R.id.bau_all, if (active) label(suggestion.button, "BauBook") else inactiveLabel)
             views.setTextColor(R.id.bau_all, accentInk)
             views.setTextColor(R.id.bau_summary, secondaryInk)
             views.setImageViewBitmap(R.id.bau_message_bg, surfaceBitmap(context, (width * 3 / 5 - 24).coerceAtLeast(60), 85, secondary, 15f))
             views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (width * 3 / 5 - 24).coerceAtLeast(60), 32, accent, 15f))
-            views.setOnClickPendingIntent(R.id.bau_all, action(context, id, 20, if (active) route else "settings", selected))
+            views.setOnClickPendingIntent(R.id.bau_all, action(context, id, 20, if (active) suggestion.action else "settings", selected))
         } else {
             val values = snapshot.optJSONObject("statsDays")?.optJSONObject(today)?.optJSONArray("values")
             val slots = intArrayOf(R.id.bau_stat_slot0, R.id.bau_stat_slot1, R.id.bau_stat_slot2, R.id.bau_stat_slot3)
@@ -270,7 +277,7 @@ abstract class BauWidgetProvider(
     companion object {
         /// Pannello dello stile dell'app: riempimento, bordo bianco 2dp,
         /// cucitura tratteggiata nel colore accento.
-        fun cardBitmap(context: Context, widthDp: Int, heightDp: Int, panel: Int, accent: Int, corner: Int = 26): Bitmap {
+        fun cardBitmap(context: Context, widthDp: Int, heightDp: Int, panel: Int, accent: Int, corner: Int = 26, headerDp: Int = 0): Bitmap {
             val d = minOf(context.resources.displayMetrics.density, 2f, 900f / maxOf(widthDp, heightDp).coerceAtLeast(1))
             val w = (widthDp * d).toInt().coerceAtLeast(8)
             val h = (heightDp * d).toInt().coerceAtLeast(8)
@@ -279,6 +286,23 @@ abstract class BauWidgetProvider(
             val radius = corner.coerceIn(14, 32) * d
             val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = panel; style = Paint.Style.FILL }
             canvas.drawRoundRect(0f, 0f, w.toFloat(), h.toFloat(), radius, radius, fill)
+            if (headerDp > 0) {
+                val clip = Path().apply {
+                    addRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, Path.Direction.CW)
+                }
+                val bottom = minOf(headerDp * d, h.toFloat())
+                val header = Path().apply {
+                    moveTo(0f, 0f)
+                    lineTo(w.toFloat(), 0f)
+                    lineTo(w.toFloat(), bottom - 4f * d)
+                    cubicTo(w * 0.7f, bottom + 2f * d, w * 0.4f, bottom - 10f * d, 0f, bottom - 3f * d)
+                    close()
+                }
+                canvas.save()
+                canvas.clipPath(clip)
+                canvas.drawPath(header, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent })
+                canvas.restore()
+            }
             val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 2f * d }
             canvas.drawRoundRect(d, d, w - d, h - d, radius - d, radius - d, edge)
             return bitmap

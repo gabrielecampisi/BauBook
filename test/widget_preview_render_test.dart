@@ -2,10 +2,12 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:baubook/l10n.dart';
+import 'package:baubook/appearance.dart';
 import 'package:baubook/models.dart';
 import 'package:baubook/screens/plus_widget_settings_screen.dart';
 import 'package:baubook/store.dart';
 import 'package:baubook/theme.dart';
+import 'package:baubook/widget_bridge.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -38,7 +40,7 @@ AppStore demoStore() {
         id: 'vaccine-$name',
         type: EntryType.vaccine,
         date: today,
-        title: 'Vaccinazione',
+        title: l10n.msgVaccinazione,
         nextDate: today.add(Duration(days: days)),
       ),
       Entry(
@@ -51,7 +53,7 @@ AppStore demoStore() {
         id: 'therapy-$name',
         type: EntryType.therapy,
         date: today,
-        title: 'Terapia',
+        title: l10n.msgTerapia,
         reminders: const [TherapyReminder(hour: 8)],
       ),
     ],
@@ -68,16 +70,36 @@ void main() {
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final oldDetails = WidgetBridge.instance.details;
+    addTearDown(() => WidgetBridge.instance.details = oldDetails);
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
     for (final language in L10n.supported) {
       L10n.code = language;
-      for (final scale in [1.0, 1.8]) {
+      for (final (scale, dark, details) in [
+        (1.0, false, true),
+        (1.8, true, false),
+      ]) {
+        WidgetBridge.instance.details = details;
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         await tester.pumpWidget(const SizedBox());
+        final store = demoStore();
+        if (dark) {
+          store.appearance = const BauAppearance(
+            selected: 'dark-test',
+            custom: {
+              'dark-test': BauPalette(
+                background: Color(0xff171c24),
+                panel: Color(0xff242832),
+                secondaryPanel: Color(0xff384252),
+                accent: Color(0xff96c6ef),
+              ),
+            },
+          );
+        }
         await tester.pumpWidget(
           ChangeNotifierProvider.value(
-            value: demoStore(),
+            value: store,
             child: MaterialApp(
               locale: Locale(language),
               supportedLocales: AppLocalizations.supportedLocales,
@@ -85,7 +107,7 @@ void main() {
                 AppLocalizations.delegate,
                 ...GlobalMaterialLocalizations.delegates,
               ],
-              theme: buildTheme(false),
+              theme: buildTheme(dark),
               home: const PlusWidgetSettingsScreen(),
             ),
           ),
@@ -104,6 +126,12 @@ void main() {
             isNull,
             reason: '$language $scale $kind',
           );
+          if (kind == 'deadlines') {
+            expect(
+              find.descendant(of: finder, matching: find.text('Milo')),
+              details ? findsOneWidget : findsNothing,
+            );
+          }
         }
       }
     }

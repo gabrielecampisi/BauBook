@@ -16,7 +16,7 @@
         </intent>
     </queries>
     <application
-        android:label="BauBook"
+        android:label="BauBook Coll"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:name="${applicationName}"

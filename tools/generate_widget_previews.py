@@ -181,14 +181,8 @@ def main():
       android:contentDescription="Muffin" />
 </LinearLayout>
 ''', encoding="utf-8")
-    for lang in ("it","en","fr","es","de"):
-        strings=json.loads((ROOT/"lib/l10n"/f"app_{lang}.arb").read_text())
-        for kind in MASCOTS:
-            preview(kind,lang,strings)
-    # Actual Flutter captures are optional, since the simulator may be unavailable.
-    if "--capture" in __import__("sys").argv:
-        flutter = shutil.which("flutter") or str(Path(os.environ.get("FLUTTER_ROOT", Path.home() / "flutter")) / "bin" / "flutter")
-        subprocess.run([flutter, "test", "test/widget_preview_render_test.dart", "--dart-define=BAUBOOK_WIDGET_CAPTURE=true", "--dart-define=BAUBOOK_PLUS_PREVIEW=true"], cwd=ROOT, check=True)
+    flutter = shutil.which("flutter") or str(Path(os.environ.get("FLUTTER_ROOT", Path.home() / "flutter")) / "bin" / "flutter")
+    subprocess.run([flutter, "test", "--no-pub", "test/widget_preview_render_test.dart", "--dart-define=BAUBOOK_WIDGET_CAPTURE=true", "--dart-define=BAUBOOK_PLUS_PREVIEW=true"], cwd=ROOT, check=True)
 
 if __name__=="__main__":
     main()
