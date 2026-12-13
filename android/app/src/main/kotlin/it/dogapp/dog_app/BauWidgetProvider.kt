@@ -55,8 +55,6 @@ abstract class BauWidgetProvider(
         fun label(key: String, fallback: String) = labels.optString(key, fallback)
         fun color(key: String, fallback: Int) = colors.optLong(key, fallback.toLong()).toInt()
         val ink = color("panelInk", 0xff51291d.toInt())
-        // Testi secondari più leggeri, stessa tinta del testo principale.
-        val softInk = (ink and 0x00FFFFFF) or 0xD9000000.toInt()
         val accent = color("accent", 0xffa05c32.toInt())
         val enabled = snapshot.optBoolean("enabled")
         val fresh = snapshot.optLong("expires") > System.currentTimeMillis()
@@ -64,9 +62,6 @@ abstract class BauWidgetProvider(
         val selected = snapshot.optString("selectedId").ifEmpty { null }
         val views = RemoteViews(context.packageName, R.layout.bau_widget)
         val panel = color("panel", 0xfffaf5e9.toInt())
-        // Lo sfondo è disegnato qui, pixel per pixel: pannello beige, bordo
-        // bianco e cucitura nel colore accento. La tinta dei drawable tinge
-        // tutto il pannello, quindi non si usa.
         val options = manager.getAppWidgetOptions(id)
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 140
@@ -275,8 +270,7 @@ abstract class BauWidgetProvider(
     }
 
     companion object {
-        /// Pannello dello stile dell'app: riempimento, bordo bianco 2dp,
-        /// cucitura tratteggiata nel colore accento.
+        /// Theme-colored card with an optional curved header.
         fun cardBitmap(context: Context, widthDp: Int, heightDp: Int, panel: Int, accent: Int, corner: Int = 26, headerDp: Int = 0): Bitmap {
             val d = minOf(context.resources.displayMetrics.density, 2f, 900f / maxOf(widthDp, heightDp).coerceAtLeast(1))
             val w = (widthDp * d).toInt().coerceAtLeast(8)
