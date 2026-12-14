@@ -4130,4 +4130,81 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fnoviNewFile => 'Nouveau fichier disponible du';
+
+  @override
+  String get vetPromoTitle => 'Vous êtes vétérinaire ?';
+
+  @override
+  String get vetPromoInvite => 'Aidez vos clients à découvrir BauBook';
+
+  @override
+  String get vetPromoDownload => 'Télécharger l’affiche PDF';
+
+  @override
+  String get vetPromoTagline =>
+      'Le carnet de santé de vos amis les animaux, toujours avec vous.';
+
+  @override
+  String get vetPromoProblemHeading => 'Trop de choses à retenir ?';
+
+  @override
+  String get vetPromoProblem =>
+      'Vaccins à renouveler, traitements à suivre et documents dispersés : retrouver la bonne information au bon moment n’est pas toujours facile. BauBook les rassemble au même endroit.';
+
+  @override
+  String get vetPromoFeatures => 'Avec BauBook, vous pouvez :';
+
+  @override
+  String get vetPromoFeature1 =>
+      'Créez une fiche par animal avec ses données, sa photo et ses informations de santé.';
+
+  @override
+  String get vetPromoFeature2 =>
+      'Enregistrez vaccins, visites et traitements ; suivez les échéances et programmez des rappels.';
+
+  @override
+  String get vetPromoFeature3 =>
+      'Conservez poids, analyses et pièces jointes ; préparez un carnet PDF à partager.';
+
+  @override
+  String get vetPromoFeature4 =>
+      'Retrouvez les contacts utiles et créez un QR code d’urgence avec les informations choisies.';
+
+  @override
+  String get vetPromoFree => 'BauBook est gratuite et sans publicité.';
+
+  @override
+  String get vetPromoScan =>
+      'Scannez le QR code pour télécharger BauBook sur Google Play.';
+
+  @override
+  String get vetPromoError =>
+      'Impossible de créer ou de partager le PDF. Réessayez.';
+
+  @override
+  String get vetPromoPageHeadline =>
+      'Vos clients, avec un dossier de santé toujours à jour';
+
+  @override
+  String get vetPromoPageIntro =>
+      'Avec BauBook, vos clients peuvent tenir à jour les vaccins, les traitements et les comptes rendus de leurs animaux en un seul endroit et partager facilement leur historique avec vous.';
+
+  @override
+  String get vetPromoPageBenefitsHeading => 'Les avantages pour vous';
+
+  @override
+  String get vetPromoPageBenefit1 =>
+      'Vous trouvez plus facilement les informations utiles : vaccins, traitements en cours et comptes rendus précédents.';
+
+  @override
+  String get vetPromoPageBenefit2 =>
+      'Vous perdez moins de temps à reconstituer l’historique pendant la consultation et en consacrez davantage au patient.';
+
+  @override
+  String get vetPromoPageBenefit3 =>
+      'Les échéances et les rappels aident vos clients à ne pas oublier les rappels de vaccins et les contrôles.';
+
+  @override
+  String get vetPromoPageFree =>
+      'Pour vos clients, BauBook est gratuite et sans publicité.';
 }

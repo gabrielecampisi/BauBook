@@ -23,6 +23,44 @@ import 'support/i18n_scan.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting());
+
+  test('Stitches keep the same corner centre as the border', () {
+    // Radius 23 outside, white border 2, stitch inset 6.
+    const painter = BauStitchPainter(radius: 21);
+    final bounds = painter.stitchBounds(const Size(280, 70))!;
+    expect(bounds.outerRect, const Rect.fromLTWH(6, 6, 268, 58));
+    expect(bounds.tlRadiusX, 15);
+    expect(bounds.left + bounds.tlRadiusX, 21);
+    expect(bounds.top + bounds.tlRadiusY, 21);
+
+    // A pill is first limited by its height before reducing the radius.
+    final pill = const BauStitchPainter(
+      radius: 997,
+      inset: 4,
+    ).stitchBounds(const Size(160, 42))!;
+    expect(pill.tlRadiusX, 17);
+    expect(pill.top + pill.tlRadiusY, 21);
+    // Speech bubbles have an offset outer rectangle; the same rule applies.
+    final intro = BauStitchPainter.boundsFor(
+      const Rect.fromLTWH(1, 1, 260, 90),
+      radius: 26,
+      inset: 10,
+    )!;
+    expect(intro.top + intro.tlRadiusY, 27);
+    expect(intro.left + intro.tlRadiusX, 27);
+    // Shallow cards and high-radius custom themes must remain inside.
+    final shallow = const BauStitchPainter(radius: 40)
+        .stitchBounds(const Size(300, 32))!;
+    expect(shallow.tlRadiusX, 10);
+    expect(shallow.top + shallow.tlRadiusY, 16);
+    expect(const BauStitchPainter().stitchBounds(const Size(10, 10)), isNull);
+    expect(
+      const BauStitchPainter(radius: 4)
+          .stitchBounds(const Size(100, 44))!
+          .tlRadiusX,
+      0,
+    );
+  });
   testWidgets(
     'Impostazioni: grafica, asset, navigazione e funzioni originali',
     (t) async {
@@ -135,6 +173,22 @@ void main() {
           final panel = t.getRect(
             find.byKey(const ValueKey('settings-hero-panel')),
           );
+          final stitchPainters = t
+              .widgetList<CustomPaint>(
+                find.descendant(
+                  of: find.byType(SettingsPageLayout),
+                  matching: find.byType(CustomPaint),
+                ),
+              )
+              .map((widget) => widget.painter)
+              .whereType<BauStitchPainter>();
+          expect(stitchPainters, isNotEmpty);
+          for (final painter in stitchPainters) {
+            final bounds = painter.stitchBounds(const Size(280, 70));
+            expect(bounds, isNotNull);
+            expect(bounds!.tlRadiusX, lessThanOrEqualTo(painter.radius));
+          }
+
           expect(
             (mascotRect.top + mascotRect.height * .99 - panel.top).abs(),
             lessThan(4),

@@ -4099,4 +4099,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fnoviNewFile => 'New file available dated';
+
+  @override
+  String get vetPromoTitle => 'Are you a veterinarian?';
+
+  @override
+  String get vetPromoInvite => 'Help your clients discover BauBook';
+
+  @override
+  String get vetPromoDownload => 'Download the PDF poster';
+
+  @override
+  String get vetPromoTagline =>
+      'Your animal friends’ health record, always with you.';
+
+  @override
+  String get vetPromoProblemHeading => 'Too much to remember?';
+
+  @override
+  String get vetPromoProblem =>
+      'Vaccinations to renew, treatments to follow and documents scattered around: finding the right information when you need it is not always easy. BauBook brings it together in one place.';
+
+  @override
+  String get vetPromoFeatures => 'With BauBook you can:';
+
+  @override
+  String get vetPromoFeature1 =>
+      'Create a profile for each animal with details, photos and health information.';
+
+  @override
+  String get vetPromoFeature2 =>
+      'Record vaccinations, visits and treatments; track due dates and set reminders.';
+
+  @override
+  String get vetPromoFeature3 =>
+      'Keep weight records, test results and attachments; prepare a health record PDF to share.';
+
+  @override
+  String get vetPromoFeature4 =>
+      'Find useful contacts and create an emergency QR code with your chosen information.';
+
+  @override
+  String get vetPromoFree => 'BauBook is free and has no advertising.';
+
+  @override
+  String get vetPromoScan =>
+      'Scan the QR code to download BauBook on Google Play.';
+
+  @override
+  String get vetPromoError =>
+      'Unable to create or share the PDF. Please try again.';
+
+  @override
+  String get vetPromoPageHeadline =>
+      'Your clients, with their pets’ health records always up to date';
+
+  @override
+  String get vetPromoPageIntro =>
+      'With BauBook, your clients can keep their pets’ vaccinations, treatments and reports up to date in one place and easily share their history with you.';
+
+  @override
+  String get vetPromoPageBenefitsHeading => 'The benefits for you';
+
+  @override
+  String get vetPromoPageBenefit1 =>
+      'Find useful information more easily: vaccinations, ongoing treatments and previous reports.';
+
+  @override
+  String get vetPromoPageBenefit2 =>
+      'Spend less time piecing together the history during the visit and more time with the patient.';
+
+  @override
+  String get vetPromoPageBenefit3 =>
+      'Due dates and reminders help your clients remember boosters and check-ups.';
+
+  @override
+  String get vetPromoPageFree =>
+      'BauBook is free and ad-free for your clients.';
 }

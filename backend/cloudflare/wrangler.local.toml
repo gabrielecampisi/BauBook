@@ -1,0 +1,18 @@
+# ONLY for wrangler dev --local, synthetic tests. Never deploy.
+name = "baubook-family-f0-smoke"
+main = "runtime/smoke-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+
+[vars]
+F0_LOCAL_SMOKE = "synthetic-only"
+
+[[durable_objects.bindings]]
+name = "SMOKE_COORDINATORS"
+class_name = "LocalSmokeCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalSmokeCoordinator"]

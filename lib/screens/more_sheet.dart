@@ -24,6 +24,7 @@ import 'useful_contacts_screen.dart';
 import 'nearby_vets_screen.dart';
 import 'language_selector.dart';
 import 'muffin_content_screen.dart';
+import 'vet_promo_screen.dart';
 
 export '../app_share_links.dart';
 
@@ -467,16 +468,8 @@ class _MoreSheet extends StatelessWidget {
               _SettingsTile(
                 scale: scale,
                 key: const ValueKey('settings-first-panel'),
-                icon: Icons.share,
-                colors: const [Color(0xff33d3ff), Color(0xff0070d5)],
-                title: l10n.msgCondividiLApp,
-                subtitle: l10n.msgConsigliaBauBookAiTuoiAmici,
-                onTap: () => _showShare(context),
-              ),
-              _SettingsTile(
-                scale: scale,
                 icon: Icons.language,
-                colors: const [Color(0xff7cc4ff), Color(0xff2a6fd6)],
+                colors: const [Color(0xffa18af3), Color(0xff6147b8)],
                 title: l10n.msgLingua,
                 subtitle: languageLabel(
                   context.watch<AppStore>().languagePreference,
@@ -485,17 +478,29 @@ class _MoreSheet extends StatelessWidget {
               ),
               _SettingsTile(
                 scale: scale,
-                icon: Icons.cloud_sync,
-                colors: const [Color(0xff75e58a), Color(0xff009b70)],
-                title: l10n.msgBackupERipristino,
-                subtitle: l10n.msgSalvaORipristinaDatiEFoto,
-                onTap: () => _openScreen(context, const BackupScreen()),
+                key: const ValueKey('settings-share'),
+                icon: Icons.share,
+                colors: const [Color(0xff36b6ed), Color(0xff0872bd)],
+                title: l10n.msgCondividiLApp,
+                subtitle: l10n.msgConsigliaBauBookAiTuoiAmici,
+                onTap: () => _showShare(context),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.cookie,
+                colors: const [Color(0xffffc8dc), Color(0xffe88fae)],
+                iconColor: const Color(0xff814213),
+                title: l10n.msgRegalaUnBiscottoAMuffin,
+                subtitle: l10n.msgSostieniLoSviluppoDiBauBook,
+                heart: true,
+                onTap: () => _openScreen(context, const _DonationScreen()),
               ),
               _SettingsTile(
                 scale: scale,
                 key: const ValueKey('settings-plus'),
                 icon: Icons.star_outline,
-                colors: const [Color(0xffffdf54), Color(0xffefa307)],
+                colors: const [Color(0xffffe879), Color(0xffe6ab16)],
+                iconColor: const Color(0xff704500),
                 title: l10n.homePlusTitle,
                 subtitle: purchases.owned
                     ? l10n.premiumOwned
@@ -519,18 +524,24 @@ class _MoreSheet extends StatelessWidget {
               ),
               _SettingsTile(
                 scale: scale,
-                icon: Icons.cookie,
-                colors: const [Color(0xffffdf54), Color(0xffefa307)],
-                iconColor: const Color(0xff93500c),
-                title: l10n.msgRegalaUnBiscottoAMuffin,
-                subtitle: l10n.msgSostieniLoSviluppoDiBauBook,
-                heart: true,
-                onTap: () => _openScreen(context, const _DonationScreen()),
+                icon: Icons.cloud_sync,
+                colors: const [Color(0xff50ceb8), Color(0xff087f77)],
+                title: l10n.msgBackupERipristino,
+                subtitle: l10n.msgSalvaORipristinaDatiEFoto,
+                onTap: () => _openScreen(context, const BackupScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
+                icon: Icons.location_on_rounded,
+                colors: const [Color(0xff649df0), Color(0xff315bb8)],
+                title: l10n.msgRicercaVeterinari,
+                subtitle: l10n.msgRicercaVeterinariEClinicheInZona,
+                onTap: () => _openScreen(context, const NearbyVetsScreen()),
               ),
               _SettingsTile(
                 scale: scale,
                 icon: Icons.contacts_outlined,
-                colors: const [Color(0xffaa8df9), Color(0xff6542b7)],
+                colors: const [Color(0xffc38cdd), Color(0xff843c9b)],
                 title: l10n.msgContattiUtili,
                 subtitle:
                     l10n.msgVeterinariToelettatoriPensioniENumeriDiEmergenza,
@@ -538,24 +549,25 @@ class _MoreSheet extends StatelessWidget {
               ),
               _SettingsTile(
                 scale: scale,
-                icon: Icons.location_on_rounded,
-                colors: const [Color(0xff32c8f5), Color(0xff006cbf)],
-                title: l10n.msgRicercaVeterinari,
-                subtitle: l10n.msgRicercaVeterinariEClinicheInZona,
-                onTap: () => _openScreen(context, const NearbyVetsScreen()),
-              ),
-              _SettingsTile(
-                scale: scale,
                 icon: Icons.emoji_emotions_outlined,
-                colors: const [Color(0xff75e58a), Color(0xff009b70)],
+                colors: const [Color(0xfff47f93), Color(0xffc64668)],
                 title: l10n.msgStickerDiMuffin,
                 subtitle: l10n.msgPortaMuffinNelleTueConversazioni,
                 onTap: () => _openScreen(context, const StickersScreen()),
               ),
               _SettingsTile(
                 scale: scale,
+                key: const ValueKey('settings-vet-promo'),
+                icon: Icons.medical_services_outlined,
+                colors: const [Color(0xff62c77c), Color(0xff19834a)],
+                title: l10n.vetPromoTitle,
+                subtitle: l10n.vetPromoInvite,
+                onTap: () => _openScreen(context, const VetPromoScreen()),
+              ),
+              _SettingsTile(
+                scale: scale,
                 icon: Icons.lightbulb_outline,
-                colors: const [Color(0xffffdf54), Color(0xffefa307)],
+                colors: const [Color(0xfff7c653), Color(0xffd48a16)],
                 title: l10n.muffinPreferences,
                 subtitle: l10n.muffinPreferencesSubtitle,
                 onTap: () =>
@@ -564,7 +576,7 @@ class _MoreSheet extends StatelessWidget {
               _SettingsTile(
                 scale: scale,
                 icon: Icons.new_releases_outlined,
-                colors: const [Color(0xff38c7ff), Color(0xff1178d0)],
+                colors: const [Color(0xff50b4db), Color(0xff226b9e)],
                 title: l10n.msgNovita,
                 subtitle: l10n.msgVersioniECambiamentiDiBauBook,
                 version: 'v$appVersion',
@@ -618,7 +630,9 @@ class _SettingsTile extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(21),
+          borderRadius: BorderRadius.circular(
+            BauPalette.of(context).corner(23 * scale) - 2,
+          ),
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               13 * scale,
@@ -825,6 +839,19 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
             _qr(context, appDownloadUrl, 'Google Play'),
             const SizedBox(height: 12),
             _buttons(context, appDownloadUrl),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const ValueKey('share-vet-promo'),
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.push(
+                  MaterialPageRoute(builder: (_) => const VetPromoScreen()),
+                );
+              },
+              icon: const Icon(Icons.medical_services_outlined),
+              label: Text(l10n.vetPromoTitle),
+            ),
             if (ios) ...[
               const SizedBox(height: 18),
               Text(

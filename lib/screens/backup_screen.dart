@@ -687,7 +687,7 @@ class _BackupTile extends StatelessWidget {
               ),
               CustomPaint(
                 foregroundPainter: BauStitchPainter(
-                  radius: radius - 4,
+                  radius: radius - 2,
                   color: palette.outline(const Color(0xffcd873c)),
                 ),
                 child: Material(

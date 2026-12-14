@@ -825,6 +825,10 @@ Future<void> exportDogPdf(
     '_',
   );
   final name = 'baubook_$safeName.pdf';
+  await exportPdfBytes(bytes, name);
+}
+
+Future<void> exportPdfBytes(Uint8List bytes, String name) async {
   if (kIsWeb) {
     await Printing.sharePdf(bytes: bytes, filename: name);
     return;

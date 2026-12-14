@@ -196,17 +196,30 @@ class BauStitchPainter extends CustomPainter {
   final double radius;
   final double inset;
 
+  /// [radius] is the radius of the painter's outer boundary, before the
+  /// stitch inset is applied. Clamp to the actual dimensions first.
+  static RRect? boundsFor(
+    Rect outer, {
+    required double radius,
+    required double inset,
+  }) {
+    final rect = outer.deflate(inset);
+    if (rect.width <= 4 || rect.height <= 4) return null;
+    final stitchRadius = math.max(
+      0.0,
+      math.min(radius, outer.shortestSide / 2) - inset,
+    );
+    return RRect.fromRectAndRadius(rect, Radius.circular(stitchRadius));
+  }
+
+  RRect? stitchBounds(Size size) =>
+      boundsFor(Offset.zero & size, radius: radius, inset: inset);
+
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Rect.fromLTRB(
-      inset,
-      inset,
-      size.width - inset,
-      size.height - inset,
-    );
-    if (rect.width <= 4 || rect.height <= 4) return;
-    final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)));
+    final bounds = stitchBounds(size);
+    if (bounds == null) return;
+    final path = Path()..addRRect(bounds);
     final paint = Paint()
       ..color = color.withValues(alpha: .85)
       ..style = PaintingStyle.stroke
@@ -755,13 +768,13 @@ class _Bubble extends CustomPainter {
       ..color = palette.outline(BauDesign.stitch)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
-    final seam = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(
-          rect.deflate(5),
-          const Radius.circular(BauDesign.radius - 5),
-        ),
-      );
+    final seamBounds = BauStitchPainter.boundsFor(
+      rect,
+      radius: BauDesign.radius,
+      inset: 5,
+    );
+    if (seamBounds == null) return;
+    final seam = Path()..addRRect(seamBounds);
     for (final line in seam.computeMetrics()) {
       for (double d = 0; d < line.length; d += 7) {
         canvas.drawPath(line.extractPath(d, d + 4), thread);
@@ -1213,7 +1226,7 @@ class BauSecondaryButton extends StatelessWidget {
         ),
         child: CustomPaint(
           painter: BauStitchPainter(
-            radius: 22,
+            radius: 997,
             inset: 4,
             color: BauPalette.of(context).outline(BauDesign.stitch),
           ),

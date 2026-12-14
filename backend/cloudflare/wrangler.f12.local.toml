@@ -1,0 +1,20 @@
+# Synthetic local test only; never deploy. UUID is not a cloud resource.
+name = "baubook-family-f12-smoke"
+main = "runtime/family/api-smoke-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+[vars]
+F12_LOCAL_SMOKE = "synthetic-only"
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f12-local"
+database_id = "f1222222-2222-4222-8222-222222222222"
+migrations_dir = "migrations"
+[[durable_objects.bindings]]
+name = "API_SMOKE_COORDINATOR"
+class_name = "LocalApiCoordinator"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalApiCoordinator"]

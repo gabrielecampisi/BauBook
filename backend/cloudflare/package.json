@@ -1,0 +1,21 @@
+{
+  "name": "baubook-family-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --config wrangler.local.toml",
+    "f1:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f1.local.toml",
+    "f1:dev": "wrangler dev --local --ip 127.0.0.1 --port 8788 --config wrangler.f1.local.toml",
+    "f12:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f12.local.toml",
+    "f12:dev": "wrangler dev --local --ip 127.0.0.1 --port 8789 --config wrangler.f12.local.toml",
+    "f22:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f22.local.toml",
+    "f22:dev": "wrangler dev --local --ip 127.0.0.1 --port 8790 --config wrangler.f22.local.toml"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

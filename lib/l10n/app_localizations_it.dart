@@ -4124,4 +4124,81 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fnoviNewFile => 'Nuovo file disponibile del';
+
+  @override
+  String get vetPromoTitle => 'Sei un veterinario?';
+
+  @override
+  String get vetPromoInvite => 'Aiuta i tuoi clienti a conoscere BauBook';
+
+  @override
+  String get vetPromoDownload => 'Scarica la locandina PDF';
+
+  @override
+  String get vetPromoTagline =>
+      'Il Libretto sanitario dei tuoi amici animali, sempre con te.';
+
+  @override
+  String get vetPromoProblemHeading => 'Troppe cose da ricordare?';
+
+  @override
+  String get vetPromoProblem =>
+      'Vaccini da rinnovare, terapie da seguire e documenti sparsi: ritrovare le informazioni giuste al momento giusto non è sempre facile. BauBook le raccoglie in un unico posto.';
+
+  @override
+  String get vetPromoFeatures => 'Con BauBook puoi:';
+
+  @override
+  String get vetPromoFeature1 =>
+      'Crea una scheda per ogni animale con dati, foto e informazioni sanitarie.';
+
+  @override
+  String get vetPromoFeature2 =>
+      'Registra vaccinazioni, visite e terapie; tieni d’occhio le scadenze e imposta promemoria.';
+
+  @override
+  String get vetPromoFeature3 =>
+      'Conserva peso, analisi e allegati; prepara un libretto PDF da condividere.';
+
+  @override
+  String get vetPromoFeature4 =>
+      'Ritrova contatti utili e crea un QR di emergenza con le informazioni scelte.';
+
+  @override
+  String get vetPromoFree => 'BauBook è gratuita e senza pubblicità.';
+
+  @override
+  String get vetPromoScan =>
+      'Inquadra il QR per scaricare BauBook su Google Play.';
+
+  @override
+  String get vetPromoError =>
+      'Impossibile creare o condividere il PDF. Riprova.';
+
+  @override
+  String get vetPromoPageHeadline =>
+      'I tuoi clienti, con la storia sanitaria sempre aggiornata';
+
+  @override
+  String get vetPromoPageIntro =>
+      'Con BauBook i tuoi clienti possono tenere aggiornati vaccini, terapie e referti dei loro animali in un unico posto e condividerne facilmente lo storico con te.';
+
+  @override
+  String get vetPromoPageBenefitsHeading => 'I vantaggi per te';
+
+  @override
+  String get vetPromoPageBenefit1 =>
+      'Trovi più facilmente le informazioni utili: vaccinazioni, terapie in corso e referti precedenti.';
+
+  @override
+  String get vetPromoPageBenefit2 =>
+      'Perdi meno tempo a ricostruire lo storico durante la visita e ne dedichi di più al paziente.';
+
+  @override
+  String get vetPromoPageBenefit3 =>
+      'Scadenze e promemoria aiutano i tuoi clienti a ricordare richiami e controlli.';
+
+  @override
+  String get vetPromoPageFree =>
+      'Per i tuoi clienti BauBook è gratuita e senza pubblicità.';
 }

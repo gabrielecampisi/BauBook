@@ -6917,6 +6917,132 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nuovo file disponibile del'**
   String get fnoviNewFile;
+
+  /// No description provided for @vetPromoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sei un veterinario?'**
+  String get vetPromoTitle;
+
+  /// No description provided for @vetPromoInvite.
+  ///
+  /// In it, this message translates to:
+  /// **'Aiuta i tuoi clienti a conoscere BauBook'**
+  String get vetPromoInvite;
+
+  /// No description provided for @vetPromoDownload.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica la locandina PDF'**
+  String get vetPromoDownload;
+
+  /// No description provided for @vetPromoTagline.
+  ///
+  /// In it, this message translates to:
+  /// **'Il Libretto sanitario dei tuoi amici animali, sempre con te.'**
+  String get vetPromoTagline;
+
+  /// No description provided for @vetPromoProblemHeading.
+  ///
+  /// In it, this message translates to:
+  /// **'Troppe cose da ricordare?'**
+  String get vetPromoProblemHeading;
+
+  /// No description provided for @vetPromoProblem.
+  ///
+  /// In it, this message translates to:
+  /// **'Vaccini da rinnovare, terapie da seguire e documenti sparsi: ritrovare le informazioni giuste al momento giusto non è sempre facile. BauBook le raccoglie in un unico posto.'**
+  String get vetPromoProblem;
+
+  /// No description provided for @vetPromoFeatures.
+  ///
+  /// In it, this message translates to:
+  /// **'Con BauBook puoi:'**
+  String get vetPromoFeatures;
+
+  /// No description provided for @vetPromoFeature1.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea una scheda per ogni animale con dati, foto e informazioni sanitarie.'**
+  String get vetPromoFeature1;
+
+  /// No description provided for @vetPromoFeature2.
+  ///
+  /// In it, this message translates to:
+  /// **'Registra vaccinazioni, visite e terapie; tieni d’occhio le scadenze e imposta promemoria.'**
+  String get vetPromoFeature2;
+
+  /// No description provided for @vetPromoFeature3.
+  ///
+  /// In it, this message translates to:
+  /// **'Conserva peso, analisi e allegati; prepara un libretto PDF da condividere.'**
+  String get vetPromoFeature3;
+
+  /// No description provided for @vetPromoFeature4.
+  ///
+  /// In it, this message translates to:
+  /// **'Ritrova contatti utili e crea un QR di emergenza con le informazioni scelte.'**
+  String get vetPromoFeature4;
+
+  /// No description provided for @vetPromoFree.
+  ///
+  /// In it, this message translates to:
+  /// **'BauBook è gratuita e senza pubblicità.'**
+  String get vetPromoFree;
+
+  /// No description provided for @vetPromoScan.
+  ///
+  /// In it, this message translates to:
+  /// **'Inquadra il QR per scaricare BauBook su Google Play.'**
+  String get vetPromoScan;
+
+  /// No description provided for @vetPromoError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile creare o condividere il PDF. Riprova.'**
+  String get vetPromoError;
+
+  /// No description provided for @vetPromoPageHeadline.
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi clienti, con la storia sanitaria sempre aggiornata'**
+  String get vetPromoPageHeadline;
+
+  /// No description provided for @vetPromoPageIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Con BauBook i tuoi clienti possono tenere aggiornati vaccini, terapie e referti dei loro animali in un unico posto e condividerne facilmente lo storico con te.'**
+  String get vetPromoPageIntro;
+
+  /// No description provided for @vetPromoPageBenefitsHeading.
+  ///
+  /// In it, this message translates to:
+  /// **'I vantaggi per te'**
+  String get vetPromoPageBenefitsHeading;
+
+  /// No description provided for @vetPromoPageBenefit1.
+  ///
+  /// In it, this message translates to:
+  /// **'Trovi più facilmente le informazioni utili: vaccinazioni, terapie in corso e referti precedenti.'**
+  String get vetPromoPageBenefit1;
+
+  /// No description provided for @vetPromoPageBenefit2.
+  ///
+  /// In it, this message translates to:
+  /// **'Perdi meno tempo a ricostruire lo storico durante la visita e ne dedichi di più al paziente.'**
+  String get vetPromoPageBenefit2;
+
+  /// No description provided for @vetPromoPageBenefit3.
+  ///
+  /// In it, this message translates to:
+  /// **'Scadenze e promemoria aiutano i tuoi clienti a ricordare richiami e controlli.'**
+  String get vetPromoPageBenefit3;
+
+  /// No description provided for @vetPromoPageFree.
+  ///
+  /// In it, this message translates to:
+  /// **'Per i tuoi clienti BauBook è gratuita e senza pubblicità.'**
+  String get vetPromoPageFree;
 }
 
 class _AppLocalizationsDelegate

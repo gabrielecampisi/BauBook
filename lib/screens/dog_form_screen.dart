@@ -848,10 +848,13 @@ class _IntroBubblePainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
-    final seam = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(rect.deflate(11), const Radius.circular(18)),
-      );
+    final seamBounds = BauStitchPainter.boundsFor(
+      rect.deflate(1),
+      radius: 26,
+      inset: 10,
+    );
+    if (seamBounds == null) return;
+    final seam = Path()..addRRect(seamBounds);
     final thread = Paint()
       ..color = BauDesign.stitch
       ..style = PaintingStyle.stroke
@@ -903,9 +906,9 @@ class _PhotoPicker extends StatelessWidget {
                   boxShadow: const [BauDesign.shadow],
                 ),
                 child: CustomPaint(
-                  painter: const BauStitchPainter(radius: 17, inset: 6),
+                  painter: const BauStitchPainter(radius: 20.4, inset: 6),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(20.4),
                     child: photo == null
                         ? Column(
                             mainAxisAlignment: MainAxisAlignment.center,

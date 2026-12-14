@@ -1,0 +1,19 @@
+name = "baubook-family-f0"
+main = "runtime/worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "TRANSFER_COORDINATOR"
+class_name = "TransferCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TransferCoordinator"]
+
+# Fail closed until an explicitly approved remote D1 binding, client IDs,
+# entitlement verification and production security/quotas have been configured.
+[vars]
+FAMILY_API_ENABLED = "false"

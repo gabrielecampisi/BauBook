@@ -4131,4 +4131,82 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fnoviNewFile => 'Neue Datei verfügbar vom';
+
+  @override
+  String get vetPromoTitle => 'Sind Sie Tierarzt oder Tierärztin?';
+
+  @override
+  String get vetPromoInvite =>
+      'Machen Sie Ihre Kundschaft auf BauBook aufmerksam';
+
+  @override
+  String get vetPromoDownload => 'PDF-Plakat herunterladen';
+
+  @override
+  String get vetPromoTagline =>
+      'Das Gesundheitsheft Ihrer tierischen Freunde, immer dabei.';
+
+  @override
+  String get vetPromoProblemHeading => 'Zu viel zu merken?';
+
+  @override
+  String get vetPromoProblem =>
+      'Impfungen auffrischen, Behandlungen verfolgen und verstreute Unterlagen finden: Die richtigen Informationen zur richtigen Zeit zur Hand zu haben, ist nicht immer leicht. BauBook sammelt sie an einem Ort.';
+
+  @override
+  String get vetPromoFeatures => 'Mit BauBook können Sie:';
+
+  @override
+  String get vetPromoFeature1 =>
+      'Erstellen Sie für jedes Tier ein Profil mit Daten, Foto und Gesundheitsinformationen.';
+
+  @override
+  String get vetPromoFeature2 =>
+      'Erfassen Sie Impfungen, Besuche und Behandlungen; behalten Sie Termine im Blick und stellen Sie Erinnerungen ein.';
+
+  @override
+  String get vetPromoFeature3 =>
+      'Bewahren Sie Gewicht, Befunde und Anhänge auf; erstellen Sie ein Gesundheitsheft als PDF zum Teilen.';
+
+  @override
+  String get vetPromoFeature4 =>
+      'Finden Sie nützliche Kontakte und erstellen Sie einen Notfall-QR-Code mit den gewählten Angaben.';
+
+  @override
+  String get vetPromoFree => 'BauBook ist kostenlos und werbefrei.';
+
+  @override
+  String get vetPromoScan =>
+      'Scannen Sie den QR-Code, um BauBook bei Google Play herunterzuladen.';
+
+  @override
+  String get vetPromoError =>
+      'Das PDF konnte nicht erstellt oder geteilt werden. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get vetPromoPageHeadline =>
+      'Ihre Kunden – mit stets aktuellen Gesundheitsdaten';
+
+  @override
+  String get vetPromoPageIntro =>
+      'Mit BauBook können Ihre Kunden Impfungen, Behandlungen und Befunde ihrer Tiere an einem Ort aktuell halten und den Verlauf ganz einfach mit Ihnen teilen.';
+
+  @override
+  String get vetPromoPageBenefitsHeading => 'Ihre Vorteile';
+
+  @override
+  String get vetPromoPageBenefit1 =>
+      'Sie finden nützliche Informationen leichter: Impfungen, laufende Behandlungen und frühere Befunde.';
+
+  @override
+  String get vetPromoPageBenefit2 =>
+      'Sie verlieren während des Termins weniger Zeit mit der Rekonstruktion der Vorgeschichte und haben mehr Zeit für den Patienten.';
+
+  @override
+  String get vetPromoPageBenefit3 =>
+      'Fälligkeiten und Erinnerungen helfen Ihren Kunden, Auffrischungen und Kontrollen nicht zu vergessen.';
+
+  @override
+  String get vetPromoPageFree =>
+      'Für Ihre Kunden ist BauBook kostenlos und werbefrei.';
 }

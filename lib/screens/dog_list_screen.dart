@@ -1203,7 +1203,7 @@ class _FriendCard extends StatelessWidget {
           child: CustomPaint(
             painter: BauStitchPainter(
               color: BauPalette.of(context).outline(const Color(0xffc9a375)),
-              radius: 17,
+              radius: 19.5,
               inset: 5.5,
             ),
             child: ClipRRect(
@@ -1611,12 +1611,12 @@ class _Tile extends StatelessWidget {
     child: CustomPaint(
       painter: BauStitchPainter(
         color: BauPalette.of(context).outline(const Color(0xffe0a96a)),
-        radius: 12,
+        radius: 14.5,
         inset: 4,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14.5),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,

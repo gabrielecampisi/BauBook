@@ -556,6 +556,8 @@ class SurfaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(radius);
+    final innerRadius = (radius - 2).clamp(0, double.infinity).toDouble();
+    final innerBorderRadius = BorderRadius.circular(innerRadius);
     return Container(
       margin: margin,
       decoration: BoxDecoration(
@@ -565,7 +567,7 @@ class SurfaceCard extends StatelessWidget {
         boxShadow: BauPalette.of(context).shadows(const [BauDesign.shadow]),
       ),
       child: ClipRRect(
-        borderRadius: borderRadius,
+        borderRadius: innerBorderRadius,
         child: Stack(
           children: [
             if (accent != null)
@@ -578,7 +580,7 @@ class SurfaceCard extends StatelessWidget {
               ),
             Material(
               color: Colors.transparent,
-              borderRadius: borderRadius,
+              borderRadius: innerBorderRadius,
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: onTap,
@@ -588,9 +590,7 @@ class SurfaceCard extends StatelessWidget {
             Positioned.fill(
               child: IgnorePointer(
                 child: CustomPaint(
-                  painter: BauStitchPainter(
-                    radius: radius > 8 ? radius - 2 : 2,
-                  ),
+                  painter: BauStitchPainter(radius: innerRadius),
                 ),
               ),
             ),
@@ -678,7 +678,7 @@ class FormSection extends StatelessWidget {
       ),
       child: CustomPaint(
         painter: BauStitchPainter(
-          radius: BauPalette.of(context).corner(22) - 4,
+          radius: BauPalette.of(context).corner(22) - 2,
           inset: 5,
           color: BauPalette.of(context).outline(BauDesign.stitch),
         ),
