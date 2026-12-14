@@ -35,10 +35,12 @@ export async function syncSmoke(dispatch,seedEntitlement,{source='synthetic-sync
   check((await call('sync/pull',{...c,after:2},g)).groups.length===0,'empty delta');
   await push(a,1,'conflict',[old,change('journal','not-created',0,{kind:'note',date:'2026-01-01',text:'never'})],o,409);
   check((await call('sync/snapshot',a,o)).records.length===3,'conflict no partial write');checks.push('snapshot','read-only guest','atomic renewal delta','empty delta','conflict rollback');
-  await push(b,2,'delete',[change('entry','new-id',2,null,true)],w);
-  const deleted=await call('sync/pull',{...c,after:2},g);check(deleted.groups[0].records[0].deleted,'tombstone');
+  await push(b,2,'delete-unsafe',[change('entry','new-id',2,null,true)],w,409);
+  const reopen={...change('entry',entry.recordId,2,{...entry.data,nextDateExplicit:true,renewedById:null,previousNextDate:null}),intent:'reopen_renewal'};
+  await push(b,2,'delete',[reopen,change('entry','new-id',2,null,true)],w);
+  const deleted=await call('sync/pull',{...c,after:2},g);check(deleted.groups[0].records.some(r=>r.deleted),'tombstone');
   await push(b,3,'recreate',[{...next,baseRevision:3}],w,409);
-  const audit=await call('sync/audit',family,o);check(audit.entries.length===3&&audit.entries[0].actorId===writer.accountId&&audit.entries[0].changes[0].action==='delete','audit');check(!JSON.stringify(audit).includes('Synthetic vaccine'),'no audit values');await call('sync/audit',family,w,403);checks.push('tombstone','no resurrection','administrator audit');
+  const audit=await call('sync/audit',family,o);check(audit.entries.length===3&&audit.entries[0].actorId===writer.accountId&&audit.entries[0].changes.some(c=>c.action==='delete'),'audit');check(!JSON.stringify(audit).includes('Synthetic vaccine'),'no audit values');await call('sync/audit',family,w,403);checks.push('tombstone','no resurrection','administrator audit');
   await call('families/revoke-grant',{...pet,target:guest.accountId},o);await call('sync/pull',{...c,after:3},g,403);
   await call('families/grant',{...pet,target:guest.accountId,permission:'read'},o);const fresh=await sc(g);check(fresh.accessId!==c.accessId,'fresh epoch');await call('sync/pull',{...c,after:3},g,409);await call('sync/snapshot',{...fresh,watermark:1},g,409);
   await call('families/unshare-animal',pet,o);await call('sync/snapshot',a,o,403);check((await call('sync/audit',family,o)).entries.length===3,'audit survives unshare');checks.push('revocation','new grant epoch','audit survives unshare');

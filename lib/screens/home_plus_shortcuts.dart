@@ -15,24 +15,28 @@ class HomePlusShortcut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!PremiumPurchases.instance.plusAccess) return const SizedBox.shrink();
-    final (label, asset, page) = switch (section) {
+    final (label, hint, asset, page) = switch (section) {
       HomeSection.journal => (
         l10n.journalTitle,
+        null,
         'assets/muffin_alimentazione.webp',
         const PlusJournalScreen(),
       ),
       HomeSection.sitter => (
         l10n.sitterTitle,
+        null,
         'assets/muffin_pet_sitter.webp',
         const PlusPetSitterScreen(),
       ),
       HomeSection.advancedExpenses => (
         l10n.plusExpenseTitle,
+        l10n.plusExpenseHomeHint,
         'assets/muffin_spese.webp',
         const PlusExpensesScreen(),
       ),
       HomeSection.healthReport => (
         l10n.healthReportTitle,
+        l10n.plusHealthHomeHint,
         'assets/muffin_salute.webp',
         const PlusHealthScreen(),
       ),
@@ -54,7 +58,24 @@ class HomePlusShortcut extends StatelessWidget {
               children: [
                 Image.asset(asset, width: 70, height: 58, fit: BoxFit.contain),
                 const SizedBox(width: 10),
-                Expanded(child: Text(label, style: BauDesign.title)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: BauDesign.title),
+                      if (hint != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          hint,
+                          style: BauDesign.body.copyWith(
+                            fontSize: 13,
+                            height: 1.25,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
                 const BauChevron(),
               ],
             ),

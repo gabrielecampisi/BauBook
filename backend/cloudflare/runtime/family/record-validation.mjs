@@ -28,8 +28,9 @@ const required={profile:['name','type','birthDate'],entry:['type','date','title'
 export function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(object(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v);}
 export function recordKey(kind,id,dayKey){return hash(canonical(kind==='dose_day'?[kind,id,dayKey]:[kind,id]));}
 export function validateChange(c){
-  ensure(shape(c,['kind','recordId','day','baseRevision','deleted','data'])&&KINDS.includes(c.kind)&&recordId(c.recordId)&&integer(c.baseRevision)&&boolean(c.deleted),'INVALID_RECORD');
+  ensure(shape(c,['kind','recordId','day','baseRevision','deleted','data','intent'])&&KINDS.includes(c.kind)&&recordId(c.recordId)&&integer(c.baseRevision)&&boolean(c.deleted),'INVALID_RECORD');
   const {kind,recordId:id}=c;
+  ensure(c.intent===undefined||(c.intent==='reopen_renewal'&&kind==='entry'&&!c.deleted),'INVALID_RECORD');
   ensure(kind==='dose_day'?day(c.day):!Object.hasOwn(c,'day'),'INVALID_RECORD');
   ensure(kind!=='profile'||id==='profile','INVALID_RECORD');ensure(kind!=='care_plan'||id==='care_plan','INVALID_RECORD');
   // Singleton profiles/plans and dose state are updated or cleared, never tombstoned.
@@ -38,6 +39,7 @@ export function validateChange(c){
     const f=fields[kind];ensure(shape(c.data,Object.keys(f))&&required[kind].every(k=>Object.hasOwn(c.data,k))&&Object.entries(c.data).every(([k,v])=>f[k](v)),'INVALID_RECORD');
     if(kind==='journal')ensure(c.data.kind==='meal'?c.data.text.length<=240:!c.data.grams,'INVALID_RECORD');
     if(kind==='entry'&&c.data.renewedById)ensure(c.data.renewedById!==id&&c.data.nextDate===null&&c.data.nextDateExplicit===true,'INVALID_RECORD');
+    if(c.intent==='reopen_renewal')ensure(!c.data.renewedById&&!c.data.previousNextDate&&c.data.nextDateExplicit===true&&Object.hasOwn(c.data,'nextDate'),'INVALID_RECORD');
     if(kind==='attachment'&&c.data.parentKind==='profile')ensure(c.data.parentId==='profile','INVALID_RECORD');
   }
   const key=recordKey(kind,id,c.day),payload=c.deleted?null:canonical({recordId:id,...(kind==='dose_day'?{day:c.day}:{}),data:c.data});

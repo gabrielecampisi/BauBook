@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 export function openD1({sync=false}={}){
   const db=new DatabaseSync(':memory:');db.exec('PRAGMA foreign_keys=ON');
   db.exec(readFileSync(new URL('../migrations/0001_family_identity.sql',import.meta.url),'utf8'));
-  if(sync)for(const name of ['0002_family_records.sql','0003_family_sync_publication.sql'])db.exec(readFileSync(new URL(`../migrations/${name}`,import.meta.url),'utf8'));
+  if(sync)for(const name of ['0002_family_records.sql','0003_family_sync_publication.sql','0004_family_conflicts.sql'])db.exec(readFileSync(new URL(`../migrations/${name}`,import.meta.url),'utf8'));
   class Prepared{
     constructor(sql,args=[]){this.sql=sql;this.args=args;}
     bind(...args){return new Prepared(this.sql,args);}

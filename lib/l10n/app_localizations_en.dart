@@ -3337,6 +3337,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Review monthly expenses, filter by pet, year and currency, and compare the total with the previous year.';
 
   @override
+  String get plusExpenseHomeHint =>
+      'Filters, monthly trend and comparison with past years.';
+
+  @override
+  String get plusHealthHomeHint =>
+      'Weight, therapies, deadlines and PDF export.';
+
+  @override
   String get plusAccessRequired => 'Available with BauBook Plus.';
 
   @override
@@ -3808,6 +3816,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plusInfoTitle => 'Discover BauBook Plus';
+
+  @override
+  String get plusActive => 'Active';
+
+  @override
+  String get plusHubTitle => 'Your Plus features';
+
+  @override
+  String get plusHubHint =>
+      'Everything is unlocked: choose a feature and start.';
+
+  @override
+  String get plusHubThanks => 'Thanks for supporting BauBook!';
 
   @override
   String get plusInfoSettingsSubtitle =>

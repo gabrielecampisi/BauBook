@@ -62,7 +62,7 @@ class PlusComparisonScreen extends StatelessWidget {
         title: l10n.plusCompareVersions,
         children: (width, scale) => [
           SettingsHero(
-            asset: 'assets/muffin_home.webp',
+            asset: 'assets/muffin_plus.webp',
             size: 128 * scale,
             visibleBottom: .99,
             muffinOffset: 7,

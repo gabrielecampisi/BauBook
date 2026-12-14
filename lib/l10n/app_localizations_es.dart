@@ -3355,6 +3355,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Analiza los gastos mensuales, filtra por animal, año y moneda y compara el total con el año anterior.';
 
   @override
+  String get plusExpenseHomeHint =>
+      'Filtros, tendencia mensual y comparación con años anteriores.';
+
+  @override
+  String get plusHealthHomeHint =>
+      'Peso, terapias, vencimientos y exportación a PDF.';
+
+  @override
   String get plusAccessRequired => 'Disponible con BauBook Plus.';
 
   @override
@@ -3835,6 +3843,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get plusInfoTitle => 'Descubre BauBook Plus';
+
+  @override
+  String get plusActive => 'Activo';
+
+  @override
+  String get plusHubTitle => 'Tus funciones Plus';
+
+  @override
+  String get plusHubHint => 'Todo desbloqueado: elige una función y empieza.';
+
+  @override
+  String get plusHubThanks => '¡Gracias por apoyar BauBook!';
 
   @override
   String get plusInfoSettingsSubtitle => 'Funciones extra con un pago único';

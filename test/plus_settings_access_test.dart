@@ -44,7 +44,9 @@ void main() {
     await t.pumpAndSettle();
 
     expect(find.byType(PremiumScreen), findsOneWidget);
-    expect(find.text(l10n.plusOpenExpenses), findsOneWidget);
+    final expenses = find.text(l10n.plusExpenseTitle);
+    await t.scrollUntilVisible(expenses, 250);
+    expect(expenses, findsOneWidget);
     expect(find.text(l10n.premiumBuy), findsNothing);
     expect(find.text(l10n.plusAccessRequired), findsNothing);
     expect(t.takeException(), isNull);

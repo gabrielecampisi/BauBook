@@ -10,7 +10,9 @@
     "f12:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f12.local.toml",
     "f12:dev": "wrangler dev --local --ip 127.0.0.1 --port 8789 --config wrangler.f12.local.toml",
     "f22:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f22.local.toml",
-    "f22:dev": "wrangler dev --local --ip 127.0.0.1 --port 8790 --config wrangler.f22.local.toml"
+    "f22:dev": "wrangler dev --local --ip 127.0.0.1 --port 8790 --config wrangler.f22.local.toml",
+    "f23:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f23.local.toml",
+    "f23:dev": "wrangler dev --local --ip 127.0.0.1 --port 8791 --config wrangler.f23.local.toml"
   },
   "engines": {
     "node": ">=22"

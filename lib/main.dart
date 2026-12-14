@@ -102,6 +102,11 @@ class _DogAppState extends State<DogApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (mounted) {
+      context.read<AppStore>().familyForeground(
+        state == AppLifecycleState.resumed,
+      );
+    }
     if (state == AppLifecycleState.resumed && mounted) {
       final store = context.read<AppStore>();
       store.refreshNotifications();

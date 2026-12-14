@@ -1,0 +1,20 @@
+# Local synthetic smoke only. Never deploy; UUID is a local placeholder.
+name = "baubook-family-f23-smoke"
+main = "runtime/family/sync-smoke-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+[vars]
+F23_LOCAL_SMOKE = "synthetic-only"
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f23-local"
+database_id = "f2333333-3333-4333-8333-333333333333"
+migrations_dir = "migrations"
+[[durable_objects.bindings]]
+name = "SYNC_SMOKE_COORDINATOR"
+class_name = "LocalSyncCoordinator"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalSyncCoordinator"]

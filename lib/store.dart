@@ -23,6 +23,10 @@ import 'regional_formats.dart';
 import 'record_id.dart';
 import 'utils.dart';
 import 'notifications.dart';
+import 'family/family_sync.dart';
+import 'family/family_records.dart';
+import 'family/family_api.dart';
+import 'family/family_journal.dart';
 
 /// Errore di backup/ripristino con un messaggio pensato per l'utente.
 class BackupException implements Exception {
@@ -77,7 +81,146 @@ class BackupPasswordRequired extends BackupException {
   BackupPasswordRequired() : super(l10n.msgIlBackupEProtettoDaPassword);
 }
 
-class AppStore extends ChangeNotifier {
+class AppStore extends ChangeNotifier implements FamilyArchive {
+  final List<FamilySyncController> _familySync = [];
+
+  /// Only the explicitly enabled experimental Family flow may attach bindings.
+  /// Normal Free/Plus startup never opens a journal or calls the network.
+  FamilySyncController attachFamilySync(
+    FamilyBinding binding,
+    FamilyApi api,
+    FamilyJournal journal,
+  ) {
+    if (!familyClientEnabled) throw StateError('Family client disabled');
+    if (_familySync.any(
+      (s) =>
+          s.binding.localId == binding.localId ||
+          s.binding.familyId == binding.familyId &&
+              s.binding.scopeId == binding.scopeId,
+    )) {
+      throw StateError('Family binding already attached');
+    }
+    final sync = FamilySyncController(
+      binding: binding,
+      api: api,
+      journal: journal,
+      archive: this,
+    );
+    _familySync.add(sync);
+    sync.setForeground(true);
+    return sync;
+  }
+
+  void familyForeground(bool active) {
+    for (final sync in _familySync) {
+      sync.setForeground(active);
+    }
+  }
+
+  void pauseFamilySync() {
+    for (final sync in _familySync) {
+      sync.pause();
+    }
+  }
+
+  Future<void> closeFamilySync() async {
+    final list = List<FamilySyncController>.of(_familySync);
+    _familySync.clear();
+    for (final sync in list) {
+      await sync.close();
+    }
+  }
+
+  List<FamilyJson> _familyPersistedAnimals() {
+    if (_unreadableArchive) throw StateError('family_archive_unreadable');
+    return (jsonDecode(_lastGoodDogs ?? '[]') as List).map(familyMap).toList();
+  }
+
+  @override
+  Future<FamilyJson?> readAnimal(String id) => _serialWrite(
+    () async =>
+        _familyPersistedAnimals().where((d) => d['id'] == id).firstOrNull,
+  );
+
+  @override
+  Future<bool> compareAndApply(
+    String id,
+    FamilyJson? before,
+    FamilyJson? after,
+  ) async {
+    if (after != null && after['id'] != id) return false;
+    bool changed = false;
+    final applied = await _serialWrite(() async {
+      final persisted = _familyPersistedAnimals();
+      final old = persisted.where((d) => d['id'] == id).firstOrNull;
+      final live = dogs.where((d) => d.id == id).firstOrNull;
+      if (!familyEqual(old, before) || !familyEqual(live?.toJson(), before)) {
+        return false;
+      }
+      if (familyEqual(before, after)) return true;
+      final next = after == null ? null : Dog.fromJson(after);
+      if (next != null && !familyEqual(next.toJson(), after)) return false;
+      final saveRevision = _saveRevision;
+      final index = persisted.indexWhere((d) => d['id'] == id);
+      if (index >= 0) {
+        if (after == null) {
+          persisted.removeAt(index);
+        } else {
+          persisted[index] = after;
+        }
+      } else if (after != null) {
+        persisted.add(after);
+      }
+      await _persistDogs(jsonEncode(persisted));
+      // A save may have been queued during the async disk write. Do not
+      // overwrite an edited live object; the pending WAL will require review.
+      if (_saveRevision != saveRevision ||
+          !familyEqual(live?.toJson(), before)) {
+        return false;
+      }
+      if (next == null) {
+        dogs.removeWhere((d) => d.id == id);
+      } else if (live == null) {
+        dogs.add(next);
+      } else {
+        live.restoreFrom(next);
+      }
+      changed = true;
+      notifyListeners();
+      return true;
+    });
+    if (!applied) return false;
+    // Check again after any local saves queued while persistence was in progress.
+    final verified = await _serialWrite(
+      () async =>
+          familyEqual(
+            _familyPersistedAnimals().where((d) => d['id'] == id).firstOrNull,
+            after,
+          ) &&
+          familyEqual(
+            dogs.where((d) => d.id == id).firstOrNull?.toJson(),
+            after,
+          ),
+    );
+    if (verified && changed) {
+      final oldIds = (before?['entries'] as List? ?? [])
+          .map((e) => familyMap(e)['id'] as String)
+          .toSet();
+      final nextIds = (after?['entries'] as List? ?? [])
+          .map((e) => familyMap(e)['id'] as String)
+          .toSet();
+      unawaited(
+        _queueNotification(() async {
+          for (final removed in oldIds.difference(nextIds)) {
+            await Notifications.cancel(removed);
+          }
+        }).then((_) => refreshNotifications()),
+      );
+      unawaited(autoBackupIfDue());
+    }
+    return verified;
+  }
+
   static const _key = 'dogs_v1';
   static const _pdfSectionsKey = 'pdf_sections_v1';
   static const _providerKey = 'ai_provider';
@@ -747,6 +890,9 @@ class AppStore extends ChangeNotifier {
     try {
       final data = jsonEncode(dogs.map((d) => d.toJson()).toList());
       await _serialWrite(() => _persistDogs(data));
+      for (final sync in _familySync) {
+        sync.localSaved();
+      }
       notifyListeners();
       unawaited(autoBackupIfDue());
     } catch (_) {
@@ -949,6 +1095,8 @@ class AppStore extends ChangeNotifier {
     Uint8List bytes, {
     String? password,
   }) async {
+    // A restored archive is not a delta; require explicit reconciliation.
+    pauseFamilySync();
     var data = _decodeBackup(bytes);
     if (data['encrypted'] == true) {
       if (password == null || password.isEmpty) throw BackupPasswordRequired();

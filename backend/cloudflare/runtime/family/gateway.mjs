@@ -48,6 +48,7 @@ export class FamilyGateway {
     if(action==='syncSnapshot')return this.sync.snapshot(actor,p);
     if(action==='syncPull')return this.sync.pull(actor,p);
     if(action==='syncPush')return this.sync.push(actor,p);
+    if(action==='syncPreview')return this.sync.preview(actor,p);
     if(action==='syncPublish')return this.sync.publish(actor,p);
     if(action==='syncAudit')return this.sync.audit(actor,p);
     if(action==='familyView')return this.family.familyView(actor,f);

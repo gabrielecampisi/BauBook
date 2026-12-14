@@ -85,3 +85,88 @@ test('publication checks returned target row, not D1 metadata including trigger 
   assert.equal((await send(o,'syncManifest',family)).policyRevision,before+1);assert.equal((await scope(m)).scopeId,os.scopeId);
   const retry=await send(o,'syncPublish',{...os,expectedHead:1,expectedCount:1});assert.deepEqual(retry,result);assert.equal((await send(o,'syncManifest',family)).policyRevision,before+1);
 });
+test('F2.3: equivalent concurrent day confirmation returns durable receipt, never duplicates revision or audit',async t=>{
+  const f=fixture(t),{o,m,send,scope,push,os,profile,change}=await setup(f);
+  await push(o,os,0,'initial',[profile,change('entry','therapy',0,{type:'therapy',title:'Synthetic',date:'2026-12-14'})]);await send(o,'syncPublish',{...os,expectedHead:1,expectedCount:2});const ms=await scope(m);
+  const dose={...change('dose_day','therapy',0,{done:true}),day:'2026-12-14'};
+  await push(m,ms,1,'first',[dose]);const result=await push(o,os,1,'second',[dose]);assert.equal(result.alreadyApplied,true);assert.equal(result.revision,2);assert.equal(result.replayed,false);
+  const retry=await push(o,os,1,'second',[dose]);assert.equal(retry.replayed,true);assert.equal(retry.alreadyApplied,true);
+  await assert.rejects(push(o,os,1,'second',[{...dose,data:{done:false}}]),e=>e.code==='MUTATION_CONFLICT');
+  assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries.length,2);assert.equal((await send(o,'syncPull',{...os,after:2})).groups.length,0);
+  await assert.rejects(push(o,os,1,'opposite',[{...dose,data:{done:false}}]),e=>e.code==='REVISION_CONFLICT');
+});
+test('F2.3: preview proposes only independent cosmetic changes; clinical and overlapping changes need review',async t=>{
+  const f=fixture(t),{o,m,send,scope,push,os,profile,change}=await setup(f);
+  const p={...profile,data:{...profile.data,coat:'white',breed:'mixed',allergies:''}};await push(o,os,0,'initial',[p]);await send(o,'syncPublish',{...os,expectedHead:1,expectedCount:1});const ms=await scope(m);
+  const server={...p,baseRevision:1,data:{...p.data,coat:'black'}};await push(o,os,1,'server',[server]);
+  const local={...p,baseRevision:1,data:{...p.data,name:'Changed'}};
+  const preview=async(c)=>send(m,'syncPreview',{...ms,cursor:1,deviceId:'device',mutationId:'proposal',changes:[c]});
+  const reviewed=await preview(local);assert.equal(reviewed.records[0].status,'safe_merge');assert.equal(reviewed.records[0].suggestion.data.coat,'black');assert.equal(reviewed.records[0].suggestion.data.name,'Changed');assert.equal(reviewed.records[0].suggestion.baseRevision,2);
+  assert.equal((await preview({...local,data:{...p.data,coat:'brown'}})).records[0].status,'manual_review');
+  assert.equal((await preview({...local,data:{...p.data,allergies:'synthetic note'}})).records[0].status,'manual_review');
+  assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries.length,2);
+  await push(m,ms,reviewed.head,'rebased',[reviewed.records[0].suggestion]);assert.equal((await send(m,'syncSnapshot',ms)).records[0].value.data.name,'Changed');
+  // A second device with old proposal must still pass CAS, even after preview.
+  await assert.rejects(push(o,os,2,'stale-suggestion',[{...reviewed.records[0].suggestion,data:{...reviewed.records[0].suggestion.data,breed:'other'}}]),e=>e.code==='REVISION_CONFLICT');
+});
+test('F2.3: deleted records cannot resurrect; stale duplicate deletion is idempotent; parent-bound attachments',async t=>{
+  const f=fixture(t),{o,m,send,scope,push,os,profile,change}=await setup(f);
+  const entry=change('entry','visit',0,{type:'visit',title:'Synthetic',date:'2026-12-14'}),att=change('attachment','a',0,{parentKind:'entry',parentId:'visit',sha:'a'.repeat(64),bytes:100,mime:'application/pdf',order:0});
+  await push(o,os,0,'initial',[profile,entry,att]);await send(o,'syncPublish',{...os,expectedHead:1,expectedCount:3});const ms=await scope(m);
+  await push(m,ms,1,'replace',[{...att,baseRevision:1,data:{...att.data,sha:'b'.repeat(64)}}]);
+  await assert.rejects(push(o,os,1,'racing-file',[{...att,baseRevision:1,data:{...att.data,sha:'c'.repeat(64)}}]),e=>e.code==='REVISION_CONFLICT');
+  await assert.rejects(push(o,os,2,'move',[{...att,baseRevision:2,data:{...att.data,parentKind:'profile',parentId:'profile'}}]),e=>e.code==='DEPENDENCY_CONFLICT');
+  const del={kind:'entry',recordId:'visit',baseRevision:1,deleted:true,data:null};await push(o,os,2,'delete',[del]);
+  const dup=await push(m,ms,2,'duplicate-delete',[del]);assert.equal(dup.alreadyApplied,true);
+  const preview=await send(m,'syncPreview',{...ms,cursor:2,mutationId:'obsolete',deviceId:'d',changes:[{...entry,baseRevision:1,data:{...entry.data,title:'edited'}}]});assert.equal(preview.records[0].status,'deleted_on_server');
+  await assert.rejects(push(m,ms,3,'revive',[{...entry,baseRevision:3}]),e=>e.code==='REVISION_CONFLICT');
+  await assert.rejects(push(m,ms,3,'edit-orphan',[{...att,baseRevision:2,data:{...att.data,sha:'d'.repeat(64)}}]),e=>e.code==='REFERENCE_CONFLICT');
+  // Children are retained for history; client must not display them without parent.
+  const snap=await send(o,'syncSnapshot',os);assert.equal(snap.records.some(r=>r.kind==='entry'),false);assert.equal(snap.records.some(r=>r.kind==='attachment'),true);
+  assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries[0].changes[0].childPolicy,'archive');
+});
+test('F2.3: renewal links forbid duplicate successor and cycles; explicit reopen/delete pair only',async t=>{
+  const f=fixture(t),{o,send,push,os,profile,change}=await setup(f);
+  const v=id=>change('entry',id,0,{type:'vaccine',title:id,date:'2026-12-14',nextDate:null,nextDateExplicit:true});const a=v('a'),b=v('b');
+  await push(o,os,0,'initial',[profile,a,b]);
+  await assert.rejects(push(o,os,1,'cycle',[{...a,baseRevision:1,data:{...a.data,renewedById:'b'}},{...b,baseRevision:1,data:{...b.data,renewedById:'a'}}]),e=>e.code==='DEPENDENCY_CONFLICT');
+  await push(o,os,1,'link',[{...a,baseRevision:1,data:{...a.data,renewedById:'b'}}]);
+  await assert.rejects(push(o,os,2,'linked-twice',[{...v('c'),data:{...v('c').data,renewedById:'b'}}]),e=>e.code==='DEPENDENCY_CONFLICT');
+  await send(o,'syncPublish',{...os,expectedHead:2,expectedCount:3});
+  const del={kind:'entry',recordId:'b',baseRevision:1,deleted:true,data:null};await assert.rejects(push(o,os,2,'bad-delete',[del]),e=>e.code==='DEPENDENCY_CONFLICT');
+  const reopened={...a,baseRevision:2,data:{...a.data,renewedById:null,previousNextDate:null},intent:'reopen_renewal'};
+  await assert.rejects(push(o,os,2,'bad-reopen',[reopened]),e=>e.code==='DEPENDENCY_CONFLICT');
+  await assert.rejects(push(o,os,2,'bad-extra',[{...reopened,data:{...reopened.data,title:'unrelated edit'}},del]),e=>e.code==='DEPENDENCY_CONFLICT');
+  await push(o,os,2,'paired',[reopened,del]);assert.equal(f.db.raw.prepare('SELECT count(*) n FROM bb_sync_renewal_links').get().n,0);assert.equal((await send(o,'syncPull',{...os,after:2})).groups[0].records.length,2);
+});
+test('F2.3: bounded compaction preserves baseline, current tombstone, receipt, audit, and blocks stale devices',async t=>{
+  const {compactObsoleteVersions}=await import('../runtime/family/history-compaction.mjs');
+  const f=fixture(t),{o,m,send,scope,push,os,profile,change}=await setup(f);const j=change('journal','note',0,{kind:'note',date:'2026-12-14',text:'first'});
+  await push(o,os,0,'initial',[profile,j]);await send(o,'syncPublish',{...os,expectedHead:1,expectedCount:2});const ms=await scope(m);
+  await push(o,os,1,'second',[{...j,baseRevision:1,data:{...j.data,text:'second'}}]);
+  await push(o,os,2,'third',[{...j,baseRevision:2,data:{...j.data,text:'third'}}]);
+  await push(o,os,3,'fourth',[{kind:'journal',recordId:'note',baseRevision:3,deleted:true,data:null}]);
+  const r=await compactObsoleteVersions(f.db,{scopeId:os.scopeId,floor:3,expectedHead:4,maxRows:1});assert.equal(r.removed,1);
+  const next=await compactObsoleteVersions(f.db,{scopeId:os.scopeId,floor:3,expectedHead:4,maxRows:100});assert.equal(next.removed,1);
+  const snap=await send(m,'syncSnapshot',{...ms,watermark:3});assert.equal(snap.records.find(v=>v.kind==='journal').value.data.text,'third');
+  assert.equal((await send(m,'syncPull',{...ms,after:3})).groups[0].records[0].deleted,true);
+  await assert.rejects(send(m,'syncPull',{...ms,after:2}),e=>e.code==='RESET_REQUIRED');
+  await assert.rejects(push(m,ms,2,'offline',[{...j,baseRevision:2}]),e=>e.code==='RESET_REQUIRED');
+  await assert.rejects(push(m,ms,4,'resurrect',[{...j,baseRevision:4}]),e=>e.code==='REVISION_CONFLICT');
+  assert.equal((await push(o,os,0,'initial',[profile,j])).replayed,true);assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries.length,4);
+  await assert.rejects(compactObsoleteVersions(f.db,{scopeId:os.scopeId,floor:4,expectedHead:3}),e=>e.code==='INVALID_CURSOR');
+});
+test('F2.3 HTTP/RPC smoke scenario with conflict classifications and grant bounds',async t=>{
+  const {conflictSmoke}=await import('../runtime/family/conflict-smoke-scenario.mjs');const {gateway,dispatch,now}=fixture(t);const r=await conflictSmoke(dispatch,e=>gateway.family.recordVerifiedEntitlement({...e,validUntil:now()+10000}));assert.equal(r.ok,true);t.diagnostic(r.checks.join(', '));
+});
+test('F2.3: an offline day confirmation cannot assume an updated therapy schedule',async t=>{
+  const f=fixture(t),{o,m,send,scope,push,os,profile,change}=await setup(f);
+  const therapy=change('entry','therapy',0,{type:'therapy',title:'Synthetic',date:'2026-12-14',dosage:'fixture A'});await push(o,os,0,'initial',[profile,therapy]);await send(o,'syncPublish',{...os,expectedHead:1,expectedCount:2});const ms=await scope(m);
+  await push(o,os,1,'schedule',[{...therapy,baseRevision:1,data:{...therapy.data,dosage:'fixture B'}}]);
+  const dose={...change('dose_day','therapy',0,{done:true}),day:'2026-12-14'};
+  await assert.rejects(push(m,ms,1,'old-dose',[dose]),e=>e.code==='DEPENDENCY_CONFLICT');
+  const p=await send(m,'syncPreview',{...ms,cursor:1,deviceId:'d',mutationId:'preview',changes:[dose]});assert.equal(p.records[0].status,'parent_changed');
+  assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries.length,2);
+  // Only a fresh explicit decision can submit a different mutation after review.
+  await push(m,ms,2,'reviewed',[dose]);assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries.length,3);
+});

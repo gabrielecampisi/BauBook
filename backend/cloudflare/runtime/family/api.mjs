@@ -12,6 +12,7 @@ const actions={
   'sync/manifest':['syncManifest',['familyId','afterAnimal','policyRevision']],
   'sync/snapshot':['syncSnapshot',['familyId','scopeId','accessId','watermark','after']],
   'sync/pull':['syncPull',['familyId','scopeId','accessId','after']],
+  'sync/preview':['syncPreview',['familyId','scopeId','accessId','cursor','deviceId','mutationId','changes']],
   'sync/push':['syncPush',['familyId','scopeId','accessId','cursor','deviceId','mutationId','changes']],
   'sync/publish':['syncPublish',['familyId','scopeId','accessId','expectedHead','expectedCount']],
   'sync/audit':['syncAudit',['familyId','before']],
@@ -59,7 +60,7 @@ export async function handleFamilyApi(request,dispatch,{source}={}) {
       }
     }else{
       ensure(request.headers.get('Content-Type')?.split(';')[0].trim()==='application/json','INVALID_CONTENT_TYPE');
-      try{payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await body(request,action==='syncPush'?SYNC_LIMITS.body:20_000)));}
+      try{payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await body(request,['syncPush','syncPreview'].includes(action)?SYNC_LIMITS.body:20_000)));}
       catch(error){if(error instanceof FamilyError)throw error;throw new FamilyError('INVALID_JSON');}
       ensure(payload&&typeof payload==='object'&&!Array.isArray(payload)&&Object.keys(payload).every(k=>route[1].includes(k)),'INVALID_REQUEST');
     }

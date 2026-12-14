@@ -90,3 +90,19 @@ Never deploy the synthetic config. The production Worker remains disabled; Flutt
 F2.2 first workerd smoke returned a false `PUBLICATION_CONFLICT` after successful publication (confirmed in read-only synthetic D1 inspection). `syncPublish` now verifies `UPDATE ... RETURNING` target row instead of `meta.changes`, which can include trigger effects. Regression added; 38/38 Node tests pass. Repeat smoke after reload; no additional migration.
 
 Second F2.2 workerd smoke after the fix: **PASS (14/14)** confirmed on the user's Mac. This validates the synthetic local scenario, not production readiness or Flutter synchronization.
+
+## F2.3: conflict preview, durable equivalent-state receipts and renewal dependencies
+
+45/45 Node tests pass; migration `0004_family_conflicts.sql`. No-op confirmations do not create duplicate audit/delta; preview proposes only disjoint cosmetic merges, all clinical conflicts need review. Explicit atomic reopen/delete for renewals, immutable attachment parent; child records stay archived. Test-only compaction prototype, not scheduled. Production disabled. See `docs/family/F2.3_CONFLITTI.md`.
+
+```sh
+cd backend/cloudflare
+npm run f23:migrate
+npm run f23:dev
+# second terminal
+curl -X POST http://127.0.0.1:8791/conflict-smoke
+```
+
+27 synthetic checks in local Wrangler pending actual result. No Flutter changes, automatic client sync, real identities, deploy or paid resources.
+
+F2.3 actual Wrangler smoke: **PASS (27/27)** confirmed on the user's Mac. Local synthetic backend checks only; Flutter, real identities and production gates remain pending.

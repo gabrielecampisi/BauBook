@@ -91,3 +91,13 @@ Inventario verificato del codice Flutter esistente e progetto dettagliato in `do
 Primo smoke workerd F2.2: falso `PUBLICATION_CONFLICT` dopo pubblicazione persistita, verificata in sola lettura nel DB sintetico. Corretto `syncPublish` con `UPDATE ... RETURNING` invece di `meta.changes===1`, mantenute tutte le precondizioni; test regressione 38/38 PASS. Smoke corretto da ripetere, nessuna nuova migrazione.
 
 Secondo smoke workerd F2.2 dopo fix: **PASS 14/14** confermato dall’utente (`ok:true`), inclusi snapshot/delta atomico, audit admin, revoca e persistenza audit dopo unshare. 38/38 Node + 14/14 smoke reale locale; F2.3 è la prossima sottofase.
+
+## F2.3 — conflitti e dipendenze (backend locale)
+
+Dettagli `docs/family/F2.3_CONFLITTI.md`: preview/rebase senza scritture, CAS, ricevute no-op persistenti senza audit/delta duplicati, merge proposto solo campi cosmetici indipendenti, conferme giornaliere con verifica terapia corrente, no resurrezione, legami rinnovi e riapertura esplicita atomica, allegati con parent immutabile e archiviazione logica dei child alla rimozione del padre. Migrazione additiva 0004, prototipo compattazione non attivo (conserva baseline/tombstone/receipt/audit). 45/45 test Node PASS, bundle locale verificato. Smoke workerd F2.3 da confermare: `npm run f23:migrate`, `npm run f23:dev`, `curl -X POST http://127.0.0.1:8791/conflict-smoke`. Flutter e sincronizzazione automatica reale restano F2.4, UI F4; nessun deploy o costo attivato.
+
+Smoke workerd F2.3: **PASS 27/27** confermato dall’utente (`ok:true`), tutte le verifiche F2.2 e F2.3. 45/45 Node + 27/27 smoke reale locale. F2.4 dovrà implementare persistenza e sincronizzazione automatica Flutter, senza abilitare produzione.
+
+## F2.4 — prima integrazione Flutter sperimentale
+
+`docs/family/F2.4_CLIENT_FLUTTER.md`: proiezione allowlist, snapshot iniziale di scope già pubblicato, delta/outbox persistente, recupero write-ahead, salvataggio e polling in primo piano, isolamento AppStore, stop su conflitti/revoche. Disattivata per default; nessuna UI, autenticazione reale, allegati o pubblicazione iniziale proprietario. Test Flutter dedicati **PASS 8/8** sul Mac dell’utente; regressioni più ampie e collaudo client-workerd ancora da eseguire; non pronta per produzione. Nessun costo, deploy o commit.
