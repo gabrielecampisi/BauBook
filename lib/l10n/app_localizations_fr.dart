@@ -4083,4 +4083,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get healthReportComparison => 'Comparaison annuelle';
+
+  @override
+  String get fnoviUpdatedOn => 'Données FNOVI mises à jour le';
+
+  @override
+  String get fnoviDownloadedOn => 'Fichier FNOVI obtenu le';
+
+  @override
+  String get fnoviUpdate => 'Actualiser le fichier';
+
+  @override
+  String get fnoviLoading => 'Chargement des données FNOVI…';
+
+  @override
+  String get fnoviUnavailable => 'Données FNOVI indisponibles';
+
+  @override
+  String get fnoviUpdateSuccess => 'Muffin a actualisé les données FNOVI !';
+
+  @override
+  String get fnoviNoUpdate => 'Le fichier FNOVI est déjà à jour.';
+
+  @override
+  String get fnoviUpdateError =>
+      'Impossible d’actualiser le fichier FNOVI. Les données disponibles ont été conservées.';
+
+  @override
+  String get fnoviDownload => 'Télécharger OV2';
+
+  @override
+  String get fnoviImport => 'Importer OV2';
+
+  @override
+  String get fnoviManualHelp =>
+      'Si le téléchargement direct échoue, téléchargez le fichier et importez-le ici.';
+
+  @override
+  String get fnoviSourceInfo => 'Résultats de FNOVI et OpenStreetMap.';
+
+  @override
+  String get fnoviChecking => 'Recherche de mises à jour…';
+
+  @override
+  String get fnoviCheckFailed => 'Impossible de vérifier les mises à jour.';
+
+  @override
+  String get fnoviNewFile => 'Nouveau fichier disponible du';
 }

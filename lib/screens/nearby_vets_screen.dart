@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:provider/provider.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../bau_design.dart';
@@ -18,6 +19,8 @@ import '../l10n.dart';
 import '../regional_formats.dart';
 import '../store.dart';
 import '../vet_maps.dart';
+import '../fnovi_directory.dart';
+import '../utils.dart' show fmtDate;
 import 'settings_layout.dart';
 
 void openNearbyVets(BuildContext context) => Navigator.push(
@@ -26,7 +29,10 @@ void openNearbyVets(BuildContext context) => Navigator.push(
 );
 
 class NearbyVetsScreen extends StatefulWidget {
-  const NearbyVetsScreen({super.key, this.locator});
+  const NearbyVetsScreen({super.key, this.locator, this.directory, this.maps});
+
+  final FnoviDirectory? directory;
+  final VetMaps? maps;
 
   /// Sostituisce geocoding/posizione (utile nei test senza rete).
   final Future<(double, double)> Function(String query, bool current)? locator;
@@ -37,7 +43,12 @@ class NearbyVetsScreen extends StatefulWidget {
 class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
   final _query = TextEditingController();
   final _mapAnchor = GlobalKey();
-  final _maps = VetMaps();
+  late final _maps = widget.maps ?? VetMaps();
+  late final _fnovi = widget.directory ?? FnoviDirectory();
+  bool _fnoviReady = false, _fnoviUpdating = false, _fnoviChecking = false;
+  bool _fnoviCheckFailed = false;
+  DateTime? _fnoviNewDate;
+  List<VetPlace> _osmPlaces = [];
   bool _busy = false, _saving = false, _locating = false, _inFlight = false;
   bool _mapInteracting = false, _searchStarted = false;
   int _fallbackZoom = 12;
@@ -97,10 +108,219 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    unawaited(_loadFnovi());
+  }
+
+  Future<void> _loadFnovi() async {
+    try {
+      await _fnovi.load();
+    } catch (_) {
+      // FNOVI is optional: OpenStreetMap remains usable.
+    }
+    if (!mounted) return;
+    setState(() {
+      _fnoviReady = true;
+      _rebuildPlaces();
+    });
+    await _checkFnovi();
+  }
+
+  Future<void> _checkFnovi() async {
+    if (!mounted || _fnoviChecking) return;
+    setState(() {
+      _fnoviChecking = true;
+      _fnoviCheckFailed = false;
+      _fnoviNewDate = null;
+    });
+    try {
+      final date = await _fnovi.checkForUpdate();
+      if (mounted) setState(() => _fnoviNewDate = date);
+    } catch (_) {
+      if (mounted) setState(() => _fnoviCheckFailed = true);
+    } finally {
+      if (mounted) setState(() => _fnoviChecking = false);
+    }
+  }
+
+  void _rebuildPlaces() {
+    final area = _area;
+    if (area == null || area.radius > 50) {
+      _places = [];
+      return;
+    }
+    _places = mergeVetDirectories(
+      _osmPlaces.where(area.contains).toList(),
+      (_fnovi.current?.places ?? const <VetPlace>[]).where(area.contains),
+      area.center.$1,
+      area.center.$2,
+    );
+    if (_places.isNotEmpty) _error = null;
+  }
+
+  Future<void> _updateFnovi({bool importFile = false}) async {
+    if (!_fnoviReady || _fnoviUpdating || _fnoviNewDate == null) return;
+    setState(() => _fnoviUpdating = true);
+    try {
+      final bool changed;
+      if (importFile) {
+        final files = await FilePicker.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: ['ov2'],
+        );
+        if (files.isEmpty || !mounted) return;
+        changed = await _fnovi.importFile(await files.single.readAsBytes());
+        if (!changed) throw const FormatException('Same FNOVI file');
+      } else {
+        changed = await _fnovi.update();
+      }
+      if (!mounted) return;
+      setState(() {
+        _fnoviNewDate = null;
+        _rebuildPlaces();
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        muffinToast(
+          kind: BauToastKind.success,
+          content: Text(changed ? l10n.fnoviUpdateSuccess : l10n.fnoviNoUpdate),
+        ),
+      );
+      await _checkFnovi();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        muffinToast(
+          kind: BauToastKind.error,
+          content: Text(l10n.fnoviUpdateError),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _fnoviUpdating = false);
+    }
+  }
+
+  Widget _fnoviPanel() {
+    final snapshot = _fnovi.current;
+    final String date;
+    if (snapshot == null) {
+      date = _fnoviReady ? l10n.fnoviUnavailable : l10n.fnoviLoading;
+    } else if (snapshot.modified != null) {
+      date = '${l10n.fnoviUpdatedOn}: ${fmtDate(snapshot.modified!)}';
+    } else {
+      date = '${l10n.fnoviDownloadedOn}: ${fmtDate(snapshot.downloaded)}';
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Divider(),
+        Row(
+          children: [
+            Expanded(
+              child: InkWell(
+                onTap: () => _openUrl(
+                  Uri.parse(
+                    'https://www.struttureveterinarie.it/?q=navigatori',
+                  ),
+                ),
+                child: Text(
+                  date,
+                  style: BauDesign.body.copyWith(
+                    fontSize: 12,
+                    color: BauDesign.action,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+            ),
+            if (_fnoviNewDate != null) ...[
+              const SizedBox(width: 6),
+              Flexible(
+                child: TextButton(
+                  onPressed: _fnoviUpdating ? null : () => _updateFnovi(),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    minimumSize: const Size(0, 40),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          _fnoviUpdating
+                              ? Icons.hourglass_top_rounded
+                              : Icons.refresh_rounded,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          _fnoviUpdating ? l10n.fnoviLoading : l10n.fnoviUpdate,
+                          style: BauDesign.body.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (_fnoviReady &&
+            _fnoviNewDate == null &&
+            (_fnoviChecking || _fnoviCheckFailed))
+          Text(
+            _fnoviChecking ? l10n.fnoviChecking : l10n.fnoviCheckFailed,
+            style: BauDesign.body.copyWith(fontSize: 12),
+          ),
+        if (_fnoviNewDate != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            '${l10n.fnoviNewFile}: ${fmtDate(_fnoviNewDate!)}',
+            style: BauDesign.body.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 6),
+          const SizedBox(height: 4),
+          Text(
+            l10n.fnoviManualHelp,
+            style: BauDesign.body.copyWith(fontSize: 12),
+          ),
+          Wrap(
+            children: [
+              TextButton(
+                onPressed: _fnoviUpdating
+                    ? null
+                    : () => _openUrl(fnoviDownloadUri),
+                child: Text(l10n.fnoviDownload),
+              ),
+              TextButton(
+                onPressed: _fnoviUpdating
+                    ? null
+                    : () => _updateFnovi(importFile: true),
+                child: Text(l10n.fnoviImport),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  @override
   void dispose() {
     _viewportDebounce?.cancel();
     _query.dispose();
     _maps.dispose();
+    _fnovi.dispose();
     super.dispose();
   }
 
@@ -121,6 +341,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
       _center = null;
       _fallbackZoom = 12;
       _places = [];
+      _osmPlaces = [];
     });
     try {
       final center = widget.locator != null
@@ -184,11 +405,12 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
     _pendingArea = null;
     setState(() {
       _area = area;
-      _places = _places.where(area.contains).toList();
+      _osmPlaces = _osmPlaces.where(area.contains).toList();
       _error = area.radius > 50
           ? l10n.msgIngrandisciLaMappaPerCercareLeStrutture
           : null;
       _busy = area.radius <= 50;
+      _rebuildPlaces();
     });
     if (area.radius > 50) {
       return;
@@ -211,7 +433,10 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
     var osmFailed = false;
     void publish() {
       if (!mounted || revision != _generation) return;
-      setState(() => _places = osm.where(area.contains).toList());
+      setState(() {
+        if (!osmFailed) _osmPlaces = osm.where(area.contains).toList();
+        _rebuildPlaces();
+      });
     }
 
     try {
@@ -244,7 +469,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
   }
 
   Future<bool> _assign(VetPlace place) async {
-    if (_saving) return false;
+    if (_saving || !place.canAssign) return false;
     final store = context.read<AppStore>();
     final name = place.name.isEmpty ? l10n.msgVeterinario : place.name;
     final confirmed = await showDialog<bool>(
@@ -370,9 +595,22 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  p.name.isEmpty ? l10n.msgVeterinario : p.name,
-                  style: BauDesign.title.copyWith(fontSize: 17),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      p.name.isEmpty ? l10n.msgVeterinario : p.name,
+                      style: BauDesign.title.copyWith(fontSize: 17),
+                    ),
+                    if (p.fnovi)
+                      Text(
+                        p.isFnoviOnly ? 'FNOVI' : 'FNOVI · OpenStreetMap',
+                        style: BauDesign.body.copyWith(
+                          fontSize: 11,
+                          color: BauDesign.action,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
@@ -404,7 +642,9 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
             ),
           _info(
             Icons.place_outlined,
-            p.address.isEmpty ? l10n.msgIndirizzoNonDisponibile : p.address,
+            p.address.trim().isEmpty
+                ? 'Lat. ${p.lat} · Long. ${p.lon}'
+                : p.address,
           ),
           if (p.hours.isNotEmpty)
             _info(Icons.schedule, '${l10n.msgOrari}: ${p.hours}'),
@@ -435,19 +675,20 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                 tooltip: l10n.msgNavigazione,
                 onTap: () => openVetNavigation(context, p.destination),
               ),
-              _VetCardAction(
-                icon: Icons.pets_rounded,
-                tooltip: l10n.msgImpostaVeterinarioPerTutti,
-                primary: true,
-                onTap: _saving
-                    ? null
-                    : () async {
-                        final ok = await _assign(p);
-                        if (ok && closeOnAssign && mounted) {
-                          Navigator.of(context).pop();
-                        }
-                      },
-              ),
+              if (p.canAssign)
+                _VetCardAction(
+                  icon: Icons.pets_rounded,
+                  tooltip: l10n.msgImpostaVeterinarioPerTutti,
+                  primary: true,
+                  onTap: _saving
+                      ? null
+                      : () async {
+                          final ok = await _assign(p);
+                          if (ok && closeOnAssign && mounted) {
+                            Navigator.of(context).pop();
+                          }
+                        },
+                ),
             ],
           ),
         ],
@@ -504,6 +745,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                 label: l10n.msgCerca,
                 onTap: _locating ? null : _search,
               ),
+              _fnoviPanel(),
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
@@ -517,10 +759,7 @@ class _NearbyVetsScreenState extends State<NearbyVetsScreen> {
                   TextSpan(
                     style: BauDesign.body.copyWith(fontSize: 13),
                     children: [
-                      TextSpan(
-                        text:
-                            '${l10n.msgIRisultatiDipendonoDaiDatiOpenStreetMapTelefono} ',
-                      ),
+                      TextSpan(text: '${l10n.fnoviSourceInfo} '),
                       WidgetSpan(
                         alignment: PlaceholderAlignment.baseline,
                         baseline: TextBaseline.alphabetic,

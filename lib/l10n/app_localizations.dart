@@ -6827,6 +6827,96 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Confronto annuale'**
   String get healthReportComparison;
+
+  /// No description provided for @fnoviUpdatedOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati FNOVI aggiornati al'**
+  String get fnoviUpdatedOn;
+
+  /// No description provided for @fnoviDownloadedOn.
+  ///
+  /// In it, this message translates to:
+  /// **'File FNOVI acquisito il'**
+  String get fnoviDownloadedOn;
+
+  /// No description provided for @fnoviUpdate.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiorna File'**
+  String get fnoviUpdate;
+
+  /// No description provided for @fnoviLoading.
+  ///
+  /// In it, this message translates to:
+  /// **'Caricamento dati FNOVI…'**
+  String get fnoviLoading;
+
+  /// No description provided for @fnoviUnavailable.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati FNOVI non disponibili'**
+  String get fnoviUnavailable;
+
+  /// No description provided for @fnoviUpdateSuccess.
+  ///
+  /// In it, this message translates to:
+  /// **'Muffin ha aggiornato i dati FNOVI!'**
+  String get fnoviUpdateSuccess;
+
+  /// No description provided for @fnoviNoUpdate.
+  ///
+  /// In it, this message translates to:
+  /// **'Il file FNOVI è già aggiornato.'**
+  String get fnoviNoUpdate;
+
+  /// No description provided for @fnoviUpdateError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile aggiornare il file FNOVI. I dati disponibili sono stati conservati.'**
+  String get fnoviUpdateError;
+
+  /// No description provided for @fnoviDownload.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica OV2'**
+  String get fnoviDownload;
+
+  /// No description provided for @fnoviImport.
+  ///
+  /// In it, this message translates to:
+  /// **'Importa OV2'**
+  String get fnoviImport;
+
+  /// No description provided for @fnoviManualHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Se il download diretto non riesce, scarica il file e importalo qui.'**
+  String get fnoviManualHelp;
+
+  /// No description provided for @fnoviSourceInfo.
+  ///
+  /// In it, this message translates to:
+  /// **'Risultati da FNOVI e OpenStreetMap.'**
+  String get fnoviSourceInfo;
+
+  /// No description provided for @fnoviChecking.
+  ///
+  /// In it, this message translates to:
+  /// **'Verifica aggiornamenti…'**
+  String get fnoviChecking;
+
+  /// No description provided for @fnoviCheckFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile verificare gli aggiornamenti.'**
+  String get fnoviCheckFailed;
+
+  /// No description provided for @fnoviNewFile.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo file disponibile del'**
+  String get fnoviNewFile;
 }
 
 class _AppLocalizationsDelegate

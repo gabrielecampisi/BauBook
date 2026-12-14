@@ -18,10 +18,18 @@ class VetPlace {
     this.mobile,
     this.hours,
     this.lat,
-    this.lon,
-  );
+    this.lon, {
+    this.fnovi = false,
+  });
   final String id, name, address, phone, mobile, hours;
   final double lat, lon;
+  final bool fnovi;
+  bool get isFnoviOnly => fnovi && id.startsWith('fnovi:');
+  bool get canAssign =>
+      !isFnoviOnly &&
+      (address.trim().isNotEmpty ||
+          phone.trim().isNotEmpty ||
+          mobile.trim().isNotEmpty);
   String get destination => '$lat,$lon';
   String get savedAddress => address.isEmpty ? destination : address;
   static VetPlace? fromOsm(Map<String, dynamic> item) {

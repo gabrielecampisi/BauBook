@@ -2017,5 +2017,20 @@
   "healthReportExportExcel": "Esporta Excel (.xlsx)",
   "healthReportExportPrivacy": "Nessun recapito del proprietario o allegato. Il PDF rispetta le esclusioni dal libretto.",
   "healthReportCurrentScope": "Terapie attive e scadenze sono riferite a oggi, indipendentemente dal periodo selezionato.",
-  "healthReportComparison": "Confronto annuale"
+  "healthReportComparison": "Confronto annuale",
+  "fnoviUpdatedOn": "Dati FNOVI aggiornati al",
+  "fnoviDownloadedOn": "File FNOVI acquisito il",
+  "fnoviUpdate": "Aggiorna File",
+  "fnoviLoading": "Caricamento dati FNOVI…",
+  "fnoviUnavailable": "Dati FNOVI non disponibili",
+  "fnoviUpdateSuccess": "Muffin ha aggiornato i dati FNOVI!",
+  "fnoviNoUpdate": "Il file FNOVI è già aggiornato.",
+  "fnoviUpdateError": "Impossibile aggiornare il file FNOVI. I dati disponibili sono stati conservati.",
+  "fnoviDownload": "Scarica OV2",
+  "fnoviImport": "Importa OV2",
+  "fnoviManualHelp": "Se il download diretto non riesce, scarica il file e importalo qui.",
+  "fnoviSourceInfo": "Risultati da FNOVI e OpenStreetMap.",
+  "fnoviChecking": "Verifica aggiornamenti…",
+  "fnoviCheckFailed": "Impossibile verificare gli aggiornamenti.",
+  "fnoviNewFile": "Nuovo file disponibile del"
 }

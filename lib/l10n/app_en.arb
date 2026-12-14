@@ -1124,5 +1124,20 @@
   "healthReportExportExcel": "Export Excel (.xlsx)",
   "healthReportExportPrivacy": "No owner contact details or attachments. The PDF respects exclusions from the health record.",
   "healthReportCurrentScope": "Active therapies and deadlines refer to today, regardless of the selected period.",
-  "healthReportComparison": "Year-on-year comparison"
+  "healthReportComparison": "Year-on-year comparison",
+  "fnoviUpdatedOn": "FNOVI data updated on",
+  "fnoviDownloadedOn": "FNOVI file acquired on",
+  "fnoviUpdate": "Update file",
+  "fnoviLoading": "Loading FNOVI data…",
+  "fnoviUnavailable": "FNOVI data unavailable",
+  "fnoviUpdateSuccess": "Muffin has updated the FNOVI data!",
+  "fnoviNoUpdate": "The FNOVI file is already up to date.",
+  "fnoviUpdateError": "Could not update the FNOVI file. Available data has been kept.",
+  "fnoviDownload": "Download OV2",
+  "fnoviImport": "Import OV2",
+  "fnoviManualHelp": "If the direct download fails, download the file and import it here.",
+  "fnoviSourceInfo": "Results from FNOVI and OpenStreetMap.",
+  "fnoviChecking": "Checking for updates…",
+  "fnoviCheckFailed": "Unable to check for updates.",
+  "fnoviNewFile": "New file available dated"
 }

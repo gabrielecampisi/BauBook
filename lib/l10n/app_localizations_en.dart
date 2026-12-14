@@ -4052,4 +4052,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthReportComparison => 'Year-on-year comparison';
+
+  @override
+  String get fnoviUpdatedOn => 'FNOVI data updated on';
+
+  @override
+  String get fnoviDownloadedOn => 'FNOVI file acquired on';
+
+  @override
+  String get fnoviUpdate => 'Update file';
+
+  @override
+  String get fnoviLoading => 'Loading FNOVI data…';
+
+  @override
+  String get fnoviUnavailable => 'FNOVI data unavailable';
+
+  @override
+  String get fnoviUpdateSuccess => 'Muffin has updated the FNOVI data!';
+
+  @override
+  String get fnoviNoUpdate => 'The FNOVI file is already up to date.';
+
+  @override
+  String get fnoviUpdateError =>
+      'Could not update the FNOVI file. Available data has been kept.';
+
+  @override
+  String get fnoviDownload => 'Download OV2';
+
+  @override
+  String get fnoviImport => 'Import OV2';
+
+  @override
+  String get fnoviManualHelp =>
+      'If the direct download fails, download the file and import it here.';
+
+  @override
+  String get fnoviSourceInfo => 'Results from FNOVI and OpenStreetMap.';
+
+  @override
+  String get fnoviChecking => 'Checking for updates…';
+
+  @override
+  String get fnoviCheckFailed => 'Unable to check for updates.';
+
+  @override
+  String get fnoviNewFile => 'New file available dated';
 }
