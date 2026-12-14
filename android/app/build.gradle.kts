@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "it.baubook.col"
+        applicationId = "it.baubook.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

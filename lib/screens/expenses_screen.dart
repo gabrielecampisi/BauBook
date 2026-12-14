@@ -13,7 +13,7 @@ import 'dog_detail_screen.dart' show typeIcon;
 import '../l10n.dart';
 
 class ExpensesScreen extends StatelessWidget {
-  /// Se null mostra il totale di tutti gli animali.
+  /// Se null mostra il totale di tutti gli animali, riservato a Plus.
   final Dog? dog;
   const ExpensesScreen({super.key, this.dog});
 
@@ -27,7 +27,16 @@ class ExpensesScreen extends StatelessWidget {
   Widget _buildExpenses(BuildContext context, bool plus) {
     final store = context.watch<AppStore>();
     final palette = BauPalette.of(context);
-    final d = !plus || dog == null
+    if (!plus && dog == null) {
+      return Scaffold(
+        appBar: BauAppBar(title: l10n.msgLeMieSpese),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: BauPanel(child: Text(l10n.plusAccessRequired)),
+        ),
+      );
+    }
+    final d = dog == null
         ? null
         : store.dogs.firstWhere((x) => x.id == dog!.id, orElse: () => dog!);
     final owners = <Entry, Dog>{

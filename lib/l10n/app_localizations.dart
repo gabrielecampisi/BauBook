@@ -5607,7 +5607,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthReportDescription.
   ///
   /// In it, this message translates to:
-  /// **'Statistiche delle schede sanitarie, scadenze ed esportazione CSV per Excel.'**
+  /// **'Dashboard sanitaria, andamento del peso, monitoraggio delle terapie, scadenze ed esportazione PDF, Excel e CSV.'**
   String get healthReportDescription;
 
   /// No description provided for @healthReportAllCategories.
@@ -6423,7 +6423,7 @@ abstract class AppLocalizations {
   /// No description provided for @plusInfoFreeNote.
   ///
   /// In it, this message translates to:
-  /// **'Tutto ciò che usi oggi in BauBook resta gratuito.'**
+  /// **'BauBook Free resta disponibile gratuitamente.'**
   String get plusInfoFreeNote;
 
   /// No description provided for @plusAvailableAndroidOnly.
@@ -6635,6 +6635,198 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'terapie completate'**
   String get widgetTherapyProgress;
+
+  /// No description provided for @plusCompareVersions.
+  ///
+  /// In it, this message translates to:
+  /// **'Confronta le versioni'**
+  String get plusCompareVersions;
+
+  /// No description provided for @plusCompareFeature.
+  ///
+  /// In it, this message translates to:
+  /// **'Funzionalità'**
+  String get plusCompareFeature;
+
+  /// No description provided for @plusCompareFreePrice.
+  ///
+  /// In it, this message translates to:
+  /// **'Gratuita'**
+  String get plusCompareFreePrice;
+
+  /// No description provided for @plusCompareIncluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Inclusa'**
+  String get plusCompareIncluded;
+
+  /// No description provided for @plusCompareNotIncluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Non inclusa'**
+  String get plusCompareNotIncluded;
+
+  /// No description provided for @plusCompareUnlimitedPets.
+  ///
+  /// In it, this message translates to:
+  /// **'Animali senza limiti'**
+  String get plusCompareUnlimitedPets;
+
+  /// No description provided for @plusCompareHealthBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Libretto sanitario e promemoria'**
+  String get plusCompareHealthBook;
+
+  /// No description provided for @plusCompareWeightAttachments.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso, analisi e allegati'**
+  String get plusCompareWeightAttachments;
+
+  /// No description provided for @plusCompareIndividualExpenses.
+  ///
+  /// In it, this message translates to:
+  /// **'Riepilogo spese per animale'**
+  String get plusCompareIndividualExpenses;
+
+  /// No description provided for @plusCompareAllExpenses.
+  ///
+  /// In it, this message translates to:
+  /// **'Totale spese di tutti gli animali'**
+  String get plusCompareAllExpenses;
+
+  /// No description provided for @plusCompareExpenseDetails.
+  ///
+  /// In it, this message translates to:
+  /// **'Dettaglio e statistiche spese'**
+  String get plusCompareExpenseDetails;
+
+  /// No description provided for @plusCompareThemes.
+  ///
+  /// In it, this message translates to:
+  /// **'Temi, colori e sfondi personalizzati'**
+  String get plusCompareThemes;
+
+  /// No description provided for @plusCompareAndroidWidgets.
+  ///
+  /// In it, this message translates to:
+  /// **'Widget (solo Android)'**
+  String get plusCompareAndroidWidgets;
+
+  /// No description provided for @healthReportActiveTherapies.
+  ///
+  /// In it, this message translates to:
+  /// **'Terapie attive'**
+  String get healthReportActiveTherapies;
+
+  /// No description provided for @healthReportTherapyDays.
+  ///
+  /// In it, this message translates to:
+  /// **'Giornate di terapia programmate'**
+  String get healthReportTherapyDays;
+
+  /// No description provided for @healthReportConfirmedDays.
+  ///
+  /// In it, this message translates to:
+  /// **'Giornate confermate'**
+  String get healthReportConfirmedDays;
+
+  /// No description provided for @healthReportUnconfirmedDays.
+  ///
+  /// In it, this message translates to:
+  /// **'Giornate non confermate'**
+  String get healthReportUnconfirmedDays;
+
+  /// No description provided for @healthReportAdherenceNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Conteggio per terapia e giorno, sulla base della programmazione registrata. Non verifica le singole dosi.'**
+  String get healthReportAdherenceNote;
+
+  /// No description provided for @healthReportTimeline.
+  ///
+  /// In it, this message translates to:
+  /// **'Cronologia sanitaria'**
+  String get healthReportTimeline;
+
+  /// No description provided for @healthReportWeightMin.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso minimo'**
+  String get healthReportWeightMin;
+
+  /// No description provided for @healthReportWeightMax.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso massimo'**
+  String get healthReportWeightMax;
+
+  /// No description provided for @healthReportWeightChange.
+  ///
+  /// In it, this message translates to:
+  /// **'Variazione del peso'**
+  String get healthReportWeightChange;
+
+  /// No description provided for @healthReportPreviousPeriod.
+  ///
+  /// In it, this message translates to:
+  /// **'Stesso periodo dell’anno precedente'**
+  String get healthReportPreviousPeriod;
+
+  /// No description provided for @healthReportNext7.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossimi 7 giorni'**
+  String get healthReportNext7;
+
+  /// No description provided for @healthReportNext15.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossimi 15 giorni'**
+  String get healthReportNext15;
+
+  /// No description provided for @healthReportDateRange.
+  ///
+  /// In it, this message translates to:
+  /// **'Intervallo di date'**
+  String get healthReportDateRange;
+
+  /// No description provided for @healthReportFullYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Intero anno'**
+  String get healthReportFullYear;
+
+  /// No description provided for @healthReportExportPdf.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta PDF'**
+  String get healthReportExportPdf;
+
+  /// No description provided for @healthReportExportExcel.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta Excel (.xlsx)'**
+  String get healthReportExportExcel;
+
+  /// No description provided for @healthReportExportPrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun recapito del proprietario o allegato. Il PDF rispetta le esclusioni dal libretto.'**
+  String get healthReportExportPrivacy;
+
+  /// No description provided for @healthReportCurrentScope.
+  ///
+  /// In it, this message translates to:
+  /// **'Terapie attive e scadenze sono riferite a oggi, indipendentemente dal periodo selezionato.'**
+  String get healthReportCurrentScope;
+
+  /// No description provided for @healthReportComparison.
+  ///
+  /// In it, this message translates to:
+  /// **'Confronto annuale'**
+  String get healthReportComparison;
 }
 
 class _AppLocalizationsDelegate

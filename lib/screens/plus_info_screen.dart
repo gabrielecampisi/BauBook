@@ -5,6 +5,7 @@ import '../bau_design.dart';
 import '../l10n.dart';
 import '../premium_purchases.dart';
 import 'premium_screen.dart';
+import 'plus_comparison_screen.dart';
 import 'settings_layout.dart';
 
 /// Pagina informativa per chi non ha ancora acquistato BauBook Plus.
@@ -92,6 +93,7 @@ class PlusInfoScreen extends StatelessWidget {
               asset: 'assets/muffin_home.webp',
               size: 128 * scale,
               visibleBottom: .99,
+              muffinOffset: 7,
               child: BauPanel(
                 key: const ValueKey('plus-info-intro'),
                 color: const Color(0xffffefd3),
@@ -177,6 +179,10 @@ class PlusInfoScreen extends StatelessWidget {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 8),
+                    const CompareVersionsButton(
+                      key: ValueKey('plus-info-compare'),
+                    ),
                   ],
                 ),
               ),

@@ -7,6 +7,7 @@ import '../bau_design.dart';
 import '../l10n.dart';
 import '../premium_purchases.dart';
 import 'settings_layout.dart';
+import 'plus_comparison_screen.dart';
 import 'plus_expenses_screen.dart';
 import 'plus_appearance_screen.dart';
 import 'plus_health_screen.dart';
@@ -32,7 +33,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
     super.initState();
     // Su iOS il prodotto Plus non è ancora configurato; sul web non esiste
     // uno store: in entrambi i casi nessuna query.
-    if (storeSupported && !plusAndroidOnly) purchases.refresh();
+    if (storeSupported && !plusAndroidOnly && !purchases.plusAccess) {
+      purchases.refresh();
+    }
   }
 
   @override
@@ -81,6 +84,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     !purchases.loading &&
                     purchases.product == null)
                   Text(l10n.premiumUnavailable),
+                const SizedBox(height: 10),
+                const CompareVersionsButton(key: ValueKey('premium-compare')),
               ],
             ),
           ),

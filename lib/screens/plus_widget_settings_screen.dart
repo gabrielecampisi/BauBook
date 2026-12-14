@@ -77,11 +77,7 @@ class PlusWidgetSettingsScreen extends StatelessWidget {
                           for (final (kind, muffin) in _kinds)
                             SizedBox(
                               width: cardWidth,
-                              height:
-                                  (kind == 'deadlines' || kind == 'therapy'
-                                      ? 230
-                                      : 180) *
-                                  scale,
+                              height: (kind == 'muffin' ? 200 : 260) * scale,
                               child: RepaintBoundary(
                                 key: ValueKey('widget-preview-$kind'),
                                 child: _WidgetPreview(
@@ -228,7 +224,7 @@ class _WidgetPreview extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 5 * scale, horizontal: 5 * scale),
       decoration: BoxDecoration(
-        color: accent,
+        color: kind == 'muffin' ? accent : palette.secondaryPanel,
         borderRadius: BorderRadius.circular(18 * scale),
       ),
       child: Text(
@@ -236,25 +232,35 @@ class _WidgetPreview extends StatelessWidget {
         textAlign: TextAlign.center,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: style(12, palette.accentInk, bold: true),
+        style: style(
+          13,
+          kind == 'muffin' ? palette.accentInk : palette.secondaryInk,
+          bold: true,
+        ),
       ),
     );
     Widget tile(int index, bool statistics) {
       final (key, icon) = (statistics ? _statTiles : _quickActions)[index];
-      final color = index.isEven ? palette.secondaryPanel : accent;
-      final fg = index.isEven ? palette.secondaryInk : palette.accentInk;
+      final color = switch (index) {
+        0 => palette.secondaryPanel,
+        1 => Color.lerp(palette.panel, accent, .17)!,
+        2 => Color.lerp(palette.secondaryPanel, palette.panel, .32)!,
+        _ => Color.lerp(palette.panel, accent, .09)!,
+      };
+      final fg = BauPalette.foregroundFor(color, preferred: ink);
+      final iconInk = BauPalette.foregroundFor(color, preferred: accent);
       return Expanded(
         child: Container(
-          height: 53 * scale,
+          height: double.infinity,
           padding: EdgeInsets.all(5 * scale),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(12 * scale),
+            borderRadius: BorderRadius.circular(16 * scale),
           ),
           child: statistics
               ? Row(
                   children: [
-                    Icon(icon, color: fg, size: 22 * scale),
+                    Icon(icon, color: iconInk, size: 31 * scale),
                     SizedBox(width: 5 * scale),
                     Expanded(
                       child: Column(
@@ -263,14 +269,14 @@ class _WidgetPreview extends StatelessWidget {
                         children: [
                           Text(
                             stats?[index]?.toString() ?? '—',
-                            style: style(19, fg, bold: true),
+                            style: style(24, fg, bold: true),
                           ),
                           Flexible(
                             child: Text(
                               label(key),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: style(10, fg),
+                              style: style(11, fg),
                             ),
                           ),
                         ],
@@ -281,14 +287,14 @@ class _WidgetPreview extends StatelessWidget {
               : Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(icon, color: fg, size: 21 * scale),
+                    Icon(icon, color: iconInk, size: 32 * scale),
                     Flexible(
                       child: Text(
                         label(key),
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: style(11, fg, bold: true),
+                        style: style(13, fg, bold: true),
                       ),
                     ),
                   ],
@@ -324,67 +330,133 @@ class _WidgetPreview extends StatelessWidget {
       final path = photoPaths[row['id']];
       Widget placeholder() =>
           Icon(Icons.pets, color: palette.secondaryInk, size: 19 * scale);
-      return Padding(
-        padding: EdgeInsets.symmetric(vertical: 2 * scale),
-        child: Row(
+      final statusIcon = switch (status) {
+        'completed' => Icons.check_circle_outline,
+        'late' => Icons.error_outline,
+        _ => Icons.schedule,
+      };
+      Widget avatar(double size) => Container(
+        width: size * scale,
+        height: size * scale,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: palette.secondaryPanel,
+        ),
+        child: ClipOval(
+          child: !kIsWeb && path != null
+              ? Image.file(
+                  File(path),
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => placeholder(),
+                )
+              : placeholder(),
+        ),
+      );
+      Widget badgeChip(String value, double width) => Container(
+        width: width * scale,
+        padding: EdgeInsets.symmetric(
+          horizontal: 3 * scale,
+          vertical: 6 * scale,
+        ),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(11 * scale),
+        ),
+        child: Text(
+          value,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: style(12, fg, bold: true),
+        ),
+      );
+      Widget description() => Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 30 * scale,
-              height: 30 * scale,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: palette.secondaryPanel,
-              ),
-              child: ClipOval(
-                child: !kIsWeb && path != null
-                    ? Image.file(
-                        File(path),
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => placeholder(),
-                      )
-                    : placeholder(),
-              ),
+            Text(
+              row['name'] as String? ?? row['title'] as String? ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style(14, ink, bold: true),
             ),
-            SizedBox(width: 5 * scale),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    row['name'] as String? ?? row['title'] as String? ?? '',
-                    style: style(13, ink, bold: true),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    [
-                      row['description'] as String? ?? '',
-                      if (!therapy) row['relative'] as String? ?? '',
-                    ].where((s) => s.isNotEmpty).join(' · '),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: style(11, ink),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: 3 * scale),
-            Container(
-              width: 80 * scale,
-              padding: EdgeInsets.all(4 * scale),
-              decoration: BoxDecoration(
-                color: bg,
-                borderRadius: BorderRadius.circular(9 * scale),
-              ),
-              child: Text(
-                therapy ? '$badge\n${label(status)}' : badge,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: style(10, fg, bold: true),
-              ),
+            Text(
+              [
+                row['description'] as String? ?? '',
+                if (!therapy) row['relative'] as String? ?? '',
+              ].where((v) => v.isNotEmpty).join(' · '),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: style(11, ink),
             ),
           ],
+        ),
+      );
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 4 * scale),
+        child: LayoutBuilder(
+          builder: (_, box) {
+            final split = therapy && box.maxWidth >= 218 * scale;
+            return Row(
+              children: [
+                if (split) ...[
+                  badgeChip(badge, 47),
+                  SizedBox(width: 5 * scale),
+                ],
+                if (therapy)
+                  avatar(34)
+                else
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      avatar(42),
+                      Positioned(
+                        bottom: -1,
+                        right: -1,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: bg,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: palette.panel,
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Icon(statusIcon, color: fg, size: 16 * scale),
+                        ),
+                      ),
+                    ],
+                  ),
+                SizedBox(width: 6 * scale),
+                description(),
+                SizedBox(width: 4 * scale),
+                if (split)
+                  SizedBox(
+                    width: 66 * scale,
+                    child: Column(
+                      children: [
+                        Icon(statusIcon, color: fg, size: 17 * scale),
+                        Text(
+                          label(status),
+                          style: style(
+                            10,
+                            BauPalette.foregroundFor(
+                              palette.panel,
+                              preferred: fg,
+                            ),
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  badgeChip(therapy ? '$badge\n${label(status)}' : badge, 76),
+              ],
+            );
+          },
         ),
       );
     }
@@ -393,30 +465,40 @@ class _WidgetPreview extends StatelessWidget {
         ? Row(
             children: [
               Expanded(
-                flex: 2,
-                child: Image.asset(muffin, fit: BoxFit.contain),
+                flex: 5,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Image.asset(muffin, fit: BoxFit.contain),
+                ),
               ),
               SizedBox(width: 6 * scale),
               Expanded(
-                flex: 3,
+                flex: 6,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label(kind), style: style(18, ink, bold: true)),
+                    Row(
+                      children: [
+                        Icon(Icons.favorite, color: accent, size: 20 * scale),
+                        SizedBox(width: 5 * scale),
+                        Text(label(kind), style: style(19, ink, bold: true)),
+                      ],
+                    ),
                     SizedBox(height: 4 * scale),
                     Flexible(
                       child: Container(
-                        padding: EdgeInsets.all(6 * scale),
+                        padding: EdgeInsets.all(9 * scale),
                         decoration: BoxDecoration(
                           color: palette.secondaryPanel,
-                          borderRadius: BorderRadius.circular(14 * scale),
+                          borderRadius: BorderRadius.circular(20 * scale),
                         ),
                         child: Text(
                           label(message),
+                          textAlign: TextAlign.center,
                           maxLines: 5,
                           overflow: TextOverflow.ellipsis,
-                          style: style(13, palette.secondaryInk),
+                          style: style(14, palette.secondaryInk),
                         ),
                       ),
                     ),
@@ -430,58 +512,66 @@ class _WidgetPreview extends StatelessWidget {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 8 * scale,
-                  vertical: 4 * scale,
-                ),
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(12 * scale),
-                    topRight: Radius.circular(12 * scale),
-                    bottomLeft: Radius.circular(5 * scale),
-                    bottomRight: Radius.circular(16 * scale),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        label(kind),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: style(17, palette.accentInk, bold: true),
-                      ),
+              Row(
+                children: [
+                  Container(
+                    width: 38 * scale,
+                    height: 38 * scale,
+                    decoration: BoxDecoration(
+                      color: palette.secondaryPanel,
+                      borderRadius: BorderRadius.circular(12 * scale),
                     ),
-                    Icon(
+                    child: Icon(
                       switch (kind) {
                         'therapy' => Icons.medication_outlined,
-                        'stats' => Icons.pets,
-                        _ => Icons.event_available,
+                        'stats' => Icons.bar_chart_rounded,
+                        'quick' => Icons.bolt_rounded,
+                        _ => Icons.calendar_month_rounded,
                       },
-                      color: palette.accentInk,
+                      color: BauPalette.foregroundFor(
+                        palette.secondaryPanel,
+                        preferred: accent,
+                      ),
                       size: 25 * scale,
                     ),
-                  ],
-                ),
+                  ),
+                  SizedBox(width: 8 * scale),
+                  Expanded(
+                    child: Text(
+                      label(kind),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: style(17, ink, bold: true),
+                    ),
+                  ),
+                  Image.asset(
+                    muffin,
+                    width: 31 * scale,
+                    height: 34 * scale,
+                    fit: BoxFit.contain,
+                  ),
+                ],
               ),
               SizedBox(height: 4 * scale),
               if (kind == 'quick' || kind == 'stats') ...[
-                Row(
-                  children: [
-                    tile(0, kind == 'stats'),
-                    SizedBox(width: 5 * scale),
-                    tile(1, kind == 'stats'),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      tile(0, kind == 'stats'),
+                      SizedBox(width: 7 * scale),
+                      tile(1, kind == 'stats'),
+                    ],
+                  ),
                 ),
-                SizedBox(height: 5 * scale),
-                Row(
-                  children: [
-                    tile(2, kind == 'stats'),
-                    SizedBox(width: 5 * scale),
-                    tile(3, kind == 'stats'),
-                  ],
+                SizedBox(height: 7 * scale),
+                Expanded(
+                  child: Row(
+                    children: [
+                      tile(2, kind == 'stats'),
+                      SizedBox(width: 7 * scale),
+                      tile(3, kind == 'stats'),
+                    ],
+                  ),
                 ),
               ] else ...[
                 Text(
@@ -499,7 +589,7 @@ class _WidgetPreview extends StatelessWidget {
                           ? 0
                           : ((section?['done'] as int? ?? 0) /
                                 (section?['count'] as int)),
-                      minHeight: 5 * scale,
+                      minHeight: 7 * scale,
                       color: accent,
                       backgroundColor: palette.secondaryPanel,
                     ),
@@ -543,7 +633,10 @@ class _WidgetPreview extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.panel,
           borderRadius: BorderRadius.circular(corner),
-          border: Border.all(color: Colors.white, width: 2),
+          border: Border.all(
+            color: Color.lerp(palette.panel, palette.panelInk, .12)!,
+            width: 1,
+          ),
         ),
         padding: EdgeInsets.fromLTRB(
           12 * scale,

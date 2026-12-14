@@ -4,6 +4,7 @@ import '../bau_design.dart';
 import '../home_layout.dart';
 import '../l10n.dart';
 import '../models.dart';
+import '../premium_purchases.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../utils.dart';
@@ -33,7 +34,7 @@ String _when(DateTime date) {
 }
 
 /// Box sotto le statistiche della home: promemoria di Muffin, prossime
-/// attività e spese recenti. Ogni box sparisce se non ha dati reali.
+/// attività e spese recenti (Plus). Ogni box sparisce se non ha dati reali.
 class HomeBoxes extends StatelessWidget {
   final AppStore store;
   final bool wide;
@@ -60,7 +61,8 @@ class HomeBoxes extends StatelessWidget {
     final year = <String, double>{};
     var any = false;
     final yearAgo = DateTime(now.year - 1, now.month, now.day);
-    for (final d in store.dogs) {
+    for (final d
+        in PremiumPurchases.instance.plusAccess ? store.dogs : const <Dog>[]) {
       for (final e in d.entries) {
         if (e.cost == null || e.cost! <= 0) continue;
         any = true;

@@ -1083,7 +1083,7 @@ class _SummaryState extends State<_Summary> {
                 title: l10n.msgSpese,
                 subtitle: PremiumPurchases.instance.plusAccess
                     ? l10n.plusExpenseDescription
-                    : l10n.plusAllAnimals,
+                    : l10n.msgTotaleSpeso,
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => ExpensesScreen(dog: dog)),

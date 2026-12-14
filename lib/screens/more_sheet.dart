@@ -436,8 +436,6 @@ class _MoreSheet extends StatelessWidget {
     listenable: PremiumPurchases.instance,
     builder: (context, _) {
       final purchases = PremiumPurchases.instance;
-      final showPlus =
-          plusMenuVisible || (!purchases.owned && !purchases.plusAccess);
       return SettingsPageLayout(
         title: l10n.msgImpostazioni,
         children: (width, scale) => [
@@ -493,31 +491,32 @@ class _MoreSheet extends StatelessWidget {
                 subtitle: l10n.msgSalvaORipristinaDatiEFoto,
                 onTap: () => _openScreen(context, const BackupScreen()),
               ),
-              if (showPlus)
-                _SettingsTile(
-                  scale: scale,
-                  key: const ValueKey('settings-plus'),
-                  icon: Icons.star_outline,
-                  colors: const [Color(0xffffdf54), Color(0xffefa307)],
-                  title: l10n.homePlusTitle,
-                  subtitle: plusMenuVisible
-                      ? (plusPreview
-                            ? l10n.plusWebPreview
-                            : l10n.premiumTestNotice)
-                      : plusAndroidOnly
-                      ? l10n.plusAvailableAndroidOnly
-                      : !storeSupported
-                      ? l10n.premiumOnlyMobile
-                      : l10n.plusInfoSettingsSubtitle,
-                  // Con Plus attivo la voce apre subito le funzioni; senza
-                  // acquisto apre la pagina informativa.
-                  onTap: () => _openScreen(
-                    context,
-                    purchases.plusAccess
-                        ? const PremiumScreen()
-                        : const PlusInfoScreen(),
-                  ),
+              _SettingsTile(
+                scale: scale,
+                key: const ValueKey('settings-plus'),
+                icon: Icons.star_outline,
+                colors: const [Color(0xffffdf54), Color(0xffefa307)],
+                title: l10n.homePlusTitle,
+                subtitle: purchases.owned
+                    ? l10n.premiumOwned
+                    : plusMenuVisible
+                    ? (plusPreview
+                          ? l10n.plusWebPreview
+                          : l10n.premiumTestNotice)
+                    : plusAndroidOnly
+                    ? l10n.plusAvailableAndroidOnly
+                    : !storeSupported
+                    ? l10n.premiumOnlyMobile
+                    : l10n.plusInfoSettingsSubtitle,
+                // Con Plus attivo la voce apre subito le funzioni; senza
+                // acquisto apre la pagina informativa.
+                onTap: () => _openScreen(
+                  context,
+                  purchases.plusAccess
+                      ? const PremiumScreen()
+                      : const PlusInfoScreen(),
                 ),
+              ),
               _SettingsTile(
                 scale: scale,
                 icon: Icons.cookie,

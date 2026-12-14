@@ -20,7 +20,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>BauBook Coll</string>
+	<string>BauBook</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -42,7 +42,7 @@
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Serve per aggiungere le scadenze al calendario del telefono.</string>
 	<key>CFBundleName</key>
-	<string>BauBook Coll</string>
+	<string>BauBook</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

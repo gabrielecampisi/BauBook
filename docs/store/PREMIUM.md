@@ -4,19 +4,21 @@ BauBook Plus si vende con un acquisto unico non consumabile (`baubook_plus`)
 tramite Play Billing su Android e StoreKit su iOS. Il client interroga lo store
 per prezzo e disponibilità, riconosce acquisti e ripristini e ricorda
 localmente il diritto per continuare a funzionare offline e dopo un riavvio.
-Le funzioni Free restano invariate; il riepilogo spese totale resta gratuito,
-mentre filtro per animale e dettaglio sono Plus. Le donazioni sono separate.
+La versione Free include il riepilogo delle spese del singolo animale;
+il totale di tutti gli animali, il box Spese recenti e il dettaglio sono Plus.
+Le donazioni sono separate.
 
 ## Configurazione dello store
 
 1. Play Console: creare il prodotto con acquisto singolo `baubook_plus`
-   (non consumabile), con prezzo, descrizione e Paesi.
+   (non consumabile), con prezzo di riferimento per l’Italia di 2,99 € una tantum, descrizione e Paesi.
 2. App Store Connect: creare lo stesso identificativo `baubook_plus` come
    acquisto non consumabile nella sezione Acquisti in-app, con prezzo e
-   localizzazioni. Allegare la build a una versione dell'app.
+   localizzazioni. Impostare 2,99 € per l’Italia. Allegare la build a una versione dell'app.
 3. Le build pubbliche non hanno bisogno di flag: la voce «BauBook Plus» in
-   Impostazioni compare a chi non possiede l'acquisto e apre la pagina
-   informativa con il pulsante d'acquisto.
+   Impostazioni rimane sempre disponibile: prima dell’acquisto apre la pagina
+   informativa, dopo l’acquisto apre direttamente le funzioni Plus senza
+   mostrare il pulsante di acquisto.
 
    ```sh
    flutter build appbundle --release
@@ -33,6 +35,8 @@ l'avviso che le funzioni Plus sono al momento disponibili solo su Android e
 non avvia StoreKit. L'avviso è controllato da `plusAndroidOnly` in
 `lib/premium_purchases.dart`: dopo la configurazione iOS va rimosso (o reso
 condizionale alla disponibilità effettiva del prodotto).
+
+Il prezzo effettivo si configura nelle console degli store; l’app visualizza il prezzo localizzato restituito dallo store, senza un importo fisso nel codice.
 
 ## Prima della vendita effettiva
 
@@ -66,20 +70,23 @@ Non passare nessuno dei due flag alle build pubbliche: `BAUBOOK_PLUS_PREVIEW`
 sblocca le funzioni senza acquisto e `BAUBOOK_PREMIUM_TEST` mostra la nota di
 collaudo.
 
-## Roadmap Plus (3,99 € una tantum)
+## Roadmap Plus (2,99 € una tantum)
 
-Free conserva PDF standard, backup, allegati locali e riepilogo aggregato delle
-spese (totale complessivo e totali annuali di tutti gli animali). Il filtro per
-animale, dettaglio e raggruppamento per tipologia sono Plus. Nessun limite
+Free conserva PDF standard, backup, allegati locali e riepilogo delle spese
+del singolo animale (totale e totali annuali). Il totale di tutti gli animali,
+il box Spese recenti, il dettaglio e il raggruppamento per tipologia sono Plus. Nessun limite
 al numero di animali. Plus funziona localmente; Family è separato (sincronizzazione).
 Nessun OCR o album fotografico.
 
 - [x] Prodotto `baubook_plus`, acquisto in-app su Android e iOS.
 - [x] Statistiche spese aggiuntive: filtri per animale/anno/valuta, totali mensili,
   confronto tra totali annuali e media dei mesi con spese.
-- [x] Report sanitari avanzati: filtri per animale, anno e categoria,
-  registrazioni mensili, scadenze attuali ed esportazione CSV per Excel.
-  Il formato XLSX nativo resta da valutare.
+- [x] Report sanitari avanzati: filtri per animale, anno, intervallo di date e
+  categoria; indicatori, confronto con lo stesso periodo dell’anno precedente,
+  scadenze attuali, cronologia consultabile, andamento del peso per animale e
+  conferme giornaliere delle terapie. Esportazione locale CSV, XLSX con fogli
+  per categoria e PDF con grafici, logo e QR code. I report non formulano
+  diagnosi e non verificano le singole dosi; il PDF rispetta le esclusioni.
 - [x] Diario testuale e alimentazione per animale: note, pasti, quantità
   facoltativa, data/ora, filtri, riepilogo giornaliero e backup/ripristino.
   Nessuna modifica ai dati sanitari, nessun consiglio alimentare automatico.

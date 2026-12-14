@@ -3422,7 +3422,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get healthReportDescription =>
-      'Statistiche delle schede sanitarie, scadenze ed esportazione CSV per Excel.';
+      'Dashboard sanitaria, andamento del peso, monitoraggio delle terapie, scadenze ed esportazione PDF, Excel e CSV.';
 
   @override
   String get healthReportAllCategories => 'Tutte le categorie';
@@ -3856,7 +3856,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get plusInfoFreeNote =>
-      'Tutto ciò che usi oggi in BauBook resta gratuito.';
+      'BauBook Free resta disponibile gratuitamente.';
 
   @override
   String get plusAvailableAndroidOnly =>
@@ -3977,4 +3977,104 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get widgetTherapyProgress => 'terapie completate';
+
+  @override
+  String get plusCompareVersions => 'Confronta le versioni';
+
+  @override
+  String get plusCompareFeature => 'Funzionalità';
+
+  @override
+  String get plusCompareFreePrice => 'Gratuita';
+
+  @override
+  String get plusCompareIncluded => 'Inclusa';
+
+  @override
+  String get plusCompareNotIncluded => 'Non inclusa';
+
+  @override
+  String get plusCompareUnlimitedPets => 'Animali senza limiti';
+
+  @override
+  String get plusCompareHealthBook => 'Libretto sanitario e promemoria';
+
+  @override
+  String get plusCompareWeightAttachments => 'Peso, analisi e allegati';
+
+  @override
+  String get plusCompareIndividualExpenses => 'Riepilogo spese per animale';
+
+  @override
+  String get plusCompareAllExpenses => 'Totale spese di tutti gli animali';
+
+  @override
+  String get plusCompareExpenseDetails => 'Dettaglio e statistiche spese';
+
+  @override
+  String get plusCompareThemes => 'Temi, colori e sfondi personalizzati';
+
+  @override
+  String get plusCompareAndroidWidgets => 'Widget (solo Android)';
+
+  @override
+  String get healthReportActiveTherapies => 'Terapie attive';
+
+  @override
+  String get healthReportTherapyDays => 'Giornate di terapia programmate';
+
+  @override
+  String get healthReportConfirmedDays => 'Giornate confermate';
+
+  @override
+  String get healthReportUnconfirmedDays => 'Giornate non confermate';
+
+  @override
+  String get healthReportAdherenceNote =>
+      'Conteggio per terapia e giorno, sulla base della programmazione registrata. Non verifica le singole dosi.';
+
+  @override
+  String get healthReportTimeline => 'Cronologia sanitaria';
+
+  @override
+  String get healthReportWeightMin => 'Peso minimo';
+
+  @override
+  String get healthReportWeightMax => 'Peso massimo';
+
+  @override
+  String get healthReportWeightChange => 'Variazione del peso';
+
+  @override
+  String get healthReportPreviousPeriod =>
+      'Stesso periodo dell’anno precedente';
+
+  @override
+  String get healthReportNext7 => 'Prossimi 7 giorni';
+
+  @override
+  String get healthReportNext15 => 'Prossimi 15 giorni';
+
+  @override
+  String get healthReportDateRange => 'Intervallo di date';
+
+  @override
+  String get healthReportFullYear => 'Intero anno';
+
+  @override
+  String get healthReportExportPdf => 'Esporta PDF';
+
+  @override
+  String get healthReportExportExcel => 'Esporta Excel (.xlsx)';
+
+  @override
+  String get healthReportExportPrivacy =>
+      'Nessun recapito del proprietario o allegato. Il PDF rispetta le esclusioni dal libretto.';
+
+  @override
+  String get healthReportCurrentScope =>
+      'Terapie attive e scadenze sono riferite a oggi, indipendentemente dal periodo selezionato.';
+
+  @override
+  String get healthReportComparison => 'Confronto annuale';
 }

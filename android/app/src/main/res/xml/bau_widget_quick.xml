@@ -1,5 +1,5 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
- android:minWidth="250dp" android:minResizeWidth="200dp" android:targetCellWidth="4" android:minHeight="180dp" android:minResizeHeight="158dp" android:initialLayout="@layout/bau_widget_initial_quick"
+ android:minWidth="250dp" android:minResizeWidth="200dp" android:targetCellWidth="4" android:minHeight="200dp" android:targetCellHeight="3" android:minResizeHeight="158dp" android:initialLayout="@layout/bau_widget_initial_quick"
  android:previewImage="@drawable/bau_widget_preview_quick"
  android:previewLayout="@layout/bau_widget_preview_quick" android:resizeMode="horizontal|vertical"
  android:updatePeriodMillis="1800000" android:widgetCategory="home_screen" />

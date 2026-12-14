@@ -31,9 +31,9 @@ internal fun widgetListSection(snapshot: JSONObject, kind: String): JSONObject? 
 /// Liste scorrevoli dei widget animali, scadenze e terapie, dalla proiezione locale.
 class BauAnimalsWidgetService : RemoteViewsService() {
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory =
-        ListFactory(applicationContext, intent.getStringExtra("kind") ?: "animals")
+        ListFactory(applicationContext, intent.getStringExtra("kind") ?: "animals", intent.getBooleanExtra("wide", true))
 
-    private class ListFactory(private val context: Context, private val kind: String) : RemoteViewsFactory {
+    private class ListFactory(private val context: Context, private val kind: String, private val wide: Boolean) : RemoteViewsFactory {
         private var snapshot = JSONObject()
         private var rows: List<JSONObject> = emptyList()
         private var nameInk = 0xff51291d.toInt()
@@ -70,7 +70,8 @@ class BauAnimalsWidgetService : RemoteViewsService() {
 
         override fun getViewAt(position: Int): RemoteViews? {
             val row = rows.getOrNull(position) ?: return null
-            val views = RemoteViews(context.packageName, R.layout.bau_widget_animal_item)
+            val split = kind == "therapy" && wide
+            val views = RemoteViews(context.packageName, if (split) R.layout.bau_widget_therapy_item else R.layout.bau_widget_animal_item)
             val labels = snapshot.optJSONObject("labels") ?: JSONObject()
             val name = row.optString("name", row.optString("title"))
             val description = row.optString("description", row.optString("subtitle"))
@@ -88,7 +89,7 @@ class BauAnimalsWidgetService : RemoteViewsService() {
                 else -> "planned"
             } else when { days < 0 -> "late"; days <= 3 -> "scheduled"; else -> "completed" }
             val badge = row.optString("badge", row.optString("subtitle"))
-            val badgeText = if (therapy) "$badge\n${labels.optString(status)}" else badge
+            val badgeText = if (therapy && !split) "$badge\n${labels.optString(status)}" else badge
             val colors = when (status) {
                 "late" -> 0xffffdddd.toInt() to 0xff982621.toInt()
                 "scheduled" -> 0xffffe3bd.toInt() to 0xff884000.toInt()
@@ -101,7 +102,22 @@ class BauAnimalsWidgetService : RemoteViewsService() {
             views.setTextColor(R.id.bau_animal_sub, subInk)
             views.setTextViewText(R.id.bau_badge, badgeText)
             views.setTextColor(R.id.bau_badge, colors.second)
-            views.setImageViewBitmap(R.id.bau_badge_bg, BauWidgetProvider.surfaceBitmap(context, 84, 38, colors.first, 9f))
+            views.setImageViewBitmap(R.id.bau_badge_bg, BauWidgetProvider.surfaceBitmap(context, if (split) 52 else 84, 38, colors.first, 11f))
+            val statusIcon = when (status) {
+                "completed" -> R.drawable.bau_widget_ic_check
+                "late" -> R.drawable.bau_widget_ic_alert
+                else -> R.drawable.bau_widget_ic_clock
+            }
+            if (split) {
+                views.setTextViewText(R.id.bau_therapy_status, labels.optString(status))
+                views.setTextColor(R.id.bau_therapy_status, BauWidgetProvider.readable(snapshot.optJSONObject("colors")?.optLong("panel", 0xfffbf6ea.toLong())?.toInt() ?: 0xfffbf6ea.toInt(), colors.second))
+                views.setImageViewResource(R.id.bau_therapy_status_icon, statusIcon)
+                views.setInt(R.id.bau_therapy_status_icon, "setColorFilter", BauWidgetProvider.readable(snapshot.optJSONObject("colors")?.optLong("panel", 0xfffbf6ea.toLong())?.toInt() ?: 0xfffbf6ea.toInt(), colors.second))
+            } else {
+                views.setImageViewBitmap(R.id.bau_avatar_status_bg, BauWidgetProvider.surfaceBitmap(context, 17, 17, colors.first, 9f))
+                views.setImageViewResource(R.id.bau_avatar_status, statusIcon)
+                views.setInt(R.id.bau_avatar_status, "setColorFilter", colors.second)
+            }
             // A real animal photo, if allowed and available. Otherwise use the official mascot.
             val animalId = row.optString("id")
             val photo = snapshot.optJSONObject("photos")?.optString(animalId).orEmpty().ifEmpty { row.optString("photo") }

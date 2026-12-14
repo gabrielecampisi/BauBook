@@ -24,6 +24,7 @@ import 'home_plus_shortcuts.dart';
 import '../home_layout.dart';
 import 'plus_home_layout_screen.dart';
 import 'muffin_content_screen.dart';
+import 'widget_overview_screen.dart';
 import '../l10n.dart';
 
 class DogListScreen extends StatelessWidget {
@@ -141,6 +142,7 @@ class DogListScreen extends StatelessWidget {
                             ),
                             onContacts: () => _contacts(context),
                             onExpenses: () => _expenses(context),
+                            onTherapies: () => _todayTherapies(context),
                           ),
                         const HomeMuffinContent(),
                       ],
@@ -154,6 +156,13 @@ class DogListScreen extends StatelessWidget {
       ),
     );
   }
+
+  void _todayTherapies(BuildContext context) => Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => const WidgetOverviewScreen.todayTherapies(),
+    ),
+  );
 
   Widget _backupReminder(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 6, bottom: 4),
@@ -220,6 +229,7 @@ class DogListScreen extends StatelessWidget {
                 ),
                 onContacts: () => _contacts(context),
                 onExpenses: () => _expenses(context),
+                onTherapies: () => _todayTherapies(context),
               );
       case HomeSection.curiosity:
         return const HomeMuffinContent(showQuiz: false);
@@ -1458,10 +1468,12 @@ class _QuickActions extends StatelessWidget {
   final VoidCallback onParasite;
   final VoidCallback onContacts;
   final VoidCallback onExpenses;
+  final VoidCallback onTherapies;
   const _QuickActions({
     required this.onParasite,
     required this.onContacts,
     required this.onExpenses,
+    required this.onTherapies,
   });
 
   @override
@@ -1478,6 +1490,11 @@ class _QuickActions extends StatelessWidget {
         onTap: onContacts,
       ),
       _Tile(icon: Icons.paid_outlined, label: l10n.msgSpese, onTap: onExpenses),
+      _Tile(
+        icon: Icons.medication_outlined,
+        label: l10n.widgetTherapy,
+        onTap: onTherapies,
+      ),
     ];
     return BauPanel(
       margin: const EdgeInsets.fromLTRB(2, 8, 2, 0),
@@ -1538,19 +1555,30 @@ class _QuickActions extends StatelessWidget {
                   ],
                 );
               }
-              return IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final tile in tiles)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          child: tile,
+              final columns = box.maxWidth < 520 ? 2 : 4;
+              return Column(
+                children: [
+                  for (var start = 0; start < tiles.length; start += columns)
+                    Padding(
+                      padding: EdgeInsets.only(top: start == 0 ? 0 : 7),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final tile in tiles.skip(start).take(columns))
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 3,
+                                  ),
+                                  child: tile,
+                                ),
+                              ),
+                          ],
                         ),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               );
             },
           ),
@@ -1851,18 +1879,12 @@ class _ContactsScreenState extends State<_ContactsScreen> {
 }
 
 Future<void> _expenses(BuildContext context) async {
-  if (!PremiumPurchases.instance.plusAccess) {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const ExpensesScreen()),
-    );
-    return;
-  }
+  final plus = PremiumPurchases.instance.plusAccess;
   final store = context.read<AppStore>();
   final dogs = List<Dog>.of(store.dogs);
   if (dogs.isEmpty) return;
   const all = '__all__';
-  final id = dogs.length == 1
+  final id = dogs.length == 1 && !plus
       ? dogs.single.id
       : await showModalBottomSheet<String>(
           context: context,
@@ -1871,21 +1893,23 @@ Future<void> _expenses(BuildContext context) async {
             child: ListView(
               shrinkWrap: true,
               children: [
-                ListTile(
-                  leading: const Icon(
-                    Icons.pie_chart_outline,
-                    color: BauDesign.action,
+                if (plus) ...[
+                  ListTile(
+                    leading: const Icon(
+                      Icons.pie_chart_outline,
+                      color: BauDesign.action,
+                    ),
+                    title: Text(
+                      l10n.msgTotale,
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    subtitle: Text(
+                      l10n.msgTuttiGliAnimaliSpeseRaggruppatePerTipologia,
+                    ),
+                    onTap: () => Navigator.pop(c, all),
                   ),
-                  title: Text(
-                    l10n.msgTotale,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  subtitle: Text(
-                    l10n.msgTuttiGliAnimaliSpeseRaggruppatePerTipologia,
-                  ),
-                  onTap: () => Navigator.pop(c, all),
-                ),
-                const Divider(height: 1),
+                  const Divider(height: 1),
+                ],
                 for (final dog in dogs)
                   ListTile(
                     leading: DogAvatar(dog, radius: 20),
@@ -1899,6 +1923,7 @@ Future<void> _expenses(BuildContext context) async {
         );
   if (!context.mounted || id == null) return;
   if (id == all) {
+    if (!PremiumPurchases.instance.plusAccess) return;
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const ExpensesScreen()),

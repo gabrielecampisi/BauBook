@@ -10,7 +10,7 @@ cd "$(dirname "$0")" || exit 1
 FLUTTER_CMD="${FLUTTER_CMD:-flutter}"
 # BAUBOOK_PORT e non PORT: alcuni ambienti (per esempio gli strumenti di
 # sviluppo) impostano PORT a 0 e la porta verrebbe ignorata.
-PORT="${BAUBOOK_PORT:-8080}"
+PORT="${BAUBOOK_PORT:-12345}"
 
 if ! command -v "$FLUTTER_CMD" >/dev/null 2>&1; then
   echo "Flutter non trovato: '$FLUTTER_CMD' non e' nel PATH."
@@ -19,4 +19,4 @@ if ! command -v "$FLUTTER_CMD" >/dev/null 2>&1; then
 fi
 
 echo "Avvio in Chrome su http://localhost:$PORT"
-exec "$FLUTTER_CMD" run -d chrome --web-port="$PORT" --dart-define=BAUBOOK_PLUS_PREVIEW=false
+exec "$FLUTTER_CMD" run -d chrome --web-port="$PORT" --dart-define=BAUBOOK_PLUS_PREVIEW=true

@@ -107,7 +107,7 @@ void main() {
     }
   });
 
-  testWidgets('spese Free: totale aggregato senza filtri o dettaglio', (
+  testWidgets('spese Free: totale individuale senza dettaglio avanzato', (
     t,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -149,7 +149,8 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.text('Spese per tipologia'), findsNothing);
-    expect(find.text('€ 22,00'), findsWidgets);
+    expect(find.text('€ 15,00'), findsWidgets);
+    expect(find.text('€ 22,00'), findsNothing);
     expect(find.text('€ 17,00'), findsNothing);
     expect(find.text('€ 5,00'), findsNothing);
   });

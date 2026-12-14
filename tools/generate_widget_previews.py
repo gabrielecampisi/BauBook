@@ -82,71 +82,127 @@ def icon(draw, kind, x, y):
         draw.rounded_rectangle((x+5,y,x+33,y+38),radius=4,outline=WHITE,width=w)
         for off in (12,22): draw.line((x+12,y+off,x+26,y+off),fill=WHITE,width=w)
 
+def mix(a, b, t):
+    from PIL import ImageColor
+    aa, bb = ImageColor.getrgb(a), ImageColor.getrgb(b)
+    return tuple(round(x+(y-x)*t) for x,y in zip(aa,bb))
+
+
+def symbol(d, kind, x, y, size, color):
+    # A high-contrast, consistent icon system, matching the native vectors.
+    def pt(a,b): return (x+a*size/24,y+b*size/24)
+    def box(a,b,c,e): return (*pt(a,b),*pt(c,e))
+    w=max(2,round(size/12))
+    def line(coords):d.line([pt(*p) for p in coords],fill=color,width=w,joint="curve")
+    if kind in ("calendar","event"):
+        d.rounded_rectangle(box(3,5,21,22),radius=size/8,outline=color,width=w)
+        line([(3,10),(21,10)]);line([(8,2),(8,7)]);line([(16,2),(16,7)])
+        if kind=="event":line([(12,13),(12,19)]);line([(9,16),(15,16)])
+        else:
+            for xx in (8,15):d.ellipse(box(xx,14,xx+2,16),fill=color)
+    elif kind=="therapy":
+        tile=Image.new("RGBA",(size,size),(0,0,0,0));dd=ImageDraw.Draw(tile)
+        dd.rounded_rectangle((size*.30,size*.04,size*.70,size*.96),radius=size*.20,outline=color,width=w)
+        dd.line((size*.30,size*.50,size*.70,size*.50),fill=color,width=w)
+        # rotate the capsule as in the supplied mockup
+        tile=tile.rotate(-45,resample=Image.Resampling.BICUBIC,expand=False)
+        d._image.alpha_composite(tile,(int(x),int(y)))
+    elif kind=="bolt":d.polygon([pt(*p) for p in [(13,1),(3,14),(11,14),(10,23),(21,9),(13,9)]],fill=color)
+    elif kind=="stats":
+        for i,h in enumerate((8,14,20)):
+            d.rounded_rectangle(box(4+i*6,22-h,8+i*6,22),radius=max(1,size/15),fill=color)
+    elif kind=="clock":
+        d.ellipse(box(2,2,22,22),outline=color,width=w);line([(12,6),(12,12),(17,15)])
+    elif kind=="check":
+        d.ellipse(box(2,2,22,22),outline=color,width=w);line([(6,12),(10,16),(18,8)])
+    elif kind=="alert":
+        d.ellipse(box(2,2,22,22),outline=color,width=w);line([(12,6),(12,13)]);d.ellipse(box(11,16,13,18),fill=color)
+    elif kind=="pets":
+        for xx,yy in [(3,7),(8,3),(15,3),(20,7)]: d.ellipse(box(xx-2,yy,xx+2,yy+5),fill=color)
+        d.ellipse(box(6,12,18,22),fill=color)
+    elif kind=="weight":
+        d.rounded_rectangle(box(2,3,22,22),radius=size/7,outline=color,width=w);d.arc(box(6,5,18,17),180,360,fill=color,width=w);line([(12,11),(15,7)])
+    elif kind=="heart":
+        d.ellipse(box(2,3,12,13),fill=color);d.ellipse(box(12,3,22,13),fill=color);d.polygon([pt(2,9),pt(22,9),pt(12,22)],fill=color)
+    else:
+        d.rounded_rectangle(box(4,2,18,22),radius=size/9,outline=color,width=w)
+        line([(8,7),(14,7)]);line([(8,12),(14,12)]);line([(8,17),(20,5)])
+
+
 def preview(kind, lang, strings):
-    # Default BauBook palette, never real personal data in the launcher picker.
+    # Same roles as native and Flutter: baseline palette, example content only.
     titlekeys={"deadlines":"widgetDeadlines","therapy":"widgetTherapy","muffin":"widgetMuffin","stats":"widgetStats","quick":"widgetQuick"}
-    image=Image.new("RGBA",(560,400 if kind in ("deadlines","therapy") else 340),(0,0,0,0))
-    d=ImageDraw.Draw(image); h=image.height
-    d.rounded_rectangle((2,2,557,h-3),radius=46,fill=PANEL,outline=WHITE,width=5)
+    h=350 if kind=="muffin" else 440
+    image=Image.new("RGBA",(560,h),(0,0,0,0));d=ImageDraw.Draw(image)
+    d.rounded_rectangle((2,2,557,h-3),radius=40,fill=PANEL,outline=mix(PANEL,INK,.13),width=2)
     title=strings[titlekeys[kind]]
     def txt(x,y,t,w,size=28,bold=False,color=INK):
-        d.text((x,y),t,font=fit_text(d,t,w,size,bold,minimum=15),fill=color)
+        d.text((x,y),str(t),font=fit_text(d,str(t),w,size,bold,minimum=14),fill=color)
+    def centered(x,y,t,w,size=25,bold=True,color=INK):
+        d.text((x,y),str(t),font=fit_text(d,str(t),w,size,bold,minimum=14),fill=color,anchor="mm")
     def lines(text,width,size):
-        f=font(size,True); out=[]; cur=""
+        f=font(size);out=[];cur=""
         for word in text.split():
-            test=(cur+" "+word).strip()
-            if cur and d.textlength(test,font=f)>width:
-                out.append(cur);cur=word
-            else:cur=test
+            new=(cur+" "+word).strip()
+            if cur and d.textlength(new,font=f)>width:out.append(cur);cur=word
+            else:cur=new
         return out+[cur] if cur else out
-    def button(x0,y0,x1,y1,label):
-        d.rounded_rectangle((x0,y0,x1,y1),radius=20,fill=ACCENT)
-        d.text(((x0+x1)//2,(y0+y1)//2),label,font=fit_text(d,label,x1-x0-18,24,True,minimum=14),fill=WHITE,anchor="mm")
+    def button(x0,y0,x1,y1,label,strong=False):
+        d.rounded_rectangle((x0,y0,x1,y1),radius=22,fill=ACCENT if strong else SECONDARY)
+        centered((x0+x1)//2,(y0+y1)//2,label,x1-x0-42,25,True,WHITE if strong else INK)
+        c=WHITE if strong else INK; x=x1-25;y=(y0+y1)//2
+        d.line([(x-5,y-6),(x+1,y),(x-5,y+6)],fill=c,width=3)
     if kind=="muffin":
-        paste_muffin(image,kind,(18,50,220,260))
-        txt(256,27,title,280,34,True)
-        d.rounded_rectangle((249,80,535,237),radius=30,fill=SECONDARY)
-        ls=lines(strings["widgetMuffinTherapy"],250,22)
-        for i,t in enumerate(ls[:5]):txt(263,91+i*27,t,250,22,False)
-        button(249,255,535,310,strings["widgetGoTherapy"])
+        paste_muffin(image,kind,(6,55,253,291))
+        d.rounded_rectangle((260,26,304,70),radius=13,fill=SECONDARY);symbol(d,"heart",269,35,26,ACCENT);txt(315,24,title,215,35,True)
+        d.rounded_rectangle((252,84,536,240),radius=42,fill=SECONDARY)
+        d.polygon([(256,178),(236,195),(267,200)],fill=SECONDARY)
+        ls=lines(strings["widgetMuffinTherapy"],246,25)
+        for i,t in enumerate(ls[:5]):centered(394,107+i*27,t,248,25,False)
+        button(263,261,535,320,strings["widgetGoTherapy"],True)
     else:
-        txt(27,26,title,423,34,True);paste_muffin(image,kind,(466,10,72,80))
+        d.rounded_rectangle((23,20,103,100),radius=23,fill=SECONDARY)
+        symbol(d,{"therapy":"therapy","stats":"stats","quick":"bolt","deadlines":"calendar"}[kind],39,36,48,ACCENT)
+        txt(118,43,title,335,34,True);paste_muffin(image,kind,(464,22,72,76))
         if kind in ("quick","stats"):
             keys=("widgetEvent","widgetNewTherapy","widgetLogWeight","journalAddNote") if kind=="quick" else ("widgetPetsCount","widgetActiveCount","widgetDueCount","widgetEventsCount")
+            icons=("event","therapy","weight","note") if kind=="quick" else ("pets","therapy","clock","calendar")
             for i,key in enumerate(keys):
-                x=25+(i%2)*258;y=99+(i//2)*111;bg=SECONDARY if i%2==0 else ACCENT;fg=INK if i%2==0 else WHITE
-                d.rounded_rectangle((x,y,x+246,y+101),radius=22,fill=bg)
+                x=24+(i%2)*258;y=118+(i//2)*151;bg=(SECONDARY,mix(PANEL,ACCENT,.17),mix(SECONDARY,PANEL,.32),mix(PANEL,ACCENT,.09))[i]
+                d.rounded_rectangle((x,y,x+246,y+138),radius=25,fill=bg,outline=mix(PANEL,ACCENT,.15),width=1)
                 if kind=="stats":
-                    txt(x+13,y+8,str([3,2,5,12][i]),215,39,True,fg)
-                    txt(x+13,y+62,strings[key],220,24,False,fg)
+                    symbol(d,icons[i],x+16,y+39,55,ACCENT)
+                    txt(x+85,y+19,[3,2,5,12][i],145,44,True)
+                    wordlines=lines(strings[key],148,22)
+                    for n,t in enumerate(wordlines[:2]):txt(x+85,y+78+n*24,t,148,22)
                 else:
-                    # Simple glyphs, corresponding to the native actions, not another mascot.
-                    glyph=["+","Rx","kg","+"][i]
-                    d.text((x+123,y+25),glyph,font=font(30,True),fill=fg,anchor="mm")
-                    d.text((x+123,y+65),strings[key],font=fit_text(d,strings[key],225,24,True,minimum=16),fill=fg,anchor="mm")
+                    symbol(d,icons[i],x+95,y+18,55,ACCENT)
+                    for n,t in enumerate(lines(strings[key],218,24)[:2]):centered(x+123,y+90+n*25,t,218,24,True)
         else:
             if kind=="therapy":
-                txt(28,85,"1 / 3 · "+strings["widgetTherapyProgress"],498,25)
-                d.rounded_rectangle((28,118,532,129),radius=5,fill=SECONDARY);d.rounded_rectangle((28,118,196,129),radius=5,fill="#328d49")
+                txt(25,110,"1 / 3 · "+strings["widgetTherapyProgress"],510,26)
+                d.rounded_rectangle((25,145,535,160),radius=8,fill=SECONDARY);d.rounded_rectangle((25,145,195,160),radius=8,fill=ACCENT)
                 rows=[("Luna",strings["msgTerapia"],"08:00",strings["widgetCompleted"],"#DCEFE0","#145A32"),("Max",strings["msgTerapia"],"14:00",strings["widgetScheduled"],"#FFE3BD","#884000"),("Milo",strings["msgTerapia"],"20:00",strings["widgetPlanned"],"#E8E9EB","#343B44")]
             else:
                 rows=[("Luna",strings["msgVaccinazione"],"18/12","", "#FFDDDD","#982621"),("Max",strings["msgAntiparassitario"],"21/12","", "#FFE3BD","#884000"),("Milo",strings["msgVisitaVeterinaria"],"28/12","", "#DCEFE0","#145A32")]
             for i,(name,desc,badge,sub,bg,fg) in enumerate(rows):
-                y=(135 if kind=="therapy" else 89)+i*(65 if kind=="therapy" else 80)
-                d.ellipse((28,y+3,80,y+55),fill=SECONDARY)
-                avatar=Image.open(ASSETS/("paw_dog.png" if i==1 else "paw_cat.png")).convert("RGBA")
-                avatar.thumbnail((40,40),Image.Resampling.LANCZOS)
-                image.alpha_composite(avatar,(35+(40-avatar.width)//2,y+9+(40-avatar.height)//2))
-                txt(92,y,name,260,26,True);txt(92,y+29,desc,260,21)
-                d.rounded_rectangle((369,y+5,533,y+56),radius=15,fill=bg)
-                d.text((451,y+17 if sub else y+30),badge,font=font(21,True),fill=fg,anchor="mm")
-                if sub:d.text((451,y+39),sub,font=fit_text(d,sub,151,18,True,minimum=13),fill=fg,anchor="mm")
-                if i<2:d.line((27,y+61,533,y+61),fill="#D5CABD",width=1)
-            button(28,h-56,532,h-11,strings["widgetAll"])
-    directory=RES/("drawable-nodpi" if lang=="en" else f"drawable-{lang}-nodpi")
-    directory.mkdir(parents=True,exist_ok=True)
+                y=(170 if kind=="therapy" else 110)+i*(65 if kind=="therapy" else 87)
+                ax=119 if kind=="therapy" else 28;side=55 if kind=="therapy" else 67
+                d.ellipse((ax,y+4,ax+side,y+4+side),fill=SECONDARY)
+                avatar=Image.open(ASSETS/("paw_dog.png" if i==1 else "paw_cat.png")).convert("RGBA");avatar.thumbnail((side-15,side-15),Image.Resampling.LANCZOS)
+                image.alpha_composite(avatar,(ax+(side-avatar.width)//2,y+4+(side-avatar.height)//2))
+                if kind=="therapy":
+                    d.rounded_rectangle((25,y+10,107,y+53),radius=12,fill=bg);centered(66,y+31,badge,76,23,True,fg)
+                    txt(185,y+1,name,180,24,True);txt(185,y+29,desc,180,21)
+                    symbol(d,"check" if i==0 else "clock",382,y+1,25,fg);txt(412,y+3,sub,121,20,False,fg)
+                else:
+                    symbol(d,("alert","clock","check")[i],81,y+48,25,fg)
+                    txt(115,y+3,name,250,30,True);txt(115,y+36,desc,250,22)
+                    d.rounded_rectangle((391,y+14,534,y+64),radius=18,fill=bg);centered(462,y+39,badge,132,27,True,fg)
+                if i<2:d.line((25,y+(63 if kind=="therapy" else 83),535,y+(63 if kind=="therapy" else 83)),fill=mix(PANEL,INK,.18),width=1)
+            button(25,h-54,535,h-10,strings["widgetAll"])
+    directory=RES/("drawable-nodpi" if lang=="en" else f"drawable-{lang}-nodpi");directory.mkdir(parents=True,exist_ok=True)
     image.save(directory/f"bau_widget_preview_{kind}.png",optimize=True)
-    (directory/"bau_widget_preview_animals.png").unlink(missing_ok=True)
 
 def main():
     shared=RES/"drawable-nodpi"
@@ -181,6 +237,11 @@ def main():
       android:contentDescription="Muffin" />
 </LinearLayout>
 ''', encoding="utf-8")
+    if "--static" in __import__("sys").argv:
+        for lang in ("it", "en", "fr", "es", "de"):
+            strings=json.loads((ROOT/"lib/l10n"/f"app_{lang}.arb").read_text())
+            for kind in MASCOTS: preview(kind,lang,strings)
+        return
     flutter = shutil.which("flutter") or str(Path(os.environ.get("FLUTTER_ROOT", Path.home() / "flutter")) / "bin" / "flutter")
     subprocess.run([flutter, "test", "--no-pub", "test/widget_preview_render_test.dart", "--dart-define=BAUBOOK_WIDGET_CAPTURE=true", "--dart-define=BAUBOOK_PLUS_PREVIEW=true"], cwd=ROOT, check=True)
 

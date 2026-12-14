@@ -10,9 +10,17 @@ import '../widget_snapshot.dart';
 import 'dog_detail_screen.dart';
 import 'settings_layout.dart';
 
-/// Complete list reached by the widget's footer, using the real app records.
+/// Complete list reached from the widget or the Home quick actions.
 class WidgetOverviewScreen extends StatefulWidget {
-  const WidgetOverviewScreen({super.key, required this.therapy, this.animalId});
+  const WidgetOverviewScreen({super.key, required this.therapy, this.animalId})
+    : _requiresPlus = true;
+
+  const WidgetOverviewScreen.todayTherapies({super.key})
+    : therapy = true,
+      animalId = null,
+      _requiresPlus = false;
+
+  final bool _requiresPlus;
   final bool therapy;
   final String? animalId;
 
@@ -23,11 +31,14 @@ class WidgetOverviewScreen extends StatefulWidget {
 class _WidgetOverviewScreenState extends State<WidgetOverviewScreen> {
   final _busy = <String>{};
 
+  bool get _enabled =>
+      !widget._requiresPlus || PremiumPurchases.instance.plusAccess;
+
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
     final now = DateTime.now();
-    final enabled = PremiumPurchases.instance.plusAccess;
+    final enabled = _enabled;
     final snapshot = WidgetSnapshot.build(
       enabled: enabled,
       animals: store.dogs,
@@ -73,7 +84,7 @@ class _WidgetOverviewScreenState extends State<WidgetOverviewScreen> {
                               }
                               setState(() => _busy.add(key));
                               try {
-                                if (!PremiumPurchases.instance.plusAccess ||
+                                if (!_enabled ||
                                     Entry.dayKey(DateTime.now()) !=
                                         Entry.dayKey(now)) {
                                   return;
@@ -106,19 +117,54 @@ class _WidgetOverviewScreenState extends State<WidgetOverviewScreen> {
         ),
       );
     }
+    final summary = !enabled
+        ? l10n.plusAccessRequired
+        : rows.isEmpty
+        ? (widget.therapy ? l10n.widgetNoTherapies : l10n.widgetNoDeadlines)
+        : section?['summary'] as String? ?? '';
     return SettingsPageLayout(
       title: widget.therapy ? l10n.widgetTherapy : l10n.widgetDeadlines,
       children: (_, _) => [
-        if (!enabled)
-          BauPanel(child: Text(l10n.plusAccessRequired))
-        else if (rows.isEmpty)
-          BauPanel(
-            child: Text(
-              widget.therapy ? l10n.widgetNoTherapies : l10n.widgetNoDeadlines,
-            ),
+        if (widget.therapy)
+          LayoutBuilder(
+            builder: (context, box) {
+              // Stesse proporzioni e appoggio delle zampe della scheda Terapie.
+              final size = (box.maxWidth * .27).clamp(92.0, 140.0);
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(top: size * (.96 - .045)),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: BauPanel(
+                        key: const ValueKey('today-therapies-summary'),
+                        color: const Color(0xffdff2fd),
+                        stitch: const Color(0xff7fbbe0),
+                        child: Text(summary),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 38,
+                    top: 0,
+                    width: size,
+                    height: size,
+                    child: IgnorePointer(
+                      child: Image.asset(
+                        'assets/muffin_terapie.webp',
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           )
-        else ...[
-          BauPanel(child: Text(section?['summary'] as String? ?? '')),
+        else
+          BauPanel(child: Text(summary)),
+        if (enabled && rows.isNotEmpty) ...[
           const SizedBox(height: 8),
           ...children,
         ],

@@ -65,18 +65,16 @@ abstract class BauWidgetProvider(
         val options = manager.getAppWidgetOptions(id)
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 140
-        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26), 58) }.getOrNull()
+        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26)) }.getOrNull()
         if (card != null) {
             views.setImageViewBitmap(R.id.bau_bg, card)
         } else {
             views.setInt(R.id.bau_root, "setBackgroundColor", panel)
         }
-        views.setImageViewResource(R.id.bau_muffin, R.drawable.bau_widget_ic_event)
-        views.setInt(R.id.bau_muffin, "setColorFilter", color("accentInk", -1))
-        views.setContentDescription(R.id.bau_muffin, null)
+        decorateHeader(context, views, colors, R.drawable.bau_widget_ic_bolt)
         views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
-        views.setTextColor(R.id.bau_title, color("accentInk", -1))
-        views.setTextColor(R.id.bau_summary, color("accentInk", -1))
+        views.setTextColor(R.id.bau_title, ink)
+        views.setTextColor(R.id.bau_summary, ink)
         val route = "settings"
         views.setOnClickPendingIntent(R.id.bau_root, action(context, id, 0, route, selected))
         views.setOnClickPendingIntent(R.id.bau_header, action(context, id, 0, route, selected))
@@ -97,11 +95,11 @@ abstract class BauWidgetProvider(
             val secondaryInk = color("secondaryInk", ink)
             listOf("event", "newTherapy", "weight", "note").forEachIndexed { index, key ->
                 views.setTextViewText(buttons[index], label(if (key == "weight") "logWeight" else key, key))
-                val tileColor = if (index % 2 == 0) secondary else accent
-                val tileInk = if (index % 2 == 0) secondaryInk else accentInk
+                val tileColor = tileSurface(panel, secondary, accent, index)
+                val tileInk = readable(tileColor, ink)
                 val pill = runCatching { surfaceBitmap(context, pillWidthDp, 44, tileColor, 12f) }.getOrNull()
                 views.setTextColor(buttons[index], tileInk)
-                views.setInt(icons[index], "setColorFilter", tileInk)
+                views.setInt(icons[index], "setColorFilter", readable(tileColor, accent))
                 if (pill != null) {
                     views.setImageViewBitmap(pills[index], pill)
                 } else {
@@ -136,13 +134,11 @@ abstract class BauWidgetProvider(
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 250
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT).takeIf { it > 0 } ?: 160
         val panel = color("panel", 0xfffaf5e9.toInt())
-        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26), 48) }.getOrNull()
+        val card = runCatching { cardBitmap(context, widthDp, heightDp, panel, accent, colors.optInt("radius", 26)) }.getOrNull()
         if (card != null) views.setImageViewBitmap(R.id.bau_bg, card)
-        views.setImageViewResource(R.id.bau_muffin, if (kind == "therapy") R.drawable.bau_widget_ic_therapy else R.drawable.bau_widget_ic_event)
-        views.setInt(R.id.bau_muffin, "setColorFilter", color("accentInk", -1))
-        views.setContentDescription(R.id.bau_muffin, null)
+        decorateHeader(context, views, colors, if (kind == "therapy") R.drawable.bau_widget_ic_therapy else R.drawable.bau_widget_ic_event)
         views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
-        views.setTextColor(R.id.bau_title, color("accentInk", -1))
+        views.setTextColor(R.id.bau_title, ink)
         views.setTextColor(R.id.bau_summary, softInk)
         views.setOnClickPendingIntent(
             R.id.bau_header,
@@ -168,8 +164,9 @@ abstract class BauWidgetProvider(
             views.setViewVisibility(R.id.bau_all, View.VISIBLE)
             views.setViewVisibility(R.id.bau_all_bg, View.VISIBLE)
             views.setTextViewText(R.id.bau_all, label("all", "View all"))
-            views.setTextColor(R.id.bau_all, color("accentInk", -1))
-            views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (widthDp - 24).coerceAtLeast(60), 25, accent, 13f))
+            val footer = color("secondaryPanel", 0xffdff2fd.toInt())
+            views.setTextColor(R.id.bau_all, color("secondaryInk", ink))
+            views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (widthDp - 24).coerceAtLeast(60), 27, footer, 14f))
             views.setOnClickPendingIntent(R.id.bau_all, action(context, id, 18, kind, selected))
             views.setViewVisibility(R.id.bau_list, View.VISIBLE)
             views.setTextViewText(R.id.bau_empty, if (snapshot.optBoolean("details")) label(if (kind == "therapy") "noTherapies" else "noDeadlines", "—") else label("privacy", "Details hidden"))
@@ -180,7 +177,8 @@ abstract class BauWidgetProvider(
                 Intent(context, BauAnimalsWidgetService::class.java).apply {
                     // RemoteViews factories are cached by Intent identity, not extras.
                     // Keep each widget and each type independent.
-                    data = Uri.parse("baubook-widget://list/$kind/$id")
+                    data = Uri.parse("baubook-widget://list/$kind/$id/${widthDp >= 230}")
+                    putExtra("wide", widthDp >= 230)
                     putExtra("kind", kind)
                 }
             )
@@ -219,14 +217,15 @@ abstract class BauWidgetProvider(
         val secondary = color("secondaryPanel", 0xffdff2fd.toInt())
         val secondaryInk = color("secondaryInk", ink)
         val accentInk = color("accentInk", -1)
-        views.setImageViewBitmap(R.id.bau_bg, cardBitmap(context, width, height, panel, accent, colors.optInt("radius", 26), if (muffinCard) 0 else 48))
-        views.setImageViewResource(R.id.bau_muffin, if (muffinCard) muffin else R.drawable.bau_widget_ic_pets)
-        if (!muffinCard) {
-            views.setInt(R.id.bau_muffin, "setColorFilter", accentInk)
-            views.setContentDescription(R.id.bau_muffin, null)
+        views.setImageViewBitmap(R.id.bau_bg, cardBitmap(context, width, height, panel, accent, colors.optInt("radius", 26)))
+        if (muffinCard) {
+            views.setImageViewResource(R.id.bau_muffin, muffin)
+            views.setInt(R.id.bau_muffin_heart, "setColorFilter", accent)
+        } else {
+            decorateHeader(context, views, colors, R.drawable.bau_widget_ic_stats)
         }
         views.setTextViewText(R.id.bau_title, label(kind, context.getString(title)))
-        views.setTextColor(R.id.bau_title, if (muffinCard) ink else accentInk)
+        views.setTextColor(R.id.bau_title, ink)
         views.setTextColor(R.id.bau_summary, ink)
         views.setOnClickPendingIntent(R.id.bau_root, action(context, id, 0, "settings", selected))
         val today = java.time.LocalDate.now().toString()
@@ -242,8 +241,8 @@ abstract class BauWidgetProvider(
             views.setTextViewText(R.id.bau_all, if (active) label(suggestion.button, "BauBook") else inactiveLabel)
             views.setTextColor(R.id.bau_all, accentInk)
             views.setTextColor(R.id.bau_summary, secondaryInk)
-            views.setImageViewBitmap(R.id.bau_message_bg, surfaceBitmap(context, (width * 3 / 5 - 24).coerceAtLeast(60), 85, secondary, 15f))
-            views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (width * 3 / 5 - 24).coerceAtLeast(60), 32, accent, 15f))
+            views.setImageViewBitmap(R.id.bau_message_bg, bubbleBitmap(context, (width * 6 / 11 - 12).coerceAtLeast(60), 85, secondary))
+            views.setImageViewBitmap(R.id.bau_all_bg, surfaceBitmap(context, (width * 6 / 11 - 12).coerceAtLeast(60), 32, accent, 15f))
             views.setOnClickPendingIntent(R.id.bau_all, action(context, id, 20, if (active) suggestion.action else "settings", selected))
         } else {
             val values = snapshot.optJSONObject("statsDays")?.optJSONObject(today)?.optJSONArray("values")
@@ -255,10 +254,10 @@ abstract class BauWidgetProvider(
             views.setViewVisibility(R.id.bau_summary, if (active && values != null) View.GONE else View.VISIBLE)
             views.setTextViewText(R.id.bau_summary, if (active) label("refresh", "BauBook") else label("locked", "BauBook Plus"))
             listOf("petsCount", "activeCount", "dueCount", "eventsCount").forEachIndexed { i, key ->
-                val bg = if (i % 2 == 0) secondary else accent
-                val fg = if (i % 2 == 0) secondaryInk else accentInk
+                val bg = tileSurface(panel, secondary, accent, i)
+                val fg = readable(bg, ink)
                 views.setImageViewBitmap(backgrounds[i], surfaceBitmap(context, (width / 2 - 12).coerceAtLeast(60), 50, bg, 12f))
-                views.setInt(icons[i], "setColorFilter", fg)
+                views.setInt(icons[i], "setColorFilter", readable(bg, accent))
                 views.setTextColor(counts[i], fg)
                 views.setTextColor(titles[i], fg)
                 views.setTextViewText(counts[i], if (active && values != null) values.optInt(i).toString() else "—")
@@ -269,7 +268,39 @@ abstract class BauWidgetProvider(
         manager.updateAppWidget(id, views)
     }
 
+    private fun decorateHeader(context: Context, views: RemoteViews, colors: JSONObject, icon: Int) {
+        val panel = colors.optLong("panel", 0xfffbf6ea.toLong()).toInt()
+        val secondary = colors.optLong("secondaryPanel", 0xffdff2fd.toLong()).toInt()
+        val accent = colors.optLong("accent", 0xff176abb.toLong()).toInt()
+        val bg = mix(secondary, panel, 0.12f)
+        views.setImageViewBitmap(R.id.bau_section_bg, surfaceBitmap(context, 38, 38, bg, 12f))
+        views.setImageViewResource(R.id.bau_section_icon, icon)
+        views.setInt(R.id.bau_section_icon, "setColorFilter", readable(bg, accent))
+        views.setImageViewResource(R.id.bau_muffin, muffin)
+    }
+
     companion object {
+        fun mix(a: Int, b: Int, t: Float): Int = Color.rgb(
+            (Color.red(a) + (Color.red(b) - Color.red(a)) * t).toInt(),
+            (Color.green(a) + (Color.green(b) - Color.green(a)) * t).toInt(),
+            (Color.blue(a) + (Color.blue(b) - Color.blue(a)) * t).toInt()
+        )
+
+        fun readable(bg: Int, preferred: Int): Int {
+            fun contrast(a: Int, b: Int): Float {
+                val x = Color.luminance(a); val y = Color.luminance(b)
+                return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+            }
+            return if (contrast(bg, preferred) >= 4.5f) preferred else if (contrast(bg, Color.WHITE) >= contrast(bg, Color.BLACK)) Color.WHITE else Color.BLACK
+        }
+
+        fun tileSurface(panel: Int, secondary: Int, accent: Int, i: Int): Int = when (i) {
+            0 -> secondary
+            1 -> mix(panel, accent, 0.17f)
+            2 -> mix(secondary, panel, 0.32f)
+            else -> mix(panel, accent, 0.09f)
+        }
+
         /// Theme-colored card with an optional curved header.
         fun cardBitmap(context: Context, widthDp: Int, heightDp: Int, panel: Int, accent: Int, corner: Int = 26, headerDp: Int = 0): Bitmap {
             val d = minOf(context.resources.displayMetrics.density, 2f, 900f / maxOf(widthDp, heightDp).coerceAtLeast(1))
@@ -297,8 +328,27 @@ abstract class BauWidgetProvider(
                 canvas.drawPath(header, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent })
                 canvas.restore()
             }
-            val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 2f * d }
+            val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = mix(panel, accent, 0.14f); style = Paint.Style.STROKE; strokeWidth = 1f * d }
             canvas.drawRoundRect(d, d, w - d, h - d, radius - d, radius - d, edge)
+            return bitmap
+        }
+
+        private fun bubbleBitmap(context: Context, widthDp: Int, heightDp: Int, fill: Int): Bitmap {
+            val d = minOf(context.resources.displayMetrics.density, 2f)
+            val w = (widthDp * d).toInt().coerceAtLeast(8)
+            val h = (heightDp * d).toInt().coerceAtLeast(8)
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = fill }
+            val inset = 7f * d
+            canvas.drawRoundRect(inset, 0f, w.toFloat(), h.toFloat(), 20f * d, 20f * d, paint)
+            val tail = Path().apply {
+                moveTo(inset + 4f * d, h * 0.60f)
+                quadTo(inset, h * 0.84f, 0f, h * 0.82f)
+                quadTo(inset + 4f * d, h * 0.96f, inset + 13f * d, h * 0.78f)
+                close()
+            }
+            canvas.drawPath(tail, paint)
             return bitmap
         }
 

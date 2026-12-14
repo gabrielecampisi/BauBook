@@ -1,8 +1,11 @@
 import 'dart:convert';
 
+import 'package:archive/archive.dart';
+import 'package:baubook/health_report_export.dart';
 import 'package:baubook/models.dart';
 import 'package:baubook/plus_health_report.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 Dog animal(String id, List<Entry> entries, {String? name}) => Dog(
   id: id,
@@ -16,6 +19,8 @@ Dog animal(String id, List<Entry> entries, {String? name}) => Dog(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => initializeDateFormatting());
   final now = DateTime(2026, 12, 13);
   test('isolates year, animal and category and preserves active deadlines', () {
     final a = animal('a', [
@@ -120,4 +125,145 @@ void main() {
       expect(notes, contains('12.5'));
     },
   );
+  test('date range, same period last year, per-pet weights and therapy confirmations', () {
+    final a = animal('a', [
+      Entry(id: 'past', type: EntryType.visit, date: DateTime(2025, 12, 5)),
+      Entry(id: 'outside', type: EntryType.visit, date: DateTime(2025, 11, 5)),
+      Entry(
+        id: 'w1',
+        type: EntryType.weight,
+        date: DateTime(2026, 12, 1),
+        value: 10,
+      ),
+      Entry(
+        id: 'w2',
+        type: EntryType.weight,
+        date: DateTime(2026, 12, 10),
+        value: 12,
+      ),
+      Entry(
+        id: 'invalid',
+        type: EntryType.weight,
+        date: DateTime(2026, 12, 11),
+        value: -1,
+      ),
+      Entry(
+        id: 'therapy',
+        type: EntryType.therapy,
+        date: DateTime(2026, 12, 1),
+        endDate: DateTime(2026, 12, 31),
+        reminders: [
+          const TherapyReminder(everyDays: 2),
+          const TherapyReminder(everyDays: 2, hour: 20),
+        ],
+        doneDays: [
+          '2026-12-01',
+          '2026-12-03',
+          '2026-12-03',
+          '2026-12-04',
+          '2026-12-31',
+        ],
+      ),
+      Entry(
+        id: 'future',
+        type: EntryType.therapy,
+        date: DateTime(2026, 12, 20),
+      ),
+      Entry(
+        id: 'due',
+        type: EntryType.vaccine,
+        date: DateTime(2025, 1),
+        nextDate: DateTime(2026, 12, 20),
+      ),
+    ]);
+    final b = animal('b', [
+      Entry(
+        id: 'b1',
+        type: EntryType.weight,
+        date: DateTime(2026, 12, 2),
+        value: 5,
+      ),
+    ]);
+    final report = PlusHealthReport.calculate(
+      [a, b],
+      year: 2026,
+      now: now,
+      from: DateTime(2026, 12, 1),
+      to: DateTime(2026, 12, 31),
+    );
+    expect(report.previousTotal, 1);
+    expect(report.rows.any((r) => r.entry.id == 'outside'), isFalse);
+    expect(report.activeTherapies, 1);
+    expect(report.scheduledDays, 7);
+    expect(report.confirmedDays, 2);
+    expect(report.unconfirmedDays, 5);
+    expect(report.adherence, closeTo(2 / 7, .0001));
+    expect(report.dueWithin(now, 7), 1);
+    expect(report.weights, hasLength(2));
+    expect(report.weights.first.points, hasLength(2));
+    expect(report.weights.first.changePercent, closeTo(20, .001));
+    expect(report.weights.last.changePercent, isNull);
+  });
+
+  test('native workbook includes category sheets and safe literal text', () {
+    final a = animal('a', [
+      Entry(
+        id: '1',
+        type: EntryType.visit,
+        date: DateTime(2026, 12, 1),
+        title: '=SUM(1,2) < &',
+        notes: 'PRIVATE_NOTE',
+      ),
+      Entry(
+        id: '2',
+        type: EntryType.analysis,
+        date: DateTime(2026, 12, 2),
+        title: 'EXCLUDED_PDF',
+        excludeFromPdf: true,
+      ),
+    ]);
+    final report = PlusHealthReport.calculate([a], year: 2026, now: now);
+    final zip = ZipDecoder().decodeBytes(
+      HealthReportExport(report, includeNotes: false).xlsx(),
+    );
+    expect(zip.findFile('xl/workbook.xml'), isNotNull);
+    final xml = zip.files
+        .where((f) => f.name.endsWith('.xml'))
+        .map((f) => utf8.decode(f.content))
+        .join();
+    expect(xml, contains('=SUM(1,2) &lt; &amp;'));
+    expect(xml, contains('t="inlineStr"'));
+    expect(xml, isNot(contains('<f>')));
+    expect(xml, isNot(contains('PRIVATE_NOTE')));
+    expect(xml, isNot(contains('OWNER_PRIVATE')));
+    expect(xml, isNot(contains('VET_PHONE_PRIVATE')));
+    expect(zip.findFile('xl/worksheets/sheet5.xml'), isNotNull);
+    final pdfReport = PlusHealthReport.calculate(
+      [a],
+      year: 2026,
+      now: now,
+      forPdf: true,
+    );
+    expect(pdfReport.rows.map((r) => r.entry.id), ['1']);
+  });
+  test('PDF export produces a local document with filtered records', () async {
+    final a = animal('a', [
+      Entry(id: '1', type: EntryType.visit, date: DateTime(2026, 12, 1)),
+      Entry(
+        id: '2',
+        type: EntryType.analysis,
+        date: DateTime(2026, 12, 2),
+        excludeFromPdf: true,
+      ),
+    ]);
+    final report = PlusHealthReport.calculate(
+      [a],
+      year: 2026,
+      now: now,
+      forPdf: true,
+    );
+    final bytes = await HealthReportExport(report, includeNotes: false).pdf();
+    expect(utf8.decode(bytes.take(5).toList()), '%PDF-');
+    expect(bytes.length, greaterThan(1000));
+  });
 }

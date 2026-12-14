@@ -68,12 +68,14 @@ class SettingsHero extends StatelessWidget {
     required this.asset,
     required this.size,
     required this.visibleBottom,
+    this.muffinOffset = 0,
     required this.child,
   });
 
   final String asset;
   final double size;
   final double visibleBottom;
+  final double muffinOffset;
   final Widget child;
 
   @override
@@ -85,7 +87,7 @@ class SettingsHero extends StatelessWidget {
         child: child,
       ),
       Positioned(
-        top: 0,
+        top: muffinOffset,
         child: IgnorePointer(
           child: Image.asset(
             asset,
