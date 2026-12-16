@@ -1,3 +1,4 @@
+import {providerFetch} from './provider-fetch.mjs';
 import { Buffer } from 'node:buffer';
 import { webcrypto } from 'node:crypto';
 import { ensure, FamilyError, isProvider } from './security.mjs';
@@ -14,7 +15,7 @@ function json(value){try{return JSON.parse(new TextDecoder('utf-8',{fatal:true})
 /** Narrow verifier for Google/Apple RS256 ID tokens. No client-provided issuer,
  * key URL, audience or algorithm. Configure allowlisted client IDs before use.
  * Transport/authorization code exchange and production rate limits are F1.2. */
-export function createOidcVerifier({audiences={},fetcher=globalThis.fetch,now=Date.now,subtle=globalThis.crypto?.subtle??webcrypto.subtle}={}){
+export function createOidcVerifier({audiences={},fetcher=providerFetch,now=Date.now,subtle=globalThis.crypto?.subtle??webcrypto.subtle}={}){
   const cached=new Map(),pending=new Map();
   async function keys(provider,force=false){
     const old=cached.get(provider);if(!force&&old&&old.expires>now())return old.keys;
@@ -22,7 +23,8 @@ export function createOidcVerifier({audiences={},fetcher=globalThis.fetch,now=Da
     if(force&&old&&now()-old.fetchedAt<30_000)return old.keys;
     if(pending.has(provider))return pending.get(provider);
     const task=(async()=>{
-      const response=await fetcher(PROVIDERS[provider].jwks,{redirect:'error',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+      const response=await fetcher(PROVIDERS[provider].jwks,{redirect:'manual',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+      // Manual redirect mode supports older Workers compatibility dates; no 3xx is accepted.
       ensure(response.ok,'PROVIDER_KEYS_UNAVAILABLE');
       const body=await response.text();ensure(body.length<=100_000,'PROVIDER_KEYS_UNAVAILABLE');
       const result=JSON.parse(body);ensure(Array.isArray(result.keys)&&result.keys.length>0&&result.keys.length<=100,'PROVIDER_KEYS_UNAVAILABLE');

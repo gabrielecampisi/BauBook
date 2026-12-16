@@ -170,3 +170,33 @@ test('F2.3: an offline day confirmation cannot assume an updated therapy schedul
   // Only a fresh explicit decision can submit a different mutation after review.
   await push(m,ms,2,'reviewed',[dose]);assert.equal((await send(o,'syncAudit',{familyId:os.familyId})).entries.length,3);
 });
+
+test('F2.5: same account devices remain distinct, inactive after 30 days and unlink revokes only linked sessions',async t=>{
+  const f=fixture(t),{o,m,send,os,profile,family}=await setup(f);
+  const c=await f.gateway.identity.challenge('google');
+  const second=await f.gateway.identity.complete({provider:'google',nonce:c.nonce,idToken:`fixture:${c.nonce}:owner`});
+  assert.equal(second.accountId,o.accountId);
+  const a='a'.repeat(32),b='b'.repeat(32);
+  f.gateway.requireDeviceRegistration=true;
+  await assert.rejects(send(o,'syncManifest',family),e=>e.code==='FORBIDDEN');
+  await send(o,'registerDevice',{deviceId:a});await send(second,'registerDevice',{deviceId:b});
+  assert.equal((await send(o,'listDevices',{})).devices.length,2);
+  assert.equal((await send(m,'listDevices',{})).devices.length,0);
+  await assert.rejects(send(m,'unlinkDevice',{deviceId:a}),e=>e.code==='FORBIDDEN');
+  await assert.rejects(send(o,'syncPush',{...os,cursor:0,deviceId:b,mutationId:'spoof',changes:[profile]}),e=>e.code==='FORBIDDEN');
+  await send(o,'syncPush',{...os,cursor:0,deviceId:a,mutationId:'first',changes:[profile]});
+  assert.equal((await send(o,'syncAudit',family)).entries[0].deviceId,a);
+  // Advance exactly 30 days, then renew sessions via fresh login.
+  f.advance(30*86400_000);
+  const login=async()=>{const cc=await f.gateway.identity.challenge('google');return f.gateway.identity.complete({provider:'google',nonce:cc.nonce,idToken:`fixture:${cc.nonce}:owner`});};
+  const fresh=await login();
+  assert.ok((await send(fresh,'listDevices',{})).devices.every(d=>!d.active));
+  await f.gateway.family.recordVerifiedEntitlement({entitlementId:'ent',ownerId:o.accountId,validUntil:f.now()+10000,state:'active'});
+  const another=await login();
+  await send(fresh,'registerDevice',{deviceId:a});await send(another,'registerDevice',{deviceId:b});
+  await send(fresh,'unlinkDevice',{deviceId:b});
+  await assert.rejects(send(another,'syncManifest',family),e=>e.code==='UNAUTHENTICATED');
+  const reauth=await login();await assert.rejects(send(reauth,'registerDevice',{deviceId:b}),e=>e.code==='FORBIDDEN');
+  assert.equal((await send(fresh,'listDevices',{})).devices.find(d=>d.deviceId===a).active,true);
+  assert.equal((await send(fresh,'listDevices',{})).devices.find(d=>d.deviceId===b).revoked,true);
+});

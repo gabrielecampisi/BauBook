@@ -2,6 +2,7 @@ import '../vet_maps.dart';
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:add_2_calendar/add_2_calendar.dart';
 import 'package:file_picker/file_picker.dart';
@@ -23,6 +24,8 @@ import 'package:table_calendar/table_calendar.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../app_file_image.dart';
+import '../app_files.dart';
 import '../bau_design.dart';
 import '../appearance.dart';
 import '../premium_purchases.dart';
@@ -1422,9 +1425,7 @@ class _PetPhoto extends StatelessWidget {
     final side = MediaQuery.sizeOf(context).width < 370 ? 96.0 : 112.0;
     final female = dog.sex == 'Femmina';
     final male = dog.sex == 'Maschio';
-    final file = dog.photoPath != null && File(dog.photoPath!).existsSync()
-        ? File(dog.photoPath!)
-        : null;
+    final hasPhoto = dog.photoPath != null && appFileExists(dog.photoPath!);
     return GestureDetector(
       onTap: onTap,
       child: SizedBox(
@@ -1446,7 +1447,7 @@ class _PetPhoto extends StatelessWidget {
                 borderRadius: BorderRadius.circular(19),
                 child: Container(
                   color: Pal.tint,
-                  child: file == null
+                  child: !hasPhoto
                       ? Center(
                           child: Padding(
                             padding: EdgeInsets.all(side * .17),
@@ -1458,8 +1459,8 @@ class _PetPhoto extends StatelessWidget {
                             ),
                           ),
                         )
-                      : Image.file(
-                          file,
+                      : AppFileImage(
+                          path: dog.photoPath!,
                           fit: BoxFit.cover,
                           width: side,
                           height: side,
@@ -1836,7 +1837,7 @@ class _EntryListState extends State<EntryList> {
 
   List<Entry> get _withFile => dog
       .of(type)
-      .where((e) => e.attachments.any((p) => File(p).existsSync()))
+      .where((e) => e.attachments.any(appFileExists))
       .toList();
 
   void _exit() => setState(() {
@@ -1845,12 +1846,21 @@ class _EntryListState extends State<EntryList> {
   });
 
   Future<void> _share() async {
-    final files = [
-      for (final e in _withFile)
-        if (_sel.contains(e.id))
-          for (final path in e.attachments)
-            if (File(path).existsSync()) XFile(path),
-    ];
+    final files = <XFile>[];
+    for (final e in _withFile) {
+      if (!_sel.contains(e.id)) continue;
+      for (final path in e.attachments) {
+        if (!appFileExists(path)) continue;
+        if (kIsWeb) {
+          final bytes = await readAppFileBytes(path);
+          if (bytes != null) {
+            files.add(XFile.fromData(bytes, name: appFileDisplayName(path)));
+          }
+        } else {
+          files.add(XFile(path));
+        }
+      }
+    }
     if (files.isEmpty) return;
     await SharePlus.instance.share(
       ShareParams(
@@ -2263,7 +2273,7 @@ class _EntryCard extends StatelessWidget {
                       leading: Icon(
                         isImagePath(file) ? Icons.image : Icons.attach_file,
                       ),
-                      title: Text(file.split(Platform.pathSeparator).last),
+                      title: Text(appFileDisplayName(file)),
                       onTap: () => Navigator.pop(ctx, file),
                     ),
                 ],
@@ -2272,7 +2282,7 @@ class _EntryCard extends StatelessWidget {
           );
     if (p == null || !context.mounted) return;
     final isImg = isImagePath(p);
-    if (isImg && File(p).existsSync()) {
+    if (isImg && appFileExists(p)) {
       showDialog(
         context: context,
         builder: (ctx) => Dialog(
@@ -2281,8 +2291,8 @@ class _EntryCard extends StatelessWidget {
             children: [
               Flexible(
                 child: InteractiveViewer(
-                  child: Image.file(
-                    File(p),
+                  child: AppFileImage(
+                    path: p,
                     errorBuilder: (_, _, _) =>
                         Center(child: Text(l10n.msgAnteprimaNonDisponibile)),
                   ),
@@ -2298,7 +2308,7 @@ class _EntryCard extends StatelessWidget {
                     final edited = await editAttachmentImage(
                       context,
                       p,
-                      store.persistFile,
+                      store.persistFileBytes,
                     );
                     if (edited == null) return;
                     if (entry.path == p) {
@@ -2314,7 +2324,7 @@ class _EntryCard extends StatelessWidget {
           ),
         ),
       );
-    } else {
+    } else if (!kIsWeb) {
       OpenFilex.open(p);
     }
   }
@@ -2545,23 +2555,28 @@ class _AnalysisFab extends StatelessWidget {
 
   Future<void> _add(BuildContext context, String source) async {
     final store = context.read<AppStore>();
-    var paths = <String>[];
+    final picked = <({Uint8List bytes, String name})>[];
     if (source == 'camera') {
       final x = await ImagePicker().pickImage(source: ImageSource.camera);
-      if (x != null) paths = [x.path];
+      if (x != null) picked.add((bytes: await x.readAsBytes(), name: x.name));
     } else if (source == 'gallery') {
-      paths = (await ImagePicker().pickMultiImage())
-          .map((x) => x.path)
-          .toList();
+      for (final x in await ImagePicker().pickMultiImage()) {
+        picked.add((bytes: await x.readAsBytes(), name: x.name));
+      }
     } else if (source == 'file') {
       final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
       );
-      paths = files.map((f) => f.path).whereType<String>().toList();
+      for (final f in files) {
+        picked.add((bytes: await f.readAsBytes(), name: f.name));
+      }
     }
-    if (paths.isEmpty || !context.mounted) return;
-    final saved = [for (final p in paths) await store.persistFile(p)];
+    if (picked.isEmpty || !context.mounted) return;
+    final saved = [
+      for (final item in picked)
+        await store.persistFileBytes(item.bytes, item.name),
+    ];
     if (!context.mounted) return;
     showEntrySheet(
       context,
@@ -2803,18 +2818,24 @@ class _EntrySheetState extends State<EntrySheet> {
     final store = context.read<AppStore>();
     setState(() => _picking = true);
     try {
-      final paths = <String>[];
+      final picked = <({Uint8List bytes, String name})>[];
       if (source == 'camera') {
         final image = await ImagePicker().pickImage(source: ImageSource.camera);
-        if (image != null) paths.add(image.path);
+        if (image != null) {
+          picked.add((bytes: await image.readAsBytes(), name: image.name));
+        }
       } else if (source == 'gallery') {
-        paths.addAll((await ImagePicker().pickMultiImage()).map((x) => x.path));
+        for (final x in await ImagePicker().pickMultiImage()) {
+          picked.add((bytes: await x.readAsBytes(), name: x.name));
+        }
       } else {
         final files = await FilePicker.pickFiles();
-        paths.addAll(files.map((f) => f.path).whereType<String>());
+        for (final f in files) {
+          picked.add((bytes: await f.readAsBytes(), name: f.name));
+        }
       }
-      for (final path in paths) {
-        final saved = await store.persistFile(path);
+      for (final item in picked) {
+        final saved = await store.persistFileBytes(item.bytes, item.name);
         if (mounted) setState(() => _attachments.add(saved));
       }
     } catch (_) {
@@ -3616,14 +3637,14 @@ class _EntrySheetState extends State<EntrySheet> {
                       isImagePath(path) ? Icons.image : Icons.attach_file,
                     ),
                     title: Text(
-                      path.split(Platform.pathSeparator).last,
+                      appFileDisplayName(path),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (isImagePath(path) && File(path).existsSync())
+                        if (isImagePath(path) && appFileExists(path))
                           IconButton(
                             tooltip: l10n.msgModificaImmagineRuotaRitaglia,
                             icon: const Icon(Icons.crop_rotate),
@@ -3632,7 +3653,7 @@ class _EntrySheetState extends State<EntrySheet> {
                               final edited = await editAttachmentImage(
                                 context,
                                 path,
-                                store.persistFile,
+                                store.persistFileBytes,
                               );
                               if (edited != null && mounted) {
                                 final index = _attachments.indexOf(path);

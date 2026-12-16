@@ -4,6 +4,7 @@ import '../record_id.dart';
 import 'family_api.dart';
 import 'family_journal.dart';
 import 'family_records.dart';
+import 'family_publication.dart';
 
 /// No production endpoint, token, subscription claim or automatic enrollment.
 const bool familyClientEnabled = bool.fromEnvironment(
@@ -71,14 +72,21 @@ class FamilySyncController {
     required this.api,
     required this.journal,
     required this.archive,
+    this.installationId,
     this.interval = const Duration(seconds: 60),
     this.debounce = const Duration(seconds: 2),
+    this.now = DateTime.now,
   });
   final FamilyBinding binding;
   final FamilyApi api;
   final FamilyJournal journal;
   final FamilyArchive archive;
+  final String? installationId;
+  bool _manualOperation = false;
+  DateTime? _lastDeviceHeartbeat;
   final Duration interval, debounce;
+  final DateTime Function() now;
+  DateTime? _notBefore, _attachmentNotBefore;
   FamilyJson? _state;
   Future<void>? _running;
   Timer? _timer;
@@ -88,10 +96,56 @@ class FamilySyncController {
   String? issue;
   DateTime? lastSync;
   bool get hasPending =>
-      _state?['outbox'] != null || _state?['pending'] != null;
+      _state?['outbox'] != null ||
+      _state?['pending'] != null ||
+      _state?['publication'] != null;
   FamilyJson? get pendingMutation => _state?['outbox'] == null
       ? null
       : familyCopy(familyMap(familyMap(_state!['outbox'])['request']));
+
+  /// Optional native attachment pass, called after a successful data cycle.
+  /// Its errors must never turn a successful clinical synchronization into a
+  /// failure. UI composition must explicitly attach this callback.
+  Future<void> Function()? attachmentSync;
+  Future<void> Function()? attachmentClose;
+  String? attachmentIssue;
+  Future<void> _syncAttachments() async {
+    if (_closed || _paused || attachmentSync == null) return;
+    if (_attachmentNotBefore?.isAfter(now()) == true) return;
+    try {
+      await attachmentSync!();
+      attachmentIssue = null;
+      _attachmentNotBefore = null;
+    } on FamilyApiException catch (e) {
+      attachmentIssue = e.code;
+      if (e.retryLimited) {
+        _attachmentNotBefore = now().add(
+          e.retryAfter ?? const Duration(minutes: 5),
+        );
+        if (e.code == 'FREE_TIER_LIMIT') _notBefore = _attachmentNotBefore;
+      }
+    } catch (_) {
+      attachmentIssue = 'family_attachment_retry_or_review';
+    }
+  }
+
+  /// Only a synchronized, currently authorized binding may supply descriptors.
+  FamilyJson? attachmentView() {
+    if (_closed ||
+        _paused ||
+        status != FamilySyncStatus.upToDate ||
+        _state?['initialized'] != true ||
+        _state?['pending'] != null) {
+      return null;
+    }
+    return familyCopy({
+      'cursor': _state!['cursor'],
+      'versions': _state!['versions'],
+      'deviceId': _state!['deviceId'],
+      'permission': _state!['permission'],
+    });
+  }
+
   Future<void> _save(FamilyJson next) async {
     await journal.replace(next);
     _state = next;
@@ -105,13 +159,20 @@ class FamilySyncController {
           !familyEqual(saved['binding'], binding.identity)) {
         throw StateError('family_binding_mismatch');
       }
+      if (installationId != null && saved['deviceId'] != installationId) {
+        throw StateError('family_device_id_mismatch');
+      }
       _state = saved;
       return;
+    }
+    if (installationId != null &&
+        !RegExp(r'^[a-f0-9]{32}$').hasMatch(installationId!)) {
+      throw StateError('family_invalid_device_id');
     }
     await _save({
       'schema': 1,
       'binding': binding.identity,
-      'deviceId': newRecordId(),
+      'deviceId': installationId ?? newRecordId(),
       'initialized': false,
       'cursor': 0,
       'versions': <String, dynamic>{},
@@ -149,24 +210,38 @@ class FamilySyncController {
     _foreground = false;
     _timer?.cancel();
     await _running;
-    await journal.close();
+    attachmentSync = null;
+    try {
+      await attachmentClose?.call();
+    } finally {
+      attachmentClose = null;
+      await journal.close();
+    }
   }
 
   Future<void> syncNow() {
-    if (_closed || _paused) return Future.value();
+    if (_closed || _paused || _manualOperation) return Future.value();
     if (_running != null) return _running!;
     _timer?.cancel();
+    final wait = _notBefore?.difference(now());
+    if (wait != null && wait > Duration.zero) {
+      if (_foreground) _timer = Timer(wait, () => unawaited(syncNow()));
+      return Future.value();
+    }
+    _notBefore = null;
     final task = _cycle();
     _running = task;
     return task.whenComplete(() {
       _running = null;
       if (_foreground && !_closed && !_paused) {
-        final delay = _rerun
+        var delay = _rerun
             ? debounce
             : Duration(
                 milliseconds:
                     interval.inMilliseconds * (1 << _failures.clamp(0, 5)),
               );
+        final budgetWait = _notBefore?.difference(now());
+        if (budgetWait != null && budgetWait > delay) delay = budgetWait;
         _rerun = false;
         _timer = Timer(delay, () => unawaited(syncNow()));
       }
@@ -178,6 +253,21 @@ class FamilySyncController {
   }
 
   Future<FamilyJson?> _scope() async {
+    if (installationId != null) {
+      final now = DateTime.now();
+      final last = _lastDeviceHeartbeat;
+      if (last == null || now.difference(last) >= const Duration(minutes: 15)) {
+        _checkActive();
+        final result = await api.call(
+          last == null ? 'devices/register' : 'devices/heartbeat',
+          {'deviceId': installationId},
+        );
+        if (result['deviceId'] != installationId) {
+          throw const FormatException('Invalid Family device registration');
+        }
+        _lastDeviceHeartbeat = now;
+      }
+    }
     String after = '';
     int? policy;
     for (var page = 0; page < 100; page++) {
@@ -235,7 +325,9 @@ class FamilySyncController {
         final v = familyMap(r0);
         await familyValidateVersion(v);
         final k = '${v['kind']}:${v['recordKey']}';
-        if (v['deleted'] == true || v['revision'] > w || records.containsKey(k)) {
+        if (v['deleted'] == true ||
+            v['revision'] > w ||
+            records.containsKey(k)) {
           throw const FormatException('Invalid snapshot record');
         }
         records[k] = v;
@@ -361,6 +453,150 @@ class FamilySyncController {
     await _stage(local, materialized, next);
   }
 
+  /// An explicit user action is required to start a new draft. Recovery of
+  /// that exact approved projection is automatic; other existing drafts are
+  /// never overwritten. Call before attaching foreground timers.
+  Future<void> startInitialPublication() async {
+    if (_manualOperation) throw StateError('family_operation_busy');
+    _manualOperation = true;
+    try {
+      await _prepareInitialPublication();
+    } finally {
+      _manualOperation = false;
+    }
+    await syncNow();
+  }
+
+  Future<void> _prepareInitialPublication() async {
+    if (_closed ||
+        _running != null ||
+        binding.received ||
+        binding.accessId != 0 ||
+        _foreground ||
+        _paused) {
+      throw StateError('family_publication_not_available');
+    }
+    await _load();
+    if (_state!['initialized'] == true ||
+        hasPending ||
+        _state!['revoked'] == true) {
+      throw StateError('family_publication_not_available');
+    }
+    final scope = await _scope();
+    if (scope == null ||
+        scope['published'] != false ||
+        scope['permission'] != 'write') {
+      throw StateError('family_publication_not_available');
+    }
+    final remote = await _snapshot();
+    if (remote['cursor'] != 0 || (remote['versions'] as Map).isNotEmpty) {
+      throw StateError('family_existing_draft_review');
+    }
+    final local = await archive.readAnimal(binding.localId);
+    if (local == null) throw StateError('family_local_missing_review');
+    final plan = await prepareFamilyPublication(local);
+    _checkActive();
+    await _save({
+      ..._state!,
+      'publication': {
+        'target': plan.target,
+        'batches': plan.batches,
+        'index': 0,
+        'head': 0,
+        'request': null,
+      },
+    });
+  }
+
+  Future<void> _resumePublication(FamilyJson scope) async {
+    if (binding.received ||
+        binding.accessId != 0 ||
+        scope['permission'] != 'write') {
+      throw StateError('family_publication_not_available');
+    }
+    var plan = familyMap(_state!['publication']);
+    final local = await archive.readAnimal(binding.localId);
+    if (local == null ||
+        !familyEqual(await familyProject(local), plan['target'])) {
+      throw StateError('family_publication_local_changed');
+    }
+    final batches = plan['batches'] as List;
+    if (scope['published'] != true) {
+      while ((plan['index'] as int) < batches.length) {
+        _checkActive();
+        final index = plan['index'] as int;
+        final request = plan['request'] == null
+            ? {
+                ...binding.wire,
+                'cursor': plan['head'],
+                'deviceId': _state!['deviceId'],
+                'mutationId': newRecordId(),
+                'changes': batches[index],
+              }
+            : familyMap(plan['request']);
+        if (plan['request'] == null) {
+          plan = {...plan, 'request': request};
+          await _save({..._state!, 'publication': plan});
+        }
+        final ack = await api.call('push', request);
+        if (ack['revision'] != (plan['head'] as int) + 1) {
+          throw StateError('family_publication_concurrent_draft');
+        }
+        plan = {
+          ...plan,
+          'index': index + 1,
+          'head': ack['revision'],
+          'request': null,
+        };
+        await _save({..._state!, 'publication': plan});
+      }
+    }
+    // Compare the exact server records, not just their number. The publish
+    // CAS prevents any later concurrent write from exposing a partial draft.
+    final snap = await _snapshot();
+    final versions = familyMap(snap['versions']);
+    final projection = <String, dynamic>{
+      for (final e in versions.entries)
+        e.key: {
+          'kind': familyMap(e.value)['kind'],
+          ...familyMap(familyMap(e.value)['value']),
+        },
+    };
+    if (plan['index'] != batches.length ||
+        snap['cursor'] != plan['head'] ||
+        !familyEqual(projection, plan['target'])) {
+      throw StateError('family_publication_concurrent_draft');
+    }
+    final current = await archive.readAnimal(binding.localId);
+    if (current == null ||
+        !familyEqual(await familyProject(current), plan['target'])) {
+      throw StateError('family_publication_local_changed');
+    }
+    _checkActive();
+    if (scope['published'] != true) {
+      final ack = await api.call('publish', {
+        ...binding.wire,
+        'expectedHead': plan['head'],
+        'expectedCount': versions.length,
+      });
+      if (ack['published'] != true || ack['revision'] != plan['head']) {
+        throw const FormatException('Invalid Family publication');
+      }
+    }
+    // A lost publication response is recovered via manifest + exact snapshot.
+    await _stage(current, current, {
+      ..._state!,
+      'initialized': true,
+      'cursor': snap['cursor'],
+      'versions': versions,
+      'baseline': plan['target'],
+      'permission': 'write',
+      'publication': null,
+      'pending': null,
+      'outbox': null,
+    });
+  }
+
   Future<void> _revoked() async {
     final s = _state!;
     final local = await archive.readAnimal(binding.localId);
@@ -394,7 +630,8 @@ class FamilySyncController {
       }
     } else if (!binding.received &&
         s['outbox'] == null &&
-        s['pending'] == null) {
+        s['pending'] == null &&
+        s['publication'] == null) {
       await _save({
         ...s,
         'initialized': false,
@@ -403,7 +640,10 @@ class FamilySyncController {
         'cursor': 0,
         'revoked': true,
       });
-    } else if (local != null || s['outbox'] != null || s['pending'] != null) {
+    } else if (local != null ||
+        s['outbox'] != null ||
+        s['pending'] != null ||
+        s['publication'] != null) {
       throw StateError('family_revoked_local_review');
     }
     status = FamilySyncStatus.revoked;
@@ -464,10 +704,12 @@ class FamilySyncController {
       if (_state!['revoked'] == true) {
         throw const FamilyApiException('RESET_REQUIRED', 409);
       }
-      if (scope['published'] != true) {
+      await _recover();
+      if (_state!['publication'] != null) {
+        await _resumePublication(scope);
+      } else if (scope['published'] != true) {
         throw StateError('family_draft_requires_publish');
       }
-      await _recover();
       if (_state!['initialized'] != true) await _initialize();
       if (_state!['permission'] != scope['permission']) {
         await _save({..._state!, 'permission': scope['permission']});
@@ -481,7 +723,21 @@ class FamilySyncController {
           throw StateError('family_read_only_review');
         }
         _checkActive();
-        final ack = await api.call('push', familyMap(outbox['request']));
+        late final FamilyJson ack;
+        try {
+          ack = await api.call('push', familyMap(outbox['request']));
+        } on FamilyApiException catch (e) {
+          if ([
+                'REVISION_CONFLICT',
+                'RECORD_CONFLICT',
+                'DEPENDENCY_CONFLICT',
+                'REFERENCE_CONFLICT',
+              ].contains(e.code) &&
+              e.status == 409) {
+            await _save({..._state!, 'confirmedConflict': true});
+          }
+          rethrow;
+        }
         if (ack['revision'] is! int) {
           throw const FormatException('Invalid Family acknowledgement');
         }
@@ -500,13 +756,15 @@ class FamilySyncController {
         throw const FormatException('Family acknowledgement not in delta');
       }
       final before = await archive.readAnimal(binding.localId);
-      if (before == null || !familyEqual(await familyProject(before), expected)) {
+      if (before == null ||
+          !familyEqual(await familyProject(before), expected)) {
         throw StateError('family_concurrent_local_review');
       }
       if (queued == null && pulled['cursor'] == _state!['cursor']) {
         status = FamilySyncStatus.upToDate;
         lastSync = DateTime.now();
         _failures = 0;
+        await _syncAttachments();
         return;
       }
       final after = familyMaterialize(
@@ -521,16 +779,22 @@ class FamilySyncController {
         'baseline': await familyProject(after),
         'outbox': null,
         'pending': null,
+        'confirmedConflict': false,
       };
       await _stage(before, after, next);
       status = FamilySyncStatus.upToDate;
       lastSync = DateTime.now();
       _failures = 0;
+      await _syncAttachments();
     } on FamilyApiException catch (e) {
       issue = e.code;
+      if (e.retryLimited) {
+        _notBefore = now().add(e.retryAfter ?? const Duration(minutes: 5));
+      }
+
       status = e.code == 'RESET_REQUIRED'
           ? FamilySyncStatus.resetRequired
-          : e.status == 403
+          : (e.status == 401 || e.status == 403)
           ? FamilySyncStatus.revoked
           : e.status == 409
           ? FamilySyncStatus.review
@@ -558,6 +822,154 @@ class FamilySyncController {
       status = FamilySyncStatus.offline;
       _failures = (_failures + 1).clamp(0, 5);
     }
+  }
+
+  /// Explicitly discard the rejected local delta, only if the local record
+  /// has not changed further. A lost response is never treated as rejection.
+  Future<void> acceptServerConflict() async {
+    if (_manualOperation) throw StateError('family_operation_busy');
+    _manualOperation = true;
+    try {
+      await _acceptServerConflict();
+    } finally {
+      _manualOperation = false;
+    }
+    if (_foreground && !_paused && !_closed) {
+      _timer?.cancel();
+      _timer = Timer(interval, () => unawaited(syncNow()));
+    }
+  }
+
+  Future<void> _acceptServerConflict() async {
+    if (_closed || _running != null || status != FamilySyncStatus.review) {
+      throw StateError('family_conflict_not_available');
+    }
+    await _load();
+    if (_state!['confirmedConflict'] != true || _state!['pending'] != null) {
+      throw StateError('family_conflict_not_confirmed');
+    }
+    final outbox = familyMap(_state!['outbox']);
+    final before = await archive.readAnimal(binding.localId);
+    if (before == null ||
+        !familyEqual(await familyProject(before), outbox['target'])) {
+      throw StateError('family_concurrent_local_review');
+    }
+    _paused = false;
+    try {
+      final scope = await _scope();
+      if (scope == null ||
+          scope['published'] != true ||
+          scope['permission'] != 'write') {
+        throw StateError('family_conflict_not_available');
+      }
+      final snap = await _snapshot();
+      final after = familyMaterialize(
+        binding.localId,
+        before,
+        familyMap(snap['versions']),
+      );
+      await _stage(before, after, {
+        ..._state!,
+        'versions': snap['versions'],
+        'cursor': snap['cursor'],
+        'baseline': await familyProject(after),
+        'outbox': null,
+        'pending': null,
+        'confirmedConflict': false,
+      });
+      status = FamilySyncStatus.upToDate;
+      issue = null;
+    } catch (_) {
+      _paused = true;
+      rethrow;
+    }
+  }
+
+  /// Explicitly accept the server's narrow three-way proposal for cosmetic
+  /// profile fields. Never automatically merge clinical fields or group edits.
+  Future<void> acceptSafeCosmeticMerge() async {
+    if (_closed ||
+        _running != null ||
+        _manualOperation ||
+        status != FamilySyncStatus.review) {
+      throw StateError('family_conflict_not_available');
+    }
+    _manualOperation = true;
+    try {
+      await _load();
+      if (_state!['confirmedConflict'] != true || _state!['pending'] != null) {
+        throw StateError('family_conflict_not_confirmed');
+      }
+      final outbox = familyMap(_state!['outbox']);
+      final request = familyMap(outbox['request']);
+      final changes = request['changes'] as List;
+      if (changes.length != 1 ||
+          familyMap(changes.single)['kind'] != 'profile') {
+        throw StateError('family_manual_review_required');
+      }
+      final before = await archive.readAnimal(binding.localId);
+      if (before == null ||
+          !familyEqual(await familyProject(before), outbox['target'])) {
+        throw StateError('family_concurrent_local_review');
+      }
+      _paused = false;
+      final scope = await _scope();
+      if (scope == null ||
+          scope['published'] != true ||
+          scope['permission'] != 'write') {
+        throw StateError('family_conflict_not_available');
+      }
+      final preview = await api.call('preview', request);
+      final records = preview['records'] as List;
+      if (records.length != 1 ||
+          preview['requiresReview'] != false ||
+          preview['accessId'] != binding.accessId ||
+          preview['head'] is! int) {
+        throw StateError('family_manual_review_required');
+      }
+      final record = familyMap(records.single);
+      if (record['status'] != 'safe_merge' || record['kind'] != 'profile') {
+        throw StateError('family_manual_review_required');
+      }
+      final suggestion = familyMap(record['suggestion']);
+      final version = familyMap(record['current']);
+      await familyValidateVersion(version);
+      final server = familyMap(familyMap(version['value'])['data']);
+      final data = familyMap(suggestion['data']);
+      final fields = {
+        ...server.keys,
+        ...data.keys,
+      }.where((k) => !familyEqual(server[k], data[k]));
+      if (suggestion['kind'] != 'profile' ||
+          suggestion['recordId'] != 'profile' ||
+          suggestion['deleted'] != false ||
+          suggestion['baseRevision'] != version['revision'] ||
+          !fields.every((k) => ['name', 'breed', 'coat'].contains(k))) {
+        throw StateError('family_manual_review_required');
+      }
+      // No local write yet. The newly rebased request has a new mutation ID;
+      // the original cursor is retained for pulling all intervening changes.
+      await _save({
+        ..._state!,
+        'confirmedConflict': false,
+        'outbox': {
+          ...outbox,
+          'request': {
+            ...request,
+            'cursor': preview['head'],
+            'mutationId': newRecordId(),
+            'changes': [suggestion],
+          },
+          'acked': false,
+        },
+      });
+    } catch (_) {
+      _paused = true;
+      rethrow;
+    } finally {
+      _manualOperation = false;
+    }
+    await syncNow();
   }
 
   Future<FamilyJson?> previewPending() async {

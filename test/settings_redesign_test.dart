@@ -226,23 +226,29 @@ void main() {
           expect(find.byType(BackupScreen), findsOneWidget);
           Navigator.of(t.element(find.byType(BackupScreen))).pop();
           await t.pumpAndSettle();
-          await open();
+          // Il back riporta alle Impostazioni, non alla Home.
+          expect(find.byType(SettingsPageLayout), findsOneWidget);
           await tapCard('Regala un biscotto a Muffin');
           expect(find.text(tr('Sostieni BauBook')), findsOneWidget);
           Navigator.of(t.element(find.text(tr('Sostieni BauBook')))).pop();
           await t.pumpAndSettle();
-          await open();
+          expect(find.byType(SettingsPageLayout), findsOneWidget);
           await tapCard('Contatti Utili');
           expect(find.byType(UsefulContactsScreen), findsOneWidget);
           Navigator.of(t.element(find.byType(UsefulContactsScreen))).pop();
           await t.pumpAndSettle();
-          await open();
+          expect(find.byType(SettingsPageLayout), findsOneWidget);
           await tapCard('Novità');
           expect(find.byType(AlertDialog), findsOneWidget);
           expect(find.text('v$appVersion'), findsWidgets);
           await t.tap(find.text(tr('Chiudi')));
           await t.pumpAndSettle();
-          await open();
+          expect(find.byType(SettingsPageLayout), findsOneWidget);
+          // La lista è scorsa in basso: si torna in cima per usare il back.
+          for (var i = 0; i < 6; i++) {
+            await t.drag(find.byType(ListView).first, const Offset(0, 400));
+            await t.pumpAndSettle();
+          }
           await t.tap(find.byTooltip(tr('Indietro')));
           await t.pumpAndSettle();
           expect(find.text('OPEN'), findsOneWidget);

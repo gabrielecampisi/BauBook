@@ -1,0 +1,25 @@
+# Copy to wrangler.f36.staging.toml and insert the UUID of a NEW, dedicated D1.
+# Deploy ONLY after confirming that the selected account uses Workers Free.
+name = "baubook-family-f36-staging"
+main = "runtime/f36-staging-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[vars]
+F36_STAGING_SMOKE = "synthetic-only"
+
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f36-staging"
+database_id = "REPLACE_WITH_NEW_STAGING_D1_UUID"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "F36_COORDINATOR"
+class_name = "F36StagingCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["F36StagingCoordinator"]

@@ -8,6 +8,12 @@ typedef FamilyJson = Map<String, dynamic>;
 
 FamilyJson familyMap(Object? value) => Map<String, dynamic>.from(value as Map);
 Object? _ordered(Object? v) {
+  if (v is double &&
+      v.isFinite &&
+      v.abs() <= 9007199254740991 &&
+      v == v.truncateToDouble()) {
+    return v.toInt();
+  }
   if (v is Map) {
     final keys = v.keys.cast<String>().toList()..sort();
     return {for (final k in keys) k: _ordered(v[k])};
@@ -88,12 +94,7 @@ Future<FamilyJson> familyProject(FamilyJson dog) async {
     if (out.containsKey(key)) {
       throw const FormatException('Duplicate Family record id');
     }
-    out[key] = {
-      'kind': kind,
-      'recordId': id,
-      'day': ?day,
-      'data': data,
-    };
+    out[key] = {'kind': kind, 'recordId': id, 'day': ?day, 'data': data};
   }
 
   await add('profile', 'profile', _pick(dog, _profile));
@@ -160,7 +161,27 @@ Future<void> familyValidateVersion(FamilyJson v) async {
       kind == 'care_plan' && id != 'care_plan') {
     throw const FormatException('Invalid singleton');
   }
-  if (kind == 'dose_day' && (value['day'] is! String || data['done'] is! bool)) {
+  if (kind == 'attachment') {
+    if (!['profile', 'entry'].contains(data['parentKind']) ||
+        data['parentId'] is! String ||
+        (data['parentId'] as String).isEmpty ||
+        (data['parentKind'] == 'profile' && data['parentId'] != 'profile') ||
+        data['sha'] is! String ||
+        !RegExp(r'^[0-9a-f]{64}$').hasMatch(data['sha'] as String) ||
+        data['bytes'] is! int ||
+        (data['bytes'] as int) < 1 ||
+        (data['bytes'] as int) > 20000000 ||
+        data['mime'] is! String ||
+        !RegExp(r'^[a-z0-9.+-]{1,64}/[a-z0-9.+-]{1,64}$')
+            .hasMatch(data['mime'] as String) ||
+        data['order'] is! int ||
+        (data['order'] as int) < 0 ||
+        (data['order'] as int) > 999) {
+      throw const FormatException('Invalid Family attachment');
+    }
+  }
+  if (kind == 'dose_day' &&
+      (value['day'] is! String || data['done'] is! bool)) {
     throw const FormatException('Invalid Family dose');
   }
 }

@@ -1,0 +1,47 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openD1} from './d1-shim.mjs';
+import {storageFixture} from './storage-shim.mjs';
+import {TransferCoordinatorEngine} from '../runtime/coordinator.mjs';
+import {FamilyGateway} from '../runtime/family/gateway.mjs';
+import {sha256} from '../runtime/transfer-core.mjs';
+test('F3.2 transfer version binding rejects wrong hash, scope, double reservation, old revision and deleted parent',async t=>{
+  const db=openD1({sync:true});t.after(()=>db.close());
+  const {storage}=storageFixture(t),now=()=>100000;
+  const engine=new TransferCoordinatorEngine(storage,{now});
+  const g=new FamilyGateway(db,engine,{now,providers:['google'],requireDeviceRegistration:true,deviceTransfers:true,boundAttachments:true,
+    verifier:async({provider,idToken})=>({provider,subject:idToken.split(':').at(-1)})});
+  const login=async subject=>{const c=await g.identity.challenge('google');return g.identity.complete({provider:'google',nonce:c.nonce,idToken:'fixture:'+c.nonce+':'+subject});};
+  const o=await login('owner'),r=await login('owner'),od='a'.repeat(32),rd='b'.repeat(32);
+  const call=(account,action,payload)=>g.dispatch({session:account.session,action,payload});
+  await g.family.recordVerifiedEntitlement({entitlementId:'ent',ownerId:o.accountId,state:'active',validUntil:now()+999999});
+  const {familyId}=await call(o,'createFamily',{entitlementId:'ent'}),family={familyId},animal='pet',pet={...family,animal};
+  await call(o,'shareAnimal',pet);await call(o,'registerDevice',{deviceId:od});await call(r,'registerDevice',{deviceId:rd});
+  const sc=(await call(o,'syncManifest',family)).animals[0],wire={...family,scopeId:sc.scopeId,accessId:sc.accessId};
+  const push=(cursor,mutationId,changes)=>call(o,'syncPush',{...wire,cursor,deviceId:od,mutationId,changes});
+  const C=(kind,recordId,baseRevision,data,deleted=false)=>({kind,recordId,baseRevision,data,deleted});
+  const file=Buffer.from('synthetic file'),sha=sha256(file);
+  const desc={parentKind:'entry',parentId:'visit',sha,bytes:file.length,mime:'application/pdf',order:0};
+  await push(0,'first',[C('profile','profile',0,{name:'Synthetic',type:'dog',birthDate:'2020-01-01'}),C('entry','visit',0,{type:'visit',date:'2026-01-01',title:'Synthetic'}),C('attachment','doc',0,desc)]);
+  await call(o,'syncPublish',{...wire,expectedHead:1,expectedCount:3});
+  const begin=(id,extra={})=>call(o,'begin',{...wire,animal,id,attachmentId:'doc',attachmentRevision:1,sha,bytes:file.length,...extra});
+  await assert.rejects(begin('wrong-sha',{sha:'0'.repeat(64)}),e=>e.code==='BINDING_CONFLICT');
+  await assert.rejects(begin('wrong-parent',{animal:'another'}),e=>e.code==='FORBIDDEN');
+  const first=await begin('one');assert.equal(first.binding.attachmentId,'doc');
+  await assert.rejects(begin('duplicate'),e=>e.code==='BINDING_CONFLICT');
+  await call(o,'putChunk',{...family,id:'one',index:0,data:file});await call(o,'commit',{...family,id:'one'});
+  assert.equal(sha256(await call(r,'readChunk',{...family,id:'one',index:0})),sha);
+  assert.equal(engine.core.usage(familyId).familyBytes,file.length);
+  const replacement=Buffer.from('replacement');
+  await push(1,'replace',[C('attachment','doc',1,{...desc,sha:sha256(replacement),bytes:replacement.length})]);
+  await assert.rejects(call(r,'readChunk',{...family,id:'one',index:0}),e=>e.code==='FORBIDDEN');
+  assert.equal(engine.core.usage(familyId).familyBytes,0);
+  assert.deepEqual((await call(r,'changes',{...family,after:0})).changes,[]);
+  await assert.rejects(begin('stale'),e=>e.code==='BINDING_CONFLICT');
+  await begin('two',{attachmentRevision:2,sha:sha256(replacement),bytes:replacement.length});
+  await call(o,'putChunk',{...family,id:'two',index:0,data:replacement});await call(o,'commit',{...family,id:'two'});
+  await push(2,'delete-parent',[C('entry','visit',1,null,true)]);
+  await assert.rejects(call(r,'readChunk',{...family,id:'two',index:0}),e=>e.code==='FORBIDDEN');
+  assert.equal(engine.core.usage(familyId).familyBytes,0);
+  assert.equal((await call(o,'syncSnapshot',wire)).records.filter(x=>x.kind==='attachment').length,1); // archived metadata remains
+});

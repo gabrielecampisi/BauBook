@@ -3359,6 +3359,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Peso, terapie, scadenze ed esportazione in PDF.';
 
   @override
+  String get journalHomeHint => 'Pasti, note quotidiane e storico.';
+
+  @override
+  String get sitterHomeHint => 'Istruzioni di cura per chi lo accudisce.';
+
+  @override
   String get plusAccessRequired => 'Disponibile con BauBook Plus.';
 
   @override
@@ -4221,4 +4227,390 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vetPromoPageFree =>
       'Per i tuoi clienti BauBook è gratuita e senza pubblicità.';
+
+  @override
+  String get familyPreviewLabel => 'Anteprima Family';
+
+  @override
+  String get familyPreviewNotice =>
+      'Versione in sviluppo. Acquisto e collegamento del tuo account non ancora disponibili.';
+
+  @override
+  String get familyIntro => 'Prendetevi cura insieme dei vostri animali.';
+
+  @override
+  String get familyPrice => '5,99 € / anno';
+
+  @override
+  String get familyMembersTitle => 'Fino a 6 membri';
+
+  @override
+  String get familyMembersBody =>
+      'Amministratore incluso, con tutte le funzioni Plus per ciascun membro.';
+
+  @override
+  String get familySyncTitle => 'Sincronizzazione automatica';
+
+  @override
+  String get familySyncBody =>
+      'Le modifiche ai dati condivisi si sincronizzano tra i dispositivi autorizzati.';
+
+  @override
+  String get familySharingTitle => 'Condivisione selettiva';
+
+  @override
+  String get familySharingBody =>
+      'Scegli quali animali condividere e chi può leggere o modificare le loro schede.';
+
+  @override
+  String get familyHistoryTitle => 'Registro delle modifiche';
+
+  @override
+  String get familyHistoryBody =>
+      'L’amministratore può consultare chi ha modificato i dati, quali e quando.';
+
+  @override
+  String get familyStorageTitle => 'Foto e allegati';
+
+  @override
+  String get familyStorageBody =>
+      'Google Drive dell’amministratore è facoltativo. Senza Drive, i dati si sincronizzano comunque; i file condivisi utilizzano fino a 100 MB di spazio temporaneo e vengono rimossi dopo la ricezione da tutti i dispositivi destinatari o dopo 7 giorni.';
+
+  @override
+  String get familyCompareTitle => 'Confronta le versioni';
+
+  @override
+  String get familyCompareBasic => 'Libretto sanitario';
+
+  @override
+  String get familyComparePlus => 'Funzioni Plus';
+
+  @override
+  String get familyCompareSync => 'Sync condivisa';
+
+  @override
+  String get familyCompareMembers => 'Fino a 6 membri';
+
+  @override
+  String get familyCompareIncluded => 'Incluso';
+
+  @override
+  String get familyCompareNotIncluded => 'Non incluso';
+
+  @override
+  String get familyAccountTitle => 'Account Family';
+
+  @override
+  String get familyAccountIntro =>
+      'Accedi con il tuo account personale per ritrovare la tua famiglia sui dispositivi autorizzati.';
+
+  @override
+  String get familyAccountPending =>
+      'Accesso non ancora disponibile in questa anteprima.';
+
+  @override
+  String get familyAccountProviders =>
+      'Accesso previsto con Google o Apple. Non è necessaria una nuova password BauBook.';
+
+  @override
+  String get familyAccountDrive =>
+      'Il login Family è separato dal collegamento facoltativo di Google Drive per foto e allegati.';
+
+  @override
+  String get familyGoogleTest => 'Accedi con Google (test)';
+
+  @override
+  String get familyGoogleWaiting =>
+      'Completa l’accesso nel browser, poi torna in BauBook.';
+
+  @override
+  String get familyGoogleConnected =>
+      'Account Google verificato. Le funzioni Family non sono ancora attive.';
+
+  @override
+  String get familyGoogleError =>
+      'Impossibile completare l’operazione. Verifica la connessione o riprova.';
+
+  @override
+  String get familyGoogleCancelled => 'Accesso annullato.';
+
+  @override
+  String get familyGoogleLogout => 'Disconnetti account';
+
+  @override
+  String get familyGoogleRetry => 'Verifica sessione';
+
+  @override
+  String get familyGoogleTestNotice =>
+      'Ambiente di collaudo Google. Non attiva un abbonamento o Plus.';
+
+  @override
+  String get familyGroupTitle => 'Gestisci famiglia';
+
+  @override
+  String get familyGroupTest =>
+      'Solo collaudo: non attiva Family o Plus e non condivide dati degli animali.';
+
+  @override
+  String get familyGroupCreate => 'Crea famiglia di test';
+
+  @override
+  String get familyGroupNoEntitlement =>
+      'Per creare una famiglia di test serve l’abilitazione temporanea del backend. Puoi comunque accettare un invito.';
+
+  @override
+  String get familyGroupCopyId => 'Copia ID account di test';
+
+  @override
+  String get familyGroupJoin => 'Accetta invito';
+
+  @override
+  String get familyGroupInviteCode => 'Codice invito';
+
+  @override
+  String get familyGroupInviteMember => 'Invita membro';
+
+  @override
+  String get familyGroupInviteGuest => 'Invita ospite (sola lettura)';
+
+  @override
+  String get familyGroupOwner => 'Amministratore';
+
+  @override
+  String get familyGroupMember => 'Membro';
+
+  @override
+  String get familyGroupGuest => 'Ospite';
+
+  @override
+  String get familyGroupYou => 'Tu';
+
+  @override
+  String get familyGroupRemove => 'Rimuovi membro';
+
+  @override
+  String get familyGroupRemoveConfirm =>
+      'Revocare l’accesso di questo membro alla famiglia?';
+
+  @override
+  String get familyGroupCopyInvite => 'Copia codice invito';
+
+  @override
+  String get familyGroupInviteNotice =>
+      'Invito valido 48 ore e utilizzabile una sola volta. Condividilo solo con la persona invitata.';
+
+  @override
+  String get familyGroupRevokeInvite => 'Revoca invito';
+
+  @override
+  String get familyGroupCopied => 'Copiato';
+
+  @override
+  String get familyGroupRefresh => 'Aggiorna';
+
+  @override
+  String get familyGroupDevices => 'I tuoi dispositivi';
+
+  @override
+  String get familyGroupThisDevice => 'Questo dispositivo';
+
+  @override
+  String get familyGroupDeviceActive => 'Attivo';
+
+  @override
+  String get familyGroupDeviceInactive => 'Inattivo';
+
+  @override
+  String get familyGroupDeviceRevoked => 'Revocato';
+
+  @override
+  String get familyGroupDeviceRemove => 'Revoca dispositivo';
+
+  @override
+  String get familyGroupDeviceRemoveConfirm =>
+      'Disconnettere questo dispositivo e revocare le sue sessioni?';
+
+  @override
+  String get familyGroupMoreDevices => 'Altri dispositivi';
+
+  @override
+  String get familyGroupInvalidInvite => 'Codice invito non valido.';
+
+  @override
+  String get familyGroupCloseInvite => 'Chiudi (invito resta valido)';
+
+  @override
+  String get familyGroupPendingInvites => 'Inviti in attesa';
+
+  @override
+  String get familyShareTestTitle => 'Condivisione animali';
+
+  @override
+  String get familyShareTestNotice =>
+      'Collaudo con due animali dimostrativi. Nessun dato del tuo archivio viene inviato.';
+
+  @override
+  String get familyShareTestAdd => 'Condividi animale di test';
+
+  @override
+  String get familyShareTestStop => 'Interrompi condivisione';
+
+  @override
+  String get familyShareTestStopConfirm =>
+      'Revocare l’accesso a questo animale di prova per tutti i membri?';
+
+  @override
+  String get familyShareTestNone => 'Nessun accesso';
+
+  @override
+  String get familyShareTestRead => 'Sola lettura';
+
+  @override
+  String get familyShareTestWrite => 'Lettura e modifica';
+
+  @override
+  String get familyShareTestCoat => 'Mantello (dato di prova)';
+
+  @override
+  String get familyShareTestGold => 'Dorato';
+
+  @override
+  String get familyShareTestWhite => 'Bianco';
+
+  @override
+  String get familyShareTestBlack => 'Nero';
+
+  @override
+  String get familyShareTestEmpty => 'Nessun animale condiviso con te.';
+
+  @override
+  String get familyShareTestLive =>
+      'Aggiornamento automatico ogni minuto quando questa schermata è aperta.';
+
+  @override
+  String get familyShareTestRevision => 'Revisione dati';
+
+  @override
+  String get familyShareTestDelta =>
+      'Record ricevuti nell’ultimo aggiornamento';
+
+  @override
+  String get familyShareTestConflict =>
+      'Dati modificati da un altro dispositivo. Aggiorna prima di riprovare.';
+
+  @override
+  String get familyShareTestAudit => 'Registro modifiche';
+
+  @override
+  String get familyShareTestCreated => 'Scheda di prova creata';
+
+  @override
+  String get familyShareTestChanged => 'Mantello modificato';
+
+  @override
+  String get familyShareTestOlder => 'Modifiche precedenti';
+
+  @override
+  String get familyShareDefaultNotice =>
+      'Quando condividi un animale, i membri attuali possono leggerlo e modificarlo. Gli ospiti possono solo leggerlo. Puoi cambiare i permessi individualmente.';
+
+  @override
+  String get familyShareApplyDefaults => 'Applica permessi a tutti';
+
+  @override
+  String get familyShareApplyDefaultsConfirm =>
+      'Autorizzare tutti i membri attuali per questo animale (anche quelli precedentemente esclusi)? I membri potranno modificare, gli ospiti soltanto leggere.';
+
+  @override
+  String get familyArchiveTitle => 'Prepara condivisione archivio';
+
+  @override
+  String get familyArchiveNotice =>
+      'Seleziona un animale del tuo archivio per verificare i dati condivisibili. Questa è solo un’anteprima locale: nessun dato viene inviato.';
+
+  @override
+  String get familyArchiveEmpty => 'Nessun animale nell’archivio.';
+
+  @override
+  String get familyArchiveError =>
+      'Impossibile preparare i dati. Salva eventuali modifiche e riprova.';
+
+  @override
+  String get familyArchiveSummary => 'Anteprima dei dati salvati';
+
+  @override
+  String get familyArchiveProfile => 'Scheda animale';
+
+  @override
+  String get familyArchiveEntries => 'Voci sanitarie';
+
+  @override
+  String get familyArchiveDoses => 'Giorni di terapia confermati';
+
+  @override
+  String get familyArchiveJournal => 'Diario';
+
+  @override
+  String get familyArchiveCare => 'Piano di cura';
+
+  @override
+  String get familyArchivePayload => 'Dimensione JSON stimata';
+
+  @override
+  String get familyArchiveBatches => 'Lotti di pubblicazione';
+
+  @override
+  String get familyArchiveIncluded =>
+      'Inclusi: scheda, dati sanitari, microchip, diario e piano di cura.';
+
+  @override
+  String get familyArchiveExcluded =>
+      'Esclusi: foto, allegati, percorsi locali, contatti del proprietario e del veterinario, impostazioni.';
+
+  @override
+  String get familyArchiveFreeText =>
+      'Attenzione: le note e gli altri testi liberi potrebbero contenere dati personali.';
+
+  @override
+  String get msgVuoiUscireDaBauBook => 'Vuoi uscire da BauBook?';
+
+  @override
+  String get msgEsci => 'Esci';
+
+  @override
+  String get msgConfermaUscita => 'Conferma uscita';
+
+  @override
+  String get msgConfermaUscitaSubtitle =>
+      'Chiedi conferma quando premi Indietro nella Home.';
+
+  @override
+  String get msgMessaggioDaCondividere => 'Messaggio da condividere';
+
+  @override
+  String get msgTiPiaceBauBook => 'Ti piace BauBook?';
+
+  @override
+  String get msgRecensionePlayStore =>
+      'Tocca le stelle per votare. Con 5 stelle ci aiuti a farci conoscere su Google Play.';
+
+  @override
+  String get msgGraziePerIlParere => 'Grazie per il tuo parere!';
+
+  @override
+  String get msgCosaPotremmoMigliorare => 'Cosa potremmo migliorare?';
+
+  @override
+  String get msgInviaFeedbackAnonimo => 'Invia feedback';
+
+  @override
+  String get msgFeedbackAnonimoAvviso =>
+      'La segnalazione viene inviata in modo anonimo allo sviluppatore. Non includiamo nome, email né dati dei tuoi animali.';
+
+  @override
+  String get msgFeedbackInviato => 'Grazie! Feedback inviato in modo anonimo.';
+
+  @override
+  String get msgFeedbackErroreInvio =>
+      'Invio non riuscito. Controlla la connessione e riprova.';
 }

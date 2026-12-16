@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -83,7 +83,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -91,7 +92,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -5481,6 +5484,18 @@ abstract class AppLocalizations {
   /// **'Peso, terapie, scadenze ed esportazione in PDF.'**
   String get plusHealthHomeHint;
 
+  /// No description provided for @journalHomeHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Pasti, note quotidiane e storico.'**
+  String get journalHomeHint;
+
+  /// No description provided for @sitterHomeHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Istruzioni di cura per chi lo accudisce.'**
+  String get sitterHomeHint;
+
   /// No description provided for @plusAccessRequired.
   ///
   /// In it, this message translates to:
@@ -7076,6 +7091,708 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Per i tuoi clienti BauBook è gratuita e senza pubblicità.'**
   String get vetPromoPageFree;
+
+  /// No description provided for @familyPreviewLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Anteprima Family'**
+  String get familyPreviewLabel;
+
+  /// No description provided for @familyPreviewNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Versione in sviluppo. Acquisto e collegamento del tuo account non ancora disponibili.'**
+  String get familyPreviewNotice;
+
+  /// No description provided for @familyIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Prendetevi cura insieme dei vostri animali.'**
+  String get familyIntro;
+
+  /// No description provided for @familyPrice.
+  ///
+  /// In it, this message translates to:
+  /// **'5,99 € / anno'**
+  String get familyPrice;
+
+  /// No description provided for @familyMembersTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Fino a 6 membri'**
+  String get familyMembersTitle;
+
+  /// No description provided for @familyMembersBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Amministratore incluso, con tutte le funzioni Plus per ciascun membro.'**
+  String get familyMembersBody;
+
+  /// No description provided for @familySyncTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione automatica'**
+  String get familySyncTitle;
+
+  /// No description provided for @familySyncBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Le modifiche ai dati condivisi si sincronizzano tra i dispositivi autorizzati.'**
+  String get familySyncBody;
+
+  /// No description provided for @familySharingTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Condivisione selettiva'**
+  String get familySharingTitle;
+
+  /// No description provided for @familySharingBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli quali animali condividere e chi può leggere o modificare le loro schede.'**
+  String get familySharingBody;
+
+  /// No description provided for @familyHistoryTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Registro delle modifiche'**
+  String get familyHistoryTitle;
+
+  /// No description provided for @familyHistoryBody.
+  ///
+  /// In it, this message translates to:
+  /// **'L’amministratore può consultare chi ha modificato i dati, quali e quando.'**
+  String get familyHistoryBody;
+
+  /// No description provided for @familyStorageTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Foto e allegati'**
+  String get familyStorageTitle;
+
+  /// No description provided for @familyStorageBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Google Drive dell’amministratore è facoltativo. Senza Drive, i dati si sincronizzano comunque; i file condivisi utilizzano fino a 100 MB di spazio temporaneo e vengono rimossi dopo la ricezione da tutti i dispositivi destinatari o dopo 7 giorni.'**
+  String get familyStorageBody;
+
+  /// No description provided for @familyCompareTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Confronta le versioni'**
+  String get familyCompareTitle;
+
+  /// No description provided for @familyCompareBasic.
+  ///
+  /// In it, this message translates to:
+  /// **'Libretto sanitario'**
+  String get familyCompareBasic;
+
+  /// No description provided for @familyComparePlus.
+  ///
+  /// In it, this message translates to:
+  /// **'Funzioni Plus'**
+  String get familyComparePlus;
+
+  /// No description provided for @familyCompareSync.
+  ///
+  /// In it, this message translates to:
+  /// **'Sync condivisa'**
+  String get familyCompareSync;
+
+  /// No description provided for @familyCompareMembers.
+  ///
+  /// In it, this message translates to:
+  /// **'Fino a 6 membri'**
+  String get familyCompareMembers;
+
+  /// No description provided for @familyCompareIncluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Incluso'**
+  String get familyCompareIncluded;
+
+  /// No description provided for @familyCompareNotIncluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Non incluso'**
+  String get familyCompareNotIncluded;
+
+  /// No description provided for @familyAccountTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Account Family'**
+  String get familyAccountTitle;
+
+  /// No description provided for @familyAccountIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Accedi con il tuo account personale per ritrovare la tua famiglia sui dispositivi autorizzati.'**
+  String get familyAccountIntro;
+
+  /// No description provided for @familyAccountPending.
+  ///
+  /// In it, this message translates to:
+  /// **'Accesso non ancora disponibile in questa anteprima.'**
+  String get familyAccountPending;
+
+  /// No description provided for @familyAccountProviders.
+  ///
+  /// In it, this message translates to:
+  /// **'Accesso previsto con Google o Apple. Non è necessaria una nuova password BauBook.'**
+  String get familyAccountProviders;
+
+  /// No description provided for @familyAccountDrive.
+  ///
+  /// In it, this message translates to:
+  /// **'Il login Family è separato dal collegamento facoltativo di Google Drive per foto e allegati.'**
+  String get familyAccountDrive;
+
+  /// No description provided for @familyGoogleTest.
+  ///
+  /// In it, this message translates to:
+  /// **'Accedi con Google (test)'**
+  String get familyGoogleTest;
+
+  /// No description provided for @familyGoogleWaiting.
+  ///
+  /// In it, this message translates to:
+  /// **'Completa l’accesso nel browser, poi torna in BauBook.'**
+  String get familyGoogleWaiting;
+
+  /// No description provided for @familyGoogleConnected.
+  ///
+  /// In it, this message translates to:
+  /// **'Account Google verificato. Le funzioni Family non sono ancora attive.'**
+  String get familyGoogleConnected;
+
+  /// No description provided for @familyGoogleError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile completare l’operazione. Verifica la connessione o riprova.'**
+  String get familyGoogleError;
+
+  /// No description provided for @familyGoogleCancelled.
+  ///
+  /// In it, this message translates to:
+  /// **'Accesso annullato.'**
+  String get familyGoogleCancelled;
+
+  /// No description provided for @familyGoogleLogout.
+  ///
+  /// In it, this message translates to:
+  /// **'Disconnetti account'**
+  String get familyGoogleLogout;
+
+  /// No description provided for @familyGoogleRetry.
+  ///
+  /// In it, this message translates to:
+  /// **'Verifica sessione'**
+  String get familyGoogleRetry;
+
+  /// No description provided for @familyGoogleTestNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Ambiente di collaudo Google. Non attiva un abbonamento o Plus.'**
+  String get familyGoogleTestNotice;
+
+  /// No description provided for @familyGroupTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Gestisci famiglia'**
+  String get familyGroupTitle;
+
+  /// No description provided for @familyGroupTest.
+  ///
+  /// In it, this message translates to:
+  /// **'Solo collaudo: non attiva Family o Plus e non condivide dati degli animali.'**
+  String get familyGroupTest;
+
+  /// No description provided for @familyGroupCreate.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea famiglia di test'**
+  String get familyGroupCreate;
+
+  /// No description provided for @familyGroupNoEntitlement.
+  ///
+  /// In it, this message translates to:
+  /// **'Per creare una famiglia di test serve l’abilitazione temporanea del backend. Puoi comunque accettare un invito.'**
+  String get familyGroupNoEntitlement;
+
+  /// No description provided for @familyGroupCopyId.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia ID account di test'**
+  String get familyGroupCopyId;
+
+  /// No description provided for @familyGroupJoin.
+  ///
+  /// In it, this message translates to:
+  /// **'Accetta invito'**
+  String get familyGroupJoin;
+
+  /// No description provided for @familyGroupInviteCode.
+  ///
+  /// In it, this message translates to:
+  /// **'Codice invito'**
+  String get familyGroupInviteCode;
+
+  /// No description provided for @familyGroupInviteMember.
+  ///
+  /// In it, this message translates to:
+  /// **'Invita membro'**
+  String get familyGroupInviteMember;
+
+  /// No description provided for @familyGroupInviteGuest.
+  ///
+  /// In it, this message translates to:
+  /// **'Invita ospite (sola lettura)'**
+  String get familyGroupInviteGuest;
+
+  /// No description provided for @familyGroupOwner.
+  ///
+  /// In it, this message translates to:
+  /// **'Amministratore'**
+  String get familyGroupOwner;
+
+  /// No description provided for @familyGroupMember.
+  ///
+  /// In it, this message translates to:
+  /// **'Membro'**
+  String get familyGroupMember;
+
+  /// No description provided for @familyGroupGuest.
+  ///
+  /// In it, this message translates to:
+  /// **'Ospite'**
+  String get familyGroupGuest;
+
+  /// No description provided for @familyGroupYou.
+  ///
+  /// In it, this message translates to:
+  /// **'Tu'**
+  String get familyGroupYou;
+
+  /// No description provided for @familyGroupRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimuovi membro'**
+  String get familyGroupRemove;
+
+  /// No description provided for @familyGroupRemoveConfirm.
+  ///
+  /// In it, this message translates to:
+  /// **'Revocare l’accesso di questo membro alla famiglia?'**
+  String get familyGroupRemoveConfirm;
+
+  /// No description provided for @familyGroupCopyInvite.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia codice invito'**
+  String get familyGroupCopyInvite;
+
+  /// No description provided for @familyGroupInviteNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Invito valido 48 ore e utilizzabile una sola volta. Condividilo solo con la persona invitata.'**
+  String get familyGroupInviteNotice;
+
+  /// No description provided for @familyGroupRevokeInvite.
+  ///
+  /// In it, this message translates to:
+  /// **'Revoca invito'**
+  String get familyGroupRevokeInvite;
+
+  /// No description provided for @familyGroupCopied.
+  ///
+  /// In it, this message translates to:
+  /// **'Copiato'**
+  String get familyGroupCopied;
+
+  /// No description provided for @familyGroupRefresh.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiorna'**
+  String get familyGroupRefresh;
+
+  /// No description provided for @familyGroupDevices.
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi dispositivi'**
+  String get familyGroupDevices;
+
+  /// No description provided for @familyGroupThisDevice.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo dispositivo'**
+  String get familyGroupThisDevice;
+
+  /// No description provided for @familyGroupDeviceActive.
+  ///
+  /// In it, this message translates to:
+  /// **'Attivo'**
+  String get familyGroupDeviceActive;
+
+  /// No description provided for @familyGroupDeviceInactive.
+  ///
+  /// In it, this message translates to:
+  /// **'Inattivo'**
+  String get familyGroupDeviceInactive;
+
+  /// No description provided for @familyGroupDeviceRevoked.
+  ///
+  /// In it, this message translates to:
+  /// **'Revocato'**
+  String get familyGroupDeviceRevoked;
+
+  /// No description provided for @familyGroupDeviceRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Revoca dispositivo'**
+  String get familyGroupDeviceRemove;
+
+  /// No description provided for @familyGroupDeviceRemoveConfirm.
+  ///
+  /// In it, this message translates to:
+  /// **'Disconnettere questo dispositivo e revocare le sue sessioni?'**
+  String get familyGroupDeviceRemoveConfirm;
+
+  /// No description provided for @familyGroupMoreDevices.
+  ///
+  /// In it, this message translates to:
+  /// **'Altri dispositivi'**
+  String get familyGroupMoreDevices;
+
+  /// No description provided for @familyGroupInvalidInvite.
+  ///
+  /// In it, this message translates to:
+  /// **'Codice invito non valido.'**
+  String get familyGroupInvalidInvite;
+
+  /// No description provided for @familyGroupCloseInvite.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiudi (invito resta valido)'**
+  String get familyGroupCloseInvite;
+
+  /// No description provided for @familyGroupPendingInvites.
+  ///
+  /// In it, this message translates to:
+  /// **'Inviti in attesa'**
+  String get familyGroupPendingInvites;
+
+  /// No description provided for @familyShareTestTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Condivisione animali'**
+  String get familyShareTestTitle;
+
+  /// No description provided for @familyShareTestNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Collaudo con due animali dimostrativi. Nessun dato del tuo archivio viene inviato.'**
+  String get familyShareTestNotice;
+
+  /// No description provided for @familyShareTestAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi animale di test'**
+  String get familyShareTestAdd;
+
+  /// No description provided for @familyShareTestStop.
+  ///
+  /// In it, this message translates to:
+  /// **'Interrompi condivisione'**
+  String get familyShareTestStop;
+
+  /// No description provided for @familyShareTestStopConfirm.
+  ///
+  /// In it, this message translates to:
+  /// **'Revocare l’accesso a questo animale di prova per tutti i membri?'**
+  String get familyShareTestStopConfirm;
+
+  /// No description provided for @familyShareTestNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun accesso'**
+  String get familyShareTestNone;
+
+  /// No description provided for @familyShareTestRead.
+  ///
+  /// In it, this message translates to:
+  /// **'Sola lettura'**
+  String get familyShareTestRead;
+
+  /// No description provided for @familyShareTestWrite.
+  ///
+  /// In it, this message translates to:
+  /// **'Lettura e modifica'**
+  String get familyShareTestWrite;
+
+  /// No description provided for @familyShareTestCoat.
+  ///
+  /// In it, this message translates to:
+  /// **'Mantello (dato di prova)'**
+  String get familyShareTestCoat;
+
+  /// No description provided for @familyShareTestGold.
+  ///
+  /// In it, this message translates to:
+  /// **'Dorato'**
+  String get familyShareTestGold;
+
+  /// No description provided for @familyShareTestWhite.
+  ///
+  /// In it, this message translates to:
+  /// **'Bianco'**
+  String get familyShareTestWhite;
+
+  /// No description provided for @familyShareTestBlack.
+  ///
+  /// In it, this message translates to:
+  /// **'Nero'**
+  String get familyShareTestBlack;
+
+  /// No description provided for @familyShareTestEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun animale condiviso con te.'**
+  String get familyShareTestEmpty;
+
+  /// No description provided for @familyShareTestLive.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiornamento automatico ogni minuto quando questa schermata è aperta.'**
+  String get familyShareTestLive;
+
+  /// No description provided for @familyShareTestRevision.
+  ///
+  /// In it, this message translates to:
+  /// **'Revisione dati'**
+  String get familyShareTestRevision;
+
+  /// No description provided for @familyShareTestDelta.
+  ///
+  /// In it, this message translates to:
+  /// **'Record ricevuti nell’ultimo aggiornamento'**
+  String get familyShareTestDelta;
+
+  /// No description provided for @familyShareTestConflict.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati modificati da un altro dispositivo. Aggiorna prima di riprovare.'**
+  String get familyShareTestConflict;
+
+  /// No description provided for @familyShareTestAudit.
+  ///
+  /// In it, this message translates to:
+  /// **'Registro modifiche'**
+  String get familyShareTestAudit;
+
+  /// No description provided for @familyShareTestCreated.
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda di prova creata'**
+  String get familyShareTestCreated;
+
+  /// No description provided for @familyShareTestChanged.
+  ///
+  /// In it, this message translates to:
+  /// **'Mantello modificato'**
+  String get familyShareTestChanged;
+
+  /// No description provided for @familyShareTestOlder.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifiche precedenti'**
+  String get familyShareTestOlder;
+
+  /// No description provided for @familyShareDefaultNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Quando condividi un animale, i membri attuali possono leggerlo e modificarlo. Gli ospiti possono solo leggerlo. Puoi cambiare i permessi individualmente.'**
+  String get familyShareDefaultNotice;
+
+  /// No description provided for @familyShareApplyDefaults.
+  ///
+  /// In it, this message translates to:
+  /// **'Applica permessi a tutti'**
+  String get familyShareApplyDefaults;
+
+  /// No description provided for @familyShareApplyDefaultsConfirm.
+  ///
+  /// In it, this message translates to:
+  /// **'Autorizzare tutti i membri attuali per questo animale (anche quelli precedentemente esclusi)? I membri potranno modificare, gli ospiti soltanto leggere.'**
+  String get familyShareApplyDefaultsConfirm;
+
+  /// No description provided for @familyArchiveTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Prepara condivisione archivio'**
+  String get familyArchiveTitle;
+
+  /// No description provided for @familyArchiveNotice.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona un animale del tuo archivio per verificare i dati condivisibili. Questa è solo un’anteprima locale: nessun dato viene inviato.'**
+  String get familyArchiveNotice;
+
+  /// No description provided for @familyArchiveEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun animale nell’archivio.'**
+  String get familyArchiveEmpty;
+
+  /// No description provided for @familyArchiveError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile preparare i dati. Salva eventuali modifiche e riprova.'**
+  String get familyArchiveError;
+
+  /// No description provided for @familyArchiveSummary.
+  ///
+  /// In it, this message translates to:
+  /// **'Anteprima dei dati salvati'**
+  String get familyArchiveSummary;
+
+  /// No description provided for @familyArchiveProfile.
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda animale'**
+  String get familyArchiveProfile;
+
+  /// No description provided for @familyArchiveEntries.
+  ///
+  /// In it, this message translates to:
+  /// **'Voci sanitarie'**
+  String get familyArchiveEntries;
+
+  /// No description provided for @familyArchiveDoses.
+  ///
+  /// In it, this message translates to:
+  /// **'Giorni di terapia confermati'**
+  String get familyArchiveDoses;
+
+  /// No description provided for @familyArchiveJournal.
+  ///
+  /// In it, this message translates to:
+  /// **'Diario'**
+  String get familyArchiveJournal;
+
+  /// No description provided for @familyArchiveCare.
+  ///
+  /// In it, this message translates to:
+  /// **'Piano di cura'**
+  String get familyArchiveCare;
+
+  /// No description provided for @familyArchivePayload.
+  ///
+  /// In it, this message translates to:
+  /// **'Dimensione JSON stimata'**
+  String get familyArchivePayload;
+
+  /// No description provided for @familyArchiveBatches.
+  ///
+  /// In it, this message translates to:
+  /// **'Lotti di pubblicazione'**
+  String get familyArchiveBatches;
+
+  /// No description provided for @familyArchiveIncluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Inclusi: scheda, dati sanitari, microchip, diario e piano di cura.'**
+  String get familyArchiveIncluded;
+
+  /// No description provided for @familyArchiveExcluded.
+  ///
+  /// In it, this message translates to:
+  /// **'Esclusi: foto, allegati, percorsi locali, contatti del proprietario e del veterinario, impostazioni.'**
+  String get familyArchiveExcluded;
+
+  /// No description provided for @familyArchiveFreeText.
+  ///
+  /// In it, this message translates to:
+  /// **'Attenzione: le note e gli altri testi liberi potrebbero contenere dati personali.'**
+  String get familyArchiveFreeText;
+
+  /// No description provided for @msgVuoiUscireDaBauBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Vuoi uscire da BauBook?'**
+  String get msgVuoiUscireDaBauBook;
+
+  /// No description provided for @msgEsci.
+  ///
+  /// In it, this message translates to:
+  /// **'Esci'**
+  String get msgEsci;
+
+  /// No description provided for @msgConfermaUscita.
+  ///
+  /// In it, this message translates to:
+  /// **'Conferma uscita'**
+  String get msgConfermaUscita;
+
+  /// No description provided for @msgConfermaUscitaSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiedi conferma quando premi Indietro nella Home.'**
+  String get msgConfermaUscitaSubtitle;
+
+  /// No description provided for @msgMessaggioDaCondividere.
+  ///
+  /// In it, this message translates to:
+  /// **'Messaggio da condividere'**
+  String get msgMessaggioDaCondividere;
+
+  /// No description provided for @msgTiPiaceBauBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Ti piace BauBook?'**
+  String get msgTiPiaceBauBook;
+
+  /// No description provided for @msgRecensionePlayStore.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca le stelle per votare. Con 5 stelle ci aiuti a farci conoscere su Google Play.'**
+  String get msgRecensionePlayStore;
+
+  /// No description provided for @msgGraziePerIlParere.
+  ///
+  /// In it, this message translates to:
+  /// **'Grazie per il tuo parere!'**
+  String get msgGraziePerIlParere;
+
+  /// No description provided for @msgCosaPotremmoMigliorare.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa potremmo migliorare?'**
+  String get msgCosaPotremmoMigliorare;
+
+  /// No description provided for @msgInviaFeedbackAnonimo.
+  ///
+  /// In it, this message translates to:
+  /// **'Invia feedback'**
+  String get msgInviaFeedbackAnonimo;
+
+  /// No description provided for @msgFeedbackAnonimoAvviso.
+  ///
+  /// In it, this message translates to:
+  /// **'La segnalazione viene inviata in modo anonimo allo sviluppatore. Non includiamo nome, email né dati dei tuoi animali.'**
+  String get msgFeedbackAnonimoAvviso;
+
+  /// No description provided for @msgFeedbackInviato.
+  ///
+  /// In it, this message translates to:
+  /// **'Grazie! Feedback inviato in modo anonimo.'**
+  String get msgFeedbackInviato;
+
+  /// No description provided for @msgFeedbackErroreInvio.
+  ///
+  /// In it, this message translates to:
+  /// **'Invio non riuscito. Controlla la connessione e riprova.'**
+  String get msgFeedbackErroreInvio;
 }
 
 class _AppLocalizationsDelegate

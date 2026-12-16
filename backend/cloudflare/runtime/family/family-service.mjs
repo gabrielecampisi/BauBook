@@ -75,14 +75,16 @@ export class FamilyService {
   }
   /** Internal snapshot for future integration; never return other members' grants to clients.
    * Must be reconciled atomically/fail-closed with coordinator before exposing transfers. */
-  async transferPolicy(family){ids(family);const now=this.now();
-    const [status,revision,rows]=await this.db.batch([
+  async transferPolicy(family,{deviceMode=false}={}){ids(family);const now=this.now();
+    const [status,revision,rows,devices]=await this.db.batch([
       this.stmt(`SELECT e.valid_until, e.state FROM bb_families f JOIN bb_entitlements e ON e.id=f.entitlement_id AND e.owner_id=f.owner_id WHERE f.id=?`,family),
       this.stmt('SELECT revision FROM bb_policy_revisions WHERE family_id=?',family),
-      this.stmt(`SELECT m.account_id,m.role,a.animal_id,CASE WHEN m.role='owner' THEN 'write' ELSE g.permission END permission FROM bb_members m LEFT JOIN bb_shared_animals a ON a.family_id=m.family_id LEFT JOIN bb_animal_grants g ON g.family_id=m.family_id AND g.animal_id=a.animal_id AND g.account_id=m.account_id WHERE m.family_id=? ORDER BY m.account_id,a.animal_id`,family),
+      this.stmt(`SELECT m.account_id,m.role,a.animal_id,CASE WHEN m.role='owner' THEN 'write' ELSE g.permission END permission FROM bb_members m LEFT JOIN bb_shared_animals a ON a.family_id=m.family_id ${deviceMode?"AND EXISTS(SELECT 1 FROM bb_sync_scopes s WHERE s.family_id=a.family_id AND s.animal_id=a.animal_id AND s.published=1)":""} LEFT JOIN bb_animal_grants g ON g.family_id=m.family_id AND g.animal_id=a.animal_id AND g.account_id=m.account_id WHERE m.family_id=? ORDER BY m.account_id,a.animal_id`,family),
+      ...(deviceMode?[this.stmt(`SELECT d.account_id,d.device_id,d.last_seen FROM bb_devices d JOIN bb_members m ON m.account_id=d.account_id WHERE m.family_id=? AND d.revoked=0 ORDER BY d.account_id,d.device_id`,family)]:[]),
     ]);
     const current=status.results[0];ensure(current,'NOT_FOUND');const members=new Map();
     for(const row of rows.results){if(!members.has(row.account_id))members.set(row.account_id,{id:row.account_id,animals:[]});if(row.animal_id&&row.permission)members.get(row.account_id).animals.push({id:row.animal_id,role:row.permission});}
+    if(deviceMode){for(const m of members.values())m.devices=[];for(const d of devices.results)members.get(d.account_id)?.devices.push({id:d.device_id,active:d.last_seen>now-30*86400_000});}
     return {active:current.state==='active'&&current.valid_until>now,validUntil:current.valid_until,revision:revision.results[0]?.revision??0,members:[...members.values()]};
   }
 }

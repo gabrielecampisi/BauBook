@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_backup.dart';
+import 'app_files.dart';
 import 'appearance.dart';
 import 'home_layout.dart';
 import 'pdf_sections.dart';
@@ -21,6 +22,7 @@ import 'pet_sitter_plan.dart';
 import 'muffin_content.dart';
 import 'regional_formats.dart';
 import 'record_id.dart';
+import 'review_prompt.dart' show reviewPromptAfterUses;
 import 'utils.dart';
 import 'notifications.dart';
 import 'family/family_sync.dart';
@@ -83,14 +85,18 @@ class BackupPasswordRequired extends BackupException {
 
 class AppStore extends ChangeNotifier implements FamilyArchive {
   final List<FamilySyncController> _familySync = [];
+  final Set<FamilySyncController> _familyDrafts = {};
+  bool _familyInForeground = true;
 
   /// Only the explicitly enabled experimental Family flow may attach bindings.
   /// Normal Free/Plus startup never opens a journal or calls the network.
   FamilySyncController attachFamilySync(
     FamilyBinding binding,
     FamilyApi api,
-    FamilyJournal journal,
-  ) {
+    FamilyJournal journal, {
+    String? installationId,
+    bool startAutomatically = true,
+  }) {
     if (!familyClientEnabled) throw StateError('Family client disabled');
     if (_familySync.any(
       (s) =>
@@ -105,15 +111,38 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
       api: api,
       journal: journal,
       archive: this,
+      installationId: installationId,
     );
     _familySync.add(sync);
-    sync.setForeground(true);
+    if (startAutomatically) {
+      sync.setForeground(_familyInForeground);
+    } else {
+      _familyDrafts.add(sync);
+    }
     return sync;
   }
 
+  /// Explicitly enable a successfully initialized binding. Drafts must not
+  /// start merely because Android resumes after an authorization dialog.
+  void activateFamilySync(FamilySyncController sync) {
+    if (!_familySync.contains(sync) ||
+        sync.status != FamilySyncStatus.upToDate) {
+      throw StateError('Family binding not initialized');
+    }
+    _familyDrafts.remove(sync);
+    sync.setForeground(_familyInForeground);
+  }
+
+  Future<void> detachFamilySync(FamilySyncController sync) async {
+    if (!_familySync.remove(sync)) return;
+    _familyDrafts.remove(sync);
+    await sync.close();
+  }
+
   void familyForeground(bool active) {
+    _familyInForeground = active;
     for (final sync in _familySync) {
-      sync.setForeground(active);
+      if (!_familyDrafts.contains(sync)) sync.setForeground(active);
     }
   }
 
@@ -126,9 +155,18 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
   Future<void> closeFamilySync() async {
     final list = List<FamilySyncController>.of(_familySync);
     _familySync.clear();
+    _familyDrafts.clear();
+    Object? failure;
+    StackTrace? trace;
     for (final sync in list) {
-      await sync.close();
+      try {
+        await sync.close();
+      } catch (error, stack) {
+        failure ??= error;
+        trace ??= stack;
+      }
     }
+    if (failure != null) Error.throwWithStackTrace(failure, trace!);
   }
 
   List<FamilyJson> _familyPersistedAnimals() {
@@ -160,6 +198,28 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
       if (familyEqual(before, after)) return true;
       final next = after == null ? null : Dog.fromJson(after);
       if (next != null && !familyEqual(next.toJson(), after)) return false;
+      // Entry IDs also identify local notification schedules. A newly
+      // received ID must not collide with another animal's records.
+      if (next != null) {
+        final nextIds = next.entries.map((e) => e.id).toSet();
+        if (nextIds.length != next.entries.length) return false;
+        final priorIds = (before?['entries'] as List? ?? [])
+            .map((e) => familyMap(e)['id'] as String)
+            .toSet();
+        final added = nextIds.difference(priorIds);
+        if (dogs.any(
+              (d) => d.id != id && d.entries.any((e) => added.contains(e.id)),
+            ) ||
+            persisted.any(
+              (d) =>
+                  d['id'] != id &&
+                  (d['entries'] as List? ?? []).any(
+                    (e) => added.contains(familyMap(e)['id']),
+                  ),
+            )) {
+          return false;
+        }
+      }
       final saveRevision = _saveRevision;
       final index = persisted.indexWhere((d) => d['id'] == id);
       if (index >= 0) {
@@ -236,6 +296,9 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
   static const _muffinTopicsKey = 'muffin_topics_v1';
   static const _regionalKey = 'regional_formats_v1';
   static const _languageKey = 'app_language_v1';
+  static const _confirmExitKey = 'confirm_exit_v1';
+  static const _reviewLaunchesKey = 'review_launches_v1';
+  static const _reviewPromptDoneKey = 'review_prompt_done_v1';
   static const _appearanceKey = 'bau_appearance_v1';
   static const _homeLayoutKey = 'bau_home_layout_v1';
   static const _autoBackupKeepKey = 'auto_backup_keep';
@@ -282,6 +345,13 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
 
   /// 'system' (predefinita) o un codice lingua supportato.
   String languagePreference = L10n.system;
+
+  /// Chiede conferma prima di uscire con il tasto Indietro dalla Home.
+  bool confirmExit = true;
+
+  /// Avvii dell'app e stato della richiesta di recensione Play Store.
+  int reviewLaunches = 0;
+  bool reviewPromptDone = false;
   RegionalFormats regionalFormats = const RegionalFormats();
   BauAppearance appearance = const BauAppearance();
   HomeLayout homeLayout = const HomeLayout();
@@ -560,6 +630,12 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
       L10n.apply(languagePreference);
     }
     autoBackupKeep = _prefs.getInt(_autoBackupKeepKey) ?? 7;
+    confirmExit = _prefs.getBool(_confirmExitKey) ?? true;
+    reviewPromptDone = _prefs.getBool(_reviewPromptDoneKey) ?? false;
+    reviewLaunches = (_prefs.getInt(_reviewLaunchesKey) ?? 0) + 1;
+    unawaited(
+      _prefs.setInt(_reviewLaunchesKey, reviewLaunches).catchError((_) => false),
+    );
     wizardCompleted = _prefs.getBool(_wizardDoneKey) ?? false;
     defaultOwnerName = _prefs.getString(_defaultOwnerNameKey) ?? '';
     defaultOwnerPhone = _prefs.getString(_defaultOwnerPhoneKey) ?? '';
@@ -627,6 +703,28 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
     L10n.apply(value);
     notifyListeners();
     unawaited(refreshNotifications());
+  }
+
+  Future<void> setConfirmExit(bool enabled) async {
+    await _persistSettings({_confirmExitKey: enabled});
+    confirmExit = enabled;
+    notifyListeners();
+  }
+
+  /// Vero quando l'app è stata usata abbastanza volte per chiedere una recensione.
+  bool get reviewPromptDue =>
+      !reviewPromptDone &&
+      reviewLaunches >= reviewPromptAfterUses &&
+      wizardCompleted &&
+      !wizardInProgress &&
+      dogs.isNotEmpty;
+
+  Future<void> markReviewPromptDone() async {
+    reviewPromptDone = true;
+    notifyListeners();
+    try {
+      await _persistSettings({_reviewPromptDoneKey: true});
+    } catch (_) {}
   }
 
   /// Best effort: a failed educational-history write must not affect the Home.
@@ -977,46 +1075,43 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
     return 'baubook_${n.year}${two(n.month)}${two(n.day)}.json';
   }
 
-  /// Contenuto del backup: dati + foto e allegati (dove il file system esiste).
+  /// Contenuto del backup: dati + foto e allegati (anche quelli nel browser).
   Future<Map<String, dynamic>> _backupData({
     required bool includeApiKeys,
   }) async {
     final snapshot = dogs.map((d) => Dog.fromJson(d.toJson())).toList();
     final contacts = usefulContacts.map((c) => c.toJson()).toList();
     final files = <String, String>{};
-    if (!kIsWeb) {
-      // Keep v1 compatibility: each embedded file must have a distinct basename.
-      // Rewrite references only in the snapshot, never in the live archive.
-      final names = <String, String>{};
-      final used = <String>{};
-      Future<String?> add(String? path) async {
-        if (path == null || path.isEmpty) return path;
-        if (names.containsKey(path)) return names[path];
-        final basename = p.basename(path.replaceAll(r'\', '/'));
-        var name = basename;
-        while (!used.add(name.toLowerCase())) {
-          name = '${newId()}${p.extension(basename)}';
-        }
-        final reference = name == basename ? path : name;
-        names[path] = reference;
-        try {
-          final f = File(path);
-          if (await f.exists()) {
-            files[name] = base64Encode(await f.readAsBytes());
-          }
-        } catch (_) {}
-        return reference;
+    // Keep v1 compatibility: each embedded file must have a distinct basename.
+    // Rewrite references only in the snapshot, never in the live archive.
+    final names = <String, String>{};
+    final used = <String>{};
+    Future<String?> add(String? path) async {
+      if (path == null || path.isEmpty) return path;
+      if (names.containsKey(path)) return names[path];
+      final basename = appFileDisplayName(path);
+      var name = basename;
+      while (!used.add(name.toLowerCase())) {
+        name = '${newId()}${p.extension(basename)}';
       }
+      // I percorsi virtuali del web non esistono su Android: usa il basename.
+      final reference = !isWebFilePath(path) && name == basename ? path : name;
+      names[path] = reference;
+      try {
+        final bytes = await readAppFileBytes(path);
+        if (bytes != null) files[name] = base64Encode(bytes);
+      } catch (_) {}
+      return reference;
+    }
 
-      for (final d in snapshot) {
-        d.photoPath = await add(d.photoPath);
-        for (final e in d.entries) {
-          final attachments = [
-            for (final path in e.attachments) (await add(path))!,
-          ];
-          e.path = attachments.firstOrNull;
-          e.extraPaths = attachments.skip(1).toList();
-        }
+    for (final d in snapshot) {
+      d.photoPath = await add(d.photoPath);
+      for (final e in d.entries) {
+        final attachments = [
+          for (final path in e.attachments) (await add(path))!,
+        ];
+        e.path = attachments.firstOrNull;
+        e.extraPaths = attachments.skip(1).toList();
       }
     }
     // Le chiavi API viaggiano cifrate (AES-GCM); i modelli personalizzati
@@ -1189,19 +1284,34 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
       }
     }
     if (kIsWeb) {
-      // Nel browser non esiste un file system dell'app: restano solo i dati.
-      skippedFiles = restored.fold<int>(
-        0,
-        (s, d) =>
-            s +
-            (d.photoPath != null ? 1 : 0) +
-            d.entries.fold<int>(0, (n, e) => n + e.attachments.length),
-      );
+      // Nel browser foto e allegati vivono in IndexedDB (percorsi webfile:).
+      final stored = <String, String>{};
+      for (final entry in files.entries) {
+        try {
+          final name = entry.key as String;
+          final bytes = base64Decode(entry.value as String);
+          stored[name] = await saveAppFileBytes(bytes, name);
+        } catch (_) {
+          skippedFiles++;
+        }
+      }
+      String? fix(String? old) {
+        if (old == null) return null;
+        final found = stored[appFileDisplayName(old)];
+        if (found != null) return found;
+        skippedFiles++;
+        return null;
+      }
+
       for (final d in restored) {
-        d.photoPath = null;
+        d.photoPath = fix(d.photoPath);
         for (final e in d.entries) {
-          e.path = null;
-          e.extraPaths = [];
+          final attachments = e.attachments
+              .map(fix)
+              .whereType<String>()
+              .toList();
+          e.path = attachments.firstOrNull;
+          e.extraPaths = attachments.skip(1).toList();
         }
       }
     } else {
@@ -1787,9 +1897,20 @@ class AppStore extends ChangeNotifier implements FamilyArchive {
 
   /// Copia un file nella cartella documenti dell'app, così resta disponibile.
   Future<String> persistFile(String source) async {
+    if (kIsWeb) {
+      final bytes = await readAppFileBytes(source);
+      if (bytes == null) throw StateError('File non trovato');
+      return persistFileBytes(bytes, source);
+    }
     final dir = await getApplicationDocumentsDirectory();
     final dest = p.join(dir.path, '${newId()}${p.extension(source)}');
     await File(source).copy(dest);
     return dest;
+  }
+
+  /// Salva un file scelto dall'utente (foto o allegato), anche sul web.
+  Future<String> persistFileBytes(Uint8List bytes, String name) {
+    final ext = p.extension(name);
+    return saveAppFileBytes(bytes, '${newId()}$ext');
   }
 }

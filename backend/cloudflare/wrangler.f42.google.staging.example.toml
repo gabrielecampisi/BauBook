@@ -1,0 +1,31 @@
+# Google auth and F4.3 group tester worker; isolated staging D1, no production data.
+name = "baubook-family-f42-auth-test"
+account_id = "REPLACE_WITH_ACCOUNT_ID"
+main = "runtime/f42-google-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[vars]
+F42_AUTH_TEST = "google-testers-only"
+F43_GROUP_TEST = "staging-groups-only"
+F44_SHARING_TEST = "synthetic-only"
+F42_REDIRECT_URI = "https://baubook-family-f42-auth-test.REPLACE_WITH_SUBDOMAIN.workers.dev/v1/auth/google/callback"
+
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f36-staging"
+database_id = "REPLACE_WITH_STAGING_D1_ID"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "F42_COORDINATOR"
+class_name = "F42GoogleCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["F42GoogleCoordinator"]
+
+[observability]
+enabled = false

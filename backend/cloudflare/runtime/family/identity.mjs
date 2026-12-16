@@ -34,11 +34,12 @@ export class IdentityService {
     const created=await this.stmt('SELECT account_id FROM bb_sessions WHERE token_hash=?',sessionHash).first();
     return {accountId:created.account_id,session,expiresAt};
   }
-  async authenticate(session){
+  async sessionInfo(session){
     ensure(isSecret(session),'UNAUTHENTICATED');
-    const row=await this.stmt('SELECT account_id FROM bb_sessions WHERE token_hash=? AND expires_at>?',hash(session),this.now()).first();
-    ensure(row,'UNAUTHENTICATED');return row.account_id;
+    const row=await this.stmt('SELECT account_id,expires_at FROM bb_sessions WHERE token_hash=? AND expires_at>?',hash(session),this.now()).first();
+    ensure(row,'UNAUTHENTICATED');return {accountId:row.account_id,expiresAt:row.expires_at};
   }
+  async authenticate(session){return (await this.sessionInfo(session)).accountId;}
   async logout(session){if(isSecret(session))await this.stmt('DELETE FROM bb_sessions WHERE token_hash=?',hash(session)).run();}
   async pruneExpired(){const now=this.now();await this.db.batch([this.stmt('DELETE FROM bb_login_challenges WHERE expires_at<=?',now),this.stmt('DELETE FROM bb_sessions WHERE expires_at<=?',now)]);}
 }

@@ -101,3 +101,49 @@ Smoke workerd F2.3: **PASS 27/27** confermato dall’utente (`ok:true`), tutte l
 ## F2.4 — prima integrazione Flutter sperimentale
 
 `docs/family/F2.4_CLIENT_FLUTTER.md`: proiezione allowlist, snapshot iniziale di scope già pubblicato, delta/outbox persistente, recupero write-ahead, salvataggio e polling in primo piano, isolamento AppStore, stop su conflitti/revoche. Disattivata per default; nessuna UI, autenticazione reale, allegati o pubblicazione iniziale proprietario. Test Flutter dedicati **PASS 8/8** sul Mac dell’utente; regressioni più ampie e collaudo client-workerd ancora da eseguire; non pronta per produzione. Nessun costo, deploy o commit.
+
+## F2.5 — pubblicazione iniziale, dispositivi e protezione locale
+
+`docs/family/F2.5_INTEGRAZIONE.md`: bozza privata con snapshot verificato e CAS finale; journal AES-GCM con chiave secure storage; scelte esplicite di conflitto server/merge cosmetico; migrazione 0005 account/dispositivi/sessioni, inattività 30 giorni e audit device ID; F25 smoke HTTP su porta 8792 (solo sintetico). 46/46 Node PASS, 13/13 test Flutter dedicati e 1/1 E2E reale locale PASS sul Mac dell’utente (15/12/2026); regressioni Flutter più ampie ancora da confermare. Conferme ACK per dispositivo e cancellazione file rimangono F3; nessun deploy, costo o attivazione produzione.
+
+## F3.1 — interscambio temporaneo per dispositivo
+
+`docs/family/F3.1_TRASFERIMENTI_DISPOSITIVI.md`: destinatari congelati account/installazione (inclusi altri dispositivi dello stesso account), nessuna duplicazione dei byte, ACK idempotente individuale, rimozione dopo revoca o ultimo ACK/7 giorni; quota 100 MB e segnalazione backend 80%; scope pubblicato e sessione registrata. Compatibilità F0/F1 preservata. 48/48 Node PASS, bundle compilato; smoke reale locale porta 8793 **PASS 11/11** confermato dall’utente (15/12/2026). F3.2 metadati e Flutter, F3.3 Drive, F4 UI ancora da completare; nessun deploy o costo.
+
+## F3.2 — versioni allegati e trasporto client
+
+docs/family/F3.2_ALLEGATI_CLIENT.md: binding immutabile a scope/record/revisione/parent/hash/dimensione; rifiuto e pulizia dei trasferimenti obsoleti; client nativo con journal cifrato, upload selezionato/ritentabile, download dopo sync dati, hash e link persistito prima dell'ACK, originali preservati. 49/49 Node PASS, bundle e analisi statiche verificate; 5/5 test Flutter dedicati e 1/1 E2E reale locale porta 8794 PASS sul Mac dell’utente (15/12/2026). Nessun deploy o costo. UI selezione/associazione automatica nuovi file, gestione indisponibilità e conflitti, pulizia copie locali e Google Drive restano da completare.
+
+### F3.3a — Drive privato amministratore
+`docs/family/F3.3_DRIVE.md`: adapter Google mockabile, vault AES-GCM, mapping privato per versione e broker interno con grant attuali; 53/53 Node, inclusi 4 nuovi test sintetici. Nessuna attivazione OAuth, rete Google o route pubblica. F3.3b deve completare consenso, routing client/gateway, revoca Google, reconnect e verifica del budget gratuito.
+
+### F3.3b — OAuth e routing Drive/temporaneo
+`docs/family/F3.3_DRIVE.md`: OAuth state/PKCE separato da login, codice cifrato, completamento vincolato alla sessione e dispositivo, broker autenticato, reconnect stesso Drive, fallback sicuro prima di scritture remote, route persistita Flutter. 55/55 test Node, build bundle locale OK; 21/21 test Flutter e 1/1 E2E F33 locale PASS confermati dall’utente sul Mac (15/12/2026). Nessuna risorsa Google/Cloudflare remota né piano a pagamento; gate di produzione disattivati.
+
+### F3.4 — Preparazione OAuth/Drive reale locale
+`docs/family/F3.4_OAUTH_REALE.md`: runner Node locale su 127.0.0.1:8796, callback OAuth e real GoogleDriveProvider con D1/DO in memoria, cartella/file sintetici, revoca a fine test. 60/60 Node PASS (inclusi diagnostica e apertura browser), collaudo Drive reale sul Mac dell'utente **7/7 PASS, 19 richieste provider (15/12/2026)**, revoca OAuth confermata. Nessun deploy o billing attivato dall'assistente; credenziali rimaste localmente all'utente. Quote gratuite aggiornate al 15/12/2026; misure runtime Workers Free ancora necessarie.
+
+### F3.5 — Ottimizzazione quote gratuite
+`docs/family/F3.5_QUOTE_GRATUITE.md`: blocchi Drive 2 MiB, budget globale atomico 1.000 chiamate/giorno (20 riservate alla revoca), preflight, Retry-After, cache negativa su allegati non disponibili. Profilazione sintetica 20 MB: 55 → 26 richieste provider, entrambi 7/7 PASS; 63/63 Node PASS, bundle e analisi Flutter senza problemi. Due nuovi test Flutter da eseguire sul Mac dell'utente (sandbox blocca socket); limiti effettivi del runtime remoto non misurati. Nessun deploy, costo o attivazione produzione; nessuna modifica alle quote per famiglia.
+
+F3.5: test Flutter aggiornati **23/23 PASS**, confermati dall’utente il 15/12/2026.
+
+### F3.6 — Preparazione staging remoto Cloudflare Free
+Autorizzazione utente (solo Free, collaudo). `docs/family/F3.6_STAGING_CLOUDFLARE.md` descrive Worker separato protetto da segreto, D1 dedicato e DO SQLite, 2 smoke/giorno, nessuna API Family/Drive esposta. 65/65 Node PASS, bundle compilato. Wrangler non autenticato: nessuna risorsa remota creata, login e verifica piano Free da eseguire sul Mac prima di qualsiasi deploy. Gate produttivi invariati.
+
+F3.6: D1 remoto dedicato (8/8 migrazioni), Worker e Durable Object deploy staging riusciti; HTTP 404 anonimo e smoke remoto **7/7 PASS**, confermati dall’utente il 15/12/2026. Nessun dato reale né API produttiva attiva. Prossimo: verifiche end-to-end remote e integrazione UI.
+
+### F4.1 — Anteprima grafica Family
+`docs/family/F4.1_ANTEPRIMA.md`: nuovo Muffin Family utente (WebP ottimizzato), pannello viola, voce Impostazioni solo con flag esplicito, prezzo e confronto edizioni, cinque lingue. Nessuna modifica acquisti, accesso backend o dati. Analisi statica OK, test widget/controllo visivo da confermare sul Mac.
+
+### F4.2a — Fondazione account Family
+`docs/family/F4.2_ACCOUNT.md`: API introspezione sessione, client HTTPS challenge/complete con adapter provider (non ancora collegato), secure storage nativo e restore/logout, schermata account in anteprima. 66/66 Node PASS, nessuna credenziale reale o deploy. F4.2b: vero flusso Google nel browser; Apple e integrazione account/sync successive.
+
+F4.2a: 4/4 test Flutter account PASS sul Mac dell’utente (15/12/2026); analisi statica senza problemi.
+
+### F4.2b — Login Google browser (preparazione)
+`docs/family/F4.2B_GOOGLE_LOGIN.md`: Worker separato tester-only, migrazione 0009, PKCE/state/nonce, callback code cifrato, sessione via finish, test CLI e UI debug. 68/68 Node PASS, bundle compilato. Da creare OAuth Web client, applicare migrazione e deploy sotto Free; nessun consenso reale per il login ancora, ritorno manuale all’app in collaudo, Apple e deep link in fase successiva.
+
+F4.2b: **5/5 verifiche Google reali su Cloudflare PASS**, inclusi identità stabile e sessioni indipendenti; Node 70/70 e Workerd fetch regression PASS. Restano test Flutter/telefono, ritorno automatico e Apple; staging tester-only.
+
+F4.2b: 5/5 test Flutter account PASS sul Mac.

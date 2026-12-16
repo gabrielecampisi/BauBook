@@ -1,0 +1,20 @@
+# Synthetic client integration only; never deploy or attach real data.
+name = "baubook-family-f25-smoke"
+main = "runtime/family/client-smoke-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+[vars]
+F25_LOCAL_SMOKE = "synthetic-only"
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f25-local"
+database_id = "f2555555-5555-4555-8555-555555555555"
+migrations_dir = "migrations"
+[[durable_objects.bindings]]
+name = "CLIENT_SMOKE_COORDINATOR"
+class_name = "LocalClientCoordinator"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalClientCoordinator"]

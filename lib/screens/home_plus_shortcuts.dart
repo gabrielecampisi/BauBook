@@ -18,13 +18,13 @@ class HomePlusShortcut extends StatelessWidget {
     final (label, hint, asset, page) = switch (section) {
       HomeSection.journal => (
         l10n.journalTitle,
-        null,
+        l10n.journalHomeHint,
         'assets/muffin_alimentazione.webp',
         const PlusJournalScreen(),
       ),
       HomeSection.sitter => (
         l10n.sitterTitle,
-        null,
+        l10n.sitterHomeHint,
         'assets/muffin_pet_sitter.webp',
         const PlusPetSitterScreen(),
       ),
@@ -63,16 +63,14 @@ class HomePlusShortcut extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(label, style: BauDesign.title),
-                      if (hint != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          hint,
-                          style: BauDesign.body.copyWith(
-                            fontSize: 13,
-                            height: 1.25,
-                          ),
+                      const SizedBox(height: 2),
+                      Text(
+                        hint,
+                        style: BauDesign.body.copyWith(
+                          fontSize: 13,
+                          height: 1.25,
                         ),
-                      ],
+                      ),
                     ],
                   ),
                 ),

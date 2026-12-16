@@ -1,12 +1,12 @@
 import '../vet_maps.dart';
 
-import 'dart:io';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 
+import '../app_file_image.dart';
 import '../bau_design.dart';
 import '../appearance.dart';
 import '../dictation.dart';
@@ -154,7 +154,8 @@ class _DogFormScreenState extends State<DogFormScreen> {
         maxWidth: 1400,
       );
       if (x == null || !mounted) return;
-      final saved = await context.read<AppStore>().persistFile(x.path);
+      final store = context.read<AppStore>();
+      final saved = await store.persistFileBytes(await x.readAsBytes(), x.name);
       if (!mounted) return;
       // Editor con riquadro quadrato fisso: si sposta e si ingrandisce la foto.
       await editImage(context, saved, square: true);
@@ -930,8 +931,8 @@ class _PhotoPicker extends StatelessWidget {
                               ),
                             ],
                           )
-                        : Image.file(
-                            File(photo!),
+                        : AppFileImage(
+                            path: photo!,
                             fit: BoxFit.cover,
                             width: 116,
                             height: 116,

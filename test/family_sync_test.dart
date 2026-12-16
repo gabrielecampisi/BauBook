@@ -3,12 +3,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:baubook/family/family_api.dart';
+import 'package:baubook/family/family_device.dart';
+import 'package:baubook/pet_journal.dart';
 import 'package:baubook/family/family_journal.dart';
 import 'package:baubook/family/family_journal_native.dart';
 import 'package:baubook/family/family_records.dart';
 import 'package:baubook/family/family_sync.dart';
 import 'package:baubook/models.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cryptography/cryptography.dart';
 import 'package:baubook/store.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -66,11 +69,15 @@ class FakeApi implements FamilyApi {
   final receipts = <String, int>{};
   final requests = <FamilyJson>[];
   int revision = 0;
+  int callCount = 0;
+  FamilyApiException? retryError;
   String permission = 'write';
   bool offline = false,
       revoked = false,
       dropAfterCommit = false,
-      conflict = false;
+      conflict = false,
+      published = true,
+      dropAfterPublish = false;
   Future<void> seed(FamilyJson source) async {
     final projection = await familyProject(source);
     revision = 1;
@@ -135,6 +142,8 @@ class FakeApi implements FamilyApi {
 
   @override
   Future<FamilyJson> call(String action, FamilyJson data) async {
+    callCount++;
+    if (retryError != null) throw retryError!;
     if (offline) throw TimeoutException('offline');
     switch (action) {
       case 'manifest':
@@ -146,7 +155,7 @@ class FakeApi implements FamilyApi {
                 'animal': 'remote',
                 'scopeId': 1,
                 'accessId': 0,
-                'published': true,
+                'published': published,
                 'permission': permission,
               },
           ],
@@ -168,6 +177,17 @@ class FakeApi implements FamilyApi {
           'cursor': revision,
           'hasMore': false,
         };
+      case 'publish':
+        if (data['expectedCount'] != versions.length ||
+            data['expectedHead'] != revision) {
+          throw const FamilyApiException('PUBLICATION_CONFLICT', 409);
+        }
+        published = true;
+        if (dropAfterPublish) {
+          dropAfterPublish = false;
+          throw TimeoutException('lost publication');
+        }
+        return {'published': true, 'revision': revision};
       case 'push':
         requests.add(familyCopy(data));
         if (conflict) throw const FamilyApiException('RECORD_CONFLICT', 409);
@@ -189,21 +209,24 @@ void main() {
   late MemoryArchive archive;
   late MemoryJournal journal;
   late FakeApi api;
-  FamilySyncController controller({bool received = false}) =>
-      FamilySyncController(
-        binding: FamilyBinding(
-          familyId: 'family',
-          accountId: 'account',
-          animalId: 'remote',
-          scopeId: 1,
-          accessId: 0,
-          localId: 'local',
-          received: received,
-        ),
-        api: api,
-        journal: journal,
-        archive: archive,
-      );
+  FamilySyncController controller({
+    bool received = false,
+    DateTime Function()? now,
+  }) => FamilySyncController(
+    binding: FamilyBinding(
+      familyId: 'family',
+      accountId: 'account',
+      animalId: 'remote',
+      scopeId: 1,
+      accessId: 0,
+      localId: 'local',
+      received: received,
+    ),
+    api: api,
+    journal: journal,
+    archive: archive,
+    now: now ?? DateTime.now,
+  );
   setUp(() async {
     archive = MemoryArchive();
     journal = MemoryJournal();
@@ -399,19 +422,169 @@ void main() {
   );
 
   test(
+    'explicit draft publication retries lost push and publication receipts',
+    () async {
+      api = FakeApi()
+        ..published = false
+        ..dropAfterCommit = true
+        ..dropAfterPublish = true;
+      archive.animals['local'] = dog('local').toJson();
+      var c = controller();
+      await c.startInitialPublication();
+      expect(c.status, FamilySyncStatus.offline);
+      expect(api.published, false);
+      expect(api.revision, 1);
+      await c.close();
+      c = controller();
+      await c.syncNow();
+      expect(c.status, FamilySyncStatus.offline);
+      expect(api.published, true);
+      expect(api.revision, 1);
+      await c.close();
+      c = controller();
+      await c.syncNow();
+      expect(c.status, FamilySyncStatus.upToDate);
+      expect(api.requests[0], api.requests[1]);
+      expect(c.hasPending, false);
+      await c.close();
+    },
+  );
+
+  test(
+    'daily quota defers repeat sync and resumes without losing local edits',
+    () async {
+      var clock = DateTime.utc(2026, 12, 15);
+      archive.animals['local'] = dog('local').toJson();
+      final c = controller(now: () => clock);
+      try {
+        await c.syncNow();
+        archive.animals['local']!['name'] = 'Offline edit';
+        api.retryError = const FamilyApiException(
+          'FREE_TIER_LIMIT',
+          429,
+          retryAfter: Duration(minutes: 10),
+        );
+        await c.syncNow();
+        expect(c.status, FamilySyncStatus.offline);
+        final count = api.callCount;
+        api.retryError = null;
+        await c.syncNow();
+        expect(api.callCount, count);
+        expect(archive.animals['local']!['name'], 'Offline edit');
+        clock = clock.add(const Duration(minutes: 10));
+        await c.syncNow();
+        expect(c.status, FamilySyncStatus.upToDate, reason: c.issue);
+        expect(archive.animals['local']!['name'], 'Offline edit');
+        expect(api.requests, isNotEmpty);
+        expect(c.hasPending, false);
+      } finally {
+        await c.close();
+      }
+    },
+  );
+
+  test('existing draft is not overwritten by another device', () async {
+    api.published = false;
+    archive.animals['local'] = dog('local').toJson();
+    final c = controller();
+    await expectLater(c.startInitialPublication(), throwsStateError);
+    expect(api.requests, isEmpty);
+    await c.close();
+  });
+
+  test('explicit server conflict choice preserves local-only fields', () async {
+    archive.animals['local'] = (dog('local')..ownerName = 'Private').toJson();
+    final c = controller();
+    await c.syncNow();
+    archive.animals['local']!['name'] = 'Local';
+    await api.rename('Server');
+    api.conflict = true;
+    await c.syncNow();
+    expect(c.status, FamilySyncStatus.review);
+    await c.acceptServerConflict();
+    expect(archive.animals['local']!['name'], 'Server');
+    expect(archive.animals['local']!['ownerName'], 'Private');
+    expect(c.hasPending, false);
+    await c.close();
+  });
+
+  test(
+    'installation identity remains stable across scopes and differs by account',
+    () async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final a = await Future.wait([
+        FamilyDeviceIdentity.load('account-a'),
+        FamilyDeviceIdentity.load('account-a'),
+      ]);
+      expect(a[0], a[1]);
+      expect(await FamilyDeviceIdentity.load('account-a'), a[0]);
+      expect(await FamilyDeviceIdentity.load('account-b'), isNot(a[0]));
+    },
+  );
+
+  test('large initial publication writes multiple bounded groups', () async {
+    api = FakeApi()..published = false;
+    final local = dog('local');
+    for (var i = 0; i < 25; i++) {
+      local.journal.add(
+        JournalRecord(
+          id: 'note$i',
+          kind: JournalKind.note,
+          date: DateTime(2026),
+          text: 'Synthetic $i',
+        ),
+      );
+    }
+    archive.animals['local'] = local.toJson();
+    final c = controller();
+    await c.startInitialPublication();
+    expect(c.status, FamilySyncStatus.upToDate, reason: c.issue);
+    expect(api.requests, hasLength(3));
+    expect(
+      api.requests.every((r) => (r['changes'] as List).length <= 12),
+      true,
+    );
+    expect(api.versions, hasLength(27));
+    expect(api.published, true);
+    await c.close();
+  });
+
+  test(
     'native journal persists atomically and rejects duplicate open',
     () async {
       final directory = await Directory.systemTemp.createTemp('bb-family-test');
+      final key = await AesGcm.with256bits().newSecretKey();
       try {
-        var j = await NativeFamilyJournal.open('scope1', directory: directory);
-        await j.replace({'cursor': 7});
+        var j = await NativeFamilyJournal.open(
+          'scope1',
+          directory: directory,
+          testKey: key,
+        );
+        await j.replace({'cursor': 7, 'private': 'synthetic secret'});
+        final file = File('${directory.path}/scope1.json');
+        expect(await file.readAsString(), isNot(contains('synthetic secret')));
         await expectLater(
-          NativeFamilyJournal.open('scope1', directory: directory),
+          NativeFamilyJournal.open(
+            'scope1',
+            directory: directory,
+            testKey: key,
+          ),
           throwsStateError,
         );
         await j.close();
-        j = await NativeFamilyJournal.open('scope1', directory: directory);
-        expect(await j.read(), {'cursor': 7});
+        j = await NativeFamilyJournal.open(
+          'scope1',
+          directory: directory,
+          testKey: key,
+        );
+        expect(await j.read(), {'cursor': 7, 'private': 'synthetic secret'});
+        final envelope = familyMap(jsonDecode(await file.readAsString()));
+        envelope['mac'] = base64Encode(List<int>.filled(16, 0));
+        await file.writeAsString(jsonEncode(envelope));
+        await expectLater(
+          j.read(),
+          throwsA(isA<SecretBoxAuthenticationError>()),
+        );
         await j.close();
       } finally {
         await directory.delete(recursive: true);

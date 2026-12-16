@@ -63,55 +63,63 @@ class _WidgetOverviewScreenState extends State<WidgetOverviewScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: BauPanel(
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text('${animal.displayName} · ${entry.displayTitle}'),
-              subtitle: Text(
-                widget.therapy
-                    ? '${row['badge']} · ${entry.dosage}'
-                    : '${row['badge']} · ${row['relative']}',
-              ),
-              onTap: () =>
-                  showEntrySheet(context, animal, entry.type, entry: entry),
-              trailing: widget.therapy
-                  ? Checkbox(
-                      value: entry.doneOn(now),
-                      onChanged: _busy.contains(key)
-                          ? null
-                          : (value) async {
-                              if (value == null || value == entry.doneOn(now)) {
-                                return;
-                              }
-                              setState(() => _busy.add(key));
-                              try {
-                                if (!_enabled ||
-                                    Entry.dayKey(DateTime.now()) !=
-                                        Entry.dayKey(now)) {
+            // Material senza colore: il ListTile deve dipingere sfondo e
+            // splash sul proprio Material, non sul DecoratedBox del pannello.
+            child: Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text('${animal.displayName} · ${entry.displayTitle}'),
+                subtitle: Text(
+                  widget.therapy
+                      ? '${row['badge']} · ${entry.dosage}'
+                      : '${row['badge']} · ${row['relative']}',
+                ),
+                onTap: () =>
+                    showEntrySheet(context, animal, entry.type, entry: entry),
+                trailing: widget.therapy
+                    ? Checkbox(
+                        value: entry.doneOn(now),
+                        onChanged: _busy.contains(key)
+                            ? null
+                            : (value) async {
+                                if (value == null ||
+                                    value == entry.doneOn(now)) {
                                   return;
                                 }
-                                final freshDog = store.dogs
-                                    .where((d) => d.id == animal.id)
-                                    .firstOrNull;
-                                final fresh = freshDog?.entries
-                                    .where((e) => e.id == entry.id)
-                                    .firstOrNull;
-                                if (freshDog != null &&
-                                    fresh != null &&
-                                    !fresh.renewed &&
-                                    fresh.doneOn(now) != value) {
-                                  await store.setDone(
-                                    freshDog,
-                                    fresh,
-                                    now,
-                                    value,
-                                  );
+                                setState(() => _busy.add(key));
+                                try {
+                                  if (!_enabled ||
+                                      Entry.dayKey(DateTime.now()) !=
+                                          Entry.dayKey(now)) {
+                                    return;
+                                  }
+                                  final freshDog = store.dogs
+                                      .where((d) => d.id == animal.id)
+                                      .firstOrNull;
+                                  final fresh = freshDog?.entries
+                                      .where((e) => e.id == entry.id)
+                                      .firstOrNull;
+                                  if (freshDog != null &&
+                                      fresh != null &&
+                                      !fresh.renewed &&
+                                      fresh.doneOn(now) != value) {
+                                    await store.setDone(
+                                      freshDog,
+                                      fresh,
+                                      now,
+                                      value,
+                                    );
+                                  }
+                                } finally {
+                                  if (mounted) {
+                                    setState(() => _busy.remove(key));
+                                  }
                                 }
-                              } finally {
-                                if (mounted) setState(() => _busy.remove(key));
-                              }
-                            },
-                    )
-                  : const Icon(Icons.chevron_right),
+                              },
+                      )
+                    : const Icon(Icons.chevron_right),
+              ),
             ),
           ),
         ),

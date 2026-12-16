@@ -15,6 +15,7 @@ import 'package:http/testing.dart';
 const _langs = ['en', 'fr', 'es', 'de'];
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => initializeDateFormatting());
   tearDown(() => L10n.code = 'it');
 

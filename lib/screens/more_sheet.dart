@@ -18,6 +18,7 @@ import '../theme.dart';
 import 'backup_screen.dart';
 import 'plus_info_screen.dart';
 import 'premium_screen.dart';
+import 'family_info_screen.dart';
 import 'settings_layout.dart';
 import 'stickers_screen.dart';
 import 'useful_contacts_screen.dart';
@@ -425,11 +426,18 @@ class _MoreSheet extends StatelessWidget {
     builder: (context) => const ShareAppDialog(),
   );
 
-  // Come nel precedente pannello Altro, la destinazione torna alla Home.
+  // Le sottopagine si aprono sopra le Impostazioni: il chevron indietro
+  // riporta qui, non alla Home.
   void _openScreen(BuildContext context, Widget page) {
-    final nav = Navigator.of(context);
-    nav.pop();
-    nav.push(MaterialPageRoute(builder: (_) => page));
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
+
+  Future<void> _setConfirmExit(BuildContext context, bool value) async {
+    try {
+      await context.read<AppStore>().setConfirmExit(value);
+    } catch (error) {
+      if (context.mounted) showSaveError(context, error);
+    }
   }
 
   @override
@@ -437,6 +445,7 @@ class _MoreSheet extends StatelessWidget {
     listenable: PremiumPurchases.instance,
     builder: (context, _) {
       final purchases = PremiumPurchases.instance;
+      final confirmExit = context.watch<AppStore>().confirmExit;
       return SettingsPageLayout(
         title: l10n.msgImpostazioni,
         children: (width, scale) => [
@@ -522,6 +531,16 @@ class _MoreSheet extends StatelessWidget {
                       : const PlusInfoScreen(),
                 ),
               ),
+              if (familyPreviewEnabled)
+                _SettingsTile(
+                  scale: scale,
+                  key: const ValueKey('settings-family'),
+                  icon: Icons.groups_rounded,
+                  colors: const [Color(0xffb393ed), Color(0xff7546a9)],
+                  title: 'BauBook Family',
+                  subtitle: l10n.familyPreviewLabel,
+                  onTap: () => _openScreen(context, const FamilyInfoScreen()),
+                ),
               _SettingsTile(
                 scale: scale,
                 icon: Icons.cloud_sync,
@@ -573,6 +592,16 @@ class _MoreSheet extends StatelessWidget {
                 onTap: () =>
                     _openScreen(context, const MuffinPreferencesScreen()),
               ),
+              _SettingsSwitchTile(
+                scale: scale,
+                key: const ValueKey('settings-confirm-exit'),
+                icon: Icons.exit_to_app_rounded,
+                colors: const [Color(0xfff6a57f), Color(0xffc95f2b)],
+                title: l10n.msgConfermaUscita,
+                subtitle: l10n.msgConfermaUscitaSubtitle,
+                value: confirmExit,
+                onChanged: (value) => _setConfirmExit(context, value),
+              ),
               _SettingsTile(
                 scale: scale,
                 icon: Icons.new_releases_outlined,
@@ -580,17 +609,119 @@ class _MoreSheet extends StatelessWidget {
                 title: l10n.msgNovita,
                 subtitle: l10n.msgVersioniECambiamentiDiBauBook,
                 version: 'v$appVersion',
-                onTap: () {
-                  final nav = Navigator.of(context);
-                  nav.pop();
-                  showChangelogDialog(nav.context);
-                },
+                onTap: () => showChangelogDialog(context),
               ),
             ],
           ),
         ],
       );
     },
+  );
+}
+
+class _SettingsSwitchTile extends StatelessWidget {
+  const _SettingsSwitchTile({
+    super.key,
+    required this.scale,
+    required this.icon,
+    required this.colors,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final double scale;
+  final IconData icon;
+  final List<Color> colors;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(bottom: 7 * scale),
+    child: BauPanel(
+      color: const Color(0xfffff1d8),
+      stitch: const Color(0xffd5a267),
+      radius: 23 * scale,
+      padding: EdgeInsets.zero,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          13 * scale,
+          9 * scale,
+          8 * scale,
+          9 * scale,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 50 * scale,
+              height: 50 * scale,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: colors,
+                ),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: .8),
+                  width: 1.6,
+                ),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x465b3513),
+                    blurRadius: 4,
+                    offset: Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Icon(
+                icon,
+                size: 30 * scale,
+                color: Colors.white,
+                shadows: const [
+                  Shadow(
+                    color: Color(0x66314156),
+                    offset: Offset(0, 2),
+                    blurRadius: 3,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 10 * scale),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: BauDesign.title.copyWith(
+                      fontSize: 19 * scale,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      color: const Color(0xff4a5262),
+                      fontSize: 13.5 * scale,
+                      fontWeight: FontWeight.w600,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 4),
+            Switch(value: value, onChanged: onChanged),
+          ],
+        ),
+      ),
+    ),
   );
 }
 
@@ -748,12 +879,17 @@ class _SettingsTile extends StatelessWidget {
   );
 }
 
-Future<void> _shareUrl(String url) => SharePlus.instance.share(
-  ShareParams(
-    text: '${l10n.msgBauBookIlLibrettoSanitarioPerITuoi}: $url',
-    subject: 'BauBook',
-  ),
-);
+Future<void> _shareUrl(String url, String message) {
+  final text = message.trim().isEmpty
+      ? l10n.msgBauBookIlLibrettoSanitarioPerITuoi
+      : message.trim();
+  return SharePlus.instance.share(
+    ShareParams(
+      text: text.contains(url) ? text : '$text: $url',
+      subject: 'BauBook',
+    ),
+  );
+}
 
 Future<void> _openUrl(BuildContext context, String url) async {
   await openExternalLink(context, Uri.parse(url));
@@ -769,6 +905,21 @@ class ShareAppDialog extends StatefulWidget {
 
 class _ShareAppDialogState extends State<ShareAppDialog> {
   late final Future<bool> _iphone = isIPhone();
+  late final TextEditingController _message;
+
+  @override
+  void initState() {
+    super.initState();
+    _message = TextEditingController(
+      text: l10n.msgBauBookIlLibrettoSanitarioPerITuoi,
+    );
+  }
+
+  @override
+  void dispose() {
+    _message.dispose();
+    super.dispose();
+  }
 
   Widget _qr(BuildContext context, String url, String label) {
     final side = (MediaQuery.sizeOf(context).width - 164).clamp(72.0, 176.0);
@@ -799,7 +950,7 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
     children: [
       Expanded(
         child: FilledButton.icon(
-          onPressed: () => _shareUrl(url),
+          onPressed: () => _shareUrl(url, _message.text),
           icon: const Icon(Icons.ios_share, size: 19),
           label: Text(l10n.msgCondividiLink),
         ),
@@ -835,7 +986,19 @@ class _ShareAppDialogState extends State<ShareAppDialog> {
               textAlign: TextAlign.center,
               style: BauDesign.body,
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
+            TextField(
+              key: const ValueKey('share-message'),
+              controller: _message,
+              minLines: 1,
+              maxLines: 3,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l10n.msgMessaggioDaCondividere,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
             _qr(context, appDownloadUrl, 'Google Play'),
             const SizedBox(height: 12),
             _buttons(context, appDownloadUrl),

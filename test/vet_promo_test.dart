@@ -47,7 +47,8 @@ void main() {
     expect(find.byType(VetPromoScreen), findsOneWidget);
     Navigator.of(tester.element(find.byType(VetPromoScreen))).pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OPEN'));
+    // Il back riporta alle Impostazioni: la tessera Condividi è ancora lì.
+    await tester.ensureVisible(find.byKey(const ValueKey('settings-share')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('settings-share')));
     await tester.pumpAndSettle();

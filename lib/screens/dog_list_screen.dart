@@ -1,11 +1,15 @@
 import '../vet_maps.dart';
 
-import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../app_file_image.dart';
+import '../app_files.dart';
 import '../bau_design.dart';
 import '../appearance.dart';
 import '../premium_purchases.dart';
@@ -26,9 +30,18 @@ import 'plus_home_layout_screen.dart';
 import 'muffin_content_screen.dart';
 import 'widget_overview_screen.dart';
 import '../l10n.dart';
+import '../review_prompt.dart';
 
-class DogListScreen extends StatelessWidget {
+class DogListScreen extends StatefulWidget {
   const DogListScreen({super.key});
+
+  @override
+  State<DogListScreen> createState() => _DogListScreenState();
+}
+
+class _DogListScreenState extends State<DogListScreen> {
+  bool _reviewDialogOpen = false;
+  bool _reviewPreviewShown = false;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -36,8 +49,32 @@ class DogListScreen extends StatelessWidget {
     builder: (context, _) => _buildHome(context),
   );
 
+  void _maybeAskReview(AppStore store) {
+    if (_reviewDialogOpen) return;
+    if (reviewPreviewEnabled) {
+      if (_reviewPreviewShown) return;
+    } else {
+      if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+      if (!store.reviewPromptDue) return;
+    }
+    _reviewDialogOpen = true;
+    if (reviewPreviewEnabled) _reviewPreviewShown = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) {
+        _reviewDialogOpen = false;
+        return;
+      }
+      await showReviewDialog(context);
+      if (!reviewPreviewEnabled && mounted) {
+        await store.markReviewPromptDone();
+      }
+      _reviewDialogOpen = false;
+    });
+  }
+
   Widget _buildHome(BuildContext context) {
     final store = context.watch<AppStore>();
+    _maybeAskReview(store);
     if (!store.wizardCompleted &&
         (store.dogs.isEmpty || store.wizardInProgress)) {
       return const WizardScreen();
@@ -54,6 +91,7 @@ class DogListScreen extends StatelessWidget {
               .length,
     );
     final plus = PremiumPurchases.instance.plusAccess;
+    final confirmExit = !kIsWeb && store.confirmExit;
     final stats = _StatsStrip(store: store, soon: soon, overdue: overdue);
     Widget customize() => TextButton.icon(
       onPressed: () => Navigator.push(
@@ -63,7 +101,7 @@ class DogListScreen extends StatelessWidget {
       icon: const Icon(Icons.tune, size: 18),
       label: Text(l10n.homeLayoutTitle),
     );
-    return Scaffold(
+    final home = Scaffold(
       backgroundColor: BauPalette.of(context).background,
       floatingActionButton: Semantics(
         button: true,
@@ -155,6 +193,34 @@ class DogListScreen extends StatelessWidget {
         ],
       ),
     );
+    return PopScope(
+      canPop: !confirmExit,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && confirmExit) _confirmExit(context);
+      },
+      child: home,
+    );
+  }
+
+  Future<void> _confirmExit(BuildContext context) async {
+    if (!context.mounted) return;
+    final exit = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.msgVuoiUscireDaBauBook),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.msgAnnulla),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.msgEsci),
+          ),
+        ],
+      ),
+    );
+    if (exit == true) await SystemNavigator.pop();
   }
 
   void _todayTherapies(BuildContext context) => Navigator.push(
@@ -608,14 +674,17 @@ class _SettingsButton extends StatelessWidget {
             color: Color(0xffc9a375),
             inset: 5,
           ),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onTap,
-            child: const Center(
-              child: Icon(
-                Icons.settings_outlined,
-                size: 22,
-                color: BauDesign.brown,
+          child: Tooltip(
+            message: l10n.msgImpostazioni,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onTap,
+              child: const Center(
+                child: Icon(
+                  Icons.settings_outlined,
+                  size: 22,
+                  color: BauDesign.brown,
+                ),
               ),
             ),
           ),
@@ -1018,9 +1087,7 @@ class DogAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final side = radius * 2;
-    final file = dog.photoPath != null && File(dog.photoPath!).existsSync()
-        ? File(dog.photoPath!)
-        : null;
+    final hasPhoto = dog.photoPath != null && appFileExists(dog.photoPath!);
     return Container(
       width: side,
       height: side,
@@ -1042,7 +1109,7 @@ class DogAvatar extends StatelessWidget {
           color: dog.type == AnimalType.cat
               ? const Color(0xffe4effb)
               : const Color(0xfff8e6df),
-          child: file == null
+          child: !hasPhoto
               ? Padding(
                   padding: EdgeInsets.all(side * .13),
                   child: Image.asset(
@@ -1052,7 +1119,12 @@ class DogAvatar extends StatelessWidget {
                     fit: BoxFit.contain,
                   ),
                 )
-              : Image.file(file, fit: BoxFit.cover, width: side, height: side),
+              : AppFileImage(
+                  path: dog.photoPath!,
+                  fit: BoxFit.cover,
+                  width: side,
+                  height: side,
+                ),
         ),
       ),
     );

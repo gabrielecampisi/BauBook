@@ -17,3 +17,6 @@ new_sqlite_classes = ["TransferCoordinator"]
 # entitlement verification and production security/quotas have been configured.
 [vars]
 FAMILY_API_ENABLED = "false"
+
+FAMILY_SYNC_V2_ENABLED = "false"
+FAMILY_DRIVE_ENABLED = "false"

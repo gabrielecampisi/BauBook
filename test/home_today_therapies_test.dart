@@ -57,6 +57,8 @@ void main() {
       await t.pumpAndSettle();
       final action = find.text(l10n.widgetTherapy);
       await t.scrollUntilVisible(action, 280, maxScrolls: 40);
+      await t.ensureVisible(action);
+      await t.pumpAndSettle();
       await t.tap(action);
       await t.pumpAndSettle();
       expect(find.byType(WidgetOverviewScreen), findsOneWidget);

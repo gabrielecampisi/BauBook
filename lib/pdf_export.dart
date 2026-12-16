@@ -12,6 +12,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
+import 'app_files.dart';
 import 'models.dart';
 import 'screens/qr_screen.dart' show emergencyText, emergencyQrCode;
 import 'utils.dart';
@@ -136,11 +137,11 @@ pw.Widget _table(
   );
 }
 
-pw.ImageProvider? _image(String? path) {
-  if (kIsWeb || path == null || _pdfRe.hasMatch(path)) return null;
+Future<pw.ImageProvider?> _image(String? path) async {
+  if (path == null || _pdfRe.hasMatch(path)) return null;
   try {
-    final f = File(path);
-    return f.existsSync() ? pw.MemoryImage(f.readAsBytesSync()) : null;
+    final bytes = await readAppFileBytes(path);
+    return bytes == null || bytes.isEmpty ? null : pw.MemoryImage(bytes);
   } catch (_) {
     return null;
   }
@@ -152,10 +153,10 @@ final _pdfRe = RegExp(r'\.pdf$', caseSensitive: false);
 Future<List<pw.MemoryImage>> _pdfPages(String? path) async {
   if (kIsWeb || path == null || !_pdfRe.hasMatch(path)) return const [];
   try {
-    final f = File(path);
-    if (!f.existsSync()) return const [];
+    final bytes = readAppFileBytesSync(path);
+    if (bytes == null) return const [];
     final pages = <pw.MemoryImage>[];
-    await for (final raster in Printing.raster(f.readAsBytesSync(), dpi: 150)) {
+    await for (final raster in Printing.raster(bytes, dpi: 150)) {
       pages.add(pw.MemoryImage(await raster.toPng()));
     }
     return pages;
@@ -256,7 +257,7 @@ Future<Uint8List> buildDogPdf(
   final doc = pw.Document(theme: theme, title: title);
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
-  final photo = _image(dog.photoPath);
+  final photo = await _image(dog.photoPath);
 
   final sex = [
     if (dog.sex.isNotEmpty)
@@ -703,7 +704,7 @@ Future<Uint8List> buildDogPdf(
       if (e.attachments.isEmpty) null,
       ...e.attachments,
     ]) {
-      final img = _image(path);
+      final img = await _image(path);
       final pdfPages = img == null
           ? await _pdfPages(path)
           : const <pw.MemoryImage>[];
@@ -750,7 +751,7 @@ Future<Uint8List> buildDogPdf(
                   )
                 else if (pdfPages.isEmpty && path != null)
                   pw.Text(
-                    '${l10n.msgAllegato}: ${path.split(RegExp(r'[\\/]')).last}',
+                    '${l10n.msgAllegato}: ${appFileDisplayName(path)}',
                     style: const pw.TextStyle(fontSize: 10),
                   ),
               ],

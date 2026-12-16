@@ -106,3 +106,30 @@ curl -X POST http://127.0.0.1:8791/conflict-smoke
 27 synthetic checks in local Wrangler pending actual result. No Flutter changes, automatic client sync, real identities, deploy or paid resources.
 
 F2.3 actual Wrangler smoke: **PASS (27/27)** confirmed on the user's Mac. Local synthetic backend checks only; Flutter, real identities and production gates remain pending.
+
+### F3.1 — local device transfer smoke (synthetic only)
+
+```sh
+npm run f31:migrate
+npm run f31:dev
+# Another terminal:
+curl -X POST http://127.0.0.1:8793/device-transfer-smoke
+```
+
+Separate database and Durable Object fixture; never deploy. Device-specific recipient snapshot, SHA-256 binary transfer, individual ACK, quota, unlink and grant revocation. Seven-day expiry tested with deterministic clock in Node. See `docs/family/F3.1_TRASFERIMENTI_DISPOSITIVI.md`; Flutter attachment binding and Drive integration remain future work.
+
+### F3.2 — bound attachment client integration (synthetic only)
+
+    npm run f32:migrate
+    npm run f32:dev
+    # Another terminal, repository root:
+    flutter test --no-pub --dart-define=FAMILY_ATTACHMENT_E2E=true test/family_attachment_e2e_test.dart
+
+Separate database, localhost port 8794. Only synthetic sessions and files; never deploy. See docs/family/F3.2_ALLEGATI_CLIENT.md.
+
+## F3.4 — collaudo Google OAuth/Drive reale solo locale
+Non usare il Worker di produzione né deploy. Configurare il progetto Google test in Standard Tier (nessun billing/Scaled Tier), client OAuth Web, redirect esatto `http://127.0.0.1:8796/v1/drive/callback`. Scaricare il JSON delle credenziali fuori dal repo. Eseguire con Node >=22:
+
+    npm run f34:smoke -- "$HOME/Downloads/baubook-drive-oauth.json"
+
+La procedura apre esclusivamente un callback loopback, stampa l'URL OAuth da aprire personalmente e, dopo il consenso, prova i metodi reali Google su un file sintetico di 600 KB in una cartella di test dedicata. D1 e coordinatore restano simulati, in memoria; nessun servizio Cloudflare remoto e nessun dato BauBook reale. Il token è cifrato in memoria e revocato a fine test se collegato; la cartella/file sintetici rimangono nel Drive, da spostare nel cestino manualmente. Se il test fallisce prima della revoca, rimuovere l'accesso Google manualmente. Non condividere JSON, client secret, URL del consenso o callback. Vedi `docs/family/F3.4_OAUTH_REALE.md`.

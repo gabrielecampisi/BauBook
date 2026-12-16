@@ -1,0 +1,56 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openD1} from './d1-shim.mjs';
+import {IdentityService} from '../runtime/family/identity.mjs';
+import {GroupTestService,groupTestEntitlementId} from '../runtime/family/group-test.mjs';
+import {id,secret} from '../runtime/family/security.mjs';
+
+test('F43 authenticated test groups, capacity, roles, revocation and own devices',async t=>{
+  const db=openD1({sync:true});t.after(()=>db.close());let now=100000;
+  const identity=new IdentityService(db,{now:()=>now,verifier:async({idToken})=>({provider:'google',subject:idToken})});
+  const svc=new GroupTestService(db,identity,{now:()=>now});
+  async function login(subject){const c=await identity.challenge('google');return identity.complete({provider:'google',nonce:c.nonce,idToken:subject});}
+  const owner=await login('owner'),guest=await login('guest'),outsider=await login('outsider');
+  const call=(s,action,p={})=>svc.dispatch('groups/'+action,p,s.session);
+  await assert.rejects(call(owner,'create'),{code:'ENTITLEMENT_REQUIRED'});
+  await assert.rejects(svc.dispatch('groups/list',{},secret()),{code:'UNAUTHENTICATED'});
+  await assert.rejects(call(owner,'list',{accountId:guest.accountId}),{code:'INVALID_REQUEST'});
+  await svc.family.recordVerifiedEntitlement({entitlementId:groupTestEntitlementId(owner.accountId),ownerId:owner.accountId,validUntil:now+10000000,state:'active'});
+  assert.equal((await call(owner,'list')).canCreate,true);
+  const {familyId}=await call(owner,'create');assert.equal((await call(owner,'create')).familyId,familyId);
+  assert.equal((await call(owner,'list')).families[0].members.length,1);
+  assert.equal((await call(guest,'list')).families.length,0);
+  await assert.rejects(call(guest,'invite',{familyId,role:'member'}),{code:'FORBIDDEN'});
+  const revoked=await call(owner,'invite',{familyId,role:'member'});
+  const pending=(await call(owner,'list')).families[0].pendingInvites;assert.equal(pending.length,1);assert.equal(pending[0].token,undefined);
+  await assert.rejects(call(guest,'revoke-invite-id',{familyId,inviteId:pending[0].inviteId}),{code:'FORBIDDEN'});
+  await call(owner,'revoke-invite-id',{familyId,inviteId:pending[0].inviteId});assert.deepEqual((await call(owner,'list')).families[0].pendingInvites,[]);
+  await assert.rejects(call(guest,'join',{token:revoked.token}),{code:'INVALID_INVITE'});
+  const invitation=await call(owner,'invite',{familyId,role:'guest'});
+  assert.equal((await call(guest,'join',{token:invitation.token})).role,'guest');
+  assert.equal((await call(guest,'join',{token:invitation.token})).familyId,familyId);
+  await assert.rejects(call(outsider,'join',{token:invitation.token}),{code:'INVALID_INVITE'});
+  assert.deepEqual((await call(guest,'list')).families[0].members,[]);
+  assert.deepEqual((await call(guest,'list')).families[0].pendingInvites,[]);
+  await assert.rejects(call(guest,'remove',{familyId,target:owner.accountId}),{code:'FORBIDDEN_OR_NOT_FOUND'});
+  const device=id(),other=id(),owner2=await login('owner');
+  await call(owner,'device-register',{deviceId:device});await call(owner2,'device-register',{deviceId:other});
+  const list=await call(owner,'devices',{after:''});assert.equal(list.devices.length,2);
+  assert.equal((await call(guest,'devices',{after:''})).devices.length,0);
+  await assert.rejects(call(owner,'device-unlink',{deviceId:device}),{code:'FORBIDDEN'});
+  await call(owner,'device-unlink',{deviceId:other});await assert.rejects(call(owner2,'list'),{code:'UNAUTHENTICATED'});
+  for(let n=0;n<4;n++){const m=await login('member'+n),i=await call(owner,'invite',{familyId,role:'member'});await call(m,'join',{token:i.token});}
+  assert.equal((await call(owner,'list')).families[0].members.length,6);
+  await assert.rejects(call(owner,'invite',{familyId,role:'member'}),{code:'FAMILY_FULL'});
+  await assert.rejects(call(owner,'remove',{familyId,target:owner.accountId}),{code:'OWNER_PROTECTED'});
+  await call(owner,'remove',{familyId,target:guest.accountId});assert.equal((await call(guest,'list')).families.length,0);
+  await assert.rejects(call(guest,'device-register',{deviceId:id()}),{code:'ENTITLEMENT_REQUIRED'});
+  await assert.rejects(call(guest,'join',{token:invitation.token}),{code:'INVALID_INVITE'});
+  const ordinary=id();await svc.family.recordVerifiedEntitlement({entitlementId:ordinary,ownerId:outsider.accountId,validUntil:now+10000000,state:'active'});
+  const outside=(await svc.family.createFamily(outsider.accountId,ordinary)).familyId;
+  const outsideInvite=await svc.family.createInvite(outsider.accountId,outside,'member');
+  await assert.rejects(call(owner,'join',{token:outsideInvite.token}),{code:'INVALID_INVITE'});
+  await assert.rejects(call(outsider,'invite',{familyId:outside,role:'member'}),{code:'FORBIDDEN'});
+  assert.deepEqual((await call(outsider,'list')).families,[]);
+  now+=10000001;assert.deepEqual((await call(owner,'list')).families,[]);
+});

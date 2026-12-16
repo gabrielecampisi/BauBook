@@ -1,0 +1,20 @@
+# Synthetic only, never deploy.
+name = "baubook-family-f31-smoke"
+main = "runtime/family/device-transfer-smoke-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+[vars]
+F31_LOCAL_SMOKE = "synthetic-only"
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f31-local"
+database_id = "f3111111-1111-4111-8111-111111111111"
+migrations_dir = "migrations"
+[[durable_objects.bindings]]
+name = "DEVICE_TRANSFER_COORDINATOR"
+class_name = "LocalDeviceTransferCoordinator"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalDeviceTransferCoordinator"]

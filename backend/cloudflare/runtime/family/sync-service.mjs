@@ -192,7 +192,7 @@ export class SyncService {
   }
   async audit(actor,p){
     await this.family.owner(p.familyId,actor);const before=p.before??Number.MAX_SAFE_INTEGER;ensure(integer(before,1),'INVALID_CURSOR');
-    const rows=await this.rows('SELECT audit_id,animal_id,scope_id,revision,actor_id,committed_at,changes FROM bb_sync_audit WHERE family_id=? AND audit_id<? ORDER BY audit_id DESC LIMIT ?',p.familyId,before,L.auditRows+1);
-    const page=rows.slice(0,L.auditRows);return {entries:page.map(r=>({auditId:r.audit_id,animal:r.animal_id,scopeId:r.scope_id,revision:r.revision,actorId:r.actor_id,committedAt:r.committed_at,changes:JSON.parse(r.changes)})),before:page.at(-1)?.audit_id??before,hasMore:rows.length>L.auditRows};
+    const rows=await this.rows('SELECT a.*,c.device_id FROM bb_sync_audit a LEFT JOIN bb_sync_commits c ON c.scope_id=a.scope_id AND c.revision=a.revision WHERE a.family_id=? AND a.audit_id<? ORDER BY a.audit_id DESC LIMIT ?',p.familyId,before,L.auditRows+1);
+    const page=rows.slice(0,L.auditRows);return {entries:page.map(r=>({auditId:r.audit_id,animal:r.animal_id,scopeId:r.scope_id,revision:r.revision,actorId:r.actor_id,deviceId:r.device_id??null,committedAt:r.committed_at,changes:JSON.parse(r.changes)})),before:page.at(-1)?.audit_id??before,hasMore:rows.length>L.auditRows};
   }
 }

@@ -1,0 +1,20 @@
+# Synthetic only, never deploy.
+name = "baubook-family-f33-smoke"
+main = "runtime/family/client-smoke-worker.mjs"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+[vars]
+F33_LOCAL_SMOKE = "synthetic-only"
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "baubook-family-f33-local"
+database_id = "f3322222-2222-4222-8222-222222222222"
+migrations_dir = "migrations"
+[[durable_objects.bindings]]
+name = "CLIENT_SMOKE_COORDINATOR"
+class_name = "LocalClientCoordinator"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalClientCoordinator"]

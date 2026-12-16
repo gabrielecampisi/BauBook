@@ -15,8 +15,8 @@ const jwt=(claims,signer=key.privateKey,header={alg:'RS256',kid:'test-key'})=>{c
 function setup(t){
   const db=openD1();t.after(()=>db.close());let time=1_800_000_000_000;
   const now=()=>time;
-  const verifier=createOidcVerifier({audiences:{google:['google-test'],apple:['apple-test']},now,fetcher:async url=>{
-    assert.ok(['https://www.googleapis.com/oauth2/v3/certs','https://appleid.apple.com/auth/keys'].includes(url));return new Response(JSON.stringify({keys:[jwk]}),{headers:{'Cache-Control':'max-age=300'}});
+  const verifier=createOidcVerifier({audiences:{google:['google-test'],apple:['apple-test']},now,fetcher:async (url,options)=>{
+    assert.equal(options.redirect,'manual');assert.ok(['https://www.googleapis.com/oauth2/v3/certs','https://appleid.apple.com/auth/keys'].includes(url));return new Response(JSON.stringify({keys:[jwk]}),{headers:{'Cache-Control':'max-age=300'}});
   }});
   const auth=new IdentityService(db,{verifier,now}),families=new FamilyService(db,{now});
   const claims=(provider,nonce,sub)=>({iss:provider==='google'?'https://accounts.google.com':'https://appleid.apple.com',aud:`${provider}-test`,sub,nonce,iat:Math.floor(time/1000),exp:Math.floor(time/1000)+300});

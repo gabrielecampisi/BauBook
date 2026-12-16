@@ -45,7 +45,7 @@ export class TransferCoordinatorEngine {
     return this.#serialize(async()=>{
       if (!actor || typeof actor.user !== 'string' || typeof actor.family !== 'string') throw new TransferError('FORBIDDEN');
       // Identity must never be taken from a client-controlled payload.
-      const params = {...payload, family:actor.family, user:actor.user, sender:actor.user};
+      const params = {...payload, family:actor.family, user:actor.user, sender:actor.user, device:actor.device,binding:actor.binding};
       try {
         switch (action) {
           case 'begin':
@@ -59,10 +59,14 @@ export class TransferCoordinatorEngine {
           case 'acknowledge': return this.core.acknowledge(params);
           case 'status': return this.core.status(params);
           case 'changes': return this.core.changes(params);
+          case 'quota': return this.core.quota(params);
           default: throw new TransferError('UNKNOWN_ACTION');
         }
       } finally { await this.#scheduleNext(); }
     });
+  }
+  pruneBindings(family,ids) {
+    return this.#serialize(async()=>{try{this.core.sweep();this.core.supersede(family,ids);}finally{await this.#scheduleNext();}});
   }
   alarm() {
     return this.#serialize(async()=>{

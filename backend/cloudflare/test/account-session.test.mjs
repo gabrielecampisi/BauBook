@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openD1} from './d1-shim.mjs';
+import {storageFixture} from './storage-shim.mjs';
+import {FamilyGateway} from '../runtime/family/gateway.mjs';
+import {TransferCoordinatorEngine} from '../runtime/coordinator.mjs';
+import {handleFamilyApi,dispatchEnvelope} from '../runtime/family/api.mjs';
+test('session introspection gets only verified account and expiry; revoked and expired sessions denied',async t=>{
+  const db=openD1({sync:true});t.after(()=>db.close());
+  const {storage}=storageFixture(t);let now=100000;
+  const g=new FamilyGateway(db,new TransferCoordinatorEngine(storage),{now:()=>now,providers:['google'],verifier:async()=>({provider:'google',subject:'synthetic'})});
+  const c=await g.identity.challenge('google'),s=await g.identity.complete({provider:'google',nonce:c.nonce,idToken:'synthetic'});
+  const request=(session,path='session',payload={})=>handleFamilyApi(new Request('https://fixture.invalid/v1/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json',...(session?{Authorization:'Bearer '+session}:{})},body:JSON.stringify(payload)}),r=>dispatchEnvelope(g,r));
+  assert.equal((await request()).status,401);
+  assert.equal((await request(s.session,'session',{accountId:'other'})).status,400);
+  const r=await request(s.session);assert.equal(r.status,200);
+  assert.deepEqual(await r.json(),{ok:true,data:{accountId:s.accountId,expiresAt:s.expiresAt}});
+  assert.equal((await request(s.session,'logout')).status,200);
+  assert.equal((await request(s.session)).status,401);
+  const c2=await g.identity.challenge('google'),s2=await g.identity.complete({provider:'google',nonce:c2.nonce,idToken:'synthetic'});
+  now=s2.expiresAt;
+  assert.equal((await request(s2.session)).status,401);
+});

@@ -12,7 +12,19 @@
     "f22:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f22.local.toml",
     "f22:dev": "wrangler dev --local --ip 127.0.0.1 --port 8790 --config wrangler.f22.local.toml",
     "f23:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f23.local.toml",
-    "f23:dev": "wrangler dev --local --ip 127.0.0.1 --port 8791 --config wrangler.f23.local.toml"
+    "f23:dev": "wrangler dev --local --ip 127.0.0.1 --port 8791 --config wrangler.f23.local.toml",
+    "f25:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f25.local.toml",
+    "f25:dev": "wrangler dev --local --ip 127.0.0.1 --port 8792 --config wrangler.f25.local.toml",
+    "f31:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f31.local.toml",
+    "f31:dev": "wrangler dev --local --ip 127.0.0.1 --port 8793 --config wrangler.f31.local.toml",
+    "f32:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f32.local.toml",
+    "f32:dev": "wrangler dev --local --ip 127.0.0.1 --port 8794 --config wrangler.f32.local.toml",
+    "f33:migrate": "wrangler d1 migrations apply FAMILY_DB --local --config wrangler.f33.local.toml",
+    "f33:dev": "wrangler dev --local --ip 127.0.0.1 --port 8795 --config wrangler.f33.local.toml",
+    "f34:smoke": "node tools/drive-live-smoke.mjs",
+    "f35:profile": "node tools/free-profile.mjs",
+    "f42:google-smoke": "node tools/google-auth-live-smoke.mjs",
+    "f43:grant-test": "node tools/f43-test-entitlement.mjs"
   },
   "engines": {
     "node": ">=22"

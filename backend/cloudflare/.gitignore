@@ -4,3 +4,11 @@ node_modules/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+# OAuth client downloads are secrets; keep them outside the repository.
+client_secret*.json
+baubook-drive-oauth*.json
+
+# Account-specific staging configuration (no secrets in TOML).
+wrangler.f36.staging.toml
+
+wrangler.f42.google.staging.toml

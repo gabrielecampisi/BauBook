@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:crop_your_image/crop_your_image.dart';
@@ -6,6 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image/image.dart' as img;
 
+import '../app_file_image.dart';
+import '../app_files.dart';
 import '../bau_design.dart';
 import '../l10n.dart';
 
@@ -22,21 +23,18 @@ bool isImagePath(String? p) =>
 Future<String?> editAttachmentImage(
   BuildContext context,
   String source,
-  Future<String> Function(String) persist,
+  Future<String> Function(Uint8List bytes, String name) persist,
 ) async {
-  Directory? temp;
   try {
-    temp = await Directory.systemTemp.createTemp('bau_attachment_');
-    final bytes = await File(source).readAsBytes();
+    final bytes = await readAppFileBytes(source);
+    if (bytes == null) return null;
     final ext =
         source.toLowerCase().endsWith('.jpg') ||
             source.toLowerCase().endsWith('.jpeg')
         ? 'jpg'
         : 'png';
-    final staging = File('${temp.path}/image.$ext');
-    if (RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(source)) {
-      await staging.writeAsBytes(bytes);
-    } else {
+    Uint8List prepared = bytes;
+    if (!RegExp(r'\.(jpe?g|png)$', caseSensitive: false).hasMatch(source)) {
       Uint8List? converted;
       try {
         final codec = await ui.instantiateImageCodec(bytes);
@@ -63,11 +61,12 @@ Future<String?> editAttachmentImage(
       if (converted == null) {
         throw StateError('Formato immagine non supportato');
       }
-      await staging.writeAsBytes(converted);
+      prepared = converted;
     }
     if (!context.mounted) return null;
-    if (!await editImage(context, staging.path)) return null;
-    return await persist(staging.path);
+    final edited = await editImageBytes(context, prepared, png: ext == 'png');
+    if (edited == null) return null;
+    return await persist(edited, 'image.$ext');
   } catch (_) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -78,12 +77,6 @@ Future<String?> editAttachmentImage(
       );
     }
     return null;
-  } finally {
-    if (temp != null) {
-      try {
-        await temp.delete(recursive: true);
-      } catch (_) {}
-    }
   }
 }
 
@@ -106,20 +99,52 @@ Future<bool> editImage(
   String path, {
   bool square = false,
 }) async {
-  final r = await Navigator.of(context).push<bool>(
-    MaterialPageRoute(
-      builder: (_) => ImageEditorScreen(path: path, square: square),
-    ),
+  final bytes = await readAppFileBytes(path);
+  if (bytes == null || !context.mounted) return false;
+  final png = path.toLowerCase().endsWith('.png');
+  final edited = await editImageBytes(
+    context,
+    bytes,
+    png: png,
+    square: square,
   );
-  return r ?? false;
+  if (edited == null) return false;
+  await writeAppFileBytes(path, edited);
+  await evictAppFileImage(path);
+  notifyAppFileChanged();
+  return true;
 }
 
+/// Apre l'editor su [bytes] e restituisce i nuovi byte, oppure null.
+Future<Uint8List?> editImageBytes(
+  BuildContext context,
+  Uint8List bytes, {
+  bool png = true,
+  bool square = false,
+}) => Navigator.of(context).push<Uint8List>(
+  MaterialPageRoute(
+    builder: (_) => ImageEditorScreen(
+      initialBytes: bytes,
+      png: png,
+      square: square,
+    ),
+  ),
+);
+
 class ImageEditorScreen extends StatefulWidget {
-  final String path;
+  final String? path;
+  final Uint8List? initialBytes;
+  final bool png;
 
   /// Ritaglio quadrato fisso con foto spostabile e zoomabile (foto del cane).
   final bool square;
-  const ImageEditorScreen({super.key, required this.path, this.square = false});
+  const ImageEditorScreen({
+    super.key,
+    this.path,
+    this.initialBytes,
+    this.png = true,
+    this.square = false,
+  }) : assert(path != null || initialBytes != null);
   @override
   State<ImageEditorScreen> createState() => _ImageEditorScreenState();
 }
@@ -134,14 +159,19 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
   @override
   void initState() {
     super.initState();
-    File(widget.path)
-        .readAsBytes()
-        .then((b) {
-          if (mounted) setState(() => _bytes = b);
-        })
-        .catchError((Object error) {
-          if (mounted) setState(() => _loadFailed = true);
-        });
+    final initial = widget.initialBytes;
+    if (initial != null) {
+      _bytes = initial;
+      return;
+    }
+    readAppFileBytes(widget.path!).then((b) {
+      if (!mounted) return;
+      if (b == null) {
+        setState(() => _loadFailed = true);
+      } else {
+        setState(() => _bytes = b);
+      }
+    });
   }
 
   Future<void> _rotateBy(int angle) async {
@@ -165,20 +195,12 @@ class _ImageEditorScreenState extends State<ImageEditorScreen> {
     try {
       switch (result) {
         case CropSuccess(:final croppedImage):
-          final png = widget.path.toLowerCase().endsWith('.png');
-          final data = await compute(_encode, (bytes: croppedImage, png: png));
-          final temporary = File(
-            '${widget.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
+          final data = await compute(
+            _encode,
+            (bytes: croppedImage, png: widget.png),
           );
-          try {
-            await temporary.writeAsBytes(data, flush: true);
-            await temporary.rename(widget.path);
-          } finally {
-            if (await temporary.exists()) await temporary.delete();
-          }
-          await FileImage(File(widget.path)).evict();
           PaintingBinding.instance.imageCache.clear();
-          if (mounted) Navigator.pop(context, true);
+          if (mounted) Navigator.pop(context, data);
         case CropFailure():
           if (mounted) {
             setState(() => _busy = false);
