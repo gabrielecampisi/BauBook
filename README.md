@@ -30,9 +30,9 @@ account, senza server: i dati restano sul dispositivo.
 | **Inserimento Dati**, con l'inserimento dei dati dell'animale | **Salute**, con le voci divise per tipo |
 | ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/04.png) | ![Pannello Salute](docs/screenshots/05.png) |
 
-| Inserimento di una terapia | Peso | Analisi |
+| Peso | Analisi | Altro |
 | --- | --- | --- |
-| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/06.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/07.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/08.png) |
+| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/06.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/07.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/09.png) |
 
 **L'assistente AI in azione.** Una domanda in italiano e la risposta costruita sui dati veri del
 cane, con le date dei richiami:
