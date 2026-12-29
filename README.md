@@ -27,8 +27,8 @@ account, senza server: i dati restano sul dispositivo.
 | Home | Scheda del cane |
 | --- | --- |
 | ![Home: i cani, le scadenze e le azioni rapide](docs/screenshots/01.png) | ![Scheda di un cane: anagrafica, contatti e strumenti](docs/screenshots/03.png) |
-| **Salute**, con le voci divise per tipo | Pannello **Altro**, con il QR per condividere l'app |
-| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/04.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/05.png) |
+| **Inserimento Dati**, con l'inserimento dei dati dell'animale | **Salute**, con le voci divise per tipo |
+| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/04.png) | ![Pannello Salute](docs/screenshots/05.png) |
 
 | Inserimento di una terapia | Peso | Analisi |
 | --- | --- | --- |
