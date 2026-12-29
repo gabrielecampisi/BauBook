@@ -30,7 +30,7 @@ account, senza server: i dati restano sul dispositivo.
 | **Inserimento Dati**, con l'inserimento dei dati dell'animale | **Salute**, con le voci divise per tipo |
 | ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/04.png) | ![Pannello Salute](docs/screenshots/05.png) |
 
-| Peso | Analisi | Altro |
+| Peso | Analisi | Scheda PDF |
 | --- | --- | --- |
 | ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/06.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/07.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/09.png) |
 
