@@ -26,18 +26,18 @@ account, senza server: i dati restano sul dispositivo.
 
 | Home | Scheda del cane |
 | --- | --- |
-| ![Home: i cani, le scadenze e le azioni rapide](docs/screenshots/01-home.png) | ![Scheda di un cane: anagrafica, contatti e strumenti](docs/screenshots/02-scheda.png) |
+| ![Home: i cani, le scadenze e le azioni rapide](docs/screenshots/01.png) | ![Scheda di un cane: anagrafica, contatti e strumenti](docs/screenshots/02.png) |
 | **Salute**, con le voci divise per tipo | Pannello **Altro**, con il QR per condividere l'app |
-| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/03-salute.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/04-altro.png) |
+| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/03.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/04.png) |
 
 | Inserimento di una terapia | Peso | Analisi |
 | --- | --- | --- |
-| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/05-terapia.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/06-peso.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/07-analisi.png) |
+| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/05.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/06.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/07.png) |
 
 **L'assistente AI in azione.** Una domanda in italiano e la risposta costruita sui dati veri del
 cane, con le date dei richiami:
 
-![L'assistente AI risponde sulle prossime scadenze del cane](docs/screenshots/08-assistente.png)
+![L'assistente AI risponde sulle prossime scadenze del cane](docs/screenshots/08.png)
 
 > **📄 Il libretto in PDF, pronto per il veterinario**
 >
@@ -181,51 +181,6 @@ quello della tua architettura.
 - Il backup contiene dati personali e foto del cane: trattalo come un documento personale.
 - Nessuna analytics, nessun tracciamento, nessuna pubblicità.
 - 
-## Build da sorgente
-
-Serve Flutter 3.50+ e l'Android SDK.
-
-```bash
-flutter pub get
-flutter run                                                        # debug su dispositivo
-flutter build apk --release --no-tree-shake-icons
-flutter build apk --release --split-per-abi --no-tree-shake-icons
-```
-
-`--no-tree-shake-icons` è necessario con le versioni di Flutter/AGP usate qui: senza, l'APK di
-release può perdere le icone.
-
-In alternativa `build_and_install.bat` (Windows) compila e installa con `adb install -r`, mantenendo
-i dati dell'app.
-
-## Struttura del progetto
-
-```
-lib/
-  main.dart                 avvio, lingua, tema
-  store.dart                stato, persistenza, backup/ripristino, notifiche
-  models.dart               Dog, Entry, UsefulContact, tipi di voce
-  utils.dart                date localizzate, ricorrenze, ICS
-  gemini_service.dart       assistente AI, provider e fallback dei modelli
-  ai_backup.dart            cifratura: backup con password, chiavi API
-  l10n.dart                 accesso ai cataloghi generati e lingua attiva
-  l10n/app_*.arb            cataloghi it/en/fr/es/de (gen_l10n)
-  notifications.dart        promemoria locali
-  pdf_export.dart           libretto PDF
-  changelog.dart            versione e note di rilascio
-  screens/
-    dog_list_screen.dart    home: animali (cani/gatti), scadenze, azioni rapide
-    wizard_screen.dart      wizard di primo avvio
-    useful_contacts_screen.dart  contatti utili
-    dog_detail_screen.dart  scheda del cane, storico, terapie, allegati
-    dog_form_screen.dart    anagrafica
-    assistant_screen.dart   assistente AI e conferma delle proposte
-    ai_models_screen.dart   modelli per provider
-    backup_screen.dart      backup e ripristino
-    expenses_screen.dart    spese per anno
-    qr_screen.dart          QR di emergenza
-    more_sheet.dart         pannello utilità, QR per condividere l'app, contatti utili
-```
 
 
 ## Sostieni il progetto
