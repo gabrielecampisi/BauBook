@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BauBook — Informativa sulla privacy</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="description" content="Informativa sulla privacy di BauBook: archivio locale e condivisione Family facoltativa.">
+<style>
+  :root {
+    --sky: #9ad8fb;
+    --cream: #fbf6ea;
+    --ink: #542719;
+    --brown: #6b3410;
+    --action: #176abb;
+    --muted: #7a6a63;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 16px 56px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #cfeeff 0%, #9ad8fb 55%, #7fc6f2 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  header img { width: min(320px, 78%); height: auto; }
+  h1 { font-size: 22px; margin: 16px 0 4px; }
+  .sub { color: var(--brown); font-size: 14px; margin: 0; }
+  .card {
+    background: var(--cream);
+    border: 2px solid #fff;
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 8px 20px rgba(16, 42, 86, .12);
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 17px; margin: 22px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  p, li { font-size: 15px; }
+  p { margin: 6px 0 10px; }
+  .pill + p { margin-top: 2px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--action); }
+  .pill {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid rgba(107, 52, 16, .15);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    color: var(--brown);
+    margin-bottom: 14px;
+  }
+  .note { font-size: 13.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 4px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(107, 52, 16, .12); vertical-align: top; }
+  th { color: var(--brown); font-weight: 600; }
+  footer { text-align: center; font-size: 13px; color: var(--brown); }
+  .lang { text-align: center; margin: 6px 0 18px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../store/logo-baubook.png" alt="BauBook">
+    <h1>Informativa sulla privacy</h1>
+    <p class="sub">Ultimo aggiornamento: 25 dicembre 2026</p>
+  </header>
+
+  <p class="lang"><a href="#english">Read this page in English</a></p>
+
+  <div class="card">
+    <span class="pill">In breve</span>
+    <p>
+      BauBook può essere usato senza account per gestire l'archivio locale e non mostra pubblicità.
+      Se attivi BauBook Family, i dati degli animali che scegli di condividere vengono
+      sincronizzati tramite il servizio BauBook. L'assistente AI e Google Drive restano facoltativi.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1. Chi tratta i dati</h2>
+    <p>
+      Titolare del trattamento: <strong>Gabriele Campisi</strong>, sviluppatore di BauBook.
+      Contatto: <a href="mailto:baubook@outlook.com">baubook@outlook.com</a>.
+    </p>
+
+    <h2>2. Quali dati usa l'app</h2>
+    <ul>
+      <li>Dati dell'animale: nome, razza, microchip, data di nascita, sesso, mantello, gruppo sanguigno, allergie, patologie, note.</li>
+      <li>Voci sanitarie: vaccini, antiparassitari, sverminazione, peso, analisi, terapie, visite, interventi, con date, costi e note.</li>
+      <li>Foto e allegati PDF che alleghi alle voci.</li>
+      <li>Contatti: nome e telefono di proprietario, veterinario e contatti utili.</li>
+      <li>Impostazioni dell'app: lingua, tema, promemoria, provider AI e relativi modelli.</li>
+      <li>Chiavi API dei provider AI, se scegli di usare l'assistente.</li>
+    </ul>
+    <p class="note">
+      L'archivio non condiviso resta sul dispositivo, salvo i servizi facoltativi scelti dall'utente.
+      Per Family valgono i trattamenti descritti nella sezione dedicata qui sotto.
+    </p>
+
+    <h2>3. Backup</h2>
+    <p>
+      Il backup è un file JSON che l'app crea su richiesta del telefono. Puoi salvarlo dove
+      vuoi: memoria del telefono, Drive, OneDrive, iCloud, email. Se scegli una password, il
+      file è cifrato con AES-256-GCM e la chiave è derivata con PBKDF2-HMAC-SHA256. Quando
+      salvi il file su un servizio di terze parti, quel servizio tratta il file secondo la
+      propria informativa privacy.
+    </p>
+
+    <h2>4. Assistente AI (facoltativo)</h2>
+    <p>
+      L'assistente è spento finché non inserisci una chiave API tua. Quando fai una domanda,
+      il testo della domanda e i dati delle voci dell'animale necessari alla risposta vengono
+      inviati via HTTPS al fornitore che hai scelto, con la tua chiave. BauBook non riceve,
+      non salva e non conserva queste richieste. Il fornitore le tratta secondo la propria
+      informativa.
+    </p>
+    <p class="note">
+      Provider supportati: Google Gemini, Groq, OpenRouter, Z.ai (GLM), NVIDIA NIM,
+      TokenHarbor e qualsiasi endpoint compatibile OpenAI che indichi a mano.
+    </p>
+
+    <h2>5. Autorizzazioni del telefono</h2>
+    <table>
+      <tr><th>Autorizzazione</th><th>Perché</th></tr>
+      <tr><td>Notifiche</td><td>Promemoria delle scadenze e delle terapie.</td></tr>
+      <tr><td>Foto e file</td><td>Solo per allegare una foto o un PDF a una voce.</td></tr>
+      <tr><td>Fotocamera</td><td>Quando scatti una foto oppure scansioni un invito Family.</td></tr>
+      <tr><td>Microfono</td><td>Quando avvii la dettatura. L'audio è elaborato dal servizio di riconoscimento vocale del dispositivo, che può usare servizi online.</td></tr>
+      <tr><td>Posizione</td><td>Facoltativa, per cercare veterinari nelle vicinanze. Puoi usare invece una località o un CAP.</td></tr>
+      <tr><td>Calendario</td><td>Solo quando tocchi "Aggiungi al calendario".</td></tr>
+      <tr><td>Telefono e app di messaggistica</td><td>Solo quando tocchi il numero per chiamare o scrivere su WhatsApp.</td></tr>
+    </table>
+
+    <h2>6. Cosa l'app non fa</h2>
+    <ul>
+      <li>Non richiede un account per l’archivio locale; Family richiede l’accesso Google.</li>
+      <li>Non usa analytics, tracciamento, profilazione o pubblicità.</li>
+      <li>Non vende dati personali. I fornitori necessari ai servizi sono descritti in questa pagina.</li>
+      <li>Non sincronizza automaticamente gli animali non condivisi con Family.</li>
+    </ul>
+
+    <h2>7. Per quanto tempo restano i dati</h2>
+    <p>
+      Puoi eliminare i dati locali o disinstallare l'app. I backup, le copie già condivise e
+      l'account Family non vengono cancellati automaticamente con la disinstallazione.
+      Per cancellare l'account Family usa la procedura dedicata.
+    </p>
+
+    <h2>8. I tuoi diritti</h2>
+    <p>
+      Puoi accedere, rettificare, eliminare ed esportare i dati locali dall'app. Per i dati
+      Family puoi utilizzare le funzioni dedicate o contattare il titolare. Per domande puoi scrivere al
+      contatto indicato sopra. Puoi anche rivolgerti al Garante per la protezione dei dati
+      personali.
+    </p>
+
+    <h2>9. Sicurezza</h2>
+    <p>
+      I dati stanno nello spazio privato dell'app. Le chiavi API sono nel portachiavi sicuro
+      del telefono e viaggiano cifrate anche nel backup. Le richieste all'assistente usano
+      HTTPS. Il backup può essere cifrato con una password che solo tu conosci.
+    </p>
+
+    <h2>10. Minori</h2>
+    <p>
+      BauBook non è rivolta a bambini e non raccoglie dati di minori. I dati inseriti
+      riguardano gli animali e il loro proprietario, che usa l'app.
+    </p>
+
+    <h2>11. Modifiche a questa informativa</h2>
+    <p>
+      Se l'app cambia il modo in cui tratta i dati, questa pagina viene aggiornata e la data
+      in alto cambia. Le modifiche importanti saranno indicate anche nelle note di rilascio
+      dell'app.
+    </p>
+    <h2>12. BauBook Family (facoltativo)</h2>
+    <ul>
+      <li><strong>Account e dispositivi:</strong> l'accesso Google verifica un identificativo del provider. BauBook usa identificativi propri, sessioni e dispositivi autorizzati. Non richiede la password Google. Conserva inoltre l’indirizzo email verificato da Google per consentire al solo amministratore della famiglia di riconoscere i membri; non lo usa per pubblicità. L’indirizzo viene eliminato alla cancellazione dell’account.</li>
+      <li><strong>Condivisione:</strong> profili, dati sanitari degli animali selezionati e metadati degli allegati vengono conservati su Cloudflare per la sincronizzazione secondo i permessi della famiglia. Gli animali non condivisi restano fuori da Family. L'amministratore può consultare chi ha effettuato le modifiche, quali e quando. Il registro prevede un periodo di 90 giorni; la pulizia è periodica.</li>
+      <li><strong>Foto e allegati:</strong> a scelta, solo dati, interscambio temporaneo Cloudflare (100 MB per famiglia, rimozione dopo le conferme dei dispositivi previsti o scadenza a sette giorni), oppure Drive dell'amministratore. L'accesso a Drive è limitato ai file autorizzati per BauBook; non è necessario consentire l'accesso all'intero Drive. I file Drive restano nello spazio dell'amministratore.</li>
+      <li><strong>Autorizzazione Drive:</strong> BauBook richiede il permesso <code>drive.file</code> e conserva un token di rinnovo cifrato per gestire i file autorizzati anche quando l'amministratore non è online. Il backend recupera i file per i membri che hanno i permessi di condivisione; non rende pubblica la cartella Drive. Puoi scollegare Drive dalle impostazioni Family o revocare l'autorizzazione dalle <a href="https://myaccount.google.com/connections">connessioni del tuo Account Google</a>. Il token non viene usato per pubblicità, profilazione o addestramento di modelli AI.</li>
+      <li><strong>Acquisti:</strong> Google Play gestisce il pagamento. BauBook verifica e conserva i metadati del diritto, gli hash dei riferimenti e, se è attiva la verifica periodica, il token d'acquisto cifrato con chiave separata lato server, per controllare rinnovi e revoche anche quando l'amministratore non è online. Il token è rimosso quando sostituito o alla cancellazione dell'account; dopo l'inattività del diritto è prevista una finestra di verifica di massimo sette giorni dalla prima verifica negativa, seguita dalla pulizia periodica. Non conserviamo dati di carte di pagamento.</li>
+      <li><strong>Cancellazione e revoca:</strong> dalle impostazioni Family o tramite la <a href="https://baubook-family.baubook.workers.dev/family/delete-account">procedura web</a> puoi eliminare l'account, chiudendo le famiglie amministrate e rimuovendo accessi, credenziali e collegamenti server. Alcuni riferimenti pseudonimi e hash restano per consistenza, storico delle famiglie altrui e prevenzione di riutilizzi fraudolenti. Le copie già scaricate dagli altri membri, l'archivio locale e i file nel Drive non vengono cancellati automaticamente. La cancellazione dell'account non annulla il rinnovo su Google Play: gestiscilo nello store.</li>
+      <li><strong>Fornitori:</strong> Cloudflare per la sincronizzazione e conservazione dei dati strutturati, Google per accesso, Drive facoltativo e verifica Play. Le comunicazioni al backend usano HTTPS. Le chiavi delle credenziali sono separate dal database.</li>
+    </ul>
+    <h2>13. Ricerca veterinari e dettatura</h2>
+    <p>La ricerca invia la località o l'area geografica selezionata ai servizi cartografici utilizzati dall'app (OpenStreetMap e servizi di ricerca associati); i fornitori possono ricevere l'indirizzo IP. Se apri una mappa esterna, si applica l'informativa di quel servizio. La dettatura usa il riconoscimento vocale del sistema operativo; BauBook non gestisce un servizio proprio di riconoscimento audio.</p>
+  </div>
+
+  <div class="card" id="english">
+    <h2>English</h2>
+    <p>
+      BauBook can be used without an account for local records and has no advertising.
+      Optional Family uses Google sign-in and synchronizes selected shared pets through the BauBook service.
+    </p>
+    <ul>
+      <li><strong>Data controller:</strong> Gabriele Campisi, developer of BauBook. Contact: <a href="mailto:baubook@outlook.com">baubook@outlook.com</a>.</li>
+      <li><strong>Data used by the app:</strong> pet profile, health records, photos and PDF attachments, contacts, app settings, and your own AI API keys if you enable the assistant. Unshared records stay on the device, except for optional services you choose.</li>
+      <li><strong>Backup:</strong> a JSON file the app creates on your request. You choose where to save it. You can encrypt it with a password (AES-256-GCM, PBKDF2-HMAC-SHA256). Third-party storage services apply their own privacy policy.</li>
+      <li><strong>AI assistant:</strong> optional. When you ask a question, the question text and the records needed for the answer are sent over HTTPS to the provider you chose, with your key. BauBook does not receive or keep these requests. Supported providers: Google Gemini, Groq, OpenRouter, Z.ai (GLM), NVIDIA NIM, TokenHarbor and any OpenAI-compatible endpoint you enter.</li>
+      <li><strong>Permissions:</strong> notifications for reminders; photos and files only when you attach one; camera when you take a photo or scan a Family invitation; microphone when you start dictation; optional location to find nearby vets; calendar only when you tap "Add to calendar"; phone and messaging apps only when you tap a number.</li>
+      <li><strong>Vet search and dictation:</strong> your selected area or locality is sent to OpenStreetMap and associated search services when you use vet search; those services may receive your IP address. External maps have their own policies. Dictation uses the operating system's speech recognition service, which may process audio online. BauBook does not operate its own audio recognition service.</li>
+      <li><strong>No tracking:</strong> no analytics, no profiling, no advertising, no sale of data.</li>
+      <li><strong>Retention:</strong> data stays on the device until you delete the entries or uninstall the app. Uninstalling does not delete Family accounts, shared copies or external backups.</li>
+      <li><strong>Your rights:</strong> you can access, correct, delete and export your data directly in the app. For questions, use the contact above.</li>
+      <li><strong>Children:</strong> the app is not directed to children and does not collect children's data.</li>
+      <li><strong>Optional Family:</strong> Google sign-in, verified Google email (visible only to the family administrator for member identification and removed on account deletion), account and device identifiers, revocable sessions, selectively shared pet records and attachment metadata are processed for synchronization via Cloudflare. The administrator can view the change history (90-day retention target, periodic cleanup). Photos and files are exchanged temporarily (100 MB per family; deleted after expected device acknowledgements or seven-day expiry) or stored in the administrator's Drive with limited file permissions. Data-only mode is available. Copies already downloaded and Drive files are not automatically deleted on revocation.</li>
+      <li><strong>Drive authorization:</strong> BauBook requests <code>drive.file</code> and stores an encrypted refresh token to manage authorized files even when the administrator is offline. The backend retrieves files for members who have the applicable sharing permissions; the Drive folder is not made public. Disconnect Drive in Family settings or revoke consent in your <a href="https://myaccount.google.com/connections">Google Account connections</a>. This token is not used for advertising, profiling or AI model training.</li>
+      <li><strong>Subscriptions:</strong> Google Play handles payment. BauBook stores entitlement metadata, hashed references and, when periodic verification is enabled, an encrypted purchase token using a separate server key to verify renewals and revocations while the owner is offline. Tokens are removed on replacement or account deletion; inactive entitlements have a verification window of up to seven days after the first negative verification, followed by periodic cleanup. BauBook does not store payment card data.</li>
+      <li><strong>Account deletion:</strong> Family settings or the <a href="https://baubook-family.baubook.workers.dev/family/delete-account">web account deletion page</a> allow account deletion, closure of owned groups and removal of server access and credentials. Some pseudonymous references and hashes remain for consistency, other families' history and fraud prevention. Local records, copies already downloaded and Drive files are not automatically erased. Cancel recurring payments in Google Play separately.</li>
+      <li><strong>Changes:</strong> if the app changes how it handles data, this page is updated and the date at the top changes.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <a href="../">BauBook</a> · <a href="../terms/">Termini / Terms</a> · <a href="https://github.com/gabrielecampisi/BauBook">github.com/gabrielecampisi/BauBook</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Neu in 1.0.5:
+• 30 Muffin-Sticker für WhatsApp, mit Vorschau und ZIP-Download.
+• Responsive Einstellungen und Unterseiten auf Smartphones, Tablets und im Browser.

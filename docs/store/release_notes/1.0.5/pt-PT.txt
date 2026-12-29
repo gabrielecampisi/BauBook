@@ -1,0 +1,3 @@
+Novidades da versão 1.0.5:
+• 30 autocolantes do Muffin para WhatsApp, com prévia e transferência em ZIP.
+• Configurações e subpáginas responsivas em telemóveis, tablets e navegadores.

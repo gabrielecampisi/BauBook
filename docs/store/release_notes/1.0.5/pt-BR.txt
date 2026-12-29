@@ -1,0 +1,3 @@
+Novidades da versão 1.0.5:
+• 30 figurinhas do Muffin para WhatsApp, com prévia e download em ZIP.
+• Configurações e subpáginas responsivas em celulares, tablets e navegadores.
