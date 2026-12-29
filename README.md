@@ -26,13 +26,13 @@ account, senza server: i dati restano sul dispositivo.
 
 | Home | Scheda del cane |
 | --- | --- |
-| ![Home: i cani, le scadenze e le azioni rapide](docs/screenshots/01.png) | ![Scheda di un cane: anagrafica, contatti e strumenti](docs/screenshots/02.png) |
+| ![Home: i cani, le scadenze e le azioni rapide](docs/screenshots/01.png) | ![Scheda di un cane: anagrafica, contatti e strumenti](docs/screenshots/03.png) |
 | **Salute**, con le voci divise per tipo | Pannello **Altro**, con il QR per condividere l'app |
-| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/03.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/04.png) |
+| ![Sezioni sanitarie: vaccini, antiparassitari, sverminazione, terapie](docs/screenshots/04.png) | ![Pannello Altro con il QR di download e le utilità](docs/screenshots/05.png) |
 
 | Inserimento di una terapia | Peso | Analisi |
 | --- | --- | --- |
-| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/05.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/06.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/07.png) |
+| ![Nuova terapia: farmaco, posologia, periodo e proposta della dose dal peso](docs/screenshots/06.png) | ![Peso: andamento nel tempo e storico delle pesate](docs/screenshots/07.png) | ![Analisi: referti per data, con esito e allegati](docs/screenshots/08.png) |
 
 **L'assistente AI in azione.** Una domanda in italiano e la risposta costruita sui dati veri del
 cane, con le date dei richiami:
